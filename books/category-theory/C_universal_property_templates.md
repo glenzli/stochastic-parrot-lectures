@@ -220,10 +220,22 @@ $\infty$-群胚是可缩的。存在性必须另证；一旦存在，等价性�
 
 [查看本章题解](SOLUTIONS.md#附录-c)
 
+<div data-mb-exercise="ct-c-1">
+
 **练习 C.1.** 用模板 C.1 证明二元积唯一，并明确写出“保持投影”的相容条件。
+
+</div>
+
+<div data-mb-exercise="ct-c-2">
 
 **练习 C.2.** 用模板 C.2 证明自由群表示函子
 $G\mapsto\mathbf{Set}_{\mathcal U}(S,UG)$。
 
+</div>
+
+<div data-mb-exercise="ct-c-3">
+
 **练习 C.3.** 用模板 C.4 证明
 $-\times A\dashv(-)^A$ 于 $\mathbf{Set}_{\mathcal U}$，并验证双射对两个变量自然。
+
+</div>

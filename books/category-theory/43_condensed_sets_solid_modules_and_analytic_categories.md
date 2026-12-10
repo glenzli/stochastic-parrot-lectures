@@ -163,30 +163,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十三章)
 
+<div data-mb-exercise="ct-43-1">
+
 **练习 43.1.** 定义 $\operatorname{ProFin}$ 站点的覆盖族。
+
+</div>
+
+<div data-mb-exercise="ct-43-2">
 
 **练习 43.2.** 定义 condensed set 和 condensed abelian group。
 
+</div>
+
+<div data-mb-exercise="ct-43-3">
+
 **练习 43.3.** 证明离散集合给出 condensed set。
+
+</div>
+
+<div data-mb-exercise="ct-43-4">
 
 **练习 43.4.** 证明离散嵌入 $\mathbf{Set}\to\operatorname{Cond}(\mathbf{Set})$ 全忠实。
 
+</div>
+
+<div data-mb-exercise="ct-43-5">
+
 **练习 43.5.** 定义拓扑空间 $T$ 的凝聚化 $\underline T$。
+
+</div>
+
+<div data-mb-exercise="ct-43-6">
 
 **练习 43.6.** 证明离散拓扑空间的凝聚化与离散集合嵌入一致。
 
+</div>
+
+<div data-mb-exercise="ct-43-7">
+
 **练习 43.7.** 定义自由 condensed abelian group。
+
+</div>
+
+<div data-mb-exercise="ct-43-8">
 
 **练习 43.8.** 说明 $\operatorname{Cond}(\mathbf{Ab})$ 为 Grothendieck abelian category 的后果。
 
+</div>
+
+<div data-mb-exercise="ct-43-9">
+
 **练习 43.9.** 定义 solidification。对 §43.3 的收敛列 $S$，用有限截断的过渡映射计算 $\mathbb Z[S]^{\mathrm{solid}}(\ast)$。
+
+</div>
+
+<div data-mb-exercise="ct-43-10">
 
 **练习 43.10.** 定义 solid tensor product。
 
+</div>
+
+<div data-mb-exercise="ct-43-11">
+
 **练习 43.11.** 证明 solid tensor product 的值仍为 solid。
+
+</div>
+
+<div data-mb-exercise="ct-43-12">
 
 **练习 43.12.** 定义 solid $A$-module。
 
+</div>
+
+<div data-mb-exercise="ct-43-13">
+
 **练习 43.13.** 说明导出 solidification 为什么保持小余极限。
 
+</div>
+
+<div data-mb-exercise="ct-43-14">
+
 **练习 43.14.** 令 $S=\{0\}\cup\{1/n:n\ge1\}$ 带通常拓扑，$S_{\mathrm d}$ 为其离散版本。证明 $\underline{S_{\mathrm d}}\to\underline S$ 在点 $*$ 上为双射，却在测试对象 $S$ 上不是满射。用这个例子说明只对点取值会漏掉哪项连续性条件。
+
+</div>

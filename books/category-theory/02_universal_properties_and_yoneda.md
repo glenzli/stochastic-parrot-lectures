@@ -362,26 +362,60 @@ $R_{\mathrm{triv}}$ 与 $R_{\mathrm{sgn}}$ 逐对象同构，却不自然同构�
 
 [查看本章题解](SOLUTIONS.md#第二章)
 
+<div data-mb-exercise="ct-2-1">
+
 **练习 2.1.** 证明始对象若存在，则在唯一同构意义下唯一。
+
+</div>
+
+<div data-mb-exercise="ct-2-2">
 
 **练习 2.2.** 写出 $\mathbf{Set}_{\mathcal U}$ 中二元积 $A\times B$ 的泛性质，并把它改写为某个函子的表示。
 
+</div>
+
+<div data-mb-exercise="ct-2-3">
+
 **练习 2.3.** 设 $M$ 为幺半群，视为单对象范畴。描述该范畴上的一个集合值预层等价于什么代数结构。
+
+</div>
+
+<div data-mb-exercise="ct-2-4">
 
 **练习 2.4.** 对协变函子版本证明 Yoneda 引理：
 $$
 \operatorname{Nat}(\mathcal C(A,-),F)\cong F(A).
 $$
 
+</div>
+
+<div data-mb-exercise="ct-2-5">
+
 **练习 2.5.** 证明 Yoneda 嵌入反映同构：若 $y(f)$ 是预层同构，则 $f$ 是 $\mathcal C$ 中的同构。
 
+</div>
+
+<div data-mb-exercise="ct-2-6">
+
 **练习 2.6.** 给定同一个协变函子 $F$ 的两个表示，证明两个表示对象之间有唯一保持泛元素的同构。
+
+</div>
+
+<div data-mb-exercise="ct-2-7">
 
 **练习 2.7.** 证明恒等函子
 $\operatorname{id}_{\mathbf{Set}_{\mathcal U}}$ 可表，并找出泛元素。
 
+</div>
+
+<div data-mb-exercise="ct-2-8">
+
 **练习 2.8.** 证明常值双点函子
 $\Delta 2:\mathbf{Set}_{\mathcal U}\to\mathbf{Set}_{\mathcal U}$ 不可表。
+
+</div>
+
+<div data-mb-exercise="ct-2-9">
 
 **练习 2.9.** 设 $\mathcal C$ 为 $\mathcal U$-小范畴，$Q\in\widehat{\mathcal C}$。直接定义预层
 $$
@@ -389,6 +423,12 @@ P(X)=\mathcal C(X,A)\sqcup\mathcal C(X,B),
 $$
 其在态射上的作用在两个余并分支中分别由预复合给出。只用集合余并的泛性质和 Yoneda 引理计算 $\operatorname{Nat}(P,Q)$。
 
+</div>
+
+<div data-mb-exercise="ct-2-10">
+
 **练习 2.10.** 写出 $(-)^*$、$(-)^{**}$ 和恒等函子的定义域和值域。说明为什么第一章的评价映射给出
 $\operatorname{id}\Rightarrow(-)^{**}$，而表达式
 $\operatorname{id}\Rightarrow(-)^*$ 在全体线性映射组成的范畴上没有自然变换的类型。
+
+</div>

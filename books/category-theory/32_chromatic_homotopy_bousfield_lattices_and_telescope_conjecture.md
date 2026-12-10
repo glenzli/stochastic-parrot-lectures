@@ -210,32 +210,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十二章)
 
+<div data-mb-exercise="ct-32-1">
+
 **练习 32.1.** 定义谱 $E$ 的 Bousfield class。
+
+</div>
+
+<div data-mb-exercise="ct-32-2">
 
 **练习 32.2.** 证明若 $E\simeq F\wedge G$，则 $\langle E\rangle\le\langle F\rangle$。
 
+</div>
+
+<div data-mb-exercise="ct-32-3">
+
 **练习 32.3.** 证明楔和给出 Bousfield classes 的 join。
+
+</div>
+
+<div data-mb-exercise="ct-32-4">
 
 **练习 32.4.** 写出 Morava $K(n)$ 的系数环。
 
+</div>
+
+<div data-mb-exercise="ct-32-5">
+
 **练习 32.5.** 定义有限 $p$-local 谱的 chromatic type。
+
+</div>
+
+<div data-mb-exercise="ct-32-6">
 
 **练习 32.6.** 陈述厚子范畴定理。
 
+</div>
+
+<div data-mb-exercise="ct-32-7">
+
 **练习 32.7.** 定义 $v_n$-self map 和 telescope。
+
+</div>
+
+<div data-mb-exercise="ct-32-8">
 
 **练习 32.8.** 陈述历史上的 telescope conjecture，并说明其当前已知状态。
 
+</div>
+
+<div data-mb-exercise="ct-32-9">
+
 **练习 32.9.** 区分无条件等价 $L_n^f\simeq L_{T(0)\vee\cdots\vee T(n)}$ 与历史猜想 $L_n^f\simeq L_n$。
+
+</div>
+
+<div data-mb-exercise="ct-32-10">
 
 **练习 32.10.** 写出 chromatic fracture square。
 
+</div>
+
+<div data-mb-exercise="ct-32-11">
+
 **练习 32.11.** 用 fracture square 证明零对象检测。
+
+</div>
+
+<div data-mb-exercise="ct-32-12">
 
 **练习 32.12.** 说明 chromatic localization 是 Bousfield localization 的特例。
 
+</div>
+
+<div data-mb-exercise="ct-32-13">
+
 **练习 32.13.** 解释 smashing localization 与 compact objects 商定理的关系。
+
+</div>
+
+<div data-mb-exercise="ct-32-14">
 
 **练习 32.14.** 定义 $E$-equivalence，并证明 Bousfield equivalent 的谱给出相同的局部等价类。
 
+</div>
+
+<div data-mb-exercise="ct-32-15">
+
 **练习 32.15.** 证明若 $\langle E\rangle\le\langle F\rangle$，则每个 $F$-equivalence 都是 $E$-equivalence。
+
+</div>

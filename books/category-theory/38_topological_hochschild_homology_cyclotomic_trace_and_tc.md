@@ -222,32 +222,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十八章)
 
+<div data-mb-exercise="ct-38-1">
+
 **练习 38.1.** 定义 $THH(C)$ 的 trace 口径。
+
+</div>
+
+<div data-mb-exercise="ct-38-2">
 
 **练习 38.2.** 对 $E_1$-ring $R$ 写出 cyclic bar construction。
 
+</div>
+
+<div data-mb-exercise="ct-38-3">
+
 **练习 38.3.** 证明 $THH$ 对 Morita equivalence 不变。
+
+</div>
+
+<div data-mb-exercise="ct-38-4">
 
 **练习 38.4.** 说明 $THH$ 为什么有圆作用。
 
+</div>
+
+<div data-mb-exercise="ct-38-5">
+
 **练习 38.5.** 写出 cyclotomic Frobenius 的方向与剩余作用，并说明 $X^{tC_p}$ 是哪条映射的余纤维。
+
+</div>
+
+<div data-mb-exercise="ct-38-6">
 
 **练习 38.6.** 陈述 $THH$ 的 cyclotomic refinement。
 
+</div>
+
+<div data-mb-exercise="ct-38-7">
+
 **练习 38.7.** 写出整系数的 $TC$ 纤维公式。说明底层谱下有界时，在 $p$-完成后它如何用 $TC^-$ 和 $TP$ 写出。
+
+</div>
+
+<div data-mb-exercise="ct-38-8">
 
 **练习 38.8.** 证明 cyclotomic 等价诱导 $TC$ 等价。
 
+</div>
+
+<div data-mb-exercise="ct-38-9">
+
 **练习 38.9.** 陈述 cyclotomic trace。
+
+</div>
+
+<div data-mb-exercise="ct-38-10">
 
 **练习 38.10.** 说明 Dennis trace 与 cyclotomic trace 的关系。
 
+</div>
+
+<div data-mb-exercise="ct-38-11">
+
 **练习 38.11.** 陈述 Dundas-Goodwillie-McCarthy 定理。
+
+</div>
+
+<div data-mb-exercise="ct-38-12">
 
 **练习 38.12.** 解释 trace methods 的范畴论意义。
 
+</div>
+
+<div data-mb-exercise="ct-38-13">
+
 **练习 38.13.** 定义相对 $K$-理论和相对 $TC$。
+
+</div>
+
+<div data-mb-exercise="ct-38-14">
 
 **练习 38.14.** 证明 cyclotomic trace 诱导相对 trace $K(C,D)\to TC(C,D)$。
 
+</div>
+
+<div data-mb-exercise="ct-38-15">
+
 **练习 38.15.** 证明 exact sequence 中 $THH(A)=0$ 时 $THH(B)\simeq THH(C)$。
+
+</div>

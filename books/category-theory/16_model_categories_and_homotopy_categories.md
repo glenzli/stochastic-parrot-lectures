@@ -122,22 +122,62 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十六章)
 
+<div data-mb-exercise="ct-16-1">
+
 **练习 16.1.** 写出 2-out-of-3 公理。
+
+</div>
+
+<div data-mb-exercise="ct-16-2">
 
 **练习 16.2.** 定义平凡纤维化和平凡余纤维化。
 
+</div>
+
+<div data-mb-exercise="ct-16-3">
+
 **练习 16.3.** 在链复形范畴中，说明 quasi-isomorphism 为什么是弱等价候选。
+
+</div>
+
+<div data-mb-exercise="ct-16-4">
 
 **练习 16.4.** 解释同伦范畴为什么可能丢失高阶同伦信息。
 
+</div>
+
+<div data-mb-exercise="ct-16-5">
+
 **练习 16.5.** 查阅 Kan fibration 的 horn lifting 定义，并与第十七章 quasi-category 的 inner horn 条件比较。
+
+</div>
+
+<div data-mb-exercise="ct-16-6">
 
 **练习 16.6.** 证明相对范畴的弱等价若取全部同构，则局部化等价于原范畴。
 
+</div>
+
+<div data-mb-exercise="ct-16-7">
+
 **练习 16.7.** 在离散模型结构中验证提升公理。
+
+</div>
+
+<div data-mb-exercise="ct-16-8">
 
 **练习 16.8.** 证明 Quillen 伴随的左伴随保持 cofibrant 对象。
 
+</div>
+
+<div data-mb-exercise="ct-16-9">
+
 **练习 16.9.** 说明相对范畴数据为什么不足以定义 cofibrant replacement。
 
+</div>
+
+<div data-mb-exercise="ct-16-10">
+
 **练习 16.10.** 解释为什么同伦范畴等价弱于 Quillen 等价。
+
+</div>

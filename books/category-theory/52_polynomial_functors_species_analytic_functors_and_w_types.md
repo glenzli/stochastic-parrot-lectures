@@ -180,28 +180,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五十二章)
 
+<div data-mb-exercise="ct-52-1">
+
 **练习 52.1.** 定义多项式函子 $P=\Sigma_t\Pi_ps^*$。
+
+</div>
+
+<div data-mb-exercise="ct-52-2">
 
 **练习 52.2.** 在 Set 中推导 $P(X)=\sum_{b\in B}X^{E_b}$。
 
+</div>
+
+<div data-mb-exercise="ct-52-3">
+
 **练习 52.3.** 定义 container。
+
+</div>
+
+<div data-mb-exercise="ct-52-4">
 
 **练习 52.4.** 证明容器的扩张给出一元多项式函子，并说明扩张之间的自然变换怎样确定形状映射和反向位置映射。
 
+</div>
+
+<div data-mb-exercise="ct-52-5">
+
 **练习 52.5.** 定义 species。
+
+</div>
+
+<div data-mb-exercise="ct-52-6">
 
 **练习 52.6.** 写出解析函子公式。
 
+</div>
+
+<div data-mb-exercise="ct-52-7">
+
 **练习 52.7.** 证明常值 species 给出有限多重集函子。
+
+</div>
+
+<div data-mb-exercise="ct-52-8">
 
 **练习 52.8.** 解释 $\Sigma_n$-商的意义。
 
+</div>
+
+<div data-mb-exercise="ct-52-9">
+
 **练习 52.9.** 定义 W-type。对集合函子 $P(X)=1\sqcup X^3$，从空集出发计算初始链前四项的大小，描述余极限的元素，再说明如何向一个给定代数构造唯一同态。
+
+</div>
+
+<div data-mb-exercise="ct-52-10">
 
 **练习 52.10.** 证明自然数对象是 $1+X$ 的 W-type。
 
+</div>
+
+<div data-mb-exercise="ct-52-11">
+
 **练习 52.11.** 定义多项式单子。
+
+</div>
+
+<div data-mb-exercise="ct-52-12">
 
 **练习 52.12.** 证明 list functor 带单子结构。
 
+</div>
+
+<div data-mb-exercise="ct-52-13">
+
 **练习 52.13.** 证明 Set 中一元多项式函子保持拉回。对 $D=\{0,1\}$ 与无序对函子 $Q$，计算 $Q(D\times D)\to Q(D)\times Q(D)$ 的各纤维大小。
+
+</div>

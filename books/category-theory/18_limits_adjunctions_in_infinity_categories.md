@@ -382,52 +382,152 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十八章)
 
+<div data-mb-exercise="ct-18-1">
+
 **练习 18.1.** 解释为什么只知道 $hC$ 不足以恢复 $\operatorname{Map}_C(x,y)$。
+
+</div>
+
+<div data-mb-exercise="ct-18-2">
 
 **练习 18.2.** 对普通范畴 $\mathcal C$，计算 $hN(\mathcal C)$。
 
+</div>
+
+<div data-mb-exercise="ct-18-3">
+
 **练习 18.3.** 写出终对象在 $\infty$-范畴中的映射空间刻画。
+
+</div>
+
+<div data-mb-exercise="ct-18-4">
 
 **练习 18.4.** 对定理 18.15 的右伴随版本给出完整证明。
 
+</div>
+
+<div data-mb-exercise="ct-18-5">
+
 **练习 18.5.** 查阅 HTT 中 adjunction between $\infty$-categories 的定义，并比较本章定义 18.13。
+
+</div>
+
+<div data-mb-exercise="ct-18-6">
 
 **练习 18.6.** 用 join 的公式验证 $\Delta^0\star\Delta^1\cong\Delta^2$。
 
+</div>
+
+<div data-mb-exercise="ct-18-7">
+
 **练习 18.7.** 用 slice 的泛性质描述 $C_{/x}$ 的对象。
+
+</div>
+
+<div data-mb-exercise="ct-18-8">
 
 **练习 18.8.** 证明命题 18.12 的始对象对偶版本。
 
+</div>
+
+<div data-mb-exercise="ct-18-9">
+
 **练习 18.9.** 沿用例子 18.A 的图形 $A\to C\leftarrow B$ 及其 nerve $p$，写出 $N(\mathcal C)_{/p}$ 中一个 $1$-单纯形对应的普通锥态射。
+
+</div>
+
+<div data-mb-exercise="ct-18-10">
 
 **练习 18.10.** 证明 ordinary initial object 与 $N(\mathcal C)$ 中的始对象一致。
 
+</div>
+
+<div data-mb-exercise="ct-18-11">
+
 **练习 18.11.** 写出 $\operatorname{Map}^R_C(x,y)_0$ 和 $\operatorname{Map}^R_C(x,y)_1$ 的数据。
+
+</div>
+
+<div data-mb-exercise="ct-18-12">
 
 **练习 18.12.** 证明 $\operatorname{Map}^L_{N(\mathcal A)}(x,y)$ 也是离散单纯集 $\mathcal A(x,y)$。
 
+</div>
+
+<div data-mb-exercise="ct-18-13">
+
 **练习 18.13.** 在普通范畴情形下，把定义 18.C 展开为集合值双函子，并说明左可表示性意味着什么。
+
+</div>
+
+<div data-mb-exercise="ct-18-14">
 
 **练习 18.14.** 用命题 18.D 重新证明第四章 Hom 自然同构版本的伴随定义。
 
+</div>
+
+<div data-mb-exercise="ct-18-15">
+
 **练习 18.15.** 在定义 18.F 中，说明 coCartesian 传输为什么方向为 $C\to D$，而 Cartesian 传输为什么方向为 $D\to C$。
+
+</div>
+
+<div data-mb-exercise="ct-18-16">
 
 **练习 18.16.** 按构造 18.G，在普通范畴的 Grothendieck fibration 类比中写出单位 $\eta_x:x\to GFx$ 的来源。
 
+</div>
+
+<div data-mb-exercise="ct-18-17">
+
 **练习 18.17.** 写出 walking adjunction 中两条三角恒等式分别作用在哪个 1-态射上。
+
+</div>
+
+<div data-mb-exercise="ct-18-18">
 
 **练习 18.18.** 解释为什么命题 18.J 只推出同伦范畴中的严格三角恒等式，而不是说高阶相干数据消失。
 
+</div>
+
+<div data-mb-exercise="ct-18-19">
+
 **练习 18.19.** 说明 scaled simplicial set 与 marked simplicial set 标记的数据维度有何不同。
+
+</div>
+
+<div data-mb-exercise="ct-18-20">
 
 **练习 18.20.** 对普通伴随 $F\dashv G$，写出严格 $2$-函子 $\operatorname{Adj}\to\mathbf{Cat}$ 在两个对象和两个生成 $1$-态射上的取值。
 
+</div>
+
+<div data-mb-exercise="ct-18-21">
+
 **练习 18.21.** 解释为什么三角恒等式是构造 18.L 中必须包含的 $2$-维关系。
+
+</div>
+
+<div data-mb-exercise="ct-18-22">
 
 **练习 18.22.** 比较 definition by correspondence 与 definition by walking adjunction：二者分别强调伴随的哪一面？
 
+</div>
+
+<div data-mb-exercise="ct-18-23">
+
 **练习 18.23.** 证明命题 18.16 的反向：普通同构在 nerve 中给出等价边。
+
+</div>
+
+<div data-mb-exercise="ct-18-24">
 
 **练习 18.24.** 说明为什么 $hC$ 只能恢复每个映射空间的 $\pi_0$。
 
+</div>
+
+<div data-mb-exercise="ct-18-25">
+
 **练习 18.25.** 若 $C$ 是 Kan 复形，解释为什么它作为 $\infty$-范畴没有非可逆 $1$-态射。
+
+</div>

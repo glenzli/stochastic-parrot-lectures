@@ -285,39 +285,107 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十四章)
 
+<div data-mb-exercise="ct-34-1">
+
 **练习 34.1.** 列出派生交换环的三个常用模型。
+
+</div>
+
+<div data-mb-exercise="ct-34-2">
 
 **练习 34.2.** 定义 derived affine scheme。
 
+</div>
+
+<div data-mb-exercise="ct-34-3">
+
 **练习 34.3.** 证明普通仿射概形嵌入派生仿射概形。
+
+</div>
+
+<div data-mb-exercise="ct-34-4">
 
 **练习 34.4.** 定义 prestack 与 derived stack。
 
+</div>
+
+<div data-mb-exercise="ct-34-5">
+
 **练习 34.5.** 证明派生仿射对象的映射空间公式。
+
+</div>
+
+<div data-mb-exercise="ct-34-6">
 
 **练习 34.6.** 定义 $\operatorname{QCoh}(\operatorname{Spec}A)$。
 
+</div>
+
+<div data-mb-exercise="ct-34-7">
+
 **练习 34.7.** 说明 $\operatorname{QCoh}(X)$ 如何由仿射图形极限定义。
+
+</div>
+
+<div data-mb-exercise="ct-34-8">
 
 **练习 34.8.** 证明 $X=\operatorname{Spec}A$ 时 $\operatorname{QCoh}(X)\simeq\operatorname{Mod}_A$。
 
+</div>
+
+<div data-mb-exercise="ct-34-9">
+
 **练习 34.9.** 定义 cotangent complex 的表示性。
+
+</div>
+
+<div data-mb-exercise="ct-34-10">
 
 **练习 34.10.** 证明余切复形的传递三角。用它计算特征零基域 $k$ 上由 $x\mapsto0$ 给出的 $L_{k/k[x]}$。
 
+</div>
+
+<div data-mb-exercise="ct-34-11">
+
 **练习 34.11.** 定义 formal moduli problem。
+
+</div>
+
+<div data-mb-exercise="ct-34-12">
 
 **练习 34.12.** 陈述 Lurie-Pridham 定理。
 
+</div>
+
+<div data-mb-exercise="ct-34-13">
+
 **练习 34.13.** 说明点处切复形如何由 cotangent complex 对偶给出。
 
+</div>
+
+<div data-mb-exercise="ct-34-14">
+
 **练习 34.14.** 比较 $\operatorname{QCoh}$ 与 $\operatorname{IndCoh}$ 的用途。
+
+</div>
+
+<div data-mb-exercise="ct-34-15">
 
 **练习 34.15.** 证明派生仿射对象的拉回公式
 $$
 \operatorname{Spec}A\times_{\operatorname{Spec}B}\operatorname{Spec}C\simeq\operatorname{Spec}(A\otimes_BC).
 $$
 
+</div>
+
+<div data-mb-exercise="ct-34-16">
+
 **练习 34.16.** 证明 $L_{B/A}\simeq0$ 等价于所有 $A$-线性导子空间 $\operatorname{Der}_A(B,M)$ 可缩。
 
+</div>
+
+<div data-mb-exercise="ct-34-17">
+
 **练习 34.17.** 说明态射 $X\to Y$ 如何诱导点处切复形的映射。
+
+</div>

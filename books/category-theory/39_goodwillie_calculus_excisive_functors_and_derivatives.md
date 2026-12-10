@@ -164,28 +164,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十九章)
 
+<div data-mb-exercise="ct-39-1">
+
 **练习 39.1.** 定义 reduced functor。
+
+</div>
+
+<div data-mb-exercise="ct-39-2">
 
 **练习 39.2.** 定义 $1$-excisive functor。
 
+</div>
+
+<div data-mb-exercise="ct-39-3">
+
 **练习 39.3.** 若 $D$ 稳定，证明每个保持推出的函子 $F:C\to D$ 都是 $1$-excisive。
+
+</div>
+
+<div data-mb-exercise="ct-39-4">
 
 **练习 39.4.** 定义 $n$-excisive functor。
 
+</div>
+
+<div data-mb-exercise="ct-39-5">
+
 **练习 39.5.** 陈述 $P_nF$ 的泛性质。
+
+</div>
+
+<div data-mb-exercise="ct-39-6">
 
 **练习 39.6.** 定义 Goodwillie tower 和 $D_nF$。
 
+</div>
+
+<div data-mb-exercise="ct-39-7">
+
 **练习 39.7.** 定义 $n$-homogeneous functor。
+
+</div>
+
+<div data-mb-exercise="ct-39-8">
 
 **练习 39.8.** 写出 $\operatorname{cr}_2F$ 的定义。
 
+</div>
+
+<div data-mb-exercise="ct-39-9">
+
 **练习 39.9.** 证明 reduced $1$-excisive 函子的二重 cross-effect 为零。
+
+</div>
+
+<div data-mb-exercise="ct-39-10">
 
 **练习 39.10.** 说明 cross-effects 的 $\Sigma_n$-作用来源。
 
+</div>
+
+<div data-mb-exercise="ct-39-11">
+
 **练习 39.11.** 对约化并保持滤过余极限的函子，分别在目标为谱和带基点空间时写出第 $n$ 齐次层的导数公式。
+
+</div>
+
+<div data-mb-exercise="ct-39-12">
 
 **练习 39.12.** 陈述 Goodwillie chain rule。
 
+</div>
+
+<div data-mb-exercise="ct-39-13">
+
 **练习 39.13.** 定义 Goodwillie tower 在对象处收敛。
+
+</div>

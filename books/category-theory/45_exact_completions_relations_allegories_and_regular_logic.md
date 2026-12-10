@@ -180,34 +180,98 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十五章)
 
+<div data-mb-exercise="ct-45-1">
+
 **练习 45.1.** 定义 $\mathcal C$ 中的关系 $R:X\nrightarrow Y$。
+
+</div>
+
+<div data-mb-exercise="ct-45-2">
 
 **练习 45.2.** 写出 regular category 中关系复合的公式。
 
+</div>
+
+<div data-mb-exercise="ct-45-3">
+
 **练习 45.3.** 证明集合中该公式恢复通常关系复合。
+
+</div>
+
+<div data-mb-exercise="ct-45-4">
 
 **练习 45.4.** 定义态射的图像关系。
 
+</div>
+
+<div data-mb-exercise="ct-45-5">
+
 **练习 45.5.** 证明 $\Gamma_g\circ\Gamma_f=\Gamma_{gf}$。
+
+</div>
+
+<div data-mb-exercise="ct-45-6">
 
 **练习 45.6.** 定义 regular completion 的泛性质。
 
+</div>
+
+<div data-mb-exercise="ct-45-7">
+
 **练习 45.7.** 定义 exact category。
+
+</div>
+
+<div data-mb-exercise="ct-45-8">
 
 **练习 45.8.** 写出 $\mathrm{ex/reg}$ 和 $\mathrm{ex/lex}$ 各自的单位及泛性质。
 
+</div>
+
+<div data-mb-exercise="ct-45-9">
+
 **练习 45.9.** 证明已 exact 范畴的 $\mathrm{ex/reg}$ 完成等价于自身。
+
+</div>
+
+<div data-mb-exercise="ct-45-10">
 
 **练习 45.10.** 定义 effective equivalence relation。
 
+</div>
+
+<div data-mb-exercise="ct-45-11">
+
 **练习 45.11.** 说明 exact category 中等价关系商为何稳定。
+
+</div>
+
+<div data-mb-exercise="ct-45-12">
 
 **练习 45.12.** 定义 allegory。
 
+</div>
+
+<div data-mb-exercise="ct-45-13">
+
 **练习 45.13.** 描述关系的反向 $R^\circ$。
+
+</div>
+
+<div data-mb-exercise="ct-45-14">
 
 **练习 45.14.** 用关系复合解释 regular 公式 $\exists y(R(x,y)\wedge S(y,z))$。
 
+</div>
+
+<div data-mb-exercise="ct-45-15">
+
 **练习 45.15.** 证明对角关系是关系复合的单位。
 
+</div>
+
+<div data-mb-exercise="ct-45-16">
+
 **练习 45.16.** 将关系复合的两种括号次序写成 regular 公式，并说明两者等价。
+
+</div>

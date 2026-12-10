@@ -99,8 +99,20 @@ $$
 
 [查看本章题解](SOLUTIONS.md#附录-b)
 
+<div data-mb-exercise="ct-b-1">
+
 **练习 B.1.** 对 $[2]\to[4]$ 的一个保序映射写出满射-单射分解。
+
+</div>
+
+<div data-mb-exercise="ct-b-2">
 
 **练习 B.2.** 逐点验证公式 $\delta^j\delta^i=\delta^i\delta^{j-1}$。
 
+</div>
+
+<div data-mb-exercise="ct-b-3">
+
 **练习 B.3.** 对 $n=3,i=1$ 手工画出 $\Lambda_1^3$ 的缺失面。
+
+</div>

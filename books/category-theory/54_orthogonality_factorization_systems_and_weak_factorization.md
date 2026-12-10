@@ -143,24 +143,68 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五十四章)
 
+<div data-mb-exercise="ct-54-1">
+
 **练习 54.1.** 定义 $f\perp g$。
+
+</div>
+
+<div data-mb-exercise="ct-54-2">
 
 **练习 54.2.** 证明 $\mathcal S\subseteq\mathcal T$ 时正交类反向包含。
 
+</div>
+
+<div data-mb-exercise="ct-54-3">
+
 **练习 54.3.** 定义正交因子化系统。
+
+</div>
+
+<div data-mb-exercise="ct-54-4">
 
 **练习 54.4.** 证明正交分解唯一到唯一同构。
 
+</div>
+
+<div data-mb-exercise="ct-54-5">
+
 **练习 54.5.** 证明 $\mathbf{Set}$ 中 surjection-injection 是正交因子化系统。
+
+</div>
+
+<div data-mb-exercise="ct-54-6">
 
 **练习 54.6.** 定义 $\mathcal S$-局部对象。
 
+</div>
+
+<div data-mb-exercise="ct-54-7">
+
 **练习 54.7.** 证明局部对象可由终态射正交刻画。
+
+</div>
+
+<div data-mb-exercise="ct-54-8">
 
 **练习 54.8.** 定义弱因子化系统。
 
+</div>
+
+<div data-mb-exercise="ct-54-9">
+
 **练习 54.9.** 说明正交因子化系统为何给出弱因子化系统。
+
+</div>
+
+<div data-mb-exercise="ct-54-10">
 
 **练习 54.10.** 证明弱因子化系统的两类态射对 retracts 封闭。
 
+</div>
+
+<div data-mb-exercise="ct-54-11">
+
 **练习 54.11.** 证明正交因子化系统中的两类态射包含同构并对复合封闭。
+
+</div>

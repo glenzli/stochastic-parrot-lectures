@@ -240,38 +240,110 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十章)
 
+<div data-mb-exercise="ct-30-1">
+
 **练习 30.1.** 定义小幂等完备稳定 $\infty$-范畴的 exact sequence。
+
+</div>
+
+<div data-mb-exercise="ct-30-2">
 
 **练习 30.2.** 证明 $A\subseteq B$ 给出 $A\to B\to\operatorname{Kar}(B/A)$ 的 exact sequence。
 
+</div>
+
+<div data-mb-exercise="ct-30-3">
+
 **练习 30.3.** 定义 flasque 稳定范畴。
+
+</div>
+
+<div data-mb-exercise="ct-30-4">
 
 **练习 30.4.** 解释 Eilenberg swindle 为什么使加性不变量消失。
 
+</div>
+
+<div data-mb-exercise="ct-30-5">
+
 **练习 30.5.** 定义 dg quotient 的泛性质。
+
+</div>
+
+<div data-mb-exercise="ct-30-6">
 
 **练习 30.6.** 在 Drinfeld quotient 中证明 $\mathcal A$ 的对象在 $H^0$ 中为零。
 
+</div>
+
+<div data-mb-exercise="ct-30-7">
+
 **练习 30.7.** 定义 additive invariant。
+
+</div>
+
+<div data-mb-exercise="ct-30-8">
 
 **练习 30.8.** 定义 localizing invariant。
 
+</div>
+
+<div data-mb-exercise="ct-30-9">
+
 **练习 30.9.** 证明 localizing invariant 是 additive invariant。
+
+</div>
+
+<div data-mb-exercise="ct-30-10">
 
 **练习 30.10.** 写出 $K$-理论的局部化纤维序列。
 
+</div>
+
+<div data-mb-exercise="ct-30-11">
+
 **练习 30.11.** 陈述 $\operatorname{Mot}_{\operatorname{add}}$ 的普遍性质。
+
+</div>
+
+<div data-mb-exercise="ct-30-12">
 
 **练习 30.12.** 陈述 $\operatorname{Mot}_{\operatorname{loc}}$ 的普遍性质。
 
+</div>
+
+<div data-mb-exercise="ct-30-13">
+
 **练习 30.13.** 证明 motives 中等价推出所有 localizing invariants 等价。
+
+</div>
+
+<div data-mb-exercise="ct-30-14">
 
 **练习 30.14.** 写出交换基环 $k$ 上 Hochschild chains 的导出 trace 公式，标明导出包络范畴。
 
+</div>
+
+<div data-mb-exercise="ct-30-15">
+
 **练习 30.15.** 对 $k$-代数 $R$ 和 $n\ge1$，说明为什么 $K(M_n(R))\simeq K(R)$ 与 $HH_k(M_n(R))\simeq HH_k(R)$。
+
+</div>
+
+<div data-mb-exercise="ct-30-16">
 
 **练习 30.16.** 设 $E$ 为 localizing invariant。证明 exact sequence $A\to B\to C$ 中若 $E(A)=0$，则 $E(B)\simeq E(C)$。
 
+</div>
+
+<div data-mb-exercise="ct-30-17">
+
 **练习 30.17.** 证明 additive invariant 把 $A\oplus B$ 送到 $E(A)\oplus E(B)$。
 
+</div>
+
+<div data-mb-exercise="ct-30-18">
+
 **练习 30.18.** 证明 derived Morita equivalent 的 dg 范畴有相同的 additive 和 localizing invariants。
+
+</div>

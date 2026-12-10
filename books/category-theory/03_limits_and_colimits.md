@@ -460,26 +460,64 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三章)
 
+<div data-mb-exercise="ct-3-1">
+
 **练习 3.1.** 写出拉回 $A\times_C B$ 作为极限的图形和泛性质。
+
+</div>
+
+<div data-mb-exercise="ct-3-2">
 
 **练习 3.2.** 证明在 $\mathbf{Set}$ 中，拉回集合是
 $$
 \{(a,b)\in A\times B\mid f(a)=g(b)\}.
 $$
 
+</div>
+
+<div data-mb-exercise="ct-3-3">
+
 **练习 3.3.** 对偶化定义 3.6，写出余等化子的完整泛性质。
+
+</div>
+
+<div data-mb-exercise="ct-3-4">
 
 **练习 3.4.** 证明若 $\mathcal C$ 有所有小积和等化子，则 $\mathcal C$ 有所有小极限。
 
+</div>
+
+<div data-mb-exercise="ct-3-5">
+
 **练习 3.5.** 证明预层范畴 $\widehat{\mathcal C}$ 的小极限和小余极限逐点计算。
+
+</div>
+
+<div data-mb-exercise="ct-3-6">
 
 **练习 3.6.** 证明命题 3.13 的余极限版本，并明确自然性变量。
 
+</div>
+
+<div data-mb-exercise="ct-3-7">
+
 **练习 3.7.** 证明若 $U:\mathcal I\to\mathcal J$ 有左伴随，则对任意 $j$，$j/U$ 有始对象。
+
+</div>
+
+<div data-mb-exercise="ct-3-8">
 
 **练习 3.8.** 设 $A$ 是偏序集 $P$ 的子偏序。把包含 $A\hookrightarrow P$ 为共尾函子的条件翻译成偏序语言。
 
+</div>
+
+<div data-mb-exercise="ct-3-9">
+
 **练习 3.9.** 若 $\mathcal J$ 有终对象 $t$，直接证明 $D(t)$ 满足 $\operatorname{colim}_{\mathcal J}D$ 的泛性质。
+
+</div>
+
+<div data-mb-exercise="ct-3-10">
 
 **练习 3.10.** 设 $A\subseteq P$ 是滤过偏序集 $P$ 的共尾子偏序，$D:P\to\mathbf{Set}$。证明自然映射
 $$
@@ -487,8 +525,22 @@ $$
 $$
 是双射。
 
+</div>
+
+<div data-mb-exercise="ct-3-11">
+
 **练习 3.11.** 证明例子 3.19 中的等价关系确实是满足 $qf=qg$ 的最小等价关系。
+
+</div>
+
+<div data-mb-exercise="ct-3-12">
 
 **练习 3.12.** 证明忘却函子 $\mathbf{Ring}\to\mathbf{Set}$ 创造小极限。这里的含幺环允许零环，同态保持单位。
 
+</div>
+
+<div data-mb-exercise="ct-3-13">
+
 **练习 3.13.** 证明 $\mathbf{Set}_{\ne\varnothing}$ 有所有有限积，但没有所有有限极限。
+
+</div>

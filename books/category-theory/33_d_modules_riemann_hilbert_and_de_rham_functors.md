@@ -208,30 +208,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十三章)
 
+<div data-mb-exercise="ct-33-1">
+
 **练习 33.1.** 定义微分算子层 $D_X$。
+
+</div>
+
+<div data-mb-exercise="ct-33-2">
 
 **练习 33.2.** 说明左 $D_X$-module 与 flat connection 的关系。
 
+</div>
+
+<div data-mb-exercise="ct-33-3">
+
 **练习 33.3.** 定义 characteristic variety。
+
+</div>
+
+<div data-mb-exercise="ct-33-4">
 
 **练习 33.4.** 陈述 Bernstein inequality 和 holonomic 条件。
 
+</div>
+
+<div data-mb-exercise="ct-33-5">
+
 **练习 33.5.** 解释一点空间上的 regular holonomic $D$-modules。
+
+</div>
+
+<div data-mb-exercise="ct-33-6">
 
 **练习 33.6.** 定义 de Rham complex $\operatorname{DR}_X(M)$。
 
+</div>
+
+<div data-mb-exercise="ct-33-7">
+
 **练习 33.7.** 计算平凡 connection 的 de Rham complex。
+
+</div>
+
+<div data-mb-exercise="ct-33-8">
 
 **练习 33.8.** 陈述 Riemann–Hilbert 对应的两种方差。计算代数联络 $d-dx$ 的解析 de Rham 复形，并检验它在无穷远处的正则性。
 
+</div>
+
+<div data-mb-exercise="ct-33-9">
+
 **练习 33.9.** 说明 regular holonomic $D$-modules 与 perverse sheaves 的 heart 层对应。
+
+</div>
+
+<div data-mb-exercise="ct-33-10">
 
 **练习 33.10.** 在代数正则 holonomic 口径下，写出 $f_+$、$f_{D,!}$、$f_D^!$、$f_D^*$ 在 Riemann–Hilbert 下对应的层运算。说明 $f$ 适当时两种直接像的关系。
 
+</div>
+
+<div data-mb-exercise="ct-33-11">
+
 **练习 33.11.** 陈述 Kashiwara equivalence。
+
+</div>
+
+<div data-mb-exercise="ct-33-12">
 
 **练习 33.12.** 解释 Kashiwara equivalence 与 recollement 闭支撑部分的关系。
 
+</div>
+
+<div data-mb-exercise="ct-33-13">
+
 **练习 33.13.** 证明稳定 $\infty$-范畴等价可以把 t-结构和 heart 从一侧运输到另一侧。
 
+</div>
+
+<div data-mb-exercise="ct-33-14">
+
 **练习 33.14.** 证明等价共轭保持伴随关系，并说明它如何解释 Riemann-Hilbert 下六操作的相容性。
+
+</div>

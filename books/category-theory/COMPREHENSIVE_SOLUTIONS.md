@@ -6,6 +6,8 @@
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-1)
 
+<div data-mb-solution="ct-comprehensive-1-answer" data-mb-for="ct-comprehensive-1">
+
 1. 对有限图形 $D:\mathcal J\to\mathcal C$，令
    $$
    P=\prod_{j\in\operatorname{Ob}\mathcal J}D(j),\qquad
@@ -15,26 +17,38 @@
 2. 若 $\theta:D\Rightarrow D'$ 是图形自然变换，由积泛性质得到 $P\to P'$ 与 $Q\to Q'$，并与 $s,t$ 相容；等化子泛性质给出 $E\to E'$。这就是极限对图形的函子性。
 3. Pullback 是图形 $A\to C\leftarrow B$ 的极限；按上述构造，它是 $A\times B$ 上两个态射 $f p_A,g p_B:A\times B\rightrightarrows C$ 的等化子。
 
+</div>
+
 ## 综合题 2
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-2)
+
+<div data-mb-solution="ct-comprehensive-2-answer" data-mb-for="ct-comprehensive-2">
 
 1. 函数 $h:A\times X\to Y$ 的转置把 $x$ 送到 $a\mapsto h(a,x)$，把这个族逐点求值就恢复 $h$。沿 $u:X'\to X$ 预复合将公式中的 $x$ 换成 $u(x')$。沿 $v:Y\to Y'$ 后复合则对族中的每个函数后复合 $v$。这给出所需的两变量自然性。
 2. 由 $\operatorname{id}_{A\times X}$ 和 $\operatorname{id}_{Y^A}$ 的转置得到 $\eta_X(x)(a)=(a,x)$ 与 $\varepsilon_Y(a,\phi)=\phi(a)$。例如 $\varepsilon_{F X}\circ F(\eta_X)$ 把 $(a,x)$ 送到 $(a,\eta_X(x))$ 再求值，结果为 $(a,x)$。
 3. 原余等化子把 $a,b$ 合并，得到 $\{*\}$，直积后得到两个元素 $(0,*),(1,*)$。若先取直积，关系只把 $(i,a)$ 与 $(i,b)$ 合并，$i=0,1$ 各产生一个等价类。把第 $i$ 类送到 $(i,*)$ 给出典范比较双射。
 4. 一般地，若 $q:B\to Q$ 是 $u,v:C\rightrightarrows B$ 的余等化子，则对任意 $Y$，$\mathcal D(FQ,Y)\cong\mathcal C(Q,GY)$（此处左、右伴随分别取值于 $\mathcal D,\mathcal C$）。右边是由 $u,v$ 的预复合给出的 $\mathcal C(B,GY)\rightrightarrows\mathcal C(C,GY)$ 的等化子。借助伴随的自然性，这正是 $Fu,Fv$ 在 $\mathcal D$ 中要求的等化子，所以 $Fq$ 是余等化子。本题的 $F$ 把单点送到两点集，保持终对象的条件失败。
 
+</div>
+
 ## 综合题 3
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-3)
+
+<div data-mb-solution="ct-comprehensive-3-answer" data-mb-for="ct-comprehensive-3">
 
 1. Yoneda 将 $y0\to P$ 识别为 $a,b$ 两个选择，将 $y1\to P$ 识别为 $u,v$ 两个选择。预合成 $y0\to y1$ 对应 $P(1)\to P(0)$，所以两个选择都送到 $a$。
 2. 元素范畴的非恒等箭头是 $(0,a)\to(1,u)$ 与 $(0,a)\to(1,v)$，对象 $(0,b)$ 单独成一个分支。余极限为 $(y1\sqcup_{y0}y1)\sqcup y0$。在 $1$ 处，两份 $y1$ 各给一点，另两处 $y0$ 的值均为空。在 $0$ 处，推出将两份 $y1$ 的限制粘成同一点 $a$，余积额外给一点 $b$。
 3. 设分量为 $r:P(0)\to P(0)$ 和 $s:P(1)\to P(1)$。自然性是 $r(a)=a$。$r(b)$ 有两个选择，$s$ 为两个元素上的任意函数，共四个选择，故有八个自然自变换。要可逆，$r$ 必为恒等，$s$ 可任取两个置换，故有两个自同构。密度图的指标函子在对象上用 $r,s$ 替换标签，箭头仍投到原底箭头。两条非恒等箭头按 $s$ 送到各自的新目标。预层自变换由此诱导出余极限的自变换。
 
+</div>
+
 ## 综合题 4
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-4)
+
+<div data-mb-solution="ct-comprehensive-4-answer" data-mb-for="ct-comprehensive-4">
 
 1. 富自然变换对象：
    $$
@@ -54,9 +68,13 @@
    $$
    且为阿贝尔群同构。
 
+</div>
+
 ## 综合题 5
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-5)
+
+<div data-mb-solution="ct-comprehensive-5-answer" data-mb-for="ct-comprehensive-5">
 
 1. 指标范畴离散，coend 是余积。Hom 集 $\mathcal C(c,a+b)$ 在 $a+b=c$ 时为单点，否则为空，因而
    $$
@@ -74,50 +92,74 @@
    $$
    并在 $c$ 上自然。离散情形的 coend 商只有恒等态射给出的关系，因此可以直接数余积各项。
 
+</div>
+
 ## 综合题 6
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-6)
+
+<div data-mb-solution="ct-comprehensive-6-answer" data-mb-for="ct-comprehensive-6">
 
 1. 覆盖筛由 $U,V,W,\varnothing$ 到 $X$ 的包含组成。匹配族由在 $U,V$ 上的一对整数 $(m,n)$ 决定，要求二者模 $2$ 相同。故 $F(X)\cong\{(m,n)\in\mathbb Z^2\mid m\equiv n\pmod 2\}$，两条限制是两个投影。
 2. $U$ 的覆盖必须包含 $U$ 本身才能覆盖 $u$。覆盖 $V$ 时用 $v$ 作同样判断，$W$ 只有一个点，也只有最大筛覆盖它。空覆盖要求 $F(\varnothing)$ 是单点，因而兼容条件都由第 1 问的交叠给出。
 3. 对同一个覆盖筛取空间值的极限。向 $G(\varnothing)=*$ 的相容性是可缩的，剩余数据组成同伦拉回 $*\times^h_{BC_2}*\simeq\Omega BC_2$，即离散的两点。局部值的连通分支都只有一个元素。若先逐个取 $\pi_0$，普通匹配族也只有一个，丢失了区分两条相容路径的信息。
 
+</div>
+
 ## 综合题 7
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-7)
+
+<div data-mb-solution="ct-comprehensive-7-answer" data-mb-for="ct-comprehensive-7">
 
 1. 内角的两条边是 $\varnothing\to U$ 与 $U\to T$，填充的长边是包含 $\varnothing\to T$。一般地，普通 nerve 的单纯形由相邻边组成的态射串确定。内角先确定这条串，再由复合补出所需长边和面，给出唯一填充，见[附录 B](B_simplex_category_and_nerve_details.md)。
 2. $N(\mathcal C)$ 中对象和边就是原范畴中的对象和态射。在同伦范畴中取边的同伦类，任意给定端点间至多有一条边，故无额外识别。由第 1 问，$2$-单纯形所规定的复合恰好是包含关系的传递，因此 $hN(\mathcal C)\cong\mathcal C$。
 3. 锥尖须同时包含在 $U,V$ 中，即包含在 $U\cap V=\{b\}$ 中。两个锥的尖分别为 $\varnothing,\{b\}$，唯一非恒等锥态射由 $\varnothing\to\{b\}$ 给出。由命题 E.4，$N(\mathcal C)_{/N(D)}$ 是该锥范畴的 nerve。取 $\{b\}$ 的锥为终对象，极限锥的腿是 $\{b\}\hookrightarrow U,V$ 的包含。
 
+</div>
+
 ## 综合题 8
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-8)
+
+<div data-mb-solution="ct-comprehensive-8-answer" data-mb-for="ct-comprehensive-8">
 
 1. $\Lambda_0^2$ 缺第 $0$ 面即边 $12$，已知边为 $01$ 与 $02$。在指定顶点下，两边分别为 $0\to1$ 和 $\operatorname{id}_0$。填充必须含有 $1\to0$，所以这个外角无填充。结合第 7 题的内角结论，$N([1])$ 是拟范畴，其 Kan 条件失败。
 2. 在单对象群胚中，取 $01=s$、$02=1$。待定边 $12=t$ 必须满足 $ts=1$，所以 $t=s$。对应的乘法三角就是填充。
 3. 对 $f:x\to y$，先取顶点 $(x,y,x)$，令 $01=f,02=\operatorname{id}_x$。填 $\Lambda_0^2$ 得到 $g:y\to x$ 满足 $[g][f]=1_x$。再取 $(y,x,y)$，令 $12=f,02=\operatorname{id}_y$。填 $\Lambda_2^2$ 得到 $h:y\to x$ 满足 $[f][h]=1_y$。结合律给 $[g]=[g][f][h]=[h]$，所以 $[f]$ 可逆。
 
+</div>
+
 ## 综合题 9
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-9)
+
+<div data-mb-solution="ct-comprehensive-9-answer" data-mb-for="ct-comprehensive-9">
 
 1. 记 $a=(0,0)$、$b=(0,1)$、$c=(1,*)$。总范畴的非恒等态射是 $a\to b$、$b\to c$ 和复合 $a\to c$，故总范畴为 $[2]$。$a\to b$ 覆盖 $\operatorname{id}_0$，另外两条覆盖 $\alpha:0\to1$。
 2. 将总范畴取 nerve，映射空间都是离散的。对 $b\to c$，若 $z=a,b$，则 $\operatorname{Map}(z,b)$ 和比较映射右端 $\operatorname{Map}(z,c)\times_{\operatorname{Map}_S(0,1)}\operatorname{Map}_S(0,0)$ 都是单点。若 $z=c$，两端都为空。所以 $b\to c$ 是 Cartesian。对 $a\to c$ 取 $z=b$，比较映射从空的 $\operatorname{Map}(b,a)$ 到单点，对应 $b\to c$ 无法经 $a$ 分解。
 3. 截面 $\sigma_a,\sigma_b$ 分别以 $a,b$ 为 $0$ 上的值，以 $c$ 为 $1$ 上的值。纤维内的 $a\to b$ 和 $\operatorname{id}_c$ 组成唯一非恒等自然变换 $\sigma_a\to\sigma_b$，自然性等式就是三角形的复合。普通截面范畴同构于 $[1]$。Cartesian 截面只含 $\sigma_b$，组成终范畴。
 4. $S^{op}$ 的初对象是 $1$，所以极限为 $F(1)=*$。第十九章中的截面极限定理将它识别为 Cartesian 截面范畴。沿唯一函子 $S^{op}\to *$ 作点态右 Kan 延拓时，从目标点出发的逗号范畴就是 $S^{op}$，因此该延拓在目标点处的值是同一个极限。
 
+</div>
+
 ## 综合题 10
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-10)
+
+<div data-mb-solution="ct-comprehensive-10-answer" data-mb-for="ct-comprehensive-10">
 
 1. $i$ 的锥在次数 $1,0$ 为 $A\xrightarrow{i}B$。在次数 $0$ 通过 $q$ 映到 $A$，给出准同构 $\operatorname{cofib}(i)\simeq A$。$q$ 的锥是 $B\xrightarrow{q}A$，仍置于次数 $1,0$。由 $i$ 在次数 $1$ 嵌入这个锥，得到准同构 $A[1]\simeq\operatorname{cofib}(q)$。
 2. 由 $\operatorname{fib}(f)\simeq\operatorname{cofib}(f)[-1]$，得到 $\operatorname{fib}(i)\simeq A[-1]$ 与 $\operatorname{fib}(q)\simeq A$。Heart 中的核取纤维的 $H_0$，余核取余纤维的 $H_0$，所以 $i$ 的核、余核分别为 $0,A$，$q$ 的核、余核分别为 $A,0$。派生对象中还保留由移位记录的非零同调。
 3. 余纤维三角为 $A\xrightarrow{i}B\xrightarrow{q}A\xrightarrow{\partial}A[1]$。若 $\partial=0$，映射出 $A$ 的长正合列给出 $s:A\to B$ 使 $qs=\operatorname{id}_A$。两端都在 heart 中，$s$ 是普通群同态。但 $s(1)$ 的阶至多为 $2$，故在 $B$ 中只能是 $0$ 或 $2$，两者被 $q$ 送到 $0$，矛盾。
 
+</div>
+
 ## 综合题 11
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-11)
+
+<div data-mb-solution="ct-comprehensive-11-answer" data-mb-for="ct-comprehensive-11">
 
 选 [EXT-19](THEOREM_DEPENDENCIES.md)，即定理 19.7。
 
@@ -125,17 +167,25 @@
 2. 进入定理前，第 19.1 节给出 Cartesian 边的映射空间条件，第 19.3 节用普通 Grothendieck 构造演示传输如何读出纤维。进入定理后，第 19.5 节把 Cartesian 截面转换为从常值终范畴到 $F$ 的自然变换，再用任意常值测试范畴得到极限泛性质。
 3. 例 19.C 和第 9 题的有限构造可直接验证。一般底范畴上的纤维化与反变图形的双向恢复，以及经由该对应导出的 Cartesian 截面公式，则需要这条外部输入或它的替代证明。
 
+</div>
+
 ## 综合题 12
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-12)
+
+<div data-mb-solution="ct-comprehensive-12-answer" data-mb-for="ct-comprehensive-12">
 
 1. 在笛卡尔幺半的集合范畴中，$S_3$ 的群乘法和单位给出结合有单位的幺半对象，由命题 22.Y 得到相应的 $E_1$-代数。
 2. 在单位圆盘中，可取半径 $1/4$ 的小圆盘，圆心沿 $\pm\tfrac12(\cos\pi t,\sin\pi t)$ 移动，$0\le t\le1$。路径始终由两个不交的小圆盘组成，终点正是由输入换位作用在起点上所得的配置。$E_2$ 的运算映射把这条路径送到乘法与交换输入后的乘法之间的路径。
 3. 在 $N(\mathbf{Set})$ 中，$\operatorname{Map}(S_3\times S_3,S_3)$ 离散，路径迫使两个函数相等。$S_3$ 中 $(12)(23)\ne(23)(12)$，所以这份 $E_1$-结构没有 $E_2$-延伸。一般目标的映射空间可以有非平凡路径，由此得到一条乘法相容同伦，并有运算空间的高阶单纯形控制它与其他同伦的相容性。
 
+</div>
+
 ## 综合题 13
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-13)
+
+<div data-mb-solution="ct-comprehensive-13-answer" data-mb-for="ct-comprehensive-13">
 
 1. 预层范畴余极限逐点计算。由预层密度定理，
    $$
@@ -151,9 +201,13 @@
 2. 若态射 $u:P\to Q$ 在所有 $yC$ 上诱导双射，则 $u_C:P(C)\to Q(C)$ 对所有 $C$ 为双射，故 $u$ 是同构。由 Yoneda，映射出 $yC$ 正是取 $C$ 点值。
 3. 由第 1 点与 $\mathcal E$ 的局部可表现性，外部输入定理 12.16 适用。$L$ 保持所有小余极限，故有右伴随。
 
+</div>
+
 ## 综合题 14
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-14)
+
+<div data-mb-solution="ct-comprehensive-14-answer" data-mb-for="ct-comprehensive-14">
 
 1. $R\text{-}\mathbf{Mod}$ 是阿贝尔范畴，小余极限由直和与余等化子构造。滤过余极限由底层集合创建，且与有限极限交换。于是它保持模的核，又作为余极限保持余核，故保持短正合列。左正则模 $R$ 是生成元，因为 $m\in M$ 对应态射 $R\to M,\ 1\mapsto m$。
 2. 对 $f:M\to N$，
@@ -164,9 +218,13 @@
    第一同构定理给出 $M/\ker(f)\cong f(M)$。
 3. 对 Grothendieck 范畴 $\mathcal A$ 的生成元 $G$，令 $R=\operatorname{End}_{\mathcal A}(G)$。由外部输入定理 13.16，函子 $\mathcal A(G,-)$ 全忠实地嵌入右 $R$-模范畴，其左伴随正合。预复合给出 Hom 上的右作用。
 
+</div>
+
 ## 综合题 15
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-15)
+
+<div data-mb-solution="ct-comprehensive-15-answer" data-mb-for="ct-comprehensive-15">
 
 1. Mapping space 口径要求对 $x\in C,y\in D$ 有自然等价
    $$
@@ -180,9 +238,13 @@
 3. Walking adjunction/scaled nerve 口径包含两个对象、两个 $1$-态射 $F,G$、单位 $\eta:\operatorname{id}\to GF$、余单位 $\varepsilon:FG\to\operatorname{id}$，以及三角恒等式的相干 $2$-维数据。
 4. 普通伴随给出 Hom 自然同构，也给出 correspondence 的集合值表示性；单位余单位满足严格三角恒等式，因此诱导 $\operatorname{Adj}\to\mathbf{Cat}$ 的严格 $2$-函子，再嵌入 $\mathcal{Cat}_\infty$。
 
+</div>
+
 ## 综合题 16
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-16)
+
+<div data-mb-solution="ct-comprehensive-16-answer" data-mb-for="ct-comprehensive-16">
 
 1. 对 $y\in X_t$ 选择覆盖 $\alpha:s\to t$ 的 Cartesian lift
    $$
@@ -200,17 +262,25 @@
    $$
 4. Descent data 是在各局部对象上选对象，并在交叠、高重交叠上给相容等价。Cartesian fibration 把这些局部范畴组织为随基变化的范畴族，Cartesian sections 正是同伦相干的相容选择。
 
+</div>
+
 ## 综合题 17
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-17)
+
+<div data-mb-solution="ct-comprehensive-17-answer" data-mb-for="ct-comprehensive-17">
 
 1. $\operatorname{gr}_0K$ 是次数 $0$ 的 $kb$，$\operatorname{gr}_1K$ 是次数 $1$ 的 $k\bar a$。各片内部的微分都为零，所以非零项为 $E^1_{0,0}=kb$ 与 $E^1_{1,0}=k\bar a$。
 2. 将商复形中的循环 $\bar a$ 提升为 $a$ 并取边界 $b$，得到连接映射 $H_1(K/F_0K)\to H_0(F_0K)$ 的值。这就是该两列情形中的 $d^1:E^1_{1,0}\to E^1_{0,0}$，且为同构。微分记录了 $K$ 的边界从第一片落到第零片。
 3. $E^2$ 各项为零，有限滤过的收敛给出 $H_*(K)$ 的诱导滤过各片为零，故 $H_*(K)=0$。直接计算也成立，因为唯一非零微分 $ka\to kb$ 把一组基送到另一组基。
 
+</div>
+
 ## 综合题 18
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-18)
+
+<div data-mb-solution="ct-comprehensive-18-answer" data-mb-for="ct-comprehensive-18">
 
 1. 对滤过图形 $F_i$，
    $$
@@ -227,9 +297,13 @@
 3. 若 $C,D$ presentable，外部输入定理 23.11 说 $F:C\to D$ 是左伴随当且仅当它保持所有小余极限。因此保持小余极限已经给出右伴随的存在。
 4. $\operatorname{Pr}^L$ 的张量积把“分别保持余极限的双变量函子”表示为单变量左伴随。高阶代数中的 presentable 幺半 $\infty$-category、代数对象和模范畴都要求张量积与余极限相容，这正由 $\operatorname{Pr}^L$ 的幺半结构组织。
 
+</div>
+
 ## 综合题 19
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-19)
+
+<div data-mb-solution="ct-comprehensive-19-answer" data-mb-for="ct-comprehensive-19">
 
 1. Profunctor $P:\mathcal C\nrightarrow\mathcal D$ 是函子
    $$
@@ -252,9 +326,13 @@
    单位来自 $\mathcal C(c,c')\to\mathcal D(Fc,Fc')$，余单位来自 $\mathcal D$ 中复合。
 4. Profunctor 复合把中间对象 $d$ 通过 coend 商掉；双模复合 $M\otimes_BN$ 把中间代数 $B$ 的左右作用平衡掉。二者都是“沿中间变量作同伦/代数平衡合成”的形式。
 
+</div>
+
 ## 综合题 20
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-20)
+
+<div data-mb-solution="ct-comprehensive-20-answer" data-mb-for="ct-comprehensive-20">
 
 1. 富 profunctor 为富函子
    $$
@@ -273,18 +351,26 @@
 3. 对拉回方块 $X'\cong Y'\times_YX$ 和对象 $E\to X$，先推前再拉回得到 $Y'\times_YE$；先拉回到 $X'$ 再推前得到 $X'\times_XE$。由拉回同构，两者自然同构。
 4. Indexed category 是伪函子 $B^{op}\to\mathbf{Cat}$；Grothendieck construction 把它变成 fibration；Cartesian fibration 是该事实的 $\infty$-版本。Equipment 在这些纤维和重索引函子之外，还允许 profunctors 作为水平态射，并用二重胞腔表达 base change。
 
+</div>
+
 ## 综合题 21
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-21)
+
+<div data-mb-solution="ct-comprehensive-21-answer" data-mb-for="ct-comprehensive-21">
 
 1. 稳定 presentable $\infty$-范畴 $C$ compactly generated，若存在一小集 compact objects $\mathcal G$，使 $X=0$ 当且仅当所有 $\pi_0\operatorname{Map}(\Sigma^nG,X)$ 为零。等价地，$\mathcal G$ 生成的 localizing subcategory 是整个 $C$。
 2. Brown 表示性说合适的 cohomological functor 可表示；对函子 $F:C\to D$，固定 $Y\in D$ 后 $X\mapsto\operatorname{Map}_D(FX,Y)$ 若满足 Brown 条件，就由某个 $G(Y)$ 表示，从而构造右伴随 $G$。
 3. 取局部化单位 $\eta_X:X\to LX$，令 $A_X=\operatorname{fib}(\eta_X)$。因 $LX\to L^2X$ 是等价，应用 $L$ 后得 $LA_X=0$，故 $A_X$ acyclic，并有余纤维序列 $A_X\to X\to LX$。
 4. 普通 Bousfield localization 是 exact accessible localization。Smashing localization 还要求存在 $E$ 使 $LX\simeq E\otimes X$；因此它由张量控制，自动保持小余极限，并与幺半结构强相容。
 
+</div>
+
 ## 综合题 22
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-22)
+
+<div data-mb-solution="ct-comprehensive-22-answer" data-mb-for="ct-comprehensive-22">
 
 1. Small dg category 是 $\operatorname{Ch}(k)$-富范畴，有对象集、Hom 复形 $\mathcal A(x,y)$、链映射复合和单位。定义
    $$
@@ -309,9 +395,13 @@
    $$
    Morita 不变性说若 $A$ 与 $B$ 的导出模范畴等价，则相应 Hochschild 型不变量等价；它依赖的是模块理论而不是代数的逐元素呈现。
 
+</div>
+
 ## 综合题 23
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-23)
+
+<div data-mb-solution="ct-comprehensive-23-answer" data-mb-for="ct-comprehensive-23">
 
 1. 稳定系数系统是
    $$
@@ -356,9 +446,13 @@
    \mathbb D_X(K)=\underline{\operatorname{Hom}}_X(K,\omega_X)\simeq K^\vee\otimes_X\omega_X.
    $$
 
+</div>
+
 ## 综合题 24
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-24)
+
+<div data-mb-solution="ct-comprehensive-24-answer" data-mb-for="ct-comprehensive-24">
 
 1. Relative category 是 $(\mathcal C,W)$，其中 $W$ 是指定 weak equivalences 的宽子范畴。$\infty$-categorical localization 是
    $$
@@ -374,9 +468,13 @@
    一般模型范畴先作 cofibrant-fibrant replacement，再用 cosimplicial/simplicial resolutions 或 hammock localization 计算。
 5. Quasi-category 适合直接做 $\infty$-范畴内部构造；simplicial category 适合显式映射空间和富化；complete Segal space 适合把对象空间和态射空间分层呈现。模型比较定理说明三者表示同一同伦理论。
 
+</div>
+
 ## 综合题 25
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-25)
+
+<div data-mb-solution="ct-comprehensive-25-answer" data-mb-for="ct-comprehensive-25">
 
 1. Exact sequence 是 $A\to B\to C$，其中 $A\to B$ 全忠实，复合到 $C$ 为零，且
    $$
@@ -394,9 +492,13 @@
    K(M_n(R))\simeq K(R),\qquad HH_k(M_n(R))\simeq HH_k(R).
    $$
 
+</div>
+
 ## 综合题 26
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-26)
+
+<div data-mb-solution="ct-comprehensive-26-answer" data-mb-for="ct-comprehensive-26">
 
 1. 对 stratum $i_\alpha:S_\alpha\hookrightarrow X$，
    $$
@@ -429,9 +531,13 @@
    \mathbb D_X(j_{!*}P)\simeq j_{!*}(\mathbb D_UP).
    $$
 
+</div>
+
 ## 综合题 27
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-27)
+
+<div data-mb-solution="ct-comprehensive-27-answer" data-mb-for="ct-comprehensive-27">
 
 1. Bousfield class 为
    $$
@@ -459,9 +565,13 @@
    $$
    是拉回。若 $L_{n-1}X=0$ 且 $L_{K(n)}X=0$，则右下角也为零，故 $L_nX=0$。反向用到 $L_{n-1}L_n\simeq L_{n-1}$、$L_{K(n)}L_n\simeq L_{K(n)}$，因为 $L_n$ 的等价由 $K(0),\ldots,K(n)$ 同时检测，特别是后两种局部化的等价。
 
+</div>
+
 ## 综合题 28
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-28)
+
+<div data-mb-solution="ct-comprehensive-28-answer" data-mb-for="ct-comprehensive-28">
 
 1. 左 $D_X$-module 给出 $\mathcal T_X$ 对 $M$ 的作用，满足 Leibniz 公式；这等价于 connection。$D_X$ 中 Lie bracket 关系要求曲率为零，所以 connection flat。反过来，flat connection 延拓为 $D_X$-作用。
 2. 对 coherent $D_X$-module $M$，取 good filtration，$\operatorname{Char}(M)$ 是 associated graded 模在 $T^*X$ 中的支撑。Bernstein inequality 给出 $\dim\operatorname{Char}(M)\ge\dim X$；等号时 $M$ holonomic。
@@ -473,9 +583,13 @@
 4. 对光滑复代数簇，归一化的 $\operatorname{DR}$ 从 $D^b_{\operatorname{rh}}(D_X)$ 到 $D^b_c(X^{an},\mathbb C)$ 给出协变等价，层侧取相对于代数层化的可构造复形。在 heart 上，$\operatorname{DR}$ 给出正则 holonomic 模与反常层之间的等价，$\operatorname{Sol}$ 给出反等价。定理 33.12 将 $f_+$ 与 $f_D^!$ 分别识别为 $Rg_*$ 与 $g^!$。
 5. 对光滑闭嵌入 $i:Z\hookrightarrow X$，有界正则 holonomic 版本的 Kashiwara 等价把 $D_Z$ 侧识别为 $D_X$ 侧上同调均支撑在 $Z$ 的全子范畴。$\operatorname{DR}$ 将 $i_+$ 对应到层侧闭嵌入的直接像，故这一子范畴就是 recollement 的闭支撑部分。
 
+</div>
+
 ## 综合题 29
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-29)
+
+<div data-mb-solution="ct-comprehensive-29-answer" data-mb-for="ct-comprehensive-29">
 
 1. Derived affine scheme 是 $\operatorname{Spec}A$，其中 $A\in\operatorname{CAlg}^{cn}$。Derived stack 是 prestack $F:\operatorname{dAff}^{op}\to\mathcal S$，满足给定拓扑的 hyperdescent。
 2. 因 $\operatorname{dAff}=(\operatorname{CAlg}^{cn})^{op}$，
@@ -500,17 +614,25 @@
    对 $k\to k[x]\to k$，第一项为 $k\,dx$，中项 $L_{k/k}$ 为零，因此 $L_{k/k[x]}\simeq k[1]$。
 5. 特征零时，定义 34.16 的形式模问题范畴等价于 dg Lie $k$-代数在拟同构处的局部化，允许无界复形。对应的 dg Lie 代数的底层复形为 $T_F[-1]$。对 $k$ 上的导出栈，$x$ 的相对一阶变形由 $\operatorname{Map}_k(x^*L_{X/k},M)$ 表示。若 $x^*L_{X/k}$ 完美，则其对偶 $T_xX$ 满足 $\operatorname{Map}_k(x^*L_{X/k},M)\simeq\Omega^\infty(T_xX\otimes_k M)$。
 
+</div>
+
 ## 综合题 30
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-30)
+
+<div data-mb-solution="ct-comprehensive-30-answer" data-mb-for="ct-comprehensive-30">
 
 1. 所给映射是复代数同态，左侧视为沿第一因子的复代数。基 $1\otimes1,1\otimes i$ 的像是 $(1,1),(i,-i)$，线性无关，故这是同构。在由 $g\in\{1,\text{共轭}\}$ 标记的分量上，两个拉回沿 $z\mapsto z$ 和 $z\mapsto g(z)$，因此拉回间的线性同构等价于 $M$ 上的 $g$-半线性映射 $\sigma_g$。三重张量的分量可标记为 $(g,h)$，在该分量取 $z\otimes w\otimes v\mapsto z g(w)(gh)(v)$。三个双重重叠分别读为 $g,h,gh$，所以 cocycle 条件是 $\sigma_{gh}=\sigma_g\sigma_h$。它令 $\sigma_1=\operatorname{id}$，令 $\sigma_{\text{共轭}}$ 为一个共轭半线性对合。
 2. 取 $x=(m+\sigma m)/2$、$y=(m-\sigma m)/(2i)$。半线性和 $\sigma^2=\operatorname{id}$ 给出 $\sigma x=x$、$\sigma y=y$，且 $m=x+iy$。对这样的分解应用 $\sigma$ 得 $\sigma m=x-iy$，所以两项唯一。这样 $\mathbb C\otimes_{\mathbb R}M^\sigma\to M$ 为同构。与 $\sigma$ 相容的复线性映射限制为不动子空间之间的实线性映射。反过来，实线性映射按唯一分解延拓后与两个对合相容。
 3. 扩张标量 $F=\mathbb C\otimes_{\mathbb R}-$ 是限制标量 $U$ 的左伴随。下降使用余单子性，检查 $F$ 保守并保持相应极限，比较函子取值于 $FU$ 的余代数。这里忘掉复结构后，$F$ 的值是两份实向量空间的直和，也就是两份的积。它反映同构并保持极限，复向量空间的极限由底层实向量空间创建，故可应用普通的对偶 Beck 定理。平坦的扩张 $\mathbb Q\otimes_{\mathbb Z}-$ 把 $0\to\mathbb Z/2$ 送到同构 $0\to0$，所以保守性失败。
 
+</div>
+
 ## 综合题 31
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-31)
+
+<div data-mb-solution="ct-comprehensive-31-answer" data-mb-for="ct-comprehensive-31">
 
 1. Neutral Tannakian category 是本质小的刚性 $k$-线性阿贝尔对称幺半范畴 $\mathcal C$，要求 $\operatorname{End}(\mathbb 1)=k$，并配忠实、正合、$k$-线性的对称幺半纤维函子 $\omega:\mathcal C\to\operatorname{Vect}_k^{fd}$。
 2. Matrix coefficient coalgebra 为
@@ -522,9 +644,13 @@
 4. 取测试仿射上的忠实平坦覆盖 $A\to B$，令 $B^n=B^{\otimes_A(n+1)}$。点的一侧由栈条件给出 $X(A)\simeq\lim_{[n]\in\Delta}X(B^n)$。张量函子一侧固定源 $\operatorname{QCoh}(X)$，用 $\operatorname{Mod}_A\simeq\lim_{[n]\in\Delta}\operatorname{Mod}_{B^n}$ 作目标下降，再取最大 $\infty$-群胚。对定理 36.10 中指定的函子子空间，要同时检验保连通和保伪相干对象的条件。
 5. 由基点处纤维函子检测上同调是否集中在零次，从 $\operatorname{QCoh}(BG)$ 取出标准 heart，再在其中取可对偶对象，得到带纤维函子的有限维表示范畴。经典 Tannaka 重构 $G$。在 $k=\mathbb F_2,G=C_2$ 的情形，张量单位 $k$ 可对偶，但作为 $k[C_2]$-模由乘 $g-1$ 的无限周期分解计算，任意次数的 $\operatorname{Ext}^n(k,k)$ 都非零，所以它不紧。这里所取的是 heart 中的可对偶对象。
 
+</div>
+
 ## 综合题 32
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-32)
+
+<div data-mb-solution="ct-comprehensive-32-answer" data-mb-for="ct-comprehensive-32">
 
 1. tt-category 是带精确对称幺半结构的小幂等完备三角范畴。Thick tensor ideal 是对直和项、三角和张量任意对象封闭的 thick subcategory。Prime tensor ideal 满足 $x\otimes y\in\mathfrak p$ 蕴含 $x\in\mathfrak p$ 或 $y\in\mathfrak p$。
 2. $\operatorname{Spc}(T)$ 是 prime thick tensor ideals 的集合，
@@ -543,9 +669,13 @@
    Perfect complex 的支撑对应局部化后非零的素理想。
 5. 有限 $p$-局部谱的素厚张量理想为 $\mathcal C_{p,n}=\{X\mid K(n-1)_*X=0\}$（$1\le n<\infty$），以及零理想 $\mathcal C_{p,\infty}$。$\mathcal C_{p,n}$ 对应色高度类型至少为 $n$，因而形成随 $n$ 递减的理想链。
 
+</div>
+
 ## 综合题 33
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-33)
+
+<div data-mb-solution="ct-comprehensive-33-answer" data-mb-for="ct-comprehensive-33">
 
 1. $THH(C)$ 是小稳定幂等完备 $\infty$-范畴 $C$ 的谱值 Hochschild trace，即恒等 bimodule 在 Morita $(\infty,2)$-范畴中的 trace。
 2. 循环 bar 构造给出 $\mathbb T=S^1$ 作用。Cyclotomic 结构还包括对每个素数 $p$ 的 $\mathbb T$-等变 Frobenius 映射 $X\to X^{tC_p}$，其中目标的剩余 $\mathbb T/C_p$ 作用通过 $[z]\mapsto z^p$ 识别。
@@ -559,9 +689,13 @@
 4. Cyclotomic trace 是自然变换 $K(C)\to TC(C)$。对连通 $E_1$-环谱映射，若 $\pi_0$ 上满且核幂零，Dundas–Goodwillie–McCarthy 定理给出相对连通 $K$-理论与相对 $TC$ 的整系数等价。
 5. 非连通 $K$-理论与 $THH$ 满足本书的局部化不变量公理，可经相应的非交换 motives 因子化。$TC$ 具有 Morita 不变性并保持精确序列，一般缺少保持滤过余极限的性质。Cyclotomic trace 在代数 $K$-理论与 $TC$ 之间自然，其与 $TC\to THH$ 的复合给出 Dennis trace。
 
+</div>
+
 ## 综合题 34
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-34)
+
+<div data-mb-solution="ct-comprehensive-34-answer" data-mb-for="ct-comprehensive-34">
 
 1. $F:C\to D$ 为 $n$-excisive，若它把 strongly homotopy cocartesian $(n+1)$-cubes 送到 homotopy cartesian $(n+1)$-cubes。$P_nF$ 是从 $F$ 到 $n$-excisive functor 的 universal approximation。
 2. $D_nF=\operatorname{fib}(P_nF\to P_{n-1}F)$。$H$ 为 $n$-homogeneous，若 $H$ 是 $n$-excisive 且 $P_{n-1}H\simeq0$。
@@ -581,9 +715,13 @@
    若目标为带基点空间，再对右侧取 $\Omega^\infty$。
 5. 对均约化的 $F,G$，当外层 $F$ 保持滤过余极限时，复合的导数是 $B(\partial_*F,\partial_*\operatorname{id}_{\mathcal C},\partial_*G)$，其中 $\mathcal C$ 为中间范畴。恒等函子的导数由导数复合的相干结构得到 operad，两个函子的导数成为相应的模。中间范畴为谱时，这个 operad 为复合积的单位，才简化为普通复合积。
 
+</div>
+
 ## 综合题 35
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-35)
+
+<div data-mb-solution="ct-comprehensive-35-answer" data-mb-for="ct-comprehensive-35">
 
 1. 从 $\mathcal P(\operatorname{Sm}_S)=\operatorname{Fun}(\operatorname{Sm}_S^{op},\mathcal S)$ 出发，先作 Nisnevich sheaf 化，再把所有 $X\times\mathbb A^1\to X$ 局部化，得到 $\mathbf H(S)$。
 2. 预层范畴 presentable；Nisnevich sheaf 化和 $\mathbb A^1$-局部化都是 accessible localization，所以 $\mathbf H(S)$ presentable。局部对象正是满足 $F(X)\simeq F(X\times\mathbb A^1)$ 的 Nisnevich sheaves。
@@ -598,9 +736,13 @@
    $$
 5. 若 $\mathbf{SH}(S)$ 由 smooth schemes 的悬挂谱和 Tate twists 紧生成，则对象 $X$ 为零可由所有生成子及其平移到 $X$ 的映射空间为零检测；态射是否为等价可转化为其纤维是否为零。某个 realization functor 是否保守还需要额外证明其核为零，不能仅由 compact generation 推出。
 
+</div>
+
 ## 综合题 36
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-36)
+
+<div data-mb-solution="ct-comprehensive-36-answer" data-mb-for="ct-comprehensive-36">
 
 1. 子对象纤维化是
    $$
@@ -612,9 +754,13 @@
 4. Comprehension category 中 $\Gamma$ 为上下文，纤维 $\mathcal T_\Gamma$ 的对象为 $\Gamma$ 中类型，$\Gamma.A\to\Gamma$ 为上下文扩张，项为其 section。
 5. 路径的类型运输给出规范映射 $\operatorname{idtoequiv}_{A,B}:\operatorname{Id}_{\mathcal U}(A,B)\to\operatorname{Equiv}(A,B)$。Univalence 要求这条特定映射为等价。对给定类型等价应用其逆，得到可用于依赖运输的 universe 中路径。
 
+</div>
+
 ## 综合题 37
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-37)
+
+<div data-mb-solution="ct-comprehensive-37-answer" data-mb-for="ct-comprehensive-37">
 
 1. $\operatorname{Disk}_n$ 以有限个标准 framed $\mathbb R^n$ 的不交并为对象，以带 framing 相容同伦的光滑开嵌入为态射。$E_n$-代数是对称幺半函子 $\operatorname{Disk}_n\to C$。
 2. 因子化同调为
@@ -634,9 +780,13 @@
    因而流形分解转化为相对张量积计算。
 5. 循环 bar 是共轭作用群胚的 nerve，见例 42.A。$C_3$ 的共轭作用平凡，故集合值圆周同调是三点，空间值圆周同调是三份 $BC_3$ 的不交并。用非阿贝尔 Poincaré 对偶时，$C_3$ 是 grouplike 的 $E_1$-空间，$S^1$ 紧，所以紧支撑条件自动满足，得到 $\operatorname{Map}(S^1,BC_3)$。
 
+</div>
+
 ## 综合题 38
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-38)
+
+<div data-mb-solution="ct-comprehensive-38-answer" data-mb-for="ct-comprehensive-38">
 
 1. $\operatorname{ProFin}$ 的对象为 profinite sets，覆盖为有限 jointly surjective families。Condensed set 是该站点上的 set-valued sheaf。
 2. 离散集合 $A$ 送到 $\underline A(S)=\operatorname{Map}_{cts}(S,A_{disc})$。自然变换 $\underline A\to\underline B$ 由点 $*$ 上的函数 $A\to B$ 唯一决定，故全忠实。
@@ -644,9 +794,13 @@
 4. Solidification 是反射性对称幺半局部化 $(-)^{\mathrm{solid}}$；solid tensor product 为 $M\otimes^{\mathrm{solid}} N=(M\otimes N)^{\mathrm{solid}}$；solid $A$-module 是 solid 对象范畴中的 $A$-module。
 5. $D_{\mathrm{solid}}(\mathbb Z)$ 是 $D(\operatorname{Cond}(\mathbf{Ab}))$ 的可达、对称幺半反射局部化。一个复形落在它的本质像中，当且仅当每个同调群都是 solid。由稳定可表现的对称幺半局部化取得张量结构，相对张量积逐变量保持小余极限。
 
+</div>
+
 ## 综合题 39
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-39)
+
+<div data-mb-solution="ct-comprehensive-39-answer" data-mb-for="ct-comprehensive-39">
 
 1. $\mathcal C_T^{\operatorname{syn}}$ 的对象为 cartesian 公式化上下文 $\{\vec x\mid\varphi\}$，态射为 $T$ 中可证全域且单值的 cartesian 关系，按可证等价取商。泛性质为
    $$
@@ -661,9 +815,13 @@
 4. 泛模型 $U_T$ 是恒等几何态射对应的模型。任意模型 $M\in\operatorname{Mod}_T(\mathcal F)$ 对应 $f:\mathcal F\to\mathcal E_T$，且 $M\simeq f^*U_T$。
 5. 在有限极限基底上，tripos 的 Heyting 纤维带量词伴随，满足拉回的 Beck–Chevalley。对每个 $X$ 有弱幂对象 $P_X$，其通用成员谓词沿 $\operatorname{id}_X\times\chi$ 的拉回覆盖所有 $X\times A$ 上的谓词，分类映射 $\chi:A\to P_X$ 只求存在。泛谓词是 $X=1$ 的情形。Tripos-to-topos 用部分等价关系及功能性关系构成初等 topos。
 
+</div>
+
 ## 综合题 40
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-40)
+
+<div data-mb-solution="ct-comprehensive-40-answer" data-mb-for="ct-comprehensive-40">
 
 1. 关系 $R:X\nrightarrow Y$ 是子对象 $R\hookrightarrow X\times Y$。复合为
    $$
@@ -674,9 +832,13 @@
 4. 给定 Barr 正合的目标 $\mathcal E$，从正则范畴 $\mathcal C$ 出发，沿正则单位预合成得到 $\operatorname{Ex}(\mathcal C_{\mathrm{ex/reg}},\mathcal E)\simeq\operatorname{Reg}(\mathcal C,\mathcal E)$。从有限极限范畴出发，沿保有限极限的单位得到 $\operatorname{Ex}(\mathcal C_{\mathrm{ex/lex}},\mathcal E)\simeq\operatorname{Lex}(\mathcal C,\mathcal E)$。若 $\mathcal C$ 已 Barr 正合，其恒等函子满足前一泛性质，由唯一性有 $\mathcal C_{\mathrm{ex/reg}}\simeq\mathcal C$。
 5. Allegory 把对象作为类型、1-态射作为关系，并以内置反向、交和复合公理抽象 regular 逻辑中的合取、存在量词和关系反转。
 
+</div>
+
 ## 综合题 41
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-41)
+
+<div data-mb-solution="ct-comprehensive-41-answer" data-mb-for="ct-comprehensive-41">
 
 1. Cohesive 伴随串为
    $$
@@ -701,9 +863,13 @@
    $$
    取 $\pi_0$ 得到形状上的上同调。本例 $\Pi X\simeq BC_2$，而 $K(\mathbb Z,1)$ 是单对象群胚 $B\mathbb Z$ 的分类空间。映射的连通分支是群同态 $C_2\to\mathbb Z$ 的共轭类。有限阶元素只能送到 $0$，故上同调集合为单点。
 
+</div>
+
 ## 综合题 42
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-42)
+
+<div data-mb-solution="ct-comprehensive-42-answer" data-mb-for="ct-comprehensive-42">
 
 1. 锥形层化空间在 $p$ 层的一点附近有层化开邻域 $V\times C(L)$，其中 $V$ 沿本层，锥顶标为 $p$，其余按 $P_{>p}$ 层化。宽泛的 exit path 的层标随时间非降。
 2. $\operatorname{Exit}(X)$ 按最大非零重心坐标下标层化单纯形，再取沿一条非降层标链保持层标的连续映射 $|\Delta^n|\to X$。单层时该条件自动满足，故得到奇异单纯集，表示基本 $\infty$-群胚。
@@ -715,9 +881,13 @@
 4. 粘合数据为 $F_U$、$F_Z$ 和 $F_Z\to i^*j_*F_U$。穿孔圆盘收缩到圆周，所以闭点的粘合目标是 $M$ 对 $T$ 的同伦不动点 $\operatorname{fib}(T-\operatorname{id}_M)$。对闭点茎 $N$，余茎为 $N\to\operatorname{fib}(T-\operatorname{id}_M)$ 的纤维。
 5. 在锥形光滑口径下，沿层化基本模型组成的 disk 范畴包含作左 Kan 延拓。只取光滑 $n$ 维基本模型并采用普通 framed 同调的切向结构时，这个包含恢复 $\operatorname{Disk}_n$ 的包含，所得左 Kan 延拓就是普通因子化同调。
 
+</div>
+
 ## 综合题 43
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-43)
+
+<div data-mb-solution="ct-comprehensive-43-answer" data-mb-for="ct-comprehensive-43">
 
 1. $\operatorname{Alg}_n(C)$ 的对象为 $E_n$-代数，1-态射为 $E_{n-1}$-双模，更高态射由低阶双模递归给出。
 2. $n=1$ 时对象为结合代数，1-态射为双模，复合为相对张量积 $M\otimes_BN$。对普通代数保留任意双模同态作为 2-态射，得到普通 Morita 双范畴。
@@ -728,9 +898,13 @@
    $$
 5. 余代数型对偶为 $\operatorname{Bar}^n(A)$。在 $k$-模中，代数型对偶为 $\underline{\operatorname{Hom}}_k(\operatorname{Bar}^n(A),k)$。单位 $k$ 的各层 bar 都等价于 $k$，取线性对偶仍得 $k$。
 
+</div>
+
 ## 综合题 44
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-44)
+
+<div data-mb-solution="ct-comprehensive-44-answer" data-mb-for="ct-comprehensive-44">
 
 1. 预 derivator 是严格 2-函子 $\mathbb D:\mathbf{Cat}^{op}\to\mathbf{CAT}$，这里 $\operatorname{op}$ 反转函子的方向。Derivator 还要求指标范畴的不交并送到积、点值联合保守、限制有左右伴随且满足点态公式。
 2. 对 $u:I\to J$，限制为 $u^*:\mathbb D(J)\to\mathbb D(I)$。其左、右伴随
@@ -742,9 +916,13 @@
 4. 稳定范畴中的同伦推出也是同伦拉回。直接算得 $0\times^h_{A[1]}0\simeq\operatorname{fib}(0\to A[1])\simeq A$，正恢复原图的尖。
 5. 定义 $\mathbb D_C(I)=h\operatorname{Fun}(N(I),C)$。因 $N(*)=\Delta^0$ 且 $\operatorname{Fun}(\Delta^0,C)\simeq C$，得 $\mathbb D_C(*)\simeq hC$。
 
+</div>
+
 ## 综合题 45
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-45)
+
+<div data-mb-solution="ct-comprehensive-45-answer" data-mb-for="ct-comprehensive-45">
 
 1. Groupoid-valued prestack 是伪函子 $F:\mathcal C^{op}\to\mathbf{Grpd}$。Stack 要求 $F(U)\to\operatorname{Desc}(F,U_\bullet)$ 对每个覆盖为等价。
 2. 下降数据由局部对象 $x_i$、重叠同构 $\phi_{ij}$ 和三重交的相容条件组成。栈条件给出一个全局对象及其限制与指定数据的同构。固定这些识别后，两个全局实现之间有唯一与识别相容的同构。
@@ -752,9 +930,13 @@
 4. $H^1(U,G)$ 是 $G$-扭子的同构类，基点为平凡扭子。对阿贝尔群层 $A$，$H^2(U,A)$ 分类带固定标志的 $A$-gerbe。零类对应中性 gerbe，也就是在 $U$ 上有全局对象的情形。选择这样的对象后，gerbe 识别为其自同构群 $A$ 的扭子栈。
 5. 群胚的 nerve 是 1 截断空间。群胚的 2-范畴中的自然变换可逆，逐点取 nerve 把伪函子与它的相容同构变成空间值图形。覆盖的下降等价也逐点转换，所以群胚值栈对应空间值栈的 1 截断对象，见定理 50.15。
 
+</div>
+
 ## 综合题 46
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-46)
+
+<div data-mb-solution="ct-comprehensive-46-answer" data-mb-for="ct-comprehensive-46">
 
 1. $\operatorname{Desc}(p)$ 的对象是 $X\to E$ 配 $\pi_1^*X\simeq\pi_2^*X$ 并满足 cocycle 的数据。
 2. $p$ 是有效下降态射，若为拉回对象赋予典范下降数据的比较函子 $\operatorname{cmp}_p:\mathcal C_{/B}\to\operatorname{Desc}(p)$ 是等价。拉回 $p^*$ 本身的目标是 $\mathcal C_{/E}$。
@@ -766,9 +948,13 @@
 4. 单位自然性方块是拉回的扩张称为平凡覆盖。若某个单子扩张将它拉回成平凡覆盖，则原扩张为覆盖。单子性在指定扩张类组成的切片上检验。正规扩张是被自身分裂的单子扩张。
 5. 对有限 Galois 扩张 $L/K$，$L\otimes_KL\cong\prod_{\sigma\in G}L$。Descent 同构等价于每个 $\sigma$ 的半线性自同构，cocycle 等价于群作用律。
 
+</div>
+
 ## 综合题 47
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-47)
+
+<div data-mb-solution="ct-comprehensive-47-answer" data-mb-for="ct-comprehensive-47">
 
 1. 在局部笛卡尔闭的范畴中，映射串 $I\xleftarrow{s}E\xrightarrow{p}B\xrightarrow{t}J$ 定义
    $$
@@ -784,9 +970,13 @@
 4. 源有 $1+\binom{7}{2}=22$ 个元素。目标的二元部分由一对多重集组成，有 $3\cdot6$ 种，加上零元形状共 $19$ 种。若一侧标号有重复，配对方式唯一。若两侧标号都互异，便有两种配对。例如 $[0,1]$ 与 $[a,b]$ 有 $\{(0,a),(1,b)\}$ 和 $\{(0,b),(1,a)\}$ 两个原像。这样的目标点恰有三个，对应从 $V$ 选两个不同标号。
 5. 函子 $X\mapsto1+X$ 的代数由集合 $A$、点 $a\in A$ 和后继函数 $s:A\to A$ 组成。保持这两种结构的态射 $\mathbb N\to A$ 必须把 $n$ 送到 $s^n(a)$，此式也确实给出代数态射。由存在唯一性，$\mathbb N$ 是初代数。
 
+</div>
+
 ## 综合题 48
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-48)
+
+<div data-mb-solution="ct-comprehensive-48-answer" data-mb-for="ct-comprehensive-48">
 
 1. $\infty$-cosmos 是带映射 quasi-categories、equivalences、isofibrations、cotensors 和相关 pullbacks 的 simplicially enriched category。
 2. $\mathcal K_2$ 与 $\mathcal K$ 同对象，Hom category 为
@@ -801,9 +991,13 @@
    故 $fc$ 表示 $fD$ 的 colimit。
 5. 因为伴随、极限、Kan 延拓、modules 等只用 $\infty$-cosmos 结构表述，等价模型之间可运输这些定理，从而避免依赖单一模型。
 
+</div>
+
 ## 综合题 49
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-49)
+
+<div data-mb-solution="ct-comprehensive-49-answer" data-mb-for="ct-comprehensive-49">
 
 1. $f\perp g$ 指任意以 $f$ 为左边、$g$ 为右边的交换方块有唯一对角填充。${}^\perp\mathcal S$ 是左正交于 $\mathcal S$ 的态射类，$\mathcal S^\perp$ 是右正交于 $\mathcal S$ 的态射类。
 2. 正交因子化系统 $(\mathcal E,\mathcal M)$ 要求每个态射分解为 $me$，且 $\mathcal E={}^\perp\mathcal M$、$\mathcal M=\mathcal E^\perp$。两个分解 $me=m'e'$ 之间由 $e\perp m'$ 与 $e'\perp m$ 得到互逆比较态射，唯一填充保证唯一。
@@ -811,9 +1005,13 @@
 4. $X$ 为 $\mathcal S$-局部当且仅当对每个 $s:A\to B$，$\mathcal C(B,X)\to\mathcal C(A,X)$ 为双射；这等价于 $s\perp(X\to1)$。
 5. 弱因子化系统还要求两类由存在提升性互相刻画。对正交因子化系统，任取有左提升性的 $f=m e$，提升给 $s$ 满足 $sf=e$、$ms=\operatorname{id}$。$e\perp m$ 的唯一性迫使 $sm=\operatorname{id}$，故 $f$ 属于左类。对偶论证给出右类，原有分解仍然适用。
 
+</div>
+
 ## 综合题 50
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-50)
+
+<div data-mb-solution="ct-comprehensive-50-answer" data-mb-for="ct-comprehensive-50">
 
 1. Sketch 是小范畴配指定锥和余锥；模型是把指定锥送到极限锥、指定余锥送到余极限余锥的函子。
 2. 若没有指定锥或余锥，模型条件为空，因此模型范畴为 $\operatorname{Fun}(\mathcal S,\mathcal C)$。
@@ -821,9 +1019,13 @@
 4. Doctrine 指定理论与保持结构的函子。对同一个底层理论，额外要求模型函子保存指定结构会增加模型条件。
 5. 小范畴有对象、态射、源靶、恒等和复合。复合定义域为拉回 $M\times_OM$，结合与单位是有限极限图上的等式，故由有限极限 sketch 表示。其 $\mathbf{Set}_{\mathcal U}$-模型及自然变换是 $\mathcal U$-小范畴及函子，按定理 55.12 局部有限可表现。
 
+</div>
+
 ## 综合题 51
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-51)
+
+<div data-mb-solution="ct-comprehensive-51-answer" data-mb-for="ct-comprehensive-51">
 
 1. 恒等和两条常值函数都是幂等，交换 $0,1$ 的函数平方为恒等，故除此三条再无幂等。若分裂对象仍为 $X$，则 $rs=\operatorname{id}_X$ 迫使 $r,s$ 为互逆的双射，所以 $sr$ 只能是恒等。在 $\mathbf{Set}$ 中可取 $Y=\{0\}$，$r$ 为到 $Y$ 的唯一函数，$s$ 为包含。
 2. 若 $e=sr=s'r'$ 且 $rs=\operatorname{id}_Y$、$r's'=\operatorname{id}_{Y'}$，则 $u=r's$、$v=rs'$。代入分裂等式得到 $vu=\operatorname{id}_Y$、$uv=\operatorname{id}_{Y'}$、$ur=r'$ 和 $s'u=s$。最后，任何满足 $ur=r'$ 的 $u$ 都等于 $urs=r's$，故相容的同构唯一。
@@ -831,9 +1033,13 @@
 4. 若 $p$ 为 $(X,d)$ 上的幂等，有 $p^2=p$ 且 $dp=pd=p$。因此可用同一条底层函数 $p$ 作为去往 $(X,p)$ 及返回的两条态射。一个复合是该对象的恒等 $p$，另一个是在 $(X,d)$ 上待分裂的幂等。
 5. 在 $\mathcal C$ 中余等化 $\operatorname{id}_X,e$ 的候选都为常值函数。任取候选 $q$，两条在 $q(X)$ 上相等、在另一点上不同的函数与 $q$ 复合后给出同一个常值函数。这个常值函数余等化原来的两条边，却有两种分解。在 $\operatorname{Kar}(\mathcal C)$ 中取 $q=e:(X,\operatorname{id})\to(X,e)$、$s=e:(X,e)\to(X,\operatorname{id})$、$t=\operatorname{id}_X$。$q\operatorname{id}_X=qe$、$qs=\operatorname{id}_{(X,e)}$、$\operatorname{id}_Xt=\operatorname{id}_X$、$et=sq$。所有函子都保持这些分裂等式，故这个余等化子是绝对余极限。
 
+</div>
+
 ## 综合题 52
 
 [返回题目](COMPREHENSIVE_EXERCISES.md#综合题-52)
+
+<div data-mb-solution="ct-comprehensive-52-answer" data-mb-for="ct-comprehensive-52">
 
 1. $U:\mathcal I\to\mathcal J$ 共尾指每个 $j/U$ 非空且连通。若 $L\dashv U$，单位 $\eta_j:j\to ULj$ 给出 $j/U$ 的始对象；故 $j/U$ 非空连通，$U$ 共尾。
 2. 点态公式给
@@ -865,3 +1071,5 @@
    \mathcal C^T(F^TX,F^TY)\cong\mathcal C(X,TY)=\mathcal C_T(X,Y),
    $$
    所以 $\mathcal C_T\to\mathcal C^T$ 全忠实，且对象落在自由代数上。
+
+</div>

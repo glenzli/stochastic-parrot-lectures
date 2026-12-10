@@ -475,68 +475,200 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十章)
 
+<div data-mb-exercise="ct-20-1">
+
 **练习 20.1.** 证明 pointed 普通范畴中的零态射来自零对象。
+
+</div>
+
+<div data-mb-exercise="ct-20-2">
 
 **练习 20.2.** 在链复形中写出映射锥，并比较余纤维。
 
+</div>
+
+<div data-mb-exercise="ct-20-3">
+
 **练习 20.3.** 在 $D(\mathbb Z)$ 中取度数 $0$ 的态射 $f=2:\mathbb Z/4\to\mathbb Z/4$。用两项复形计算 $\operatorname{cofib}(f)$ 的上同调，再读出心中 $f$ 的核与余核。
+
+</div>
+
+<div data-mb-exercise="ct-20-4">
 
 **练习 20.4.** 查阅谱的 sequential spectrum 模型，并写出结构映射。
 
+</div>
+
+<div data-mb-exercise="ct-20-5">
+
 **练习 20.5.** 解释 heart 为阿贝尔范畴为何需要稳定性和 t-结构公理。
+
+</div>
+
+<div data-mb-exercise="ct-20-6">
 
 **练习 20.6.** 用稳定性证明 $\Omega\Sigma X\simeq X$。
 
+</div>
+
+<div data-mb-exercise="ct-20-7">
+
 **练习 20.7.** 设 $F:C\to D$ 是正合函子。证明 $F(\Sigma X)\simeq\Sigma F(X)$。
+
+</div>
+
+<div data-mb-exercise="ct-20-8">
 
 **练习 20.8.** 写出 sequential prespectrum 的伴随结构映射 $E_n\to\Omega E_{n+1}$。
 
+</div>
+
+<div data-mb-exercise="ct-20-9">
+
 **练习 20.9.** 写出球面预谱 $E_n=S^n$ 的结构映射。比较 $S^0$ 与 $\Omega S^1$ 的连通分支，判定这个预谱是否已经是 $\Omega$-谱。
+
+</div>
+
+<div data-mb-exercise="ct-20-10">
 
 **练习 20.10.** 用外部输入定理 20.D 写出如何从带悬挂的 $hC$ 读取映射谱的各次同伦群，并指出谱富化还直接指定哪些数据。
 
+</div>
+
+<div data-mb-exercise="ct-20-11">
+
 **练习 20.11.** 证明正合函子诱导 $hC(\Sigma^nX,Y)\to hD(\Sigma^nFX,FY)$。
+
+</div>
+
+<div data-mb-exercise="ct-20-12">
 
 **练习 20.12.** 说明为什么 ring spectrum 应被看作 $\mathbf{Sp}$ 中的 $E_1$-代数。
 
+</div>
+
+<div data-mb-exercise="ct-20-13">
+
 **练习 20.13.** 解释为什么 $H^0(\operatorname{fib}(f))$ 落在 heart 中。
+
+</div>
+
+<div data-mb-exercise="ct-20-14">
 
 **练习 20.14.** 对 heart 中态射 $f:A\to B$，写出余核的泛性质并与 $H^0(\operatorname{cofib}(f))$ 比较。
 
+</div>
+
+<div data-mb-exercise="ct-20-15">
+
 **练习 20.15.** 对两步滤过 $0\to F_0X\to X$，写出 associated graded 对象。
+
+</div>
+
+<div data-mb-exercise="ct-20-16">
 
 **练习 20.16.** 在 exact couple 中证明 $d^2=0$。
 
+</div>
+
+<div data-mb-exercise="ct-20-17">
+
 **练习 20.17.** 对有限滤过说明为什么每个总次数上只有有限多个 $E_1^{p,q}$ 非零。
+
+</div>
+
+<div data-mb-exercise="ct-20-18">
 
 **练习 20.18.** 解释 $E_\infty$ 页为什么通常只给出目标对象的 associated graded，而不是直接给出目标对象本身。
 
+</div>
+
+<div data-mb-exercise="ct-20-19">
+
 **练习 20.19.** 在任意有 biproduct 的范畴中，写出两个态射 $f,g:A\to B$ 的和 $f+g$ 的定义。
+
+</div>
+
+<div data-mb-exercise="ct-20-20">
 
 **练习 20.20.** 证明加性范畴中若 $\ker(f)=0$，则 $f$ 是 monomorphism。
 
+</div>
+
+<div data-mb-exercise="ct-20-21">
+
 **练习 20.21.** 对导出范畴中由短正合列 $0\to A\to B\to C\to0$ 给出的三角，写出外部输入定理 20.R 的长正合列。
+
+</div>
+
+<div data-mb-exercise="ct-20-22">
 
 **练习 20.22.** 对三步滤过 $0\to F_0X\to F_1X\to X$，列出所有 $\operatorname{gr}_pX$。
 
+</div>
+
+<div data-mb-exercise="ct-20-23">
+
 **练习 20.23.** 说明有限滤过为什么排除谱序列中的无限扩张问题。
+
+</div>
+
+<div data-mb-exercise="ct-20-24">
 
 **练习 20.24.** 在标准 t-结构下，解释为什么复形的通常上同调对象属于 heart。
 
+</div>
+
+<div data-mb-exercise="ct-20-25">
+
 **练习 20.25.** 解释 exhaustive filtration 的含义。
+
+</div>
+
+<div data-mb-exercise="ct-20-26">
 
 **练习 20.26.** 比较 separated 与 complete 两个条件。
 
+</div>
+
+<div data-mb-exercise="ct-20-27">
+
 **练习 20.27.** 写出 left complete t-结构的定义。
+
+</div>
+
+<div data-mb-exercise="ct-20-28">
 
 **练习 20.28.** 说明为什么有限滤过自动满足完备性问题中的大多数收敛障碍。
 
+</div>
+
+<div data-mb-exercise="ct-20-29">
+
 **练习 20.29.** 对 Postnikov tower，指出其 graded pieces 与 cohomology objects 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-20-30">
 
 **练习 20.30.** 证明命题 20.Z 中“有限多个非零项”如何排除无限微分链。
 
+</div>
+
+<div data-mb-exercise="ct-20-31">
+
 **练习 20.31.** 证明稳定 $\infty$-范畴中 $\operatorname{fib}(f)\simeq\Omega\operatorname{cofib}(f)$ 的来源。
+
+</div>
+
+<div data-mb-exercise="ct-20-32">
 
 **练习 20.32.** 设 $F:C\to D$ 保持零对象和有限余极限。证明 $F$ 与环路函子相容。
 
+</div>
+
+<div data-mb-exercise="ct-20-33">
+
 **练习 20.33.** 解释为什么三角范畴上的 exact functor 不一定包含映射谱层面的信息。
+
+</div>

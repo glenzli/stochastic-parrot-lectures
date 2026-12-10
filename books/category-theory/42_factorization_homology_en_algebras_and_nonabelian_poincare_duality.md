@@ -158,30 +158,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十二章)
 
+<div data-mb-exercise="ct-42-1">
+
 **练习 42.1.** 定义 $\operatorname{Disk}_n$。
+
+</div>
+
+<div data-mb-exercise="ct-42-2">
 
 **练习 42.2.** 定义 $E_n$-代数为对称幺半函子。
 
+</div>
+
+<div data-mb-exercise="ct-42-3">
+
 **练习 42.3.** 证明 $E_n$-代数在有限不交并圆盘上的值由 $A(\mathbb R^n)$ 决定。
+
+</div>
+
+<div data-mb-exercise="ct-42-4">
 
 **练习 42.4.** 写出因子化同调的左 Kan 延拓定义。
 
+</div>
+
+<div data-mb-exercise="ct-42-5">
+
 **练习 42.5.** 证明 $\int_{\mathbb R^n}A\simeq A(\mathbb R^n)$。
+
+</div>
+
+<div data-mb-exercise="ct-42-6">
 
 **练习 42.6.** 证明 $\int_{M\sqcup N}A\simeq\int_MA\otimes\int_NA$。
 
+</div>
+
+<div data-mb-exercise="ct-42-7">
+
 **练习 42.7.** 陈述因子化同调 excision。
+
+</div>
+
+<div data-mb-exercise="ct-42-8">
 
 **练习 42.8.** 说明 excision 如何递归计算流形上的因子化同调。
 
+</div>
+
+<div data-mb-exercise="ct-42-9">
+
 **练习 42.9.** 陈述 $\int_{S^1}A$ 与 Hochschild homology 的关系。依例 42.A 计算离散群 $C_2$ 的空间值与集合值因子化同调。
+
+</div>
+
+<div data-mb-exercise="ct-42-10">
 
 **练习 42.10.** 说明 $HH(A)$ 的圆作用来源。
 
+</div>
+
+<div data-mb-exercise="ct-42-11">
+
 **练习 42.11.** 定义 grouplike $E_n$-空间。
+
+</div>
+
+<div data-mb-exercise="ct-42-12">
 
 **练习 42.12.** 陈述非阿贝尔 Poincare 对偶。
 
+</div>
+
+<div data-mb-exercise="ct-42-13">
+
 **练习 42.13.** 验证非阿贝尔 Poincare 对偶在 $\mathbb R^n$ 上与局部计算相容。
 
+</div>
+
+<div data-mb-exercise="ct-42-14">
+
 **练习 42.14.** 分别说明因子化代数的不交乘法、Weiss 下降和乘法性。陈述 $\mathbb R^n$ 上局部常值因子化代数与 $E_n$-代数的比较所用的假设。
+
+</div>

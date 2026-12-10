@@ -172,30 +172,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十章)
 
+<div data-mb-exercise="ct-40-1">
+
 **练习 40.1.** 定义 $\operatorname{Sm}_S$ 和 $\mathcal P(\operatorname{Sm}_S)$。
+
+</div>
+
+<div data-mb-exercise="ct-40-2">
 
 **练习 40.2.** 定义 Nisnevich sheaves of spaces。
 
+</div>
+
+<div data-mb-exercise="ct-40-3">
+
 **练习 40.3.** 定义 motivic spaces $\mathbf H(S)$。
+
+</div>
+
+<div data-mb-exercise="ct-40-4">
 
 **练习 40.4.** 证明 $\mathbf H(S)$ presentable。
 
+</div>
+
+<div data-mb-exercise="ct-40-5">
+
 **练习 40.5.** 定义 $\mathbb A^1$-invariant sheaf。
+
+</div>
+
+<div data-mb-exercise="ct-40-6">
 
 **练习 40.6.** 证明 motivic spaces 可识别为 $\mathbb A^1$-invariant Nisnevich sheaves。
 
+</div>
+
+<div data-mb-exercise="ct-40-7">
+
 **练习 40.7.** 定义 Tate sphere $T$。
+
+</div>
+
+<div data-mb-exercise="ct-40-8">
 
 **练习 40.8.** 定义 $\mathbf{SH}(S)$。
 
+</div>
+
+<div data-mb-exercise="ct-40-9">
+
 **练习 40.9.** 说明复 realization 如何由泛性质诱导。
+
+</div>
+
+<div data-mb-exercise="ct-40-10">
 
 **练习 40.10.** 陈述 motivic 六操作。
 
+</div>
+
+<div data-mb-exercise="ct-40-11">
+
 **练习 40.11.** 写出 motivic localization triangle。
+
+</div>
+
+<div data-mb-exercise="ct-40-12">
 
 **练习 40.12.** 陈述 homotopy purity。用两个坐标开集覆盖计算 $\mathbb A^2_S/(\mathbb A^2_S\setminus0)$，并求其复 Betti 实现。
 
+</div>
+
+<div data-mb-exercise="ct-40-13">
+
 **练习 40.13.** 证明 $\operatorname{Th}(0_X)\simeq X_+$。
 
+</div>
+
+<div data-mb-exercise="ct-40-14">
+
 **练习 40.14.** 说明 $\mathbf{SH}(S)$ 的 compact generation 如何用于检测等价。
+
+</div>

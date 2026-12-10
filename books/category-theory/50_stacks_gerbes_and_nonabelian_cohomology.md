@@ -138,32 +138,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五十章)
 
+<div data-mb-exercise="ct-50-1">
+
 **练习 50.1.** 定义 groupoid-valued prestack。
+
+</div>
+
+<div data-mb-exercise="ct-50-2">
 
 **练习 50.2.** 定义 stack 条件。
 
+</div>
+
+<div data-mb-exercise="ct-50-3">
+
 **练习 50.3.** 证明 set-valued sheaf 是离散 stack。
+
+</div>
+
+<div data-mb-exercise="ct-50-4">
 
 **练习 50.4.** 写出 descent datum。
 
+</div>
+
+<div data-mb-exercise="ct-50-5">
+
 **练习 50.5.** 说明 stack 条件如何给有效粘合。
+
+</div>
+
+<div data-mb-exercise="ct-50-6">
 
 **练习 50.6.** 定义 $G$-torsor。
 
+</div>
+
+<div data-mb-exercise="ct-50-7">
+
 **练习 50.7.** 定义 classifying stack $BG$。
+
+</div>
+
+<div data-mb-exercise="ct-50-8">
 
 **练习 50.8.** 说明 $H^1(U,G)$ 与 torsors 的关系。
 
+</div>
+
+<div data-mb-exercise="ct-50-9">
+
 **练习 50.9.** 证明平凡群的 classifying stack 为终 stack。
+
+</div>
+
+<div data-mb-exercise="ct-50-10">
 
 **练习 50.10.** 定义 gerbe 和 $A$-banded gerbe。
 
+</div>
+
+<div data-mb-exercise="ct-50-11">
+
 **练习 50.11.** 说明 $H^2(U,A)$ 与 gerbes 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-50-12">
 
 **练习 50.12.** 写出 $G$-torsor 在平凡化覆盖上的 Čech 1-余循环。对在本章圆周覆盖上已平凡的 $\mathbb Z/2$-torsors，计算改换平凡化后的过渡值，求同构类数，并判断哪些有全局截面。
 
+</div>
+
+<div data-mb-exercise="ct-50-13">
+
 **练习 50.13.** 定义 higher stack。
+
+</div>
+
+<div data-mb-exercise="ct-50-14">
 
 **练习 50.14.** 说明 1-stack 如何嵌入 higher stack。
 
+</div>
+
+<div data-mb-exercise="ct-50-15">
+
 **练习 50.15.** 证明 stack 中两个对象之间的 isomorphism presheaf 是 sheaf。
+
+</div>

@@ -435,28 +435,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第六章)
 
+<div data-mb-exercise="ct-6-1">
+
 **练习 6.1.** 验证 $K/d$ 的复合和恒等态射确实给出范畴。
+
+</div>
+
+<div data-mb-exercise="ct-6-2">
 
 **练习 6.2.** 对包含函子 $i:\mathcal A\hookrightarrow\mathcal C$，解释 $\operatorname{Lan}_i F$ 如何看作从子范畴延拓函子。
 
+</div>
+
+<div data-mb-exercise="ct-6-3">
+
 **练习 6.3.** 证明若 $K=\operatorname{id}_{\mathcal C}$，则 $\operatorname{Lan}_K F\cong F$ 且 $\operatorname{Ran}_K F\cong F$。
+
+</div>
+
+<div data-mb-exercise="ct-6-4">
 
 **练习 6.4.** 沿用第 6.7 节的集合值延拓 $L$ 和预层 $P$。取练习 5.3 的 $Q$，即 $Q(s)$ 把 $u$ 送到 $a$、$v$ 送到 $b$。令 $\sigma:P\to Q$ 在 $0$ 处为恒等，在 $1$ 处把 $u,v$ 都送到 $u$。验证 $\sigma$ 自然，计算 $L(Q)$，并逐项写出 $L(\sigma):L(P)\to L(Q)$ 的值。
 
+</div>
+
+<div data-mb-exercise="ct-6-5">
+
 **练习 6.5.** 令 $P$ 为例子 2.16 的预层，$\sigma:P\to P$ 固定 $a,b$ 并交换 $u,v$。写出 $\sigma$ 诱导的函子 $y/P\to y/P$ 在对象与非恒等态射上的作用。在例子 6.15 的同构下，计算 $(\operatorname{Lan}_y y)(\sigma)$ 在 $0$、$1$ 处的分量。
+
+</div>
+
+<div data-mb-exercise="ct-6-6">
 
 **练习 6.6.** 检查定理 6.6 中 $R(v)$ 的定义确实给出函子 $R:\mathcal D\to\mathcal E$。
 
+</div>
+
+<div data-mb-exercise="ct-6-7">
+
 **练习 6.7.** 证明命题 6.9 中 $Kc/K$ 的始对象刻画。
+
+</div>
+
+<div data-mb-exercise="ct-6-8">
 
 **练习 6.8.** 对偶化命题 6.10，写出右 Kan 延拓在保极限函子下的稳定性。
 
+</div>
+
+<div data-mb-exercise="ct-6-9">
+
 **练习 6.9.** 令 $K:\mathcal C\to *$ 为唯一函子。用点态公式重新证明 Kan 延拓恢复极限和余极限。
+
+</div>
+
+<div data-mb-exercise="ct-6-10">
 
 **练习 6.10.** 设 $V:\mathcal I\to K/d$ 共尾。把命题 6.11 的同构写成余锥泛性质的双射，而不是只引用定理 3.16。
 
+</div>
+
+<div data-mb-exercise="ct-6-11">
+
 **练习 6.11.** 证明命题 6.12 中 $(Rd,\varepsilon_d)$ 是 $K/d$ 的终对象。
+
+</div>
+
+<div data-mb-exercise="ct-6-12">
 
 **练习 6.12.** 对例子 6.13，计算右 Kan 延拓 $\operatorname{Ran}_iF$ 在 $0$ 和 $1$ 处的值，假设 $\mathcal E$ 有二元积。
 
+</div>
+
+<div data-mb-exercise="ct-6-13">
+
 **练习 6.13.** 给出一个右 Kan 延拓不存在的例子，使用没有终对象的目标范畴。
+
+</div>

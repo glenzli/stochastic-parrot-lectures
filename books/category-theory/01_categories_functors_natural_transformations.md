@@ -561,26 +561,74 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第一章)
 
+<div data-mb-exercise="ct-1-1">
+
 **练习 1.1.** 验证环和环同态构成范畴。明确说明你采用的环是否要求有单位，以及环同态是否保持单位。
+
+</div>
+
+<div data-mb-exercise="ct-1-2">
 
 **练习 1.2.** 设 $M$ 为幺半群。证明由 $M$ 构成的单对象范畴 $\mathcal C_M$ 中的同构态射正好是 $M$ 中的可逆元素。
 
+</div>
+
+<div data-mb-exercise="ct-1-3">
+
 **练习 1.3.** 设 $(P,\leq)$ 是偏序集。证明其对应薄范畴中的两个对象同构当且仅当它们在偏序集中相等。
+
+</div>
+
+<div data-mb-exercise="ct-1-4">
 
 **练习 1.4.** 对固定对象 $A\in\mathcal C$，详细验证 $\mathcal C(A,-)$ 是函子。
 
+</div>
+
+<div data-mb-exercise="ct-1-5">
+
 **练习 1.5.** 设 $F,G,H:\mathcal C\to\mathcal D$，$\alpha:F\Rightarrow G$，$\beta:G\Rightarrow H$。验证纵向复合满足结合律，并说明恒等自然变换是什么。
+
+</div>
+
+<div data-mb-exercise="ct-1-6">
 
 **练习 1.6.** 给出一个完全忠实但非本质满的函子。
 
+</div>
+
+<div data-mb-exercise="ct-1-7">
+
 **练习 1.7.** 证明若 $F:\mathcal C\to\mathcal D$ 与 $G:\mathcal D\to\mathcal E$ 都完全忠实，则 $GF$ 完全忠实。
+
+</div>
+
+<div data-mb-exercise="ct-1-8">
 
 **练习 1.8.** 构造一个范畴等价但不是范畴同构的例子，并指出它为什么不可能是严格同构。
 
+</div>
+
+<div data-mb-exercise="ct-1-9">
+
 **练习 1.9.** 证明任意范畴若存在骨架，则该骨架在等价意义下唯一。
+
+</div>
+
+<div data-mb-exercise="ct-1-10">
 
 **练习 1.10.** 证明完全忠实函子反映同构。
 
+</div>
+
+<div data-mb-exercise="ct-1-11">
+
 **练习 1.11.** 给出一个本质满但不忠实的函子。
 
+</div>
+
+<div data-mb-exercise="ct-1-12">
+
 **练习 1.12.** 设 $G$ 为非平凡群。把单对象群范畴 $BG$ 与终范畴 $*$ 比较，说明唯一函子 $BG\to *$ 是否完全、忠实、本质满。
+
+</div>

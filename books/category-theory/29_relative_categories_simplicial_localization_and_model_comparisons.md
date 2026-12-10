@@ -232,38 +232,110 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十九章)
 
+<div data-mb-exercise="ct-29-1">
+
 **练习 29.1.** 定义 relative category。
+
+</div>
+
+<div data-mb-exercise="ct-29-2">
 
 **练习 29.2.** 写出 $\infty$-categorical localization 的泛性质。
 
+</div>
+
+<div data-mb-exercise="ct-29-3">
+
 **练习 29.3.** 证明满足泛性质的 localization 唯一。
+
+</div>
+
+<div data-mb-exercise="ct-29-4">
 
 **练习 29.4.** 定义 saturated weak equivalences。
 
+</div>
+
+<div data-mb-exercise="ct-29-5">
+
 **练习 29.5.** 定义 simplicial category。
+
+</div>
+
+<div data-mb-exercise="ct-29-6">
 
 **练习 29.6.** 定义 Dwyer-Kan equivalence。
 
+</div>
+
+<div data-mb-exercise="ct-29-7">
+
 **练习 29.7.** 证明 Dwyer-Kan equivalence 诱导同伦范畴等价。
+
+</div>
+
+<div data-mb-exercise="ct-29-8">
 
 **练习 29.8.** 对模型范畴 $\mathcal M$ 定义 underlying $\infty$-category。
 
+</div>
+
+<div data-mb-exercise="ct-29-9">
+
 **练习 29.9.** 解释为什么 Quillen 等价应比较映射空间而不只是同伦范畴。
+
+</div>
+
+<div data-mb-exercise="ct-29-10">
 
 **练习 29.10.** 陈述 coherent nerve 的作用。
 
+</div>
+
+<div data-mb-exercise="ct-29-11">
+
 **练习 29.11.** 说明 Hom 离散的 simplicial category 如何退化为普通 nerve。
+
+</div>
+
+<div data-mb-exercise="ct-29-12">
 
 **练习 29.12.** 定义 simplicial space 的 Segal 条件。
 
+</div>
+
+<div data-mb-exercise="ct-29-13">
+
 **练习 29.13.** 定义 complete Segal space。
+
+</div>
+
+<div data-mb-exercise="ct-29-14">
 
 **练习 29.14.** 解释 Rezk nerve 的用途。
 
+</div>
+
+<div data-mb-exercise="ct-29-15">
+
 **练习 29.15.** 说明为什么由 localization 泛性质刻画的构造与模型选择无关。
+
+</div>
+
+<div data-mb-exercise="ct-29-16">
 
 **练习 29.16.** 证明 relative functor 诱导 localizations 之间的本质唯一函子。
 
+</div>
+
+<div data-mb-exercise="ct-29-17">
+
 **练习 29.17.** 证明若只倒置普通同构，则 $\infty$-localization 等价于普通 nerve。
 
+</div>
+
+<div data-mb-exercise="ct-29-18">
+
 **练习 29.18.** 证明 Dwyer-Kan equivalences 满足 $2$-out-of-$3$。
+
+</div>

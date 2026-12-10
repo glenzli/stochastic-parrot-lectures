@@ -210,26 +210,74 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十二章)
 
+<div data-mb-exercise="ct-12-1">
+
 **练习 12.1.** 证明有限集合是 $\mathbf{Set}$ 中的 $\omega$-紧对象。
+
+</div>
+
+<div data-mb-exercise="ct-12-2">
 
 **练习 12.2.** 证明任意无限集合都不是 $\omega$-紧对象。
 
+</div>
+
+<div data-mb-exercise="ct-12-3">
+
 **练习 12.3.** 证明预层范畴 $\widehat{\mathcal C}$ 由可表预层经小余极限生成。
+
+</div>
+
+<div data-mb-exercise="ct-12-4">
 
 **练习 12.4.** 设 $n\ge 1$，证明循环群 $C_n=\langle x\mid x^n=1\rangle$ 在 $\mathbf{Grp}$ 中是 $\omega$-紧对象。提示：群的滤过余极限可以在底层集合上逐公共阶段定义乘法与取逆。
 
+</div>
+
+<div data-mb-exercise="ct-12-5">
+
 **练习 12.5.** 比较“生成族”和“紧生成”两个概念的差别。
+
+</div>
+
+<div data-mb-exercise="ct-12-6">
 
 **练习 12.6.** 证明预层范畴中的函子 $\widehat{\mathcal C}(yC,-)$ 保持滤过余极限。
 
+</div>
+
+<div data-mb-exercise="ct-12-7">
+
 **练习 12.7.** 用预层密度定理说明为什么可表预层构成生成族。
+
+</div>
+
+<div data-mb-exercise="ct-12-8">
 
 **练习 12.8.** 解释强生成子与“检测同构”的关系。
 
+</div>
+
+<div data-mb-exercise="ct-12-9">
+
 **练习 12.9.** 设 $\mathcal C,\mathcal D$ 局部可表现。解释为什么保所有小余极限的函子 $F:\mathcal C\to\mathcal D$ 自动可达，再分别写出定理 12.16 中存在右伴随与存在左伴随的判别条件。
+
+</div>
+
+<div data-mb-exercise="ct-12-10">
 
 **练习 12.10.** 证明 $\operatorname{Fin}(S)$ 对任意集合 $S$ 都是滤过范畴。
 
+</div>
+
+<div data-mb-exercise="ct-12-11">
+
 **练习 12.11.** 在命题 12.17 中，说明为什么 $\eta_X$ 可识别为同构族 $\eta_{A_i}$ 的余极限。
 
+</div>
+
+<div data-mb-exercise="ct-12-12">
+
 **练习 12.12.** 给出一个对象相对于某个 $\kappa$ 紧、但相对于较小正则基数不紧的例子。
+
+</div>

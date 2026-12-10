@@ -147,28 +147,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十九章)
 
+<div data-mb-exercise="ct-49-1">
+
 **练习 49.1.** 定义预 derivator。
+
+</div>
+
+<div data-mb-exercise="ct-49-2">
 
 **练习 49.2.** 证明预 derivator 中 $(vu)^*=u^*v^*$。
 
+</div>
+
+<div data-mb-exercise="ct-49-3">
+
 **练习 49.3.** 列出 derivator 的核心公理。
+
+</div>
+
+<div data-mb-exercise="ct-49-4">
 
 **练习 49.4.** 定义同伦左、右 Kan 延拓。
 
+</div>
+
+<div data-mb-exercise="ct-49-5">
+
 **练习 49.5.** 说明沿 $I\to *$ 的两种同伦 Kan 延拓各计算什么。把离散三点集分别送到两份点，计算在空间中的同伦推出，再计算在 $h\mathcal S$ 中的普通推出。
+
+</div>
+
+<div data-mb-exercise="ct-49-6">
 
 **练习 49.6.** 写出左 Kan 延拓的点态公式。
 
+</div>
+
+<div data-mb-exercise="ct-49-7">
+
 **练习 49.7.** 证明 equivalence of categories 诱导 derivator 值的等价。
+
+</div>
+
+<div data-mb-exercise="ct-49-8">
 
 **练习 49.8.** 定义 stable derivator。
 
+</div>
+
+<div data-mb-exercise="ct-49-9">
+
 **练习 49.9.** 说明 stable derivator 中 pushout 与 pullback 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-49-10">
 
 **练习 49.10.** 陈述 stable derivator 给出三角范畴结构。
 
+</div>
+
+<div data-mb-exercise="ct-49-11">
+
 **练习 49.11.** 从 $\infty$-category $C$ 定义 $\mathbb D_C$。
+
+</div>
+
+<div data-mb-exercise="ct-49-12">
 
 **练习 49.12.** 证明 $\mathbb D_C(*)\simeq hC$。
 
+</div>
+
+<div data-mb-exercise="ct-49-13">
+
 **练习 49.13.** 证明 derivator 的 coproduct-product 公理推出 $\mathbb D(\varnothing)\simeq *$ 与 $\mathbb D(I\amalg J)\simeq\mathbb D(I)\times\mathbb D(J)$。
+
+</div>

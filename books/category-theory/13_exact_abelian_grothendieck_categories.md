@@ -189,30 +189,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十三章)
 
+<div data-mb-exercise="ct-13-1">
+
 **练习 13.1.** 证明有零对象的范畴中零态射唯一。
+
+</div>
+
+<div data-mb-exercise="ct-13-2">
 
 **练习 13.2.** 在 $\mathbf{Ab}$ 中写出群同态 $f:A\to B$ 的核和余核。
 
+</div>
+
+<div data-mb-exercise="ct-13-3">
+
 **练习 13.3.** 证明加性范畴中的二元 biproduct 同时是积和余积。
+
+</div>
+
+<div data-mb-exercise="ct-13-4">
 
 **练习 13.4.** 给出一个非阿贝尔的加性范畴例子。
 
+</div>
+
+<div data-mb-exercise="ct-13-5">
+
 **练习 13.5.** 设阿贝尔范畴满足 AB5。将一族短正合列的余积写成按有限子集索引的滤过余极限，并由此证明 AB4。
+
+</div>
+
+<div data-mb-exercise="ct-13-6">
 
 **练习 13.6.** 在 $\mathbf{Ab}$ 中计算 $\operatorname{coim}(f)$ 与 $\operatorname{im}(f)$，并说明二者为何同构。
 
+</div>
+
+<div data-mb-exercise="ct-13-7">
+
 **练习 13.7.** 证明任意核态射都是单态射。
+
+</div>
+
+<div data-mb-exercise="ct-13-8">
 
 **练习 13.8.** 说明正合函子为什么保持短正合列。
 
+</div>
+
+<div data-mb-exercise="ct-13-9">
+
 **练习 13.9.** 证明 $R$ 作为左 $R$-模是 $R\text{-}\mathbf{Mod}$ 的生成元。
+
+</div>
+
+<div data-mb-exercise="ct-13-10">
 
 **练习 13.10.** 解释 Gabriel-Popescu 定理中“局部化”为什么可看作从模范畴到 Grothendieck 范畴的表示。
 
+</div>
+
+<div data-mb-exercise="ct-13-11">
+
 **练习 13.11.** 在群范畴中，取 $S_3$ 上由 $g\sim h$ 当且仅当 $g,h$ 的奇偶性相同给出的内部等价关系。求例子 13.C 中的 $N$ 和相应商群，算出核偶作为集合的元素数，并指出哪一个泛性质使商映射成为正则上满。
+
+</div>
+
+<div data-mb-exercise="ct-13-12">
 
 **练习 13.12.** 在 $\mathbf{Ab}$ 中验证命题 13.18：群同态单当且仅当核为零，满当且仅当余核为零。
 
+</div>
+
+<div data-mb-exercise="ct-13-13">
+
 **练习 13.13.** 证明正合函子保持 image。
 
+</div>
+
+<div data-mb-exercise="ct-13-14">
+
 **练习 13.14.** 证明有限阿贝尔群范畴没有可数余积。
+
+</div>

@@ -183,32 +183,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十六章)
 
+<div data-mb-exercise="ct-46-1">
+
 **练习 46.1.** 写出 cohesive topos 的典型伴随串。
+
+</div>
+
+<div data-mb-exercise="ct-46-2">
 
 **练习 46.2.** 解释 $\Pi,\operatorname{Disc},\Gamma,\operatorname{Codisc}$ 的含义。
 
+</div>
+
+<div data-mb-exercise="ct-46-3">
+
 **练习 46.3.** 证明左伴随全忠实当且仅当伴随单位为等价。
+
+</div>
+
+<div data-mb-exercise="ct-46-4">
 
 **练习 46.4.** 定义 shape、flat、sharp 模态。
 
+</div>
+
+<div data-mb-exercise="ct-46-5">
+
 **练习 46.5.** 证明 $\flat$ 幂等。
+
+</div>
+
+<div data-mb-exercise="ct-46-6">
 
 **练习 46.6.** 定义 left exact modality。
 
+</div>
+
+<div data-mb-exercise="ct-46-7">
+
 **练习 46.7.** 证明 left exact localization 保持 pullback。
+
+</div>
+
+<div data-mb-exercise="ct-46-8">
 
 **练习 46.8.** 说明 left exact modality 与恒等类型的关系。
 
+</div>
+
+<div data-mb-exercise="ct-46-9">
+
 **练习 46.9.** 定义 modal type theory。
+
+</div>
+
+<div data-mb-exercise="ct-46-10">
 
 **练习 46.10.** 在例 46.A 中写出 $\operatorname{Codisc}(S)$ 的前两层，说明两张面映射和退化映射，并解释全忠实性。
 
+</div>
+
+<div data-mb-exercise="ct-46-11">
+
 **练习 46.11.** 定义 de Rham shape。
+
+</div>
+
+<div data-mb-exercise="ct-46-12">
 
 **练习 46.12.** 说明局部对象条件如何推出 $X\simeq X_{\mathrm{dR}}$。
 
+</div>
+
+<div data-mb-exercise="ct-46-13">
+
 **练习 46.13.** 写出 cohomology 的映射空间表达。
+
+</div>
+
+<div data-mb-exercise="ct-46-14">
 
 **练习 46.14.** 证明 shape modality 给出同伦型上的 cohomology。
 
+</div>
+
+<div data-mb-exercise="ct-46-15">
+
 **练习 46.15.** 证明 left exact localization 的局部对象对有限极限封闭。
+
+</div>

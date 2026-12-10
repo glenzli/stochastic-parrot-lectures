@@ -172,32 +172,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五十一章)
 
+<div data-mb-exercise="ct-51-1">
+
 **练习 51.1.** 定义 descent datum。
+
+</div>
+
+<div data-mb-exercise="ct-51-2">
 
 **练习 51.2.** 定义 descent category。
 
+</div>
+
+<div data-mb-exercise="ct-51-3">
+
 **练习 51.3.** 构造由拉回 $p^*$ 诱导的下降比较函子 $\operatorname{cmp}_p:\mathcal C_{/B}\to\operatorname{Desc}(p)$。
+
+</div>
+
+<div data-mb-exercise="ct-51-4">
 
 **练习 51.4.** 定义 effective descent morphism。
 
+</div>
+
+<div data-mb-exercise="ct-51-5">
+
 **练习 51.5.** 证明同构是 effective descent morphism。
+
+</div>
+
+<div data-mb-exercise="ct-51-6">
 
 **练习 51.6.** 陈述 topos 中 epimorphism 的有效下降性质。
 
+</div>
+
+<div data-mb-exercise="ct-51-7">
+
 **练习 51.7.** 写出切片间的伴随 $\Sigma_p\dashv p^*$。说明 $p^*\Sigma_p$ 的一个代数作用怎样给出可逆的过渡，并用它判别有效下降。
+
+</div>
+
+<div data-mb-exercise="ct-51-8">
 
 **练习 51.8.** 定义范畴 Galois 结构。
 
+</div>
+
+<div data-mb-exercise="ct-51-9">
+
 **练习 51.9.** 定义 trivial covering 和 covering。
+
+</div>
+
+<div data-mb-exercise="ct-51-10">
 
 **练习 51.10.** 证明 trivial covering 在 pullback 下稳定。
 
+</div>
+
+<div data-mb-exercise="ct-51-11">
+
 **练习 51.11.** 定义 normal extension。
+
+</div>
+
+<div data-mb-exercise="ct-51-12">
 
 **练习 51.12.** 定义 Galois groupoid。
 
+</div>
+
+<div data-mb-exercise="ct-51-13">
+
 **练习 51.13.** 陈述范畴 Galois 基本定理，并说明其中 monadicity 的作用。
+
+</div>
+
+<div data-mb-exercise="ct-51-14">
 
 **练习 51.14.** 解释有限 Galois 扩张中下降数据与半线性群作用的对应。对 $\mathbb C/\mathbb R$，直接证明复向量空间可由半线性共轭对合的不动子空间恢复。
 
+</div>
+
+<div data-mb-exercise="ct-51-15">
+
 **练习 51.15.** 证明 effective descent morphism 在覆盖对象同构替换下不变。
+
+</div>

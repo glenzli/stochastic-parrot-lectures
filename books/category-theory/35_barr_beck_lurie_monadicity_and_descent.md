@@ -195,32 +195,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十五章)
 
+<div data-mb-exercise="ct-35-1">
+
 **练习 35.1.** 定义 $\infty$-范畴中的 monad。
+
+</div>
+
+<div data-mb-exercise="ct-35-2">
 
 **练习 35.2.** 说明伴随 $F\dashv G$ 如何产生 monad $GF$。
 
+</div>
+
+<div data-mb-exercise="ct-35-3">
+
 **练习 35.3.** 定义 comparison functor。
+
+</div>
+
+<div data-mb-exercise="ct-35-4">
 
 **练习 35.4.** 定义 split augmented simplicial object。
 
+</div>
+
+<div data-mb-exercise="ct-35-5">
+
 **练习 35.5.** 证明 split augmented simplicial object 的几何实现等价于增广目标。
+
+</div>
+
+<div data-mb-exercise="ct-35-6">
 
 **练习 35.6.** 陈述 Barr-Beck-Lurie 单子性定理。
 
+</div>
+
+<div data-mb-exercise="ct-35-7">
+
 **练习 35.7.** 证明 monadic 遗忘函子保守。
+
+</div>
+
+<div data-mb-exercise="ct-35-8">
 
 **练习 35.8.** 说明 $\operatorname{Mod}_A\to\mathbf{Sp}$ 对应 monad $A\otimes-$。
 
+</div>
+
+<div data-mb-exercise="ct-35-9">
+
 **练习 35.9.** 定义 comonadic functor。
+
+</div>
+
+<div data-mb-exercise="ct-35-10">
 
 **练习 35.10.** 定义 Cech nerve 和 descent data。
 
+</div>
+
+<div data-mb-exercise="ct-35-11">
+
 **练习 35.11.** 在命题 35.14 的 Beck–Chevalley 条件下，说明余单子性为何给出 Čech 下降，并将 $f^*f_*$ 写成二重交上的拉回与直接像的复合。
+
+</div>
+
+<div data-mb-exercise="ct-35-12">
 
 **练习 35.12.** 设 $k$ 为域，对角映射 $k\to k\times k$ 忠实平坦。写出一份模的下降数据，并说明它的对象与态射分别如何恢复。
 
+</div>
+
+<div data-mb-exercise="ct-35-13">
+
 **练习 35.13.** 证明 comparison functor 与遗忘函子复合后等于右伴随。
+
+</div>
+
+<div data-mb-exercise="ct-35-14">
 
 **练习 35.14.** 证明 monadicity 在源范畴等价替换下保持。
 
+</div>
+
+<div data-mb-exercise="ct-35-15">
+
 **练习 35.15.** 证明恒等覆盖的 Cech descent 退化为恒等。
+
+</div>

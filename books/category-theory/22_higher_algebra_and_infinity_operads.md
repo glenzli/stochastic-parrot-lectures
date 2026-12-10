@@ -475,60 +475,176 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十二章)
 
+<div data-mb-exercise="ct-22-1">
+
 **练习 22.1.** 比较普通幺半范畴中的代数对象与定义 22.9。
+
+</div>
+
+<div data-mb-exercise="ct-22-2">
 
 **练习 22.2.** 对称幺半 $\infty$-范畴中，$E_\infty$-结构怎样比较二元乘法与交换输入后的乘法？若目标来自普通对称幺半范畴的 nerve，这项相容性给出什么等式？
 
+</div>
+
+<div data-mb-exercise="ct-22-3">
+
 **练习 22.3.** 查阅 $\mathbf{Fin}_*$ 的对象和 inert morphism 定义。
+
+</div>
+
+<div data-mb-exercise="ct-22-4">
 
 **练习 22.4.** 给出环谱可以视为 $E_1$-代数的直观解释。
 
+</div>
+
+<div data-mb-exercise="ct-22-5">
+
 **练习 22.5.** 阅读 Higher Algebra 中关于 presentable monoidal $\infty$-categories 的假设，列出张量积保持余极限的用途。
+
+</div>
+
+<div data-mb-exercise="ct-22-6">
 
 **练习 22.6.** 对映射 $f:\langle3\rangle\to\langle2\rangle$，其中 $f(1)=1,f(2)=*,f(3)=1$，写出命题 22.5 的 inert-active 分解。
 
+</div>
+
+<div data-mb-exercise="ct-22-7">
+
 **练习 22.7.** 说明 inert 态射为什么对应“选取输入槽”，而 active 态射对应“真正的运算”。
+
+</div>
+
+<div data-mb-exercise="ct-22-8">
 
 **练习 22.8.** 写出 $\rho_2:\langle3\rangle\to\langle1\rangle$，并验证它是 inert。
 
+</div>
+
+<div data-mb-exercise="ct-22-9">
+
 **练习 22.9.** 解释为什么 Segal 条件允许把 $\mathcal O^\otimes_{\langle n\rangle}$ 的对象看成 $n$ 个颜色的列表。
+
+</div>
+
+<div data-mb-exercise="ct-22-10">
 
 **练习 22.10.** 在普通环和模的情形下，把定义 22.D 的左模作用退化为通常的映射 $A\times M\to M$。
 
+</div>
+
+<div data-mb-exercise="ct-22-11">
+
 **练习 22.11.** 写出 $\operatorname{Bar}_0(M,A,N)$、$\operatorname{Bar}_1(M,A,N)$ 和 $\operatorname{Bar}_2(M,A,N)$。
+
+</div>
+
+<div data-mb-exercise="ct-22-12">
 
 **练习 22.12.** 取例子 22.AB 中的 $A=C_2$。将两端改为右正则 $A$-集合 $M=A$ 与带平凡作用的单点 $N=*$. 写出 bar 构造在 $1$ 层的两个面映射，用它们算出在集合中的相对张量积。
 
+</div>
+
+<div data-mb-exercise="ct-22-13">
+
 **练习 22.13.** 在 Morita $\infty$-范畴中，说明两个双模的复合为什么应由相对张量积给出。
+
+</div>
+
+<div data-mb-exercise="ct-22-14">
 
 **练习 22.14.** 普通代数中 $Z(A)$ 是哪些元素组成的集合？比较定义 22.I。
 
+</div>
+
+<div data-mb-exercise="ct-22-15">
+
 **练习 22.15.** 说明 $\int_{S^1}A\simeq HH(A)$ 与 cyclic bar construction 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-22-16">
 
 **练习 22.16.** 展开 Morita 等价定义，说明为什么 $M\otimes_BN\simeq A$ 和 $N\otimes_AM\simeq B$ 是“互逆”的条件。
 
+</div>
+
+<div data-mb-exercise="ct-22-17">
+
 **练习 22.17.** 说明 fully dualizable 比 dualizable 强在哪里。
+
+</div>
+
+<div data-mb-exercise="ct-22-18">
 
 **练习 22.18.** 用 cobordism hypothesis 解释为什么 fully extended TFT 由点的取值决定。
 
+</div>
+
+<div data-mb-exercise="ct-22-19">
+
 **练习 22.19.** 写出单位双模 ${}_AA_A$ 的左右作用，并说明它为什么是 $(A,A)$-双模。
+
+</div>
+
+<div data-mb-exercise="ct-22-20">
 
 **练习 22.20.** 在普通环情形中，证明 $A\otimes_AM\cong M$。
 
+</div>
+
+<div data-mb-exercise="ct-22-21">
+
 **练习 22.21.** 设 $M,N$ 给出 Morita 等价。验证命题 22.T 中两个张量函子的复合在对象上同构于恒等。
+
+</div>
+
+<div data-mb-exercise="ct-22-22">
 
 **练习 22.22.** 对 $A=M_n(k)$，把 $k^n\otimes_k(k^n)^*$ 到 $A$ 的同构写成矩阵单位。
 
+</div>
+
+<div data-mb-exercise="ct-22-23">
+
 **练习 22.23.** 解释 proper 条件为什么可理解为 Hom 对象的有限性条件。
+
+</div>
+
+<div data-mb-exercise="ct-22-24">
 
 **练习 22.24.** 给出交换 Frobenius 代数中 $\Delta$ 由 $\mu$ 和配对唯一决定的理由。
 
+</div>
+
+<div data-mb-exercise="ct-22-25">
+
 **练习 22.25.** 在二维 TFT 的 Frobenius 代数数据中，说明圆柱对应恒等算子。
+
+</div>
+
+<div data-mb-exercise="ct-22-26">
 
 **练习 22.26.** 比较普通二维 TFT 中“圆周取值”与 fully extended TFT 中“点取值”的差异。
 
+</div>
+
+<div data-mb-exercise="ct-22-27">
+
 **练习 22.27.** 在普通幺半范畴中写出代数对象的结合律和单位律图。
+
+</div>
+
+<div data-mb-exercise="ct-22-28">
 
 **练习 22.28.** 解释为什么映射空间离散时，“同伦相干结合律”退化为普通结合律。
 
+</div>
+
+<div data-mb-exercise="ct-22-29">
+
 **练习 22.29.** 设 $F:C^\otimes\to D^\otimes$ 为强幺半函子，说明它如何把普通代数对象 $A$ 的乘法送到 $FA$ 的乘法。
+
+</div>

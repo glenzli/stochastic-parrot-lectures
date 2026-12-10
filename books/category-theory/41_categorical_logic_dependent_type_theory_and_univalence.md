@@ -179,30 +179,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十一章)
 
+<div data-mb-exercise="ct-41-1">
+
 **练习 41.1.** 定义子对象偏序 $\operatorname{Sub}_{\mathcal C}(X)$。
+
+</div>
+
+<div data-mb-exercise="ct-41-2">
 
 **练习 41.2.** 证明子对象赋值关于态射反变。
 
+</div>
+
+<div data-mb-exercise="ct-41-3">
+
 **练习 41.3.** 定义 regular category。
+
+</div>
+
+<div data-mb-exercise="ct-41-4">
 
 **练习 41.4.** 令 $\pi:\{0,1\}\times\{a,b\}\to\{0,1\}$ 为投影，取子对象 $S=\{(0,a),(0,b),(1,b)\}$。求 $\exists_\pi(S)$、$\forall_\pi(S)$，以及 $\Sigma_\pi(S\hookrightarrow\{0,1\}\times\{a,b\})$ 在 $0$ 和 $1$ 上的纤维大小。
 
+</div>
+
+<div data-mb-exercise="ct-41-5">
+
 **练习 41.5.** 定义 Cartesian closed category。
+
+</div>
+
+<div data-mb-exercise="ct-41-6">
 
 **练习 41.6.** 说明 Heyting implication 的伴随刻画。
 
+</div>
+
+<div data-mb-exercise="ct-41-7">
+
 **练习 41.7.** 定义 locally Cartesian closed category。
+
+</div>
+
+<div data-mb-exercise="ct-41-8">
 
 **练习 41.8.** 证明 $\Sigma_f\dashv f^*$。
 
+</div>
+
+<div data-mb-exercise="ct-41-9">
+
 **练习 41.9.** 解释 $\Pi_f$ 如何对应依赖函数类型。
+
+</div>
+
+<div data-mb-exercise="ct-41-10">
 
 **练习 41.10.** 定义 comprehension category。
 
+</div>
+
+<div data-mb-exercise="ct-41-11">
+
 **练习 41.11.** 说明项为何是上下文扩张的 section。
+
+</div>
+
+<div data-mb-exercise="ct-41-12">
 
 **练习 41.12.** 用 groupoid 解释恒等类型。
 
+</div>
+
+<div data-mb-exercise="ct-41-13">
+
 **练习 41.13.** 定义 univalent universe。
 
+</div>
+
+<div data-mb-exercise="ct-41-14">
+
 **练习 41.14.** 证明几何态射逆像保持几何逻辑解释。
+
+</div>

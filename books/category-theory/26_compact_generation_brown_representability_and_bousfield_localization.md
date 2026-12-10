@@ -213,36 +213,104 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十六章)
 
+<div data-mb-exercise="ct-26-1">
+
 **练习 26.1.** 写出 compact object 的定义。
+
+</div>
+
+<div data-mb-exercise="ct-26-2">
 
 **练习 26.2.** 说明 $\mathbf{Sp}$ 为什么由 $\mathbb S$ 生成。
 
+</div>
+
+<div data-mb-exercise="ct-26-3">
+
 **练习 26.3.** 在 $D(R)$ 中解释为什么 $R$ 是生成元。
+
+</div>
+
+<div data-mb-exercise="ct-26-4">
 
 **练习 26.4.** 定义 localizing subcategory。
 
+</div>
+
+<div data-mb-exercise="ct-26-5">
+
 **练习 26.5.** 写出 Verdier quotient 的泛性质。
+
+</div>
+
+<div data-mb-exercise="ct-26-6">
 
 **练习 26.6.** 比较三角范畴中的 Verdier quotient 与稳定 $\infty$-范畴商。
 
+</div>
+
+<div data-mb-exercise="ct-26-7">
+
 **练习 26.7.** 陈述 Brown 表示性的一个形式。
+
+</div>
+
+<div data-mb-exercise="ct-26-8">
 
 **练习 26.8.** 证明保持小余积的正合函子在 presentable stable 语境下有右伴随。
 
+</div>
+
+<div data-mb-exercise="ct-26-9">
+
 **练习 26.9.** 对 Bousfield localization $L$，定义 acyclic 与 local objects。
+
+</div>
+
+<div data-mb-exercise="ct-26-10">
 
 **练习 26.10.** 证明 acyclic objects 对小余积封闭。
 
+</div>
+
+<div data-mb-exercise="ct-26-11">
+
 **练习 26.11.** 构造 $A_X\to X\to LX$ 的余纤维序列。
+
+</div>
+
+<div data-mb-exercise="ct-26-12">
 
 **练习 26.12.** 定义 smashing localization。
 
+</div>
+
+<div data-mb-exercise="ct-26-13">
+
 **练习 26.13.** 说明为什么 smashing localization 保持小余极限。
+
+</div>
+
+<div data-mb-exercise="ct-26-14">
 
 **练习 26.14.** 在 $R=k[x,y]/(xy)$ 反演 $x+y$ 的例子中，解释为什么秩分别为 $1$ 与 $0$ 的直和因子需要在紧对象商做幂等完备化后才出现。
 
+</div>
+
+<div data-mb-exercise="ct-26-15">
+
 **练习 26.15.** 证明命题 26.22 的反向。
+
+</div>
+
+<div data-mb-exercise="ct-26-16">
 
 **练习 26.16.** 对任意 $X$，说明 $A_X\to X$ 的余纤维为什么是局部对象。
 
+</div>
+
+<div data-mb-exercise="ct-26-17">
+
 **练习 26.17.** 在有理化例子中，把 $L$-acyclic 条件写成 $H\mathbb Q\wedge X\simeq0$。
+
+</div>

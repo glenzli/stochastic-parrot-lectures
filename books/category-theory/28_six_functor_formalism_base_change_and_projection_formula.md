@@ -407,38 +407,110 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十八章)
 
+<div data-mb-exercise="ct-28-1">
+
 **练习 28.1.** 定义稳定系数系统 $\mathcal D:\mathcal B^{op}\to\operatorname{CAlg}(\operatorname{Pr}^L_{\operatorname{st}})$。
+
+</div>
+
+<div data-mb-exercise="ct-28-2">
 
 **练习 28.2.** 解释为什么 $f^*$ 保持小余极限时有右伴随 $f_*$。
 
+</div>
+
+<div data-mb-exercise="ct-28-3">
+
 **练习 28.3.** 列出六操作中的六个操作。
+
+</div>
+
+<div data-mb-exercise="ct-28-4">
 
 **练习 28.4.** 证明强对称幺半的 $f^*$ 保持单位对象和张量积。
 
+</div>
+
+<div data-mb-exercise="ct-28-5">
+
 **练习 28.5.** 构造普通基变换态射 $g^*f_*\to f'_*g'^*$。
+
+</div>
+
+<div data-mb-exercise="ct-28-6">
 
 **练习 28.6.** 写出给定的非常基变换比较 $g^*f_!\to f'_!g'^*$ 的右 mate，并核对其方向。
 
+</div>
+
+<div data-mb-exercise="ct-28-7">
+
 **练习 28.7.** 写出投影公式。
+
+</div>
+
+<div data-mb-exercise="ct-28-8">
 
 **练习 28.8.** 证明若 $f_!$ 是 $\mathcal D(Y)$-线性的，则投影公式成立。
 
+</div>
+
+<div data-mb-exercise="ct-28-9">
+
 **练习 28.9.** 证明投影公式对复合封闭。
+
+</div>
+
+<div data-mb-exercise="ct-28-10">
 
 **练习 28.10.** 在 proper 识别与基变换比较相容时，说明如何把非常基变换等价转为普通基变换等价。
 
+</div>
+
+<div data-mb-exercise="ct-28-11">
+
 **练习 28.11.** 对开闭分解 $U\hookrightarrow X\hookleftarrow Z$，写出 recollement 的两个余纤维序列。
+
+</div>
+
+<div data-mb-exercise="ct-28-12">
 
 **练习 28.12.** 用 recollement 证明 $j^*$ 和 $i^*$ 联合保守。
 
+</div>
+
+<div data-mb-exercise="ct-28-13">
+
 **练习 28.13.** 定义 dualizing object 和 Verdier duality functor。
+
+</div>
+
+<div data-mb-exercise="ct-28-14">
 
 **练习 28.14.** 若 $K$ dualizable，证明 $\mathbb D_X(K)\simeq K^\vee\otimes\omega_X$。
 
+</div>
+
+<div data-mb-exercise="ct-28-15">
+
 **练习 28.15.** 指出普通右推前的基变换比较是哪一个方块的 mate，并写出它在对象 $A\in\mathcal D(X)$ 处可逆的映射空间判据。非常推前的比较来自什么数据？
+
+</div>
+
+<div data-mb-exercise="ct-28-16">
 
 **练习 28.16.** 对恒等态射验证投影公式退化为恒等同构。
 
+</div>
+
+<div data-mb-exercise="ct-28-17">
+
 **练习 28.17.** 证明 proper compatibility 对复合封闭。
 
+</div>
+
+<div data-mb-exercise="ct-28-18">
+
 **练习 28.18.** 若 $j^*K=0$，用 recollement 证明 $K\simeq i_*i^*K$。
+
+</div>

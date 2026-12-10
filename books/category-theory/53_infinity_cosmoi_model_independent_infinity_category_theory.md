@@ -102,28 +102,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五十三章)
 
+<div data-mb-exercise="ct-53-1">
+
 **练习 53.1.** 定义 $\infty$-cosmos。
+
+</div>
+
+<div data-mb-exercise="ct-53-2">
 
 **练习 53.2.** 举出 $\infty$-cosmos 的模型来源。
 
+</div>
+
+<div data-mb-exercise="ct-53-3">
+
 **练习 53.3.** 定义 homotopy 2-category $\mathcal K_2$。
+
+</div>
+
+<div data-mb-exercise="ct-53-4">
 
 **练习 53.4.** 证明 quasi-category 的同伦范畴是普通范畴。
 
+</div>
+
+<div data-mb-exercise="ct-53-5">
+
 **练习 53.5.** 定义 $\infty$-cosmos 中的 equivalence。
+
+</div>
+
+<div data-mb-exercise="ct-53-6">
 
 **练习 53.6.** 定义 isofibration。
 
+</div>
+
+<div data-mb-exercise="ct-53-7">
+
 **练习 53.7.** 说明 isofibration pullback 稳定。
+
+</div>
+
+<div data-mb-exercise="ct-53-8">
 
 **练习 53.8.** 定义 $\infty$-cosmos 中的 adjunction。
 
+</div>
+
+<div data-mb-exercise="ct-53-9">
+
 **练习 53.9.** 证明左伴随保持表示性 colimit。
+
+</div>
+
+<div data-mb-exercise="ct-53-10">
 
 **练习 53.10.** 定义 module/profunctor。
 
+</div>
+
+<div data-mb-exercise="ct-53-11">
+
 **练习 53.11.** 说明态射如何诱导 representable module。
+
+</div>
+
+<div data-mb-exercise="ct-53-12">
 
 **练习 53.12.** 解释 $\infty$-cosmos 的模型无关意义。
 
+</div>
+
+<div data-mb-exercise="ct-53-13">
+
 **练习 53.13.** 证明 $\infty$-cosmos 中 equivalences 满足 $2$-out-of-$3$。
+
+</div>

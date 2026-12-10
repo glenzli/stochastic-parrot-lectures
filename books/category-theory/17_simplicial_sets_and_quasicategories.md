@@ -334,30 +334,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十七章)
 
+<div data-mb-exercise="ct-17-1">
+
 **练习 17.1.** 写出 $\Delta([1],[2])$ 的全部元素，并说明它们对应 $\Delta^2$ 的哪些 $1$-单纯形。
+
+</div>
+
+<div data-mb-exercise="ct-17-2">
 
 **练习 17.2.** 验证 $\delta^i:[n-1]\to[n]$ 和 $\sigma^i:[n+1]\to[n]$ 是保序映射。
 
+</div>
+
+<div data-mb-exercise="ct-17-3">
+
 **练习 17.3.** 使用 Yoneda 引理证明命题 17.7，并明确指出自然性变量。
+
+</div>
+
+<div data-mb-exercise="ct-17-4">
 
 **练习 17.4.** 描述 $\Lambda_1^2$ 的 $0$-单纯形和非退化 $1$-单纯形。解释为什么它对应两条可复合边。
 
+</div>
+
+<div data-mb-exercise="ct-17-5">
+
 **练习 17.5.** 对普通范畴 $\mathcal C$，写出 $N(\mathcal C)_3$ 的数据，并说明其中哪些边由相邻三条边的复合决定。
+
+</div>
+
+<div data-mb-exercise="ct-17-6">
 
 **练习 17.6.** 说明为什么 quasi-category 定义只要求内角填充，而 Kan 复形要求所有角填充。此题只要求查阅定义并比较，不要求证明模型范畴结论。
 
+</div>
+
+<div data-mb-exercise="ct-17-7">
+
 **练习 17.7.** 证明若普通范畴 $\mathcal C$ 中存在非可逆态射，则 $N(\mathcal C)$ 不是 Kan 复形。
+
+</div>
+
+<div data-mb-exercise="ct-17-8">
 
 **练习 17.8.** 比较 Kan-Quillen 模型结构和 Joyal 模型结构的 fibrant objects。
 
+</div>
+
+<div data-mb-exercise="ct-17-9">
+
 **练习 17.9.** 解释为什么命题 17.18 支持“Kan 复形是 $\infty$-群胚”的说法。
+
+</div>
+
+<div data-mb-exercise="ct-17-10">
 
 **练习 17.10.** 证明 $N([n])\cong\Delta^n$。
 
+</div>
+
+<div data-mb-exercise="ct-17-11">
+
 **练习 17.11.** 对普通范畴 $\mathcal C$，证明由三条可复合边 $X_0\to X_1\to X_2\to X_3$ 给出的 $\Lambda_2^3\to N(\mathcal C)$ 有唯一填充，并写出缺失面。
+
+</div>
+
+<div data-mb-exercise="ct-17-12">
 
 **练习 17.12.** 证明 nerve 映射 $N(\mathcal C)\to N(\mathcal D)$ 由其在 $0$-和 $1$-单纯形上的作用唯一决定。
 
+</div>
+
+<div data-mb-exercise="ct-17-13">
+
 **练习 17.13.** 证明若 $\mathcal C$ 是群胚，则 $N(\mathcal C)$ 满足外角填充。
 
+</div>
+
+<div data-mb-exercise="ct-17-14">
+
 **练习 17.14.** 用命题 17.22 说明 $\Delta^0$ 是 Kan 复形，而 $\Delta^1$ 不是 Kan 复形。
+
+</div>

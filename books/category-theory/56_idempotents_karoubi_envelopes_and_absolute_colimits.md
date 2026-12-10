@@ -145,28 +145,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五十六章)
 
+<div data-mb-exercise="ct-56-1">
+
 **练习 56.1.** 定义幂等态射。
+
+</div>
+
+<div data-mb-exercise="ct-56-2">
 
 **练习 56.2.** 定义幂等分裂。
 
+</div>
+
+<div data-mb-exercise="ct-56-3">
+
 **练习 56.3.** 证明分裂对象唯一到唯一同构。
+
+</div>
+
+<div data-mb-exercise="ct-56-4">
 
 **练习 56.4.** 定义 Karoubi 包络。
 
+</div>
+
+<div data-mb-exercise="ct-56-5">
+
 **练习 56.5.** 证明 $\operatorname{Kar}(\mathcal C)$ 中幂等分裂。
+
+</div>
+
+<div data-mb-exercise="ct-56-6">
 
 **练习 56.6.** 证明 $\mathcal C\to\operatorname{Kar}(\mathcal C)$ 全忠实。
 
+</div>
+
+<div data-mb-exercise="ct-56-7">
+
 **练习 56.7.** 定义幂等完备范畴。
+
+</div>
+
+<div data-mb-exercise="ct-56-8">
 
 **练习 56.8.** 证明若 $\mathcal C$ 幂等完备，则 $\mathcal C\simeq\operatorname{Kar}(\mathcal C)$。
 
+</div>
+
+<div data-mb-exercise="ct-56-9">
+
 **练习 56.9.** 定义绝对余极限。
+
+</div>
+
+<div data-mb-exercise="ct-56-10">
 
 **练习 56.10.** 说明分裂余等化子为何是绝对余极限。对本章的二元素幺半群范畴，比较 $\operatorname{id}_X,e$ 在原范畴与 Karoubi 包络中是否有余等化子，并写出包络中的分裂数据。
 
+</div>
+
+<div data-mb-exercise="ct-56-11">
+
 **练习 56.11.** 定义 Cauchy complete。
+
+</div>
+
+<div data-mb-exercise="ct-56-12">
 
 **练习 56.12.** 说明 Karoubi 包络的泛性质。
 
+</div>
+
+<div data-mb-exercise="ct-56-13">
+
 **练习 56.13.** 证明 $\operatorname{Kar}(\operatorname{Kar}(\mathcal C))\simeq\operatorname{Kar}(\mathcal C)$。
+
+</div>

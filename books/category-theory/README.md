@@ -28,6 +28,8 @@
 
 各章练习可直达本章题解。综合题按所学章节提供入口，每题可直接查同号题解。 [综合题](COMPREHENSIVE_EXERCISES.md) · [综合题解](COMPREHENSIVE_SOLUTIONS.md)
 
+用本目录的 `book.json` 打开 Markdown Book 后，阅读器按总目录排列各章，并在每道习题和对应题解之间提供双向跳转。
+
 查阅工具见 [记号表](NOTATION.md)、[术语索引](TERM_INDEX.md)、[章末题解](SOLUTIONS.md)和 [资料源](SOURCES.md)。
 
 ## 总目录
@@ -147,4 +149,4 @@
 - [MATH_REVIEW.md](MATH_REVIEW.md)：数学审查清单和收口结果。
 - [SKILL.md](SKILL.md)：本书的数学写作和校订约定。
 - [G_final_textbookization_audit.md](G_final_textbookization_audit.md)：终稿化审查标准。
-- [validate.py](validate.py)：检查目录覆盖、内部链接、外部定理编号、章节结构和习题答案覆盖。
+- [validate.py](validate.py)：检查总目录与阅读器顺序、内部链接、外部定理编号、章节结构和题解配对。

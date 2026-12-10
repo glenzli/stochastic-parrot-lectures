@@ -161,32 +161,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十八章)
 
+<div data-mb-exercise="ct-48-1">
+
 **练习 48.1.** 定义 $n$-重 Morita $(\infty,n)$-范畴的对象和 1-态射。
+
+</div>
+
+<div data-mb-exercise="ct-48-2">
 
 **练习 48.2.** 说明 $n=1$ 时双模如何复合。若底是普通幺半范畴，允许哪一类 2-态射才能恢复普通 Morita 双范畴？
 
+</div>
+
+<div data-mb-exercise="ct-48-3">
+
 **练习 48.3.** 定义 proper 与 smooth $E_1$-代数。
+
+</div>
+
+<div data-mb-exercise="ct-48-4">
 
 **练习 48.4.** 说明 smooth/proper 与 fully dualizable 的关系。
 
+</div>
+
+<div data-mb-exercise="ct-48-5">
+
 **练习 48.5.** 对域 $k$，用矩阵单位证明普通代数 $M_n(k)$ 的 $HH_0$ 由矩阵迹识别为 $k$。若 $k$ 的特征整除 $n$，单位矩阵在这个商中的类是什么？
+
+</div>
+
+<div data-mb-exercise="ct-48-6">
 
 **练习 48.6.** 定义 Morita trace。
 
+</div>
+
+<div data-mb-exercise="ct-48-7">
+
 **练习 48.7.** 陈述 trace、$HH(A)$ 和 $\int_{S^1}A$ 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-48-8">
 
 **练习 48.8.** 证明 Morita 等价代数有等价 Hochschild homology。
 
+</div>
+
+<div data-mb-exercise="ct-48-9">
+
 **练习 48.9.** 定义 higher Hochschild object 的因子化同调表达。
+
+</div>
+
+<div data-mb-exercise="ct-48-10">
 
 **练习 48.10.** 说明 $r=1,n=1$ 时恢复普通 $HH(A)$。
 
+</div>
+
+<div data-mb-exercise="ct-48-11">
+
 **练习 48.11.** 定义增广 $E_n$-代数。
+
+</div>
+
+<div data-mb-exercise="ct-48-12">
 
 **练习 48.12.** 定义 $E_n$-Koszul dual。
 
+</div>
+
+<div data-mb-exercise="ct-48-13">
+
 **练习 48.13.** 证明 $\mathbb 1^!\simeq\mathbb 1$。
+
+</div>
+
+<div data-mb-exercise="ct-48-14">
 
 **练习 48.14.** 在例子 48.A 中把增广理想换成两维的平方零理想 $V$，仍集中在次数 $0$。计算 $\operatorname{Bar}(k\oplus V)$ 与 $(k\oplus V)^!$ 的各次同调维数。
 
+</div>
+
+<div data-mb-exercise="ct-48-15">
+
 **练习 48.15.** 证明由可逆双模定义的 Morita 等价满足自反、对称和传递。
+
+</div>

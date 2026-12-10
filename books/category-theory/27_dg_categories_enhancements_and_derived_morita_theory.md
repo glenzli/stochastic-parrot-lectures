@@ -339,40 +339,116 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十七章)
 
+<div data-mb-exercise="ct-27-1">
+
 **练习 27.1.** 写出 small dg category 的定义。
+
+</div>
+
+<div data-mb-exercise="ct-27-2">
 
 **练习 27.2.** 证明 $H^0(\mathcal A)$ 的复合良定义。
 
+</div>
+
+<div data-mb-exercise="ct-27-3">
+
 **练习 27.3.** 定义 dg 函子和 quasi-equivalence。
+
+</div>
+
+<div data-mb-exercise="ct-27-4">
 
 **练习 27.4.** 证明 quasi-equivalence 诱导同伦范畴等价。
 
+</div>
+
+<div data-mb-exercise="ct-27-5">
+
 **练习 27.5.** 定义右 dg 模和可表模 $h_a$。
+
+</div>
+
+<div data-mb-exercise="ct-27-6">
 
 **练习 27.6.** 用富 Yoneda 证明 $\underline{\operatorname{Hom}}(h_a,M)\simeq M(a)$。
 
+</div>
+
+<div data-mb-exercise="ct-27-7">
+
 **练习 27.7.** 说明为什么可表模在 $D(\mathcal A)$ 中 compact。
+
+</div>
+
+<div data-mb-exercise="ct-27-8">
 
 **练习 27.8.** 定义 perfect module。
 
+</div>
+
+<div data-mb-exercise="ct-27-9">
+
 **练习 27.9.** 定义 pretriangulated dg category。
+
+</div>
+
+<div data-mb-exercise="ct-27-10">
 
 **练习 27.10.** 比较三角范畴的 dg enhancement 与稳定 $\infty$-范畴的 dg enhancement。
 
+</div>
+
+<div data-mb-exercise="ct-27-11">
+
 **练习 27.11.** 定义 Morita equivalence。
+
+</div>
+
+<div data-mb-exercise="ct-27-12">
 
 **练习 27.12.** 证明 quasi-equivalence 是 Morita equivalence。
 
+</div>
+
+<div data-mb-exercise="ct-27-13">
+
 **练习 27.13.** 写出 $\mathcal A$-$\mathcal B$ dg bimodule 的定义。
+
+</div>
+
+<div data-mb-exercise="ct-27-14">
 
 **练习 27.14.** 用富 co-Yoneda 解释恒等 bimodule 的单位律。
 
+</div>
+
+<div data-mb-exercise="ct-27-15">
+
 **练习 27.15.** 说明 $D(\mathcal A)^\omega\simeq\operatorname{Perf}(\mathcal A)$ 的意义。
+
+</div>
+
+<div data-mb-exercise="ct-27-16">
 
 **练习 27.16.** 对普通代数 $A$，写出 Hochschild chains 的导出张量公式。
 
+</div>
+
+<div data-mb-exercise="ct-27-17">
+
 **练习 27.17.** 用 dg Yoneda 证明 $h:\mathcal A\to\operatorname{Mod}_{\mathcal A}$ 在 Hom 复形上全忠实。
+
+</div>
+
+<div data-mb-exercise="ct-27-18">
 
 **练习 27.18.** 证明单对象 dg category 与 dg algebra 等价。
 
+</div>
+
+<div data-mb-exercise="ct-27-19">
+
 **练习 27.19.** 若 Hom 复形集中在 $0$ 次，说明 dg 函子就是普通 $k$-线性函子。
+
+</div>

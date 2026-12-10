@@ -214,32 +214,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十七章)
 
+<div data-mb-exercise="ct-37-1">
+
 **练习 37.1.** 定义 tt-category。
+
+</div>
+
+<div data-mb-exercise="ct-37-2">
 
 **练习 37.2.** 定义 thick tensor ideal。
 
+</div>
+
+<div data-mb-exercise="ct-37-3">
+
 **练习 37.3.** 证明对象族生成最小 thick tensor ideal。
+
+</div>
+
+<div data-mb-exercise="ct-37-4">
 
 **练习 37.4.** 定义 prime thick tensor ideal。
 
+</div>
+
+<div data-mb-exercise="ct-37-5">
+
 **练习 37.5.** 定义 Balmer spectrum 和对象支撑。
+
+</div>
+
+<div data-mb-exercise="ct-37-6">
 
 **练习 37.6.** 证明 $\operatorname{supp}(x\otimes y)=\operatorname{supp}(x)\cap\operatorname{supp}(y)$。
 
+</div>
+
+<div data-mb-exercise="ct-37-7">
+
 **练习 37.7.** 定义 Thomason subset。
+
+</div>
+
+<div data-mb-exercise="ct-37-8">
 
 **练习 37.8.** 陈述 Balmer 分类定理。
 
+</div>
+
+<div data-mb-exercise="ct-37-9">
+
 **练习 37.9.** 说明 $\operatorname{Spc}(\operatorname{Perf}(R))$ 与 $\operatorname{Spec}R$ 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-37-10">
 
 **练习 37.10.** 证明 noetherian 情形中 perfect complex 支撑为空则对象为零。
 
+</div>
+
+<div data-mb-exercise="ct-37-11">
+
 **练习 37.11.** 说明有限谱的 tt-geometry 与 chromatic type 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-37-12">
 
 **练习 37.12.** 解释 thick tensor ideal 为什么允许张量结构下降到 Verdier quotient。
 
+</div>
+
+<div data-mb-exercise="ct-37-13">
+
 **练习 37.13.** 证明三角 $x\to y\to z\to\Sigma x$ 给出 $\operatorname{supp}(y)\subseteq\operatorname{supp}(x)\cup\operatorname{supp}(z)$。
+
+</div>
+
+<div data-mb-exercise="ct-37-14">
 
 **练习 37.14.** 证明 $\operatorname{supp}(x^{\otimes n})=\operatorname{supp}(x)$。
 
+</div>
+
+<div data-mb-exercise="ct-37-15">
+
 **练习 37.15.** 证明 tt-函子 $F:T\to T'$ 诱导 $\operatorname{Spc}(T')\to\operatorname{Spc}(T)$。指出证明在哪一步用了保单位，以及第 37.7 节的零函子在哪一步失败。
+
+</div>

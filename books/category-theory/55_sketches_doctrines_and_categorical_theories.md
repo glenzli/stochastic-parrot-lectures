@@ -116,28 +116,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五十五章)
 
+<div data-mb-exercise="ct-55-1">
+
 **练习 55.1.** 定义 sketch。
+
+</div>
+
+<div data-mb-exercise="ct-55-2">
 
 **练习 55.2.** 定义 sketch 在 $\mathcal C$ 中的模型。
 
+</div>
+
+<div data-mb-exercise="ct-55-3">
+
 **练习 55.3.** 证明空 sketch 的模型范畴是函子范畴。
+
+</div>
+
+<div data-mb-exercise="ct-55-4">
 
 **练习 55.4.** 定义有限积理论。
 
+</div>
+
+<div data-mb-exercise="ct-55-5">
+
 **练习 55.5.** 说明群对象如何由有限积理论描述。
+
+</div>
+
+<div data-mb-exercise="ct-55-6">
 
 **练习 55.6.** 定义 doctrine。
 
+</div>
+
+<div data-mb-exercise="ct-55-7">
+
 **练习 55.7.** 证明 doctrine 越强，模型条件越强。
+
+</div>
+
+<div data-mb-exercise="ct-55-8">
 
 **练习 55.8.** 定义 essentially algebraic theory。
 
+</div>
+
+<div data-mb-exercise="ct-55-9">
+
 **练习 55.9.** 说明小范畴为何是 essentially algebraic structure。
+
+</div>
+
+<div data-mb-exercise="ct-55-10">
 
 **练习 55.10.** 证明小范畴可由有限极限 sketch 表示。
 
+</div>
+
+<div data-mb-exercise="ct-55-11">
+
 **练习 55.11.** 陈述 sketch 模型范畴的可表现性定理。
+
+</div>
+
+<div data-mb-exercise="ct-55-12">
 
 **练习 55.12.** 证明模型范畴是函子范畴的 full subcategory。
 
+</div>
+
+<div data-mb-exercise="ct-55-13">
+
 **练习 55.13.** 证明保持指定极限与余极限的目标函子把 sketch 模型送到 sketch 模型。
+
+</div>

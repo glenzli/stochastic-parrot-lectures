@@ -252,22 +252,62 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第九章)
 
+<div data-mb-exercise="ct-9-1">
+
 **练习 9.1.** 写出 $\mathbf{Set}$ 中评价映射 $Z^X\times X\to Z$，并验证 curry 化公式。
+
+</div>
+
+<div data-mb-exercise="ct-9-2">
 
 **练习 9.2.** 证明若 $\mathcal C$ 是闭幺半范畴，则 $-\otimes X$ 保持初对象。
 
+</div>
+
+<div data-mb-exercise="ct-9-3">
+
 **练习 9.3.** 对有限维向量空间，比较内部 Hom 与对偶张量 $X^*\otimes Z$。
+
+</div>
+
+<div data-mb-exercise="ct-9-4">
 
 **练习 9.4.** 使用 Yoneda 引理验证 $y(a)\star y(b)$ 的值应同构于 $\mathcal C(-,a\otimes b)$。
 
+</div>
+
+<div data-mb-exercise="ct-9-5">
+
 **练习 9.5.** 在例子 9.16 的范畴中取 $\Pi=y(1)$。用 coend 的逐度公式计算 $\Pi\star P$ 的两个分量及 $\Pi\star\Pi$，并判断 $\Pi$ 是否为卷积的单位。
+
+</div>
+
+<div data-mb-exercise="ct-9-6">
 
 **练习 9.6.** 证明命题 9.11 中的同构对 $Z$ 自然。
 
+</div>
+
+<div data-mb-exercise="ct-9-7">
+
 **练习 9.7.** 在笛卡尔闭范畴中，把命题 9.12 写成通常的指数律 $(Z^Y)^X\cong Z^{X\times Y}$。
+
+</div>
+
+<div data-mb-exercise="ct-9-8">
 
 **练习 9.8.** 证明若 $X\ne\varnothing$，则 $-\sqcup X:\mathbf{Set}\to\mathbf{Set}$ 不可能有右伴随。
 
+</div>
+
+<div data-mb-exercise="ct-9-9">
+
 **练习 9.9.** 用 co-Yoneda 逐步计算 $P\star y(\mathbb1)$。
 
+</div>
+
+<div data-mb-exercise="ct-9-10">
+
 **练习 9.10.** 设 $P$ 为有有限交的偏序集。证明 $P$ 作为范畴是笛卡尔闭范畴，当且仅当对每个 $x$，映射 $(-)\wedge x$ 在偏序意义下有右伴随。
+
+</div>

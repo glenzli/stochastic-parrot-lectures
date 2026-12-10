@@ -277,44 +277,128 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十一章)
 
+<div data-mb-exercise="ct-21-1">
+
 **练习 21.1.** 解释集合值 sheaf 条件与 space 值 sheaf 条件的差别。
+
+</div>
+
+<div data-mb-exercise="ct-21-2">
 
 **练习 21.2.** 对平凡站点 $*$，计算 $\operatorname{Sh}_\infty(*,\mathrm{triv})$。
 
+</div>
+
+<div data-mb-exercise="ct-21-3">
+
 **练习 21.3.** 对将 $a,b$ 送到 $0$、$c$ 送到 $1$ 的映射 $p:\{a,b,c\}\to\{0,1\}$，写出 Čech 神经前三层各有多少元素。若删去 $c$，神经实现恢复哪个子集？
+
+</div>
+
+<div data-mb-exercise="ct-21-4">
 
 **练习 21.4.** 查阅 left exact localization 的定义，并说明为什么 sheaf 化应保持有限极限。
 
+</div>
+
+<div data-mb-exercise="ct-21-5">
+
 **练习 21.5.** 比较普通 Giraud 定理和高阶 Giraud 定理的公理类型。
+
+</div>
+
+<div data-mb-exercise="ct-21-6">
 
 **练习 21.6.** 证明离散 space 值 $\infty$-sheaf 的 $0$-截断部分满足 ordinary sheaf 条件。
 
+</div>
+
+<div data-mb-exercise="ct-21-7">
+
 **练习 21.7.** 说明 $\mathcal S$ 中的 $0$-截断对象为什么等价于集合。
+
+</div>
+
+<div data-mb-exercise="ct-21-8">
 
 **练习 21.8.** 说明 Čech nerve 为什么是超覆盖的一个特例。
 
+</div>
+
+<div data-mb-exercise="ct-21-9">
+
 **练习 21.9.** 比较 Čech descent 与 hyperdescent：后者多检查了什么数据？
+
+</div>
+
+<div data-mb-exercise="ct-21-10">
 
 **练习 21.10.** 写出有效上满 $f:U\to X$ 的 Čech nerve，并说明何处用到有效上满才得到对目标 $X$ 的恢复。
 
+</div>
+
+<div data-mb-exercise="ct-21-11">
+
 **练习 21.11.** 在集合范畴中，说明 effective epimorphism 与满射的关系。
+
+</div>
+
+<div data-mb-exercise="ct-21-12">
 
 **练习 21.12.** 解释 groupoid object 为什么是“内部同伦等价关系”。
 
+</div>
+
+<div data-mb-exercise="ct-21-13">
+
 **练习 21.13.** 在 $\mathcal S$ 中给出 $0$-截断和 $1$-截断对象的例子。
+
+</div>
+
+<div data-mb-exercise="ct-21-14">
 
 **练习 21.14.** 说明 Postnikov tower 在 $\infty$-topos 中的作用。
 
+</div>
+
+<div data-mb-exercise="ct-21-15">
+
 **练习 21.15.** 比较 hyperdescent 与 hypercompletion 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-21-16">
 
 **练习 21.16.** 写出 $\infty$-topoi 几何态射中 $f^*$ 与 $f_*$ 的伴随方向。
 
+</div>
+
+<div data-mb-exercise="ct-21-17">
+
 **练习 21.17.** 对拓扑空间的点 $x\in X$，解释 stalk 为什么可看作几何态射的 inverse image。
+
+</div>
+
+<div data-mb-exercise="ct-21-18">
 
 **练习 21.18.** 比较 ordinary topos 的几何态射和 $\infty$-topos 的几何态射：有限极限保持条件是否相同？
 
+</div>
+
+<div data-mb-exercise="ct-21-19">
+
 **练习 21.19.** 证明 $\infty$-sheaf 的任意两个对象的积逐点计算。
+
+</div>
+
+<div data-mb-exercise="ct-21-20">
 
 **练习 21.20.** 解释命题 21.P 中为什么需要极限的 Fubini 交换律。
 
+</div>
+
+<div data-mb-exercise="ct-21-21">
+
 **练习 21.21.** 在所需有限交叉存在的普通站点上，若 $F$ 是逐点离散的 $\infty$-sheaf，写出对应集合值层的等化子图。
+
+</div>

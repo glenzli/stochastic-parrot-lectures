@@ -351,40 +351,116 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十九章)
 
+<div data-mb-exercise="ct-19-1">
+
 **练习 19.1.** 回顾普通 Grothendieck fibration 的 Cartesian lift 定义。
+
+</div>
+
+<div data-mb-exercise="ct-19-2">
 
 **练习 19.2.** 解释为什么 coCartesian fibration 对应协变函子 $S\to\mathcal{Cat}_\infty$。
 
+</div>
+
+<div data-mb-exercise="ct-19-3">
+
 **练习 19.3.** 对普通函子 $F:B^{\operatorname{op}}\to\mathbf{Cat}$，写出其 Grothendieck construction 的对象和态射。
+
+</div>
+
+<div data-mb-exercise="ct-19-4">
 
 **练习 19.4.** 比较第六章的 Kan 延拓点态公式和外部输入定理 19.10。
 
+</div>
+
+<div data-mb-exercise="ct-19-5">
+
 **练习 19.5.** 查阅 HTT 中 Cartesian fibration 的 horn lifting 定义，并与映射空间定义比较。
+
+</div>
+
+<div data-mb-exercise="ct-19-6">
 
 **练习 19.6.** 比较 $C^\natural$、$C^\sharp$ 与 $C^\flat$。
 
+</div>
+
+<div data-mb-exercise="ct-19-7">
+
 **练习 19.7.** 说明 marked simplicial sets 为什么适合记录 Cartesian edges。
+
+</div>
+
+<div data-mb-exercise="ct-19-8">
 
 **练习 19.8.** 在普通 Grothendieck fibration 中解释 Cartesian arrow 的唯一分解性质如何对应映射空间同伦拉回条件。
 
+</div>
+
+<div data-mb-exercise="ct-19-9">
+
 **练习 19.9.** 验证定义 19.A 中的恒等态射确实是复合单位。
+
+</div>
+
+<div data-mb-exercise="ct-19-10">
 
 **练习 19.10.** 在命题 19.B 中，若 $B=[1]$ 且 $F(0)=\mathcal A,F(1)=\mathcal B,F(0\to1)=u:\mathcal B\to\mathcal A$，写出 $\int_BF$ 的对象、纤维和跨纤维态射。
 
+</div>
+
+<div data-mb-exercise="ct-19-11">
+
 **练习 19.11.** 在例子 19.C 中证明 $(0,u b)\to(1,b)$ 满足普通 Cartesian arrow 的唯一分解性质。
+
+</div>
+
+<div data-mb-exercise="ct-19-12">
 
 **练习 19.12.** 对 Cartesian fibration $p:X\to S$，解释为什么 $\alpha^*y$ 只在等价意义下唯一。
 
+</div>
+
+<div data-mb-exercise="ct-19-13">
+
 **练习 19.13.** 在普通 Grothendieck fibration 中证明 Cartesian arrows 的复合仍 Cartesian。
+
+</div>
+
+<div data-mb-exercise="ct-19-14">
 
 **练习 19.14.** 对 $F:[2]^{op}\to\mathbf{Cat}$，写出 $u_{02}=u_{01}u_{12}$ 对对象 $x\in\mathcal C_2$ 的含义。
 
+</div>
+
+<div data-mb-exercise="ct-19-15">
+
 **练习 19.15.** 若 $S=[1]$，用定义 19.G 描述 Cartesian section 的数据。
+
+</div>
+
+<div data-mb-exercise="ct-19-16">
 
 **练习 19.16.** 用外部输入定理 19.H 解释 descent data 为什么可看成某个 Cartesian fibration 的 Cartesian sections。
 
+</div>
+
+<div data-mb-exercise="ct-19-17">
+
 **练习 19.17.** 证明命题 19.12 的反向：纤维范畴中的态射给出覆盖恒等态射的 Grothendieck construction 态射。
+
+</div>
+
+<div data-mb-exercise="ct-19-18">
 
 **练习 19.18.** 对常值函子 $F:B^{op}\to\mathbf{Cat}$，构造 $\int_BF\cong B\times\mathcal A$ 的对象和态射映射。
 
+</div>
+
+<div data-mb-exercise="ct-19-19">
+
 **练习 19.19.** 当 $S=\Delta^0$ 时，用定理 19.H 解释 Cartesian sections 与总空间本身的关系。
+
+</div>

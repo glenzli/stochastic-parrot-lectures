@@ -651,21 +651,55 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四章)
 
+<div data-mb-exercise="ct-4-1">
+
 **练习 4.1.** 证明自由阿贝尔群函子 $\mathbb Z[-]:\mathbf{Set}\to\mathbf{Ab}$ 左伴随于忘却函子。
+
+</div>
+
+<div data-mb-exercise="ct-4-2">
 
 **练习 4.2.** 写出积函子 $A\times -:\mathbf{Set}\to\mathbf{Set}$ 的右伴随，并证明伴随双射。
 
+</div>
+
+<div data-mb-exercise="ct-4-3">
+
 **练习 4.3.** 从单位和余单位出发，证明右伴随保持终对象。
+
+</div>
+
+<div data-mb-exercise="ct-4-4">
 
 **练习 4.4.** 设 $F\dashv G$。证明 $F$ 完全忠实当且仅当单位 $\eta:\operatorname{id}\Rightarrow GF$ 是自然同构。
 
+</div>
+
+<div data-mb-exercise="ct-4-5">
+
 **练习 4.5.** 对偶化定理 4.7，写出右伴随保持极限的完整证明。
+
+</div>
+
+<div data-mb-exercise="ct-4-6">
 
 **练习 4.6.** 直接证明 $G$ 完全忠实当且仅当余单位 $\varepsilon:FG\to\operatorname{id}_{\mathcal D}$ 是自然同构。
 
+</div>
+
+<div data-mb-exercise="ct-4-7">
+
 **练习 4.7.** 设 $\mathcal A\subseteq\mathcal C$ 是反射子范畴。证明若 $D:\mathcal J\to\mathcal A$ 的环境余极限已经落在 $\mathcal A$ 中，则该对象也是 $\mathcal A$ 中的余极限。
 
+</div>
+
+<div data-mb-exercise="ct-4-8">
+
 **练习 4.8.** 在例子 4.2 中取 $S=\{x,y\}$ 和加法幺半群 $M=(\mathbb N,+,0)$。设 $k:S\to U(M)$ 把 $x$ 送到 $2$、$y$ 送到 $3$。用定理 4.4 的逆转置公式求 $\bar k$ 在空字与 $[y,x,y]$ 上的值。再给出两个在 $\varepsilon_M$ 下有相同像的不同列表，并用命题 4.9 判断 $U$ 是否完全忠实。
+
+</div>
+
+<div data-mb-exercise="ct-4-9">
 
 **练习 4.9.** 证明阿贝尔化函子
 $$
@@ -673,12 +707,34 @@ $$
 $$
 使 $\mathbf{Ab}$ 成为 $\mathbf{Grp}$ 的反射子范畴。
 
+</div>
+
+<div data-mb-exercise="ct-4-10">
+
 **练习 4.10.** 写出余反射子范畴的对偶定义，并证明其中的极限由环境极限再余反射给出。
+
+</div>
+
+<div data-mb-exercise="ct-4-11">
 
 **练习 4.11.** 设 $f:P\to Q$、$g:Q\to P$ 是偏序集间单调映射。证明 $f\dashv g$ 当且仅当 $f(p)\le q\Leftrightarrow p\le g(q)$。
 
+</div>
+
+<div data-mb-exercise="ct-4-12">
+
 **练习 4.12.** 证明若 $\mathcal C$ 有终对象，则唯一函子 $\mathcal C\to *$ 有右伴随；若 $\mathcal C$ 有始对象，则它有左伴随。
+
+</div>
+
+<div data-mb-exercise="ct-4-13">
 
 **练习 4.13.** 当 $\mathcal C$ 为笛卡尔闭范畴时，证明二元积函子 $A\times -$ 左伴随于指数函子 $(-)^A$。
 
+</div>
+
+<div data-mb-exercise="ct-4-14">
+
 **练习 4.14.** 给出一个右伴随不保持余积的例子。
+
+</div>

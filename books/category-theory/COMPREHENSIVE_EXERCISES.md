@@ -16,15 +16,21 @@
 
 ### 综合题 1
 
+<div data-mb-exercise="ct-comprehensive-1">
+
 设 $\mathcal C$ 有终对象、二元积和等化子。
 
 1. 构造任意有限图形 $D:\mathcal J\to\mathcal C$ 的极限。
 2. 证明构造对图形自然。
 3. 用该构造写出 pullback 和 equalizer 的关系。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-1)
 
 ### 综合题 2
+
+<div data-mb-exercise="ct-comprehensive-2">
 
 设 $A=\{0,1\}$，在集合范畴上考察 $F=A\times-$ 和 $G=(-)^A$。参照[第四章的伴随定义与三角恒等式](04_adjoint_functors.md)。
 
@@ -33,9 +39,13 @@
 3. 设 $f,g:\{*\}\rightrightarrows\{a,b\}$ 分别选取 $a,b$。先取余等化子再应用 $F$，以及先应用 $F$ 再取余等化子，两种计算分别得到什么？
 4. 用伴随的 Hom 双射证明一般左伴随保持余等化子。再计算 $F$ 对终对象的作用，判断本题中的 $F$ 是否保终对象。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-2)
 
 ### 综合题 3
+
+<div data-mb-exercise="ct-comprehensive-3">
 
 取[例子 2.16](02_universal_properties_and_yoneda.md)的预层 $P$，即 $P(0)=\{a,b\}$、$P(1)=\{u,v\}$，限制把 $u,v$ 都送到 $a$。
 
@@ -43,11 +53,15 @@
 2. 写出元素范畴的非恒等箭头，并由密度公式恢复 $P$ 在两点上的值和限制函数。
 3. 写出一个自然自变换的两个分量所需满足的条件。计算自变换数和自同构数，并说明它们在密度图形上如何作用。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-3)
 
 ## 第二组：结构性范畴论
 
 ### 综合题 4
+
+<div data-mb-exercise="ct-comprehensive-4">
 
 设 $\mathcal V$ 为完备闭对称幺半范畴，$\mathcal A$ 为小 $\mathcal V$-富范畴，$\mathcal B$ 为 $\mathcal V$-富范畴。
 
@@ -55,9 +69,13 @@
 2. 证明 enriched Yoneda。
 3. 在 $\mathcal V=\mathbf{Ab}$ 时解释该定理如何恢复加性 Yoneda。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-4)
 
 ### 综合题 5
+
+<div data-mb-exercise="ct-comprehensive-5">
 
 把加法群 $\mathbb Z/2$ 看成离散幺半范畴，用 $0,1$ 记偶、奇两度。取两份分次集合 $P,Q$，满足 $|P_0|=2$、$|P_1|=1$、$|Q_0|=1$、$|Q_1|=3$。
 
@@ -65,9 +83,13 @@
 2. 解释与 $y1$ 作左卷积怎样改变分次，并用这个计算检验 $y1\star y1\cong y0$。
 3. 对一般小幺半范畴，用两次 co-Yoneda 证明 $y(a)\star y(b)\cong y(a\otimes b)$，指出上面的离散算例用了哪项简化。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-5)
 
 ### 综合题 6
+
+<div data-mb-exercise="ct-comprehensive-6">
 
 取三点空间 $X=\{u,w,v\}$，开集为 $\varnothing,W=\{w\},U=\{u,w\},V=\{v,w\},X$。设一个集合值层在 $U,V$ 上都取 $\mathbb Z$，在 $W$ 上取 $\mathbb Z/2$，两条限制都是模 $2$。
 
@@ -75,11 +97,15 @@
 2. 检查其他非空开集为何不提供独立的粘合条件，并说明空开集上的值。
 3. 将局部数据换成空间值，令 $G(U)=G(V)=*$，$G(W)=BC_2$，两条限制都选基点。假定 $G$ 满足层下降。求 $G(X)$ 的同伦型，并与先逐个取 $\pi_0$ 再计算普通匹配族所得的集合比较。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-6)
 
 ## 第三组：高阶范畴论
 
 ### 综合题 7
+
+<div data-mb-exercise="ct-comprehensive-7">
 
 设 $\mathcal C$ 是按包含关系排序的 $\{a,b,c\}$ 的幂集范畴。令 $U=\{a,b\}$、$V=\{b,c\}$、$T=\{a,b,c\}$。用[第十七章](17_simplicial_sets_and_quasicategories.md)的 nerve 和[第十八章](18_limits_adjunctions_in_infinity_categories.md)的锥解释同一张图。
 
@@ -87,9 +113,13 @@
 2. 计算 $hN(\mathcal C)$，解释这一步怎样从 $2$-单纯形恢复复合。
 3. 对 $D=(U\to T\leftarrow V)$，列出普通锥范畴的对象和非恒等态射。找出 $N(\mathcal C)_{/N(D)}$ 的终对象并写出极限锥。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-7)
 
 ### 综合题 8
+
+<div data-mb-exercise="ct-comprehensive-8">
 
 用 $N([1])$ 和 $N(BC_2)$ 比较内角与外角。这里 $BC_2$ 表示单对象群胚，非恒等态射记为 $s$。
 
@@ -97,9 +127,13 @@
 2. 在 $N(BC_2)$ 中，取相同类型的外角，已知边取 $s$ 和恒等边。算出填充所需的第三条边。
 3. 对一般 Kan 复形，从一条边出发，指定两个外角来构造它在同伦范畴中的左逆和右逆，说明二者为何相同。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-8)
 
 ### 综合题 9
+
+<div data-mb-exercise="ct-comprehensive-9">
 
 设 $S=[1]$，取 $F:S^{op}\to\mathbf{Cat}$，令 $F(0)=[1]$、$F(1)=*$，且限制函子把唯一对象送到 $1\in[1]$。沿用[第十九章](19_cartesian_fibrations_and_straightening.md)的 Grothendieck 构造记号。
 
@@ -108,9 +142,13 @@
 3. 写出普通截面范畴的对象与非恒等态射，再求 Cartesian 截面范畴。
 4. 计算 $\lim_{S^{op}}F$。说明它对应哪一种截面范畴，以及右 Kan 延拓沿 $S^{op}\to *$ 的哪一项计算给出这一结果。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-9)
 
 ### 综合题 10
+
+<div data-mb-exercise="ct-comprehensive-10">
 
 在采用同调指标的 $D(\mathbb Z)$ 中，将 $A=\mathbb Z/2,B=\mathbb Z/4$ 置于次数 $0$。令 $i:A\to B$ 把 $1$ 送到 $2$，$q:B\to A$ 为模 $2$ 映射。
 
@@ -118,11 +156,15 @@
 2. 求两条态射的纤维，并同 heart 中的普通核与余核比较。
 3. 写出由 $i$ 确定的余纤维三角，证明它的连接态射非零。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-10)
 
 ## 第四组：外部输入边界
 
 ### 综合题 11
+
+<div data-mb-exercise="ct-comprehensive-11">
 
 从本书选择一个外部输入定理。用[外部输入依赖图](THEOREM_DEPENDENCIES.md)找到相应条目，再回到该定理在正文中的使用处。
 
@@ -130,9 +172,13 @@
 2. 列出读懂陈述所需的正文小节，以及一处后文用到该定理的推导。
 3. 判断若该定理不可用，正文中哪些结论需要降级。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-11)
 
 ### 综合题 12
+
+<div data-mb-exercise="ct-comprehensive-12">
 
 将普通集合范畴的 nerve 赋予笛卡尔对称幺半结构。考虑群 $S_3$ 的乘法。
 
@@ -140,11 +186,15 @@
 2. 在二维圆盘内取两个大小相同的小圆盘，写出移动圆心的路径，使带标签的两个输入互换。说明这条路径在代数底层对象的映射空间中给出什么。
 3. 利用目标的离散映射空间判定这份 $E_1$-结构能否延伸为 $E_2$-结构。指出把目标换成一般对称幺半 $\infty$-范畴时，这条论证还会留下什么数据。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-12)
 
 ## 第五组：新增结构与高阶综合
 
 ### 综合题 13
+
+<div data-mb-exercise="ct-comprehensive-13">
 
 设 $\mathcal C$ 为小范畴。
 
@@ -152,9 +202,13 @@
 2. 说明可表预层为何构成强生成子。
 3. 若 $\mathcal E$ 局部可表现，且 $L:\widehat{\mathcal C}\to\mathcal E$ 保持所有小余极限，用局部可表现范畴伴随函子定理判断它是否有右伴随。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-13)
 
 ### 综合题 14
+
+<div data-mb-exercise="ct-comprehensive-14">
 
 设 $R$ 为环。
 
@@ -162,9 +216,13 @@
 2. 对态射 $f:M\to N$ 写出 image 与 coimage，并证明二者同构。
 3. 解释 Gabriel-Popescu 定理如何把一般 Grothendieck 范畴与模范畴联系起来。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-14)
 
 ### 综合题 15
+
+<div data-mb-exercise="ct-comprehensive-15">
 
 比较 $\infty$-伴随的三种口径。
 
@@ -173,9 +231,13 @@
 3. 写出 walking adjunction/scaled nerve 口径中的低维数据。
 4. 说明普通伴随如何嵌入这三种口径。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-15)
 
 ### 综合题 16
+
+<div data-mb-exercise="ct-comprehensive-16">
 
 设 $p:X\to S$ 是 Cartesian fibration，对应 $F:S^{op}\to\mathcal{Cat}_\infty$。
 
@@ -184,9 +246,13 @@
 3. 陈述 Cartesian sections as limits。
 4. 解释该定理如何组织 sheaf 或 descent data。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-16)
 
 ### 综合题 17
+
+<div data-mb-exercise="ct-comprehensive-17">
 
 设 $k$ 是域。链复形 $K$ 在次数 $1$ 有基向量 $a$，在次数 $0$ 有基向量 $b$，且 $d(a)=b$。取子复形滤过 $0=F_{-1}K\subset F_0K=kb\subset F_1K=K$。
 
@@ -194,9 +260,13 @@
 2. 通过子复形的长正合列计算 $d^1$，解释这条微分记录了哪项未出现在两个分次片中的信息。
 3. 用有限滤过的收敛结论求 $H_*(K)$，再直接用链复形验证。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-17)
 
 ### 综合题 18
+
+<div data-mb-exercise="ct-comprehensive-18">
 
 连接 presentable $\infty$-categories、topos 和高阶代数。
 
@@ -205,9 +275,13 @@
 3. 用 presentable 伴随函子定理判断保持小余极限的函子是否为左伴随。
 4. 解释 $\operatorname{Pr}^L$ 的张量积为什么是第二十二章高阶代数的背景。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-18)
 
 ### 综合题 19
+
+<div data-mb-exercise="ct-comprehensive-19">
 
 连接 coend、profunctor 和 Morita 理论。
 
@@ -216,9 +290,13 @@
 3. 说明函子 $F$ 如何给出伴随 profunctors $F_*\dashv F^*$。
 4. 比较 profunctor 复合与双模相对张量积。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-19)
 
 ### 综合题 20
+
+<div data-mb-exercise="ct-comprehensive-20">
 
 连接富 profunctor、equipment 与 base change。
 
@@ -227,9 +305,13 @@
 3. 在集合 slice 范畴中证明拉回方块满足 Beck-Chevalley。
 4. 解释 indexed category、Cartesian fibration 和 equipment 三者的关系。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-20)
 
 ### 综合题 21
+
+<div data-mb-exercise="ct-comprehensive-21">
 
 连接紧生成、Brown 表示性和 Bousfield 局部化。
 
@@ -238,9 +320,13 @@
 3. 对 Bousfield localization $L$ 构造 $A_X\to X\to LX$。
 4. 解释 smashing localization 与普通 Bousfield localization 的差别。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-21)
 
 ### 综合题 22
+
+<div data-mb-exercise="ct-comprehensive-22">
 
 连接 dg 范畴、紧对象和导出 Morita 理论。
 
@@ -249,9 +335,13 @@
 3. 比较 quasi-equivalence 与 Morita equivalence。
 4. 对普通代数 $A$ 写出 Hochschild chains 的导出 trace 公式，并说明 Morita 不变性的含义。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-22)
 
 ### 综合题 23
+
+<div data-mb-exercise="ct-comprehensive-23">
 
 连接六操作、Beck-Chevalley 和 Verdier 对偶。
 
@@ -261,9 +351,13 @@
 4. 在开闭分解的 recollement 序列下，证明 $j^*$ 与 $i^*$ 联合保守。
 5. 对 dualizable $K$ 证明 $\mathbb D_X(K)\simeq K^\vee\otimes\omega_X$。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-23)
 
 ### 综合题 24
+
+<div data-mb-exercise="ct-comprehensive-24">
 
 连接相对范畴、模型范畴和高阶范畴模型。
 
@@ -273,9 +367,13 @@
 4. 对模型范畴 $\mathcal M$，解释 $\mathcal M_\infty$ 的映射空间如何由 cofibrant-fibrant 对象计算。
 5. 比较 quasi-category、simplicial category 和 complete Segal space 模型的角色。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-24)
 
 ### 综合题 25
+
+<div data-mb-exercise="ct-comprehensive-25">
 
 连接 dg quotient、localizing invariants 和 noncommutative motives。
 
@@ -285,9 +383,13 @@
 4. 陈述 $\operatorname{Mot}_{\operatorname{loc}}$ 的普遍性质，并推出 motives 等价蕴含所有 localizing invariants 等价。
 5. 对交换基环 $k$ 上的代数 $R$，用 $k$-线性 Morita 等价解释 $K(M_n(R))\simeq K(R)$ 和 $HH_k(M_n(R))\simeq HH_k(R)$。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-25)
 
 ### 综合题 26
+
+<div data-mb-exercise="ct-comprehensive-26">
 
 连接 perverse sheaves、recollement、Verdier 对偶和六操作。
 
@@ -297,9 +399,13 @@
 4. 定义中间延拓 $j_{!*}$，并证明 simple perverse sheaf 的中间延拓仍 simple。
 5. 证明 Verdier 对偶与中间延拓相容。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-26)
 
 ### 综合题 27
+
+<div data-mb-exercise="ct-comprehensive-27">
 
 连接 Bousfield localization、compact generation 和 chromatic homotopy。
 
@@ -309,9 +415,13 @@
 4. 陈述厚子范畴定理及历史上的 telescope conjecture，并说明该比较在各高度的状态。
 5. 用 chromatic fracture square 证明 $L_nX$ 的零对象检测。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-27)
 
 ### 综合题 28
+
+<div data-mb-exercise="ct-comprehensive-28">
 
 连接 $D$-modules、perverse sheaves 和六操作。
 
@@ -321,9 +431,13 @@
 4. 写明 Riemann–Hilbert 对应的两个函子在 heart 上的方差。令 $g=f^{an}$，说明在代数正则 holonomic 口径下，$f_+$ 与 $f_D^!$ 分别对应 $g$ 的哪个层运算。
 5. 解释 Kashiwara equivalence 如何表达 recollement 的闭支撑部分。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-28)
 
 ### 综合题 29
+
+<div data-mb-exercise="ct-comprehensive-29">
 
 连接 derived stacks、QCoh、cotangent complex 和 formal moduli。
 
@@ -333,9 +447,13 @@
 4. 用导子的表示性证明余切复形的传递三角，再对 $k\to k[x]\to k$（$x\mapsto0$）计算 $L_{k/k[x]}$。
 5. 陈述 Lurie-Pridham formal moduli theorem，并解释切复形与 cotangent complex 的关系。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-29)
 
 ### 综合题 30
+
+<div data-mb-exercise="ct-comprehensive-30">
 
 对 $\mathbb R\to\mathbb C$ 作模下降。设 $M$ 为复向量空间。
 
@@ -343,9 +461,13 @@
 2. 设 $M^\sigma$ 为不动的实子空间。给出任意 $m\in M$ 的唯一分解 $m=x+iy$，其中 $x,y\in M^\sigma$。检查这个构造也恢复态射。
 3. 在扩张标量与限制标量的伴随中，指出哪个函子需要满足保守性，哪个方向的 Barr–Beck 应用给出下降。对平坦映射 $\mathbb Z\to\mathbb Q$ 举出保守性失败的具体态射。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-30)
 
 ### 综合题 31
+
+<div data-mb-exercise="ct-comprehensive-31">
 
 连接 Tannaka duality、QCoh 和 derived stacks。
 
@@ -359,9 +481,13 @@
 4. 说明 Tannaka 重构与 QCoh descent 的相容性。
 5. 解释经典情形如何从带基点纤维函子的 $\operatorname{QCoh}(BG)$ 恢复 $G$。用 $k=\mathbb F_2$、$G=C_2$ 说明这里选择表示时用了什么有限性。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-31)
 
 ### 综合题 32
+
+<div data-mb-exercise="ct-comprehensive-32">
 
 连接 tensor triangular geometry、perfect complexes 和 chromatic homotopy。
 
@@ -371,9 +497,13 @@
 4. 说明 $\operatorname{Spc}(\operatorname{Perf}(R))$ 与 $\operatorname{Spec}R$ 的关系。
 5. 解释有限谱的 chromatic type 如何给出 tt-geometry 的例子。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-32)
 
 ### 综合题 33
+
+<div data-mb-exercise="ct-comprehensive-33">
 
 连接 $K$-theory、$THH$、$TC$ 和 cyclotomic trace。
 
@@ -383,9 +513,13 @@
 4. 陈述 cyclotomic trace 和 Dundas-Goodwillie-McCarthy 定理。
 5. 说明 trace methods 为什么是 noncommutative motives 语境中的自然变换理论。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-33)
 
 ### 综合题 34
+
+<div data-mb-exercise="ct-comprehensive-34">
 
 连接 Goodwillie calculus、稳定化和 operad。
 
@@ -395,9 +529,13 @@
 4. 对从带基点空间出发的约化 finitary 函子，分别在目标为谱和带基点空间时写出齐次层公式。
 5. 陈述 chain rule，并解释它为什么产生 operad 结构。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-34)
 
 ### 综合题 35
+
+<div data-mb-exercise="ct-comprehensive-35">
 
 连接 motivic homotopy、$\mathbb A^1$-局部化和六操作。底概形 $S$ 取有限维 Noetherian 概形。
 
@@ -407,9 +545,13 @@
 4. 写出 motivic localization triangle 和 homotopy purity。
 5. 说明 compact generation 如何用紧生成子检测对象与态射，并指出 realization functor 保守性为何是额外假设。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-35)
 
 ### 综合题 36
+
+<div data-mb-exercise="ct-comprehensive-36">
 
 连接范畴逻辑、依赖类型和 univalence。
 
@@ -419,9 +561,13 @@
 4. 用 comprehension category 解释上下文、类型和项。
 5. 写出 univalence 要求为等价的规范映射，并说明类型等价如何给出 universe 中的恒等类型的项。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-36)
 
 ### 综合题 37
+
+<div data-mb-exercise="ct-comprehensive-37">
 
 连接 $E_n$-代数、因子化同调和 Hochschild homology。
 
@@ -431,9 +577,13 @@
 4. 陈述因子化同调 excision，并说明其计算意义。
 5. 用循环 bar 对象分别计算离散群 $C_3$ 的集合值、空间值圆周同调。再用非阿贝尔 Poincaré 对偶说明这里为何会出现 $\operatorname{Map}(S^1,BC_3)$。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-37)
 
 ### 综合题 38
+
+<div data-mb-exercise="ct-comprehensive-38">
 
 连接 condensed sets、solid modules 和 derived categories。
 
@@ -443,9 +593,13 @@
 4. 定义 solidification、solid tensor product 和 solid module。
 5. 陈述第 43.16 条的稳定局部化，说明怎样从同调检测其本质像。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-38)
 
 ### 综合题 39
+
+<div data-mb-exercise="ct-comprehensive-39">
 
 连接语法范畴、分类 topos 和 tripos。
 
@@ -455,9 +609,13 @@
 4. 定义泛模型，并说明任意模型如何由它拉回。
 5. 定义 tripos 和 generic predicate，并解释 tripos-to-topos 的意义。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-39)
 
 ### 综合题 40
+
+<div data-mb-exercise="ct-comprehensive-40">
 
 连接关系演算、regular 逻辑和正合完成。
 
@@ -467,9 +625,13 @@
 4. 比较 $\mathrm{ex/reg}$ 与 $\mathrm{ex/lex}$ 的输入和泛性质。证明已 Barr 正合范畴的 $\mathrm{ex/reg}$ 完成等价于自身。
 5. 解释 allegory 如何抽象 regular 逻辑的关系演算。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-40)
 
 ### 综合题 41
+
+<div data-mb-exercise="ct-comprehensive-41">
 
 连接 cohesive topos、模态和 cohomology。
 
@@ -479,9 +641,13 @@
 4. 对上下文 $\Gamma$ 上同一类型的两个截面，用相对对角线写出恒等类型，说明左正合模态为何保持这个拉回。
 5. 用 $\Pi\dashv\operatorname{Disc}$ 推出形状上的上同调公式。在单纯空间模型中，令 $X$ 是 $BC_2$ 的 nerve 按层离散化所得的单纯空间，计算取常值分类对象 $\operatorname{Disc}K(\mathbb Z,1)$ 时的一次上同调集合。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-41)
 
 ### 综合题 42
+
+<div data-mb-exercise="ct-comprehensive-42">
 
 连接 exit-path 范畴、可构造 sheaves 和层化因子化同调。
 
@@ -491,9 +657,13 @@
 4. 写出开闭粘合数据。设穿孔圆盘上的局部系统由复形 $M$ 及 monodromy $T$ 给出，求闭点的粘合目标和余茎。
 5. 说明层化因子化同调如何推广普通因子化同调。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-42)
 
 ### 综合题 43
+
+<div data-mb-exercise="ct-comprehensive-43">
 
 连接高阶 Morita、trace 和 $E_n$-Koszul duality。涉及 $k$-线性计算时，取 $k$ 为域。
 
@@ -503,9 +673,13 @@
 4. 陈述 Morita trace、$HH(A)$ 和 $\int_{S^1}A$ 的关系。
 5. 定义 $E_n$-Koszul dual，并计算 $\mathbb 1^!$。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-43)
 
 ### 综合题 44
+
+<div data-mb-exercise="ct-comprehensive-44">
 
 在采用同调指标的导出 $\infty$-范畴 $D(\mathbb Z)$ 中，令 $A$ 为集中在次数 $0$ 的 $\mathbb Z$，取图形 $0\leftarrow A\to0$。参照[第四十九章](49_derivators_homotopy_kan_extensions_and_stable_derivators.md)区分相干图形与底层图形。
 
@@ -515,9 +689,13 @@
 4. 用稳定性判断同伦推出方块是否也是同伦拉回。计算两份 $0$ 到同伦推出的同伦拉回，检验答案。
 5. 从 $\infty$-category $C$ 构造 $\mathbb D_C$，并证明 $\mathbb D_C(*)\simeq hC$。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-44)
 
 ### 综合题 45
+
+<div data-mb-exercise="ct-comprehensive-45">
 
 连接 stacks、torsors、gerbes 和非阿贝尔上同调。
 
@@ -527,9 +705,13 @@
 4. 说明 $H^1(U,G)$ 与 torsors、$H^2(U,A)$ 与带标志 gerbes 的关系。对后一类说明何时上同调类为零。
 5. 解释 1-stacks 如何嵌入 higher stacks。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-45)
 
 ### 综合题 46
+
+<div data-mb-exercise="ct-comprehensive-46">
 
 连接有效下降、Barr-Beck 和范畴 Galois 理论。
 
@@ -539,9 +721,13 @@
 4. 定义 covering、trivial covering 和 normal extension。
 5. 解释有限 Galois 扩张中 descent datum 与 Galois 群作用的关系。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-46)
 
 ### 综合题 47
+
+<div data-mb-exercise="ct-comprehensive-47">
 
 比较 $P(X)=1\sqcup X^2$ 和 $Q(X)=1\sqcup(X^2/\Sigma_2)$。取 $U=\{0,1\}$、$V=\{a,b,c\}$，令两者以唯一映射指向单点 $1$。参照[第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md)的形状和标号。
 
@@ -551,9 +737,13 @@
 4. 计算 $Q(U\times V)\to Q(U)\times_{Q(1)}Q(V)$ 的源与目标的大小，并找出有两个原像的目标点。
 5. 证明自然数对象是函子 $X\mapsto1+X$ 的 W-type。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-47)
 
 ### 综合题 48
+
+<div data-mb-exercise="ct-comprehensive-48">
 
 连接 $\infty$-cosmos、homotopy 2-category 和模型无关高阶范畴论。
 
@@ -563,9 +753,13 @@
 4. 证明左伴随保持表示性 colimit。
 5. 说明 $\infty$-cosmos 为什么支持模型无关的高阶范畴论。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-48)
 
 ### 综合题 49
+
+<div data-mb-exercise="ct-comprehensive-49">
 
 连接正交性、因子化系统和局部对象。
 
@@ -575,9 +769,13 @@
 4. 用正交性刻画 $\mathcal S$-局部对象。
 5. 定义弱因子化系统，并说明它与正交因子化系统的关系。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-49)
 
 ### 综合题 50
+
+<div data-mb-exercise="ct-comprehensive-50">
 
 连接 sketches、doctrines 和代数理论。
 
@@ -587,9 +785,13 @@
 4. 定义 doctrine，并说明 doctrine 强弱与模型条件的关系。
 5. 说明小范畴为何可由有限极限 sketch 表示，并用可表现性定理判断小范畴的模型范畴是否局部有限可表现。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-50)
 
 ### 综合题 51
+
+<div data-mb-exercise="ct-comprehensive-51">
 
 令 $X=\{0,1\}$。取 $\mathbf{Set}$ 中只含对象 $X$ 的全子范畴 $\mathcal C$，设 $e:X\to X$ 是常值 $0$ 的函数。参照[第五十六章](56_idempotents_karoubi_envelopes_and_absolute_colimits.md)计算 $\operatorname{Kar}(\mathcal C)$。
 
@@ -599,9 +801,13 @@
 4. 证明 $\operatorname{Kar}(\mathcal C)$ 幂等完备。
 5. 判断 $\operatorname{id}_X,e$ 在 $\mathcal C$ 中有无余等化子。在 $\operatorname{Kar}(\mathcal C)$ 中写出分裂余等化子的全部数据，并解释绝对性。
 
+</div>
+
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-51)
 
 ### 综合题 52
+
+<div data-mb-exercise="ct-comprehensive-52">
 
 连接共尾性、反射子范畴、Kan 延拓和单子伴随。
 
@@ -610,5 +816,7 @@
 3. 定义反射子范畴，并证明其余极限可由环境余极限再反射得到。
 4. 从单子构造 Kleisli 伴随，并说明它恢复原单子。
 5. 从单子构造 Eilenberg-Moore 自由-遗忘伴随，并证明 Kleisli 范畴全忠实嵌入 Eilenberg-Moore 范畴。
+
+</div>
 
 [查看题解](COMPREHENSIVE_SOLUTIONS.md#综合题-52)

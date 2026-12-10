@@ -451,30 +451,86 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第七章)
 
+<div data-mb-exercise="ct-7-1">
+
 **练习 7.1.** 验证自由幺半群单子的单位律和结合律。
+
+</div>
+
+<div data-mb-exercise="ct-7-2">
 
 **练习 7.2.** 证明自由阿贝尔群伴随产生的单子，其代数范畴等价于 $\mathbf{Ab}$。
 
+</div>
+
+<div data-mb-exercise="ct-7-3">
+
 **练习 7.3.** 写出 powerset 单子 $\mathcal P$ 在 $\mathbf{Set}$ 上的单位和乘法。
+
+</div>
+
+<div data-mb-exercise="ct-7-4">
 
 **练习 7.4.** 在第 7.5 节的列表替换中，再取 Kleisli 态射 $h$，把 $a$ 送到 $[c]$、把 $b$ 送到 $[d,c]$。分别先复合 $f,g$ 和先复合 $g,h$，计算两种复合在 $x$ 处的值，并指出各自在哪一步使用了拼接。
 
+</div>
+
+<div data-mb-exercise="ct-7-5">
+
 **练习 7.5.** 对偶定义余单子（comonad）及其余代数。
+
+</div>
+
+<div data-mb-exercise="ct-7-6">
 
 **练习 7.6.** 验证命题 7.8 中 $J:\mathcal C\to\mathcal C_T$ 是函子。
 
+</div>
+
+<div data-mb-exercise="ct-7-7">
+
 **练习 7.7.** 写出 Kleisli 伴随 $J\dashv G_T$ 的余单位，并验证诱导乘法为 $\mu$。
+
+</div>
+
+<div data-mb-exercise="ct-7-8">
 
 **练习 7.8.** 证明命题 7.9 中 $aTk:TX\to A$ 是唯一延拓 $k:X\to A$ 的 $T$-代数同态。
 
+</div>
+
+<div data-mb-exercise="ct-7-9">
+
 **练习 7.9.** 对列表单子，解释自由 $T$-代数和 Kleisli 态射分别是什么。
+
+</div>
+
+<div data-mb-exercise="ct-7-10">
 
 **练习 7.10.** 证明命题 7.10 的函子保持 Kleisli 复合。
 
+</div>
+
+<div data-mb-exercise="ct-7-11">
+
 **练习 7.11.** 证明恒等单子的 Kleisli 范畴和 Eilenberg-Moore 范畴都同构于原范畴。
+
+</div>
+
+<div data-mb-exercise="ct-7-12">
 
 **练习 7.12.** 设 $L\dashv I$ 为反射子范畴。写出诱导幂等单子的单位和乘法。
 
+</div>
+
+<div data-mb-exercise="ct-7-13">
+
 **练习 7.13.** 对阿贝尔化反射 $\mathbf{Grp}\to\mathbf{Ab}$，描述诱导幂等单子在群 $G$ 上的值。
 
+</div>
+
+<div data-mb-exercise="ct-7-14">
+
 **练习 7.14.** 说明为什么同一个单子可由不同伴随诱导，并用 Kleisli 与 Eilenberg-Moore 伴随作例子。
+
+</div>

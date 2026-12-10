@@ -322,26 +322,74 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十章)
 
+<div data-mb-exercise="ct-10-1">
+
 **练习 10.1.** 证明 $\mathbf{Ab}$-富范畴的复合双线性。
+
+</div>
+
+<div data-mb-exercise="ct-10-2">
 
 **练习 10.2.** 将一个预序集写成 $\mathbf{2}$-富范畴，其中 $\mathbf{2}=\{0<1\}$。
 
+</div>
+
+<div data-mb-exercise="ct-10-3">
+
 **练习 10.3.** 描述 $\mathcal V=\mathbf{Cat}$ 时 $\mathcal V$-富范畴与 2-范畴的关系。
+
+</div>
+
+<div data-mb-exercise="ct-10-4">
 
 **练习 10.4.** 在 $\mathcal V=\mathbf{Set}$ 时，说明常值单点权重怎样恢复通常的极限。再取指标范畴 $\mathcal J=*$、二元集权重 $W(*)=\{0,1\}$。若图形值为 $B$ 且 $B\times B$ 存在，计算 $\{W,D\}$。
 
+</div>
+
+<div data-mb-exercise="ct-10-5">
+
 **练习 10.5.** 在例子 10.20 中保持各个 $R_i$ 及 $e$ 的作用，改令 $t$ 把 $r_i$ 送到 $s_{i+1}$、把 $s_i$ 送到 $r_{i+1}$。验证这仍给出富预层，再列出 $\operatorname{Nat}_{\mathcal V}(y(*),F)$ 在两个度数各自允许的像对 $(f(e),f(t))$。
+
+</div>
+
+<div data-mb-exercise="ct-10-6">
 
 **练习 10.6.** 在 $\mathcal V=\mathbf{Ab}$ 的情形下，把定理 10.10 写成预加性范畴上的加性 Yoneda 引理。
 
+</div>
+
+<div data-mb-exercise="ct-10-7">
+
 **练习 10.7.** 解释定理 10.10 的证明中为什么需要闭结构。
+
+</div>
+
+<div data-mb-exercise="ct-10-8">
 
 **练习 10.8.** 证明一对象 $\mathcal V$-富范畴与 $\mathcal V$ 中的代数对象等价。
 
+</div>
+
+<div data-mb-exercise="ct-10-9">
+
 **练习 10.9.** 用定理 10.10 证明富 Yoneda 嵌入富满忠实。
+
+</div>
+
+<div data-mb-exercise="ct-10-10">
 
 **练习 10.10.** 对 $\mathcal V=([0,\infty],\ge,+,0)$，证明复合态射的存在等价于三角不等式，并验证富函子等价于非扩张映射。
 
+</div>
+
+<div data-mb-exercise="ct-10-11">
+
 **练习 10.11.** 展开命题 10.18 中加权极限部分的证明。
 
+</div>
+
+<div data-mb-exercise="ct-10-12">
+
 **练习 10.12.** 给出一个理由说明：若 $\mathcal V$ 缺少无限积，则小富范畴之间的富函子范畴 Hom 对象可能不存在。
+
+</div>

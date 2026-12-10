@@ -42,6 +42,9 @@ description: Use when writing, revising, or checking the rigorous Chinese catego
 - 定义、约定、例子、命题、引理、定理、推论、练习使用“**定义 1.2.**”格式。
 - 每章以内容特定的段落收束论证并保留“练习”；不使用固定“本章小结”栏目。
 - 每个练习必须能在 `SOLUTIONS.md` 中找到对应答案或解题要点。
+- `book.json` 的正文章序与 `README.md` 的总目录一致。加入习题和解答时，
+  同时补齐 Markdown Book 的 `data-mb-exercise`、`data-mb-solution` 和
+  `data-mb-for` 标记。调整题号时保留已有标记的 ID。
 - 公式使用 Markdown/LaTeX；交换图可用矩阵、tikzcd 风格代码块或明确的等式条件描述。
 - 术语和符号必须与 `NOTATION.md` 一致；新增全书性符号必须先更新 `NOTATION.md`。
 

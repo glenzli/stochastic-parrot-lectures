@@ -271,36 +271,104 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十五章)
 
+<div data-mb-exercise="ct-25-1">
+
 **练习 25.1.** 写出 $\mathcal V$-profunctor 的定义。
+
+</div>
+
+<div data-mb-exercise="ct-25-2">
 
 **练习 25.2.** 在 $\mathcal V=\mathbf{Ab}$ 时解释 $\mathcal V$-profunctor 的含义。
 
+</div>
+
+<div data-mb-exercise="ct-25-3">
+
 **练习 25.3.** 写出富 profunctor 的复合 coend 公式。
+
+</div>
+
+<div data-mb-exercise="ct-25-4">
 
 **练习 25.4.** 用富 co-Yoneda 证明恒等富 profunctor 的右单位律。
 
+</div>
+
+<div data-mb-exercise="ct-25-5">
+
 **练习 25.5.** 定义 companion 与 conjoint。
+
+</div>
+
+<div data-mb-exercise="ct-25-6">
 
 **练习 25.6.** 对富函子 $F$ 写出 $F_*$ 与 $F^*$。
 
+</div>
+
+<div data-mb-exercise="ct-25-7">
+
 **练习 25.7.** 在 $\mathbf{Prof}$ 中说明二重胞腔为何是自然变换。
+
+</div>
+
+<div data-mb-exercise="ct-25-8">
 
 **练习 25.8.** 解释 Beck-Chevalley 条件的直观含义。
 
+</div>
+
+<div data-mb-exercise="ct-25-9">
+
 **练习 25.9.** 在集合拉回方块中验证命题 25.13 的同构。
+
+</div>
+
+<div data-mb-exercise="ct-25-10">
 
 **练习 25.10.** 从 indexed category 构造普通 Grothendieck fibration 的对象和态射。
 
+</div>
+
+<div data-mb-exercise="ct-25-11">
+
 **练习 25.11.** 从普通 Grothendieck fibration 构造重索引函子 $\alpha^*$。
+
+</div>
+
+<div data-mb-exercise="ct-25-12">
 
 **练习 25.12.** 比较 indexed category 与 Cartesian fibration。
 
+</div>
+
+<div data-mb-exercise="ct-25-13">
+
 **练习 25.13.** 说明 equipment 比 ordinary bicategory 多记录了什么。
+
+</div>
+
+<div data-mb-exercise="ct-25-14">
 
 **练习 25.14.** 解释 Morita 理论为什么自然需要 equipment 或 $(\infty,2)$-equipment 语言。
 
+</div>
+
+<div data-mb-exercise="ct-25-15">
+
 **练习 25.15.** 写出一个左 mate 到右 mate 的单位-余单位复合公式。
+
+</div>
+
+<div data-mb-exercise="ct-25-16">
 
 **练习 25.16.** 在命题 25.19 的方块中计算二重胞腔与定义 25.11 的双侧 mate。用两点离散范畴的例子说明两者的可逆性可以不同。
 
+</div>
+
+<div data-mb-exercise="ct-25-17">
+
 **练习 25.17.** 说明 exact squares 为什么应当对粘合封闭。
+
+</div>

@@ -212,28 +212,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十一章)
 
+<div data-mb-exercise="ct-31-1">
+
 **练习 31.1.** 定义可构造导出范畴 $D^b_c(X,\Lambda)$。
+
+</div>
+
+<div data-mb-exercise="ct-31-2">
 
 **练习 31.2.** 证明有限层化下 stratum restrictions 联合保守。
 
+</div>
+
+<div data-mb-exercise="ct-31-3">
+
 **练习 31.3.** 写出标准 t-结构。
+
+</div>
+
+<div data-mb-exercise="ct-31-4">
 
 **练习 31.4.** 写出 middle perverse t-structure 的支撑和余支撑条件。
 
+</div>
+
+<div data-mb-exercise="ct-31-5">
+
 **练习 31.5.** 证明一点空间上的 perverse sheaves 是有限维模。
+
+</div>
+
+<div data-mb-exercise="ct-31-6">
 
 **练习 31.6.** 定义 recollement 下 t-结构的粘合。
 
+</div>
+
+<div data-mb-exercise="ct-31-7">
+
 **练习 31.7.** 用粘合条件刻画 $K\in\operatorname{Perv}(X)$。
+
+</div>
+
+<div data-mb-exercise="ct-31-8">
 
 **练习 31.8.** 定义中间延拓 $j_{!*}$。在本章的穿孔球中，取 $d\ge 2$，计算 $i^*Rj_*\Lambda_U[d]$ 的上同调，并判断 $Rj_*\Lambda_U[d]$ 是否在反常 heart 中。
 
+</div>
+
+<div data-mb-exercise="ct-31-9">
+
 **练习 31.9.** 证明中间延拓无非零闭支撑 subobject 或 quotient 的唯一性推出 simple 对象保持 simple。
+
+</div>
+
+<div data-mb-exercise="ct-31-10">
 
 **练习 31.10.** 陈述 Verdier 对偶对 perverse t-结构的作用。
 
+</div>
+
+<div data-mb-exercise="ct-31-11">
+
 **练习 31.11.** 证明 $\mathbb D_X(j_{!*}P)\simeq j_{!*}(\mathbb D_UP)$。
+
+</div>
+
+<div data-mb-exercise="ct-31-12">
 
 **练习 31.12.** 说明 nearby cycles 与 vanishing cycles 在 perverse sheaf 理论中的作用。
 
+</div>
+
+<div data-mb-exercise="ct-31-13">
+
 **练习 31.13.** 在 recollement 粘合的 t-结构下，证明支撑在闭补 $Z$ 上的 perverse sheaves 等价于 $\operatorname{Perv}(Z)$。
+
+</div>

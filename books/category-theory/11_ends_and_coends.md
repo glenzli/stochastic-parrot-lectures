@@ -285,24 +285,68 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十一章)
 
+<div data-mb-exercise="ct-11-1">
+
 **练习 11.1.** 展开命题 11.5 的两个余等化子箭头。
+
+</div>
+
+<div data-mb-exercise="ct-11-2">
 
 **练习 11.2.** 对 $\mathcal C$ 为离散小范畴的情形，计算 end 和 coend。
 
+</div>
+
+<div data-mb-exercise="ct-11-3">
+
 **练习 11.3.** 用命题 11.6 重新证明自然变换的纵向复合逐点定义。
+
+</div>
+
+<div data-mb-exercise="ct-11-4">
 
 **练习 11.4.** 完成 co-Yoneda 定理中逆映射良定义的证明。
 
+</div>
+
+<div data-mb-exercise="ct-11-5">
+
 **练习 11.5.** 使用 co-Yoneda 证明预层密度定理。
+
+</div>
+
+<div data-mb-exercise="ct-11-6">
 
 **练习 11.6.** 证明命题 11.8 中的商关系确实给出 coend 的泛性质。
 
+</div>
+
+<div data-mb-exercise="ct-11-7">
+
 **练习 11.7.** 设 $\mathcal C$ 为无限离散小范畴。计算常值二元集合图形在 $\mathbf{Set}$ 中的 end 和 coend。分别给出一个有限测试对象，说明相同的泛性质也无法在 $\mathbf{FinSet}$ 中由其他对象满足。
+
+</div>
+
+<div data-mb-exercise="ct-11-8">
 
 **练习 11.8.** 用命题 11.6 和 Yoneda 引理证明命题 11.10 的反变版本。
 
+</div>
+
+<div data-mb-exercise="ct-11-9">
+
 **练习 11.9.** 对协变函子 $F:\mathcal C\to\mathbf{Set}$，直接构造同构 $\int^C\mathcal C(C,A)\times F(C)\cong F(A)$ 的逆映射。
+
+</div>
+
+<div data-mb-exercise="ct-11-10">
 
 **练习 11.10.** 对一对象幺半群范畴，写出命题 11.8 中两个余等化子箭头对应的左右作用。
 
+</div>
+
+<div data-mb-exercise="ct-11-11">
+
 **练习 11.11.** 当 $\mathcal C,\mathcal D$ 均为有限离散范畴时，直接验证同类 coend 的 Fubini 同构。
+
+</div>

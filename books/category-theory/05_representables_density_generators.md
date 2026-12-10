@@ -183,18 +183,50 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第五章)
 
+<div data-mb-exercise="ct-5-1">
+
 **练习 5.1.** 对给定预层 $P$，写出 $\int_{\mathcal C}P\to\mathcal C$ 的投影函子。
+
+</div>
+
+<div data-mb-exercise="ct-5-2">
 
 **练习 5.2.** 计算可表预层 $yA$ 的元素范畴，并说明它与 slice 范畴 $\mathcal C/A$ 的关系。
 
+</div>
+
+<div data-mb-exercise="ct-5-3">
+
 **练习 5.3.** 把例子 2.16 的限制改为 $u\mapsto a,\ v\mapsto b$，记所得预层为 $Q$。写出 $\int_{[1]}Q$ 的所有非恒等态射，并用定理 5.3 计算 $Q$ 的可表预层分解及其限制函数。
+
+</div>
+
+<div data-mb-exercise="ct-5-4">
 
 **练习 5.4.** 证明 $\mathbf{Set}$ 中单点集合是生成元。
 
+</div>
+
+<div data-mb-exercise="ct-5-5">
+
 **练习 5.5.** 说明为什么 $\mathbf{Grp}$ 中整数群 $\mathbb Z$ 是生成元。
+
+</div>
+
+<div data-mb-exercise="ct-5-6">
 
 **练习 5.6.** 证明命题 5.9 在单个生成元 $G$ 的情形下等价于 $\mathcal C(G,-)$ 忠实。
 
+</div>
+
+<div data-mb-exercise="ct-5-7">
+
 **练习 5.7.** 证明 $\mathbf{Ab}$ 中 $\mathbb Z$ 是投射生成元。
 
+</div>
+
+<div data-mb-exercise="ct-5-8">
+
 **练习 5.8.** 对 $\mathcal C=*$，把预层密度定理具体写成“每个集合是单点集的余积”。
+
+</div>

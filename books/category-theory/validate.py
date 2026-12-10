@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from collections import Counter
@@ -23,6 +24,11 @@ EXERCISE = re.compile(r"^\*\*练习\s+([0-9]+|[A-Z])\.([0-9]+)\.\*\*", re.M)
 ANSWER = re.compile(r"^\*\*答案\s+([0-9]+|[A-Z])\.([0-9]+)\.\*\*", re.M)
 ANSWER_SECTION = re.compile(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", re.M | re.S)
 NUMBERED_PART = re.compile(r"^([0-9]+)\. ", re.M)
+BOOK_EXERCISE = re.compile(r'^<div data-mb-exercise="([^"\n]+)">$', re.M)
+BOOK_SOLUTION_TARGET = re.compile(
+    r'^<div data-mb-solution="[^"\n]+" data-mb-for="([^"\n]+)">$',
+    re.M,
+)
 FORBIDDEN = (
     "证明草图",
     "完整证明需要",
@@ -63,14 +69,28 @@ def read_section(path: Path, heading: str, failures: list[str]) -> str:
 def check_contents(md_files: list[Path], failures: list[str]) -> None:
     contents = read_section(ROOT / "README.md", "总目录", failures)
     available = {path.name for path in md_files if CONTENTS_FILE.fullmatch(path.name)}
-    listed = Counter(
+    ordered = [
         target for target in MARKDOWN_LINK.findall(contents) if CONTENTS_FILE.fullmatch(target)
-    )
+    ]
+    listed = Counter(ordered)
     for filename in sorted(available - listed.keys()):
         fail(f"missing chapter or appendix in contents: {filename}", failures)
     for filename, count in sorted(listed.items()):
         if count > 1:
             fail(f"repeated chapter or appendix in contents: {filename}", failures)
+
+    try:
+        manifest = json.loads((ROOT / "book.json").read_text(encoding="utf-8"))
+        book_files = [entry["file"] for entry in manifest["chapters"]]
+        registered = Counter(book_files)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        fail(f"cannot read the Markdown Book chapter list: {error}", failures)
+        return
+
+    if registered != Counter(path.name for path in md_files):
+        fail("Markdown Book must list every manuscript page exactly once", failures)
+    if book_files[: len(ordered) + 1] != ["README.md", *ordered]:
+        fail("Markdown Book chapter order does not match the contents", failures)
 
 
 def check_external_index(md_files: list[Path], failures: list[str]) -> None:
@@ -158,6 +178,10 @@ def check_chapter_answers(chapter_files: list[Path], failures: list[str]) -> int
         answers = answer_sections[title]
         if questions != ANSWER.findall(answers) or len(questions) != len(set(questions)):
             fail(f"exercise and answer numbers do not match in {title}", failures)
+        book_questions = BOOK_EXERCISE.findall(exercises)
+        book_answers = BOOK_SOLUTION_TARGET.findall(answers)
+        if len(book_questions) != len(questions) or book_questions != book_answers:
+            fail(f"Markdown Book exercise and solution links do not match in {title}", failures)
         slug = title.lower().replace(" ", "-")
         if f"{solution_file.name}#{slug}" not in MARKDOWN_LINK.findall(exercises):
             fail(f"missing chapter solutions link in {path.name}", failures)
@@ -180,6 +204,13 @@ def check_comprehensive_answers(failures: list[str]) -> int:
         if key not in problems:
             fail(f"comprehensive solution without a problem: {key}", failures)
             continue
+        book_questions = BOOK_EXERCISE.findall(problems[key])
+        book_answers = BOOK_SOLUTION_TARGET.findall(answers[key])
+        if len(book_questions) != 1 or book_questions != book_answers:
+            fail(
+                f"Markdown Book exercise and solution links do not match for comprehensive problem {key}",
+                failures,
+            )
         parts = NUMBERED_PART.findall(problems[key])
         answer_parts = NUMBERED_PART.findall(answers[key])
         if parts != answer_parts:

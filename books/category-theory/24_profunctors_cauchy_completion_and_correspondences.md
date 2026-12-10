@@ -295,28 +295,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十四章)
 
+<div data-mb-exercise="ct-24-1">
+
 **练习 24.1.** 给定函子 $F:\mathcal C\to\mathcal D$，写出 $F_*$ 与 $F^*$ 的定义。
+
+</div>
+
+<div data-mb-exercise="ct-24-2">
 
 **练习 24.2.** 对 profunctors $P,Q$，写出 $(Q\circ P)(c,e)$ 的 coend 公式。
 
+</div>
+
+<div data-mb-exercise="ct-24-3">
+
 **练习 24.3.** 用 co-Yoneda 证明 $\operatorname{id}_{\mathcal D}\circ P\cong P$。
+
+</div>
+
+<div data-mb-exercise="ct-24-4">
 
 **练习 24.4.** 说明命题 24.7 的余单位如何由 $\mathcal D$ 中复合给出。
 
+</div>
+
+<div data-mb-exercise="ct-24-5">
+
 **练习 24.5.** 在有限集合范畴中，取 $c=\{0,1,2\}$ 及幂等映射 $e(0)=e(1)=0$、$e(2)=2$。找出表示函子 $Y\mapsto\{f:c\to Y\mid fe=f\}$ 的有限集 $d$，并写出相应的自然双射。
+
+</div>
+
+<div data-mb-exercise="ct-24-6">
 
 **练习 24.6.** 验证 $\operatorname{Kar}(\mathcal C)$ 中态射条件 $u=fu=ue$ 对复合封闭。
 
+</div>
+
+<div data-mb-exercise="ct-24-7">
+
 **练习 24.7.** 若 $\mathcal C$ 已幂等完备，说明 $\mathcal C\to\operatorname{Kar}(\mathcal C)$ 为什么是等价。
+
+</div>
+
+<div data-mb-exercise="ct-24-8">
 
 **练习 24.8.** 在 $\mathbf{Set}$ 中，把普通余极限写成加权余极限。
 
+</div>
+
+<div data-mb-exercise="ct-24-9">
+
 **练习 24.9.** 比较 profunctor $C^{op}\times D\to\mathbf{Set}$ 与 $\infty$-correspondence $C^{op}\times D\to\mathcal S$。
+
+</div>
+
+<div data-mb-exercise="ct-24-10">
 
 **练习 24.10.** 解释为什么 Morita 理论中的双模复合可看作 profunctor coend 复合的高阶代数版本。
 
+</div>
+
+<div data-mb-exercise="ct-24-11">
+
 **练习 24.11.** 证明命题 24.18。
+
+</div>
+
+<div data-mb-exercise="ct-24-12">
 
 **练习 24.12.** 对离散范畴，验证 profunctor coend 复合退化为关系复合。
 
+</div>
+
+<div data-mb-exercise="ct-24-13">
+
 **练习 24.13.** 用命题 24.20 重新证明完全忠实函子的 Hom 判别。
+
+</div>

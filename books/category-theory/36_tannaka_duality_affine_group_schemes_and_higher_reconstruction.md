@@ -203,28 +203,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第三十六章)
 
+<div data-mb-exercise="ct-36-1">
+
 **练习 36.1.** 定义 neutral Tannakian category。
+
+</div>
+
+<div data-mb-exercise="ct-36-2">
 
 **练习 36.2.** 定义 fiber functor 的张量自同构群函子。
 
+</div>
+
+<div data-mb-exercise="ct-36-3">
+
 **练习 36.3.** 陈述经典 Tannaka duality。
+
+</div>
+
+<div data-mb-exercise="ct-36-4">
 
 **练习 36.4.** 写出 matrix coefficient coalgebra 的 coend 公式。
 
+</div>
+
+<div data-mb-exercise="ct-36-5">
+
 **练习 36.5.** 用评价与余评价解释张量自然变换为何可逆，再从整数权分解计算 $\mathbb G_m$ 的纤维函子在交换 $k$-代数 $R$ 上的张量自同构群。
+
+</div>
+
+<div data-mb-exercise="ct-36-6">
 
 **练习 36.6.** 写出高阶 Tannaka 中从 $X(A)$ 到张量函子空间的自然映射，说明右侧保留怎样的态射。
 
+</div>
+
+<div data-mb-exercise="ct-36-7">
+
 **练习 36.7.** 证明仿射情形 $\operatorname{Spec}R$ 的 Tannaka 公式。
+
+</div>
+
+<div data-mb-exercise="ct-36-8">
 
 **练习 36.8.** 说明 $\operatorname{QCoh}$ descent 如何参与 Tannaka 重构。
 
+</div>
+
+<div data-mb-exercise="ct-36-9">
+
 **练习 36.9.** 定义 classifying stack $BG$。
+
+</div>
+
+<div data-mb-exercise="ct-36-10">
 
 **练习 36.10.** 说明 $\operatorname{QCoh}(BG)$ 与 $\operatorname{Rep}(G)$ 的关系。取 $k=\mathbb F_2$、$G=C_2$，计算平凡表示的 $\operatorname{Ext}^n(k,k)$，并判断它在 $\operatorname{QCoh}(BG)$ 中是否紧。
 
+</div>
+
+<div data-mb-exercise="ct-36-11">
+
 **练习 36.11.** 证明带 fiber functor 的 $\operatorname{QCoh}(BG)$ 可恢复 $G$。
+
+</div>
+
+<div data-mb-exercise="ct-36-12">
 
 **练习 36.12.** 证明在高阶 Tannaka 假设下，$\operatorname{QCoh}(X)\simeq\operatorname{QCoh}(Y)$ 的合适张量等价推出 $X\simeq Y$。
 
+</div>
+
+<div data-mb-exercise="ct-36-13">
+
 **练习 36.13.** 说明态射 $f:X\to Y$ 如何由 $f^*:\operatorname{QCoh}(Y)\to\operatorname{QCoh}(X)$ 重构。
+
+</div>

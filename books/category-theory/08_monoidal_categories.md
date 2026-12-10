@@ -247,22 +247,62 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第八章)
 
+<div data-mb-exercise="ct-8-1">
+
 **练习 8.1.** 写出 $(\mathbf{Set},\sqcup,\varnothing)$ 的幺半结构，并判断它是否为笛卡尔幺半结构。
+
+</div>
+
+<div data-mb-exercise="ct-8-2">
 
 **练习 8.2.** 设幺半范畴只有一个对象。用张量的函子性与左右单位约束的自然性，证明态射复合交换，且张量与复合在态射上是同一运算。说明怎样由一个交换幺半群反向构造严格幺半范畴。
 
+</div>
+
+<div data-mb-exercise="ct-8-3">
+
 **练习 8.3.** 证明强幺半函子把代数对象送到代数对象。
+
+</div>
+
+<div data-mb-exercise="ct-8-4">
 
 **练习 8.4.** 对偶定义余代数对象。
 
+</div>
+
+<div data-mb-exercise="ct-8-5">
+
 **练习 8.5.** 写出辫幺半范畴和对称幺半范畴的六边形公理。
+
+</div>
+
+<div data-mb-exercise="ct-8-6">
 
 **练习 8.6.** 证明 $(\operatorname{Fun}(\mathcal C,\mathcal C),\circ,\operatorname{id}_{\mathcal C})$ 中的余代数对象正是 $\mathcal C$ 上的余单子。
 
+</div>
+
+<div data-mb-exercise="ct-8-7">
+
 **练习 8.7.** 证明 $(\mathbf{Set},\times,*)$ 中的代数对象与幺半群范畴等价。
+
+</div>
+
+<div data-mb-exercise="ct-8-8">
 
 **练习 8.8.** 证明 $(\mathbf{Set},\sqcup,\varnothing)$ 中每个对象有且仅有一个代数对象结构，并判断它是否交换。
 
+</div>
+
+<div data-mb-exercise="ct-8-9">
+
 **练习 8.9.** 设 $F:\mathcal C\to\mathcal D$ 为松幺半函子。逐图验证命题 8.12 中 $FA$ 的结合律。
 
+</div>
+
+<div data-mb-exercise="ct-8-10">
+
 **练习 8.10.** 用常值二元集函子和平方函子证明 $\operatorname{Fun}(\mathbf{Set},\mathbf{Set})$ 在复合下不是辫幺半范畴。
+
+</div>

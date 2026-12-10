@@ -159,8 +159,20 @@ $$
 
 [查看本章题解](SOLUTIONS.md#附录-a)
 
+<div data-mb-exercise="ct-a-1">
+
 **练习 A.1.** 解释为什么 $\mathbf{Set}_{\mathcal U}$ 不可能是 $\mathcal U$-小范畴。
+
+</div>
+
+<div data-mb-exercise="ct-a-2">
 
 **练习 A.2.** 证明两个 $\mathcal U$-小范畴之间的函子全体是 $\mathcal U$-小集合。
 
+</div>
+
+<div data-mb-exercise="ct-a-3">
+
 **练习 A.3.** 找出第一章定理 1.24 中使用选择原则的位置，并说明为什么默认大小约定只需要 $\mathcal V$-小选择而非全局选择。
+
+</div>

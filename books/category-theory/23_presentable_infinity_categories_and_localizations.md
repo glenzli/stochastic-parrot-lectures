@@ -247,40 +247,116 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第二十三章)
 
+<div data-mb-exercise="ct-23-1">
+
 **练习 23.1.** 用 $\infty$-Yoneda 证明 $j:C\to\mathcal P(C)$ 全忠实。
+
+</div>
+
+<div data-mb-exercise="ct-23-2">
 
 **练习 23.2.** 证明 $\mathcal P(C)$ 的终对象逐点为 $\mathcal S$ 的终对象。
 
+</div>
+
+<div data-mb-exercise="ct-23-3">
+
 **练习 23.3.** 解释为什么可表预层 $j(c)$ 是紧对象。
+
+</div>
+
+<div data-mb-exercise="ct-23-4">
 
 **练习 23.4.** 比较第十二章的 $\kappa$-紧对象与定义 23.4。
 
+</div>
+
+<div data-mb-exercise="ct-23-5">
+
 **练习 23.5.** 写出 $\operatorname{Ind}_\kappa(C)$ 在 $\mathcal P(C)$ 中的生成方式。
+
+</div>
+
+<div data-mb-exercise="ct-23-6">
 
 **练习 23.6.** 说明 $\mathcal S$ 为什么是 presentable $\infty$-category。
 
+</div>
+
+<div data-mb-exercise="ct-23-7">
+
 **练习 23.7.** 用定理 23.11 判断保持小余极限的函子 $F:C\to D$ 是否有右伴随。
+
+</div>
+
+<div data-mb-exercise="ct-23-8">
 
 **练习 23.8.** 对局部化 $L$，证明若 $X$ 局部，则 $LX$ 局部。
 
+</div>
+
+<div data-mb-exercise="ct-23-9">
+
 **练习 23.9.** 写出 $S$-局部对象的定义，并说明它是映射空间条件。
+
+</div>
+
+<div data-mb-exercise="ct-23-10">
 
 **练习 23.10.** 解释 sheaf 化为什么可看成 Bousfield localization。
 
+</div>
+
+<div data-mb-exercise="ct-23-11">
+
 **练习 23.11.** 说明 left exact localization 与 $\infty$-topos 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-23-12">
 
 **练习 23.12.** 在稳定 $\infty$-范畴中，为什么有限余极限能控制有限极限？
 
+</div>
+
+<div data-mb-exercise="ct-23-13">
+
 **练习 23.13.** 写出 $\operatorname{Pr}^L$ 和 $\operatorname{Pr}^R$ 的对象与态射。
+
+</div>
+
+<div data-mb-exercise="ct-23-14">
 
 **练习 23.14.** 解释 $(\operatorname{Pr}^L)^{op}\simeq\operatorname{Pr}^R$ 的含义。
 
+</div>
+
+<div data-mb-exercise="ct-23-15">
+
 **练习 23.15.** 说明 $\operatorname{Pr}^L$ 的张量积泛性质。
+
+</div>
+
+<div data-mb-exercise="ct-23-16">
 
 **练习 23.16.** 解释为什么第二十二章中要求张量积分别保持余极限。
 
+</div>
+
+<div data-mb-exercise="ct-23-17">
+
 **练习 23.17.** 证明若 $f$ 是等价，则它是任意局部化 $L$ 的 $L$-等价。
+
+</div>
+
+<div data-mb-exercise="ct-23-18">
 
 **练习 23.18.** 用命题 23.27 说明 $S$-局部化中的局部等价可由所有 $S$-局部对象检测。
 
+</div>
+
+<div data-mb-exercise="ct-23-19">
+
 **练习 23.19.** 证明两个局部对象的乘积仍是局部对象。
+
+</div>

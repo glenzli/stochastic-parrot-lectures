@@ -125,18 +125,50 @@ $$
 
 [查看本章题解](SOLUTIONS.md#附录-e)
 
+<div data-mb-exercise="ct-e-1">
+
 **练习 E.1.** 验证 $\Delta^0\star\Delta^0\cong\Delta^1$。
+
+</div>
+
+<div data-mb-exercise="ct-e-2">
 
 **练习 E.2.** 用定义 E.3 描述 $C_{/x}$ 的对象，其中 $x:\Delta^0\to C$ 是一个对象。
 
+</div>
+
+<div data-mb-exercise="ct-e-3">
+
 **练习 E.3.** 说明为什么 Kan complex 自动是 quasi-category。
+
+</div>
+
+<div data-mb-exercise="ct-e-4">
 
 **练习 E.4.** 对 quasi-category $C$，比较 $C^\natural$、$C^\sharp$ 和 $C^\flat$ 的标记边。
 
+</div>
+
+<div data-mb-exercise="ct-e-5">
+
 **练习 E.5.** 将定义 E.12 中 $n=2$ 的末角提升条件写成态射的因子分解问题，并用普通范畴的 nerve 说明填充由哪个泛性质给出。
+
+</div>
+
+<div data-mb-exercise="ct-e-6">
 
 **练习 E.6.** 比较 marked simplicial set 与 scaled simplicial set 分别标记什么维度的单纯形。
 
+</div>
+
+<div data-mb-exercise="ct-e-7">
+
 **练习 E.7.** 在严格 $2$-范畴的 scaled nerve 中，$2$-单纯形应记录哪些低维数据？
 
+</div>
+
+<div data-mb-exercise="ct-e-8">
+
 **练习 E.8.** 说明为什么 walking adjunction 比普通有向图多需要 $2$-态射数据。
+
+</div>

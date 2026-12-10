@@ -152,32 +152,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十四章)
 
+<div data-mb-exercise="ct-44-1">
+
 **练习 44.1.** 定义有限极限理论的语法范畴。
+
+</div>
+
+<div data-mb-exercise="ct-44-2">
 
 **练习 44.2.** 说明空有限积理论的语法范畴为何与有限集对偶相关。
 
+</div>
+
+<div data-mb-exercise="ct-44-3">
+
 **练习 44.3.** 定义 regular 逻辑。
+
+</div>
+
+<div data-mb-exercise="ct-44-4">
 
 **练习 44.4.** 定义 coherent category。
 
+</div>
+
+<div data-mb-exercise="ct-44-5">
+
 **练习 44.5.** 在 $\mathbf{Set}$ 中取 $X=\{a,b,c,d\}$、$P=\{a,b\}$、$Q=\{b,c\}$。求 $P\vee Q$，并判断 $P,Q$ 的包含映射是否覆盖 $X$。沿包含 $i:\{b,d\}\hookrightarrow X$ 拉回，比较 $i^*(P\vee Q)$ 与 $i^*P\vee i^*Q$。
+
+</div>
+
+<div data-mb-exercise="ct-44-6">
 
 **练习 44.6.** 定义分类 topos。
 
+</div>
+
+<div data-mb-exercise="ct-44-7">
+
 **练习 44.7.** 证明分类 topos 的唯一性。
+
+</div>
+
+<div data-mb-exercise="ct-44-8">
 
 **练习 44.8.** 定义泛模型。
 
+</div>
+
+<div data-mb-exercise="ct-44-9">
+
 **练习 44.9.** 说明任意模型如何由泛模型拉回。
+
+</div>
+
+<div data-mb-exercise="ct-44-10">
 
 **练习 44.10.** 定义 tripos。
 
+</div>
+
+<div data-mb-exercise="ct-44-11">
+
 **练习 44.11.** 定义 generic predicate。
+
+</div>
+
+<div data-mb-exercise="ct-44-12">
 
 **练习 44.12.** 说明 topos 的子对象纤维化为何给出 tripos。
 
+</div>
+
+<div data-mb-exercise="ct-44-13">
+
 **练习 44.13.** 陈述 tripos-to-topos 构造。
+
+</div>
+
+<div data-mb-exercise="ct-44-14">
 
 **练习 44.14.** 解释 tripos-to-topos 如何恢复来自 topos 的 tripos。
 
+</div>
+
+<div data-mb-exercise="ct-44-15">
+
 **练习 44.15.** 证明泛模型中成立的几何 sequent 在所有 topos 值模型中成立。
+
+</div>

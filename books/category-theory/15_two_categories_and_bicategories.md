@@ -133,20 +133,56 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十五章)
 
+<div data-mb-exercise="ct-15-1">
+
 **练习 15.1.** 在 $\mathbf{Cat}$ 中写出自然变换的横向复合公式。
+
+</div>
+
+<div data-mb-exercise="ct-15-2">
 
 **练习 15.2.** 验证 $\mathbf{Cat}$ 中交换律成立。
 
+</div>
+
+<div data-mb-exercise="ct-15-3">
+
 **练习 15.3.** 说明为什么双模张量积给出双范畴而不是严格 2-范畴。
+
+</div>
+
+<div data-mb-exercise="ct-15-4">
 
 **练习 15.4.** 定义 2-函子和伪函子，并比较它们。
 
+</div>
+
+<div data-mb-exercise="ct-15-5">
+
 **练习 15.5.** 查阅 bicategory coherence theorem，并写出其与 Mac Lane 相干性定理的关系。
+
+</div>
+
+<div data-mb-exercise="ct-15-6">
 
 **练习 15.6.** 证明一对象严格 $2$-范畴给出严格幺半范畴。
 
+</div>
+
+<div data-mb-exercise="ct-15-7">
+
 **练习 15.7.** 证明命题 15.13 的反向：普通范畴等价给出 $\mathbf{Cat}$ 中的 $2$-范畴等价。
+
+</div>
+
+<div data-mb-exercise="ct-15-8">
 
 **练习 15.8.** 对三个双模 $M,N,P$，写出双模张量积结合同构的源和目标。
 
+</div>
+
+<div data-mb-exercise="ct-15-9">
+
 **练习 15.9.** 对三条可复合的 $1$-态射写出伪函子的复合相容条件。双范畴的五边形条件比较的是多少条态射的重新加括号？
+
+</div>

@@ -240,28 +240,80 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第十四章)
 
+<div data-mb-exercise="ct-14-1">
+
 **练习 14.1.** 对拓扑空间 $X$ 的开集范畴，写出开覆盖产生的筛。
+
+</div>
+
+<div data-mb-exercise="ct-14-2">
 
 **练习 14.2.** 取两点空间 $X=\{x,y\}$，开集只有 $\varnothing,\{y\},X$。对例子 14.A 的常值预层 $P_A$，分别计算 $P_A^+$ 与 $P_A^{++}$ 在三个开集上的值。解释为何这一空间上的第二次 plus 已无新的截面需要加入。
 
+</div>
+
+<div data-mb-exercise="ct-14-3">
+
 **练习 14.3.** 在 subcanonical 站点上，说明 Yoneda 嵌入如何落入 sheaf 范畴。
+
+</div>
+
+<div data-mb-exercise="ct-14-4">
 
 **练习 14.4.** 证明 sheaf 范畴中的有限极限由预层有限极限创建，并指出定理 14.9 的作用。
 
+</div>
+
+<div data-mb-exercise="ct-14-5">
+
 **练习 14.5.** 设 $\mathcal C$ 小，用逐点构造、命题 5.6 与命题 5.8 验证 $\widehat{\mathcal C}$ 满足定理 14.14 的五条条件。
+
+</div>
+
+<div data-mb-exercise="ct-14-6">
 
 **练习 14.6.** 解释 separated 预层与 sheaf 的区别。
 
+</div>
+
+<div data-mb-exercise="ct-14-7">
+
 **练习 14.7.** 用 plus 构造语言说明匹配族如何成为 $F^+(U)$ 的元素。
+
+</div>
+
+<div data-mb-exercise="ct-14-8">
 
 **练习 14.8.** 证明若 $F$ 是 sheaf，则 $F$ 一定 separated。
 
+</div>
+
+<div data-mb-exercise="ct-14-9">
+
 **练习 14.9.** 写出几何态射中 $f^*$ 与 $f_*$ 的伴随方向，并说明为何要求 $f^*$ 左正合。
+
+</div>
+
+<div data-mb-exercise="ct-14-10">
 
 **练习 14.10.** 对平凡拓扑，说明 plus 构造不改变预层。
 
+</div>
+
+<div data-mb-exercise="ct-14-11">
+
 **练习 14.11.** 证明 sheaf 范畴中的二元积由预层二元积逐点给出。
+
+</div>
+
+<div data-mb-exercise="ct-14-12">
 
 **练习 14.12.** 用命题 14.16 证明：若 $F$ 已经是 sheaf，则单位 $F\to iaF$ 是同构。
 
+</div>
+
+<div data-mb-exercise="ct-14-13">
+
 **练习 14.13.** 证明两个几何态射的复合仍满足 inverse image 左正合。
+
+</div>

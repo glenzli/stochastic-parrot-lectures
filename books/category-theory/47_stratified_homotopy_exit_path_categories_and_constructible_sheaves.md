@@ -119,32 +119,92 @@ $$
 
 [查看本章题解](SOLUTIONS.md#第四十七章)
 
+<div data-mb-exercise="ct-47-1">
+
 **练习 47.1.** 定义层化空间。
+
+</div>
+
+<div data-mb-exercise="ct-47-2">
 
 **练习 47.2.** 定义 conically stratified space。
 
+</div>
+
+<div data-mb-exercise="ct-47-3">
+
 **练习 47.3.** 定义 exit path。
+
+</div>
+
+<div data-mb-exercise="ct-47-4">
 
 **练习 47.4.** 定义 $\operatorname{Exit}(X)$。
 
+</div>
+
+<div data-mb-exercise="ct-47-5">
+
 **练习 47.5.** 证明单层情形中 $\operatorname{Exit}(X)$ 是 fundamental $\infty$-groupoid。
+
+</div>
+
+<div data-mb-exercise="ct-47-6">
 
 **练习 47.6.** 说明两层空间中 exit path 的方向限制。
 
+</div>
+
+<div data-mb-exercise="ct-47-7">
+
 **练习 47.7.** 定义 constructible sheaf。
+
+</div>
+
+<div data-mb-exercise="ct-47-8">
 
 **练习 47.8.** 陈述 exit-path 分类定理。
 
+</div>
+
+<div data-mb-exercise="ct-47-9">
+
 **练习 47.9.** 说明单层情形如何恢复局部常值 sheaf 的分类。
+
+</div>
+
+<div data-mb-exercise="ct-47-10">
 
 **练习 47.10.** 写出开闭分解中的粘合数据。对穿孔圆盘上的局部系统 $(M,T)$，计算闭点处的粘合目标和闭点余茎。
 
+</div>
+
+<div data-mb-exercise="ct-47-11">
+
 **练习 47.11.** 说明 perverse sheaf 与 constructible sheaf 的关系。
+
+</div>
+
+<div data-mb-exercise="ct-47-12">
 
 **练习 47.12.** 在命题 47.15 的两层情形下，说明如何从闭层粘合态射检验支撑与余支撑条件。
 
+</div>
+
+<div data-mb-exercise="ct-47-13">
+
 **练习 47.13.** 陈述层化因子化同调。
+
+</div>
+
+<div data-mb-exercise="ct-47-14">
 
 **练习 47.14.** 证明单层情形恢复普通因子化同调。
 
+</div>
+
+<div data-mb-exercise="ct-47-15">
+
 **练习 47.15.** 证明单个 stratum 上的 exit simplices 正是该 stratum 的 singular simplices。
+
+</div>
