@@ -1,10 +1,10 @@
 # 第二章 Prefill：整层状态演化与 KV 建立
 
-Prefill 接收已经确定的输入张量，对全部提示位置执行一次因果前向，建立各层 KV cache，并产生首个输出 token 的原始 logits。卷一已经说明 Transformer 的设计，本章只回答执行问题：每一层读取什么、写入什么，缓存与首步 logits 在哪个时刻成立。
+同一批里的提示有长有短。完成 prefill 后，直接读取张量的最后一列，可能读到短提示的填充位置。要取出每条提示的首步 logits，得同时核对列下标、各样本的有效位置和每层缓存的逻辑长度。
 
 ## 2.1 Prefill 的接口契约
 
-对 batch size $B$、矩形长度 $n$，一个最小接口是：
+设批大小为 $B$，每行补齐后的长度为 $n$。最小接口如下。
 
 ```text
 prefill(
@@ -26,11 +26,11 @@ prefill(
 
 **前置条件 2.1**
 
-1. 每个非 padding ID 位于词表范围内；
-2. token-validity mask $G\in\{0,1\}^{B\times n}$ 与有效位置一致；
-3. position descriptor 对所有有效位置有定义；
-4. 模型、embedding、输出词表和 tokenizer 的词表大小兼容；
-5. 推理模式下训练专用 dropout 已关闭，或其随机状态被显式记录。
+1. 本章的矩形 embedding 查表要求所有读取的 ID 都在输入词表内，包括 padding。使用填充哨兵的实现，应先改为有效的填充 ID 或跳过查表。
+2. token-validity mask $G\in\{0,1\}^{B\times n}$ 与有效位置一致，每个样本至少有一个有效 token，以便取得首步 logits。
+3. position descriptor 对所有有效位置有定义。
+4. 模型输入、输出和 tokenizer 的词表对应关系一致，包括特殊 token 的 ID。
+5. 训练专用 dropout 在本章参考推理配置中关闭。
 
 违反前置条件时应在进入模型或第一层前失败，而不是产生一个看似正常但语义未定义的回答。
 
@@ -48,7 +48,7 @@ $$
 \mathcal M_\ell=(R_\ell,G,M,P,C_{<\ell}),
 $$
 
-其中 $G[b,i]=1$ 表示样本 $b$ 的位置 $i$ 有效，$M\in(\mathbb R\cup\{-\infty\})^{B\times n\times n}$ 是由 $G$、因果规则与位置描述构造的 attention bias，$P$ 是位置描述，$C_{<\ell}$ 是已经为较低层写好的缓存。对有效 query，普通因果 self-attention 可取
+其中 $G[b,i]=1$ 表示样本 $b$ 的位置 $i$ 有效，$P$ 是位置描述，$C_{<\ell}$ 是已经为较低层写好的缓存。按从零开始的序列位置编号，有效 query 行上的 attention bias $M$ 可取
 
 $$
 M[b,i,j]=
@@ -82,7 +82,7 @@ K_\ell,V_\ell\in
 \mathbb R^{B\times H_{kv}\times n\times d_h}.
 $$
 
-位置机制作用后，记实际用于点积的 query/key 为 $\widetilde Q_\ell,\widetilde K_\ell$。对于 query 头 $h$，令
+位置机制作用后，记用于点积的 query/key 为 $\widetilde Q_\ell,\widetilde K_\ell$。query 头从零编号，取 $0\le h<H_q$，令
 
 $$
 g(h)=\left\lfloor\frac{hH_{kv}}{H_q}\right\rfloor
@@ -97,7 +97,7 @@ S_\ell[b,h,i,j]
 +M[b,i,j].
 $$
 
-因果 mask 对 $j>i$ 给出 $-\infty$，padding mask 对无效 key 位置同样给出 $-\infty$。一个有效 query 行必须至少有一个有限元素；否则 softmax 的结果未定义，应该在 mask 构造阶段拒绝。
+因果 mask 对 $j>i$ 给出 $-\infty$，padding mask 对无效 key 也给出 $-\infty$。有效 query 的可见集合须非空，参与归一化的分数须为有限实数。空掩码在构造阶段检查，计算产生的 NaN 或正无穷另按数值错误处理。
 
 稳定 softmax 对每行有限分数先减最大值：
 
@@ -122,7 +122,7 @@ U_\ell=R_\ell+\operatorname{OutProj}_\ell
 (\operatorname{ConcatHeads}(O_\ell)).
 $$
 
-FlashAttention 一类 kernel 不必显式物化完整 $S_\ell$ 和 $A_\ell$，但其逻辑结果仍由上述张量关系定义。实现优化不能改变 mask、位置或 head-sharing 语义。基础算法来源见[资料源](SOURCES.md#source-transformer)。
+FlashAttention 一类 kernel 不必显式物化完整 $S_\ell$ 和 $A_\ell$，但其逻辑结果仍由上述张量关系定义。实现优化不能改变 mask、位置或 head-sharing 语义。基础算法来源见[资料源](SOURCES.md#transformer-前向与-kv)。
 
 ## 2.4 MLP 子层与层终状态
 
@@ -142,9 +142,9 @@ MLP 对每个位置独立应用同一组权重；位置间的信息交换已经�
 第 $\ell$ 层完成时，逻辑状态转移是
 
 $$
-(R_\ell,M,P,C_{<\ell})
+(R_\ell,G,M,P,C_{<\ell})
 \longmapsto
-(R_{\ell+1},M,P,C_{\leq\ell}).
+(R_{\ell+1},G,M,P,C_{\leq\ell}).
 $$
 
 其中新增加的 $C_\ell$ 正是本层对有效提示位置的 key/value。
@@ -154,11 +154,10 @@ $$
 本卷采用以下缓存契约：
 
 ```text
-LayerCache[l] = {
-    keys:   K_used_by_attention[B, H_kv, logical_length, d_h],
-    values: V_used_by_attention[B, H_kv, logical_length, d_h],
-    positions,
-    valid_lengths,
+LayerCache[l][b] = {
+    keys:   K_used_by_attention[H_kv, n_b, d_h],
+    values: V_used_by_attention[H_kv, n_b, d_h],
+    position_descriptors[n_b],
     layout_metadata
 }
 ```
@@ -172,7 +171,7 @@ $$
 =\operatorname{len}(V_\ell^{(b)})=n_b.
 $$
 
-物理实现可以分页存储、量化或为不同序列分配不连续块；逻辑读取顺序仍必须对应位置 $0,\ldots,n_b-1$ 或明确记录的 position IDs。
+物理实现可以分页存储、量化或为不同序列分配不连续块。每个样本的逻辑槽按有效 token 顺序编号为 $0,\ldots,n_b-1$，槽内另存该 token 的模型位置描述。
 
 **缓存不变量 2.2**
 
@@ -207,7 +206,8 @@ function prefill(input_ids, valid_mask, positions, model, cache_manager):
             cache.write_sequence(
                 batch_index=b,
                 layer=l,
-                logical_positions=positions[b, idx],
+                logical_slots=0 .. length(idx) - 1,
+                position_descriptors=positions[b, idx],
                 keys=k_used[b, :, idx, :],
                 values=v[b, :, idx, :]
             )
@@ -226,7 +226,7 @@ function prefill(input_ids, valid_mask, positions, model, cache_manager):
     return next_logits, cache, valid_lengths(valid_mask)
 ```
 
-某些 fused kernel 会同时投影、旋转、写缓存和计算 attention；伪代码没有要求按独立 kernel 执行，只要求结果等价。`gather_last_valid_position` 不能简单取矩形张量的最后一列，除非 batch 使用右对齐且该列对每个样本都有效。
+融合 kernel 可以同时完成其中几步。若 batch 中两行的有效位置掩码分别为 `[1,1,0,0]` 和 `[1,1,1,1]`，首步 logits 应分别取自列下标 $1$ 和 $3$，下标从零计数。
 
 ## 2.7 首步 logits 的条件前缀
 
@@ -283,12 +283,14 @@ $$
 2. 位置编号和位置变换参数相同；
 3. attention mask 对该前缀的语义相同；
 4. cache 精度与布局兼容；
-5. 复用边界不切入不可独立处理的模态区段；
+5. 影响该前缀的模态输入相同，且复用边界不切入需要联合计算的模态区段；
 6. 缓存所属租户和访问策略允许复用。
 
-一个 prefix hash 只能用于查找候选缓存，不能单独证明以上条件。命中后应核对不可变元数据；跨用户缓存还必须避免让命中时间或缓存内容泄露私有前缀。
+一个 prefix hash 可以用来查找候选缓存，能否复用还要核对不可变元数据。例如，两个请求可用同一个 token ID 占据图片位置，却因图片或预处理配置不同而得到不同的视觉嵌入。跨用户缓存还须防止命中时间或缓存内容泄露私有前缀。
 
-复用不改变逻辑结果：系统把缓存视为已经对前 $k$ 个 token 完成 prefill，再对剩余后缀继续前向。若逻辑 logits 改变，就不是透明优化。
+系统把缓存视为已经对前 $k$ 个 token 完成 prefill，再对剩余后缀继续前向。结果应符合所声明的数值比较口径。若整个提示都命中，单独的 K/V 缓存通常不足以交付首步 logits。可以复用另存的首步 logits，或复用到倒数第二个 token，再计算最后一个位置。
+
+要检查复用是否算对，可用同一段输入分别做整段前向和逐步续算，并在同一位置比较结果。模型工程 Wiki 在小模型中演示了这两条路径，也给出了完整模型的缓存续算对照。[用整段前向核对 KV 缓存](https://glenzli.com/books/ai-stuffs/position-cache/#cache-equivalence)
 
 ## 2.10 数值复现与逐层校验
 
@@ -305,13 +307,13 @@ compare final raw logits and top-ranked IDs
 
 摘要只能快速发现差异；浮点张量的位级摘要不同不说明误差一定有行为影响。反过来，只比较最终 top-1 相同也不足以说明分布或后续采样相同。
 
-一个可复现实验至少固定：模型快照、adapter、输入三张量、精度、设备与 kernel 软件版本、是否允许非确定归约、cache 布局，以及比较容差。先在单 batch、无 prefix reuse 的路径建立基准，再逐项启用批处理与缓存优化。
+做复现实验时，至少要固定模型快照、适配器、三个输入张量、计算精度、设备与计算内核的软件版本、是否允许非确定性归约、缓存布局和比较容差。先用单个批次、关闭前缀复用建立基准，再逐项启用批处理和缓存优化。
 
 ## 2.11 Prefill 的失败条件
 
 | 失败 | 违反的不变量 | 典型症状 |
 |---|---|---|
-| 左填充样本仍取矩形最后位置 | 首步条件前缀 | 短样本首 token 异常 |
+| 右填充样本仍取矩形最后一列 | 首步条件前缀 | 短样本从 padding 位置读出首步 logits |
 | 某层漏写一个 KV 位置 | 各层长度一致 | 首次 decode shape error 或静默错位 |
 | position IDs 在复用后从零重启 | token/position 映射 | cache 命中时结果改变 |
 | GQA query 头映射到错误 KV 头 | 模型配置兼容 | logits 从第一层开始偏离 |
@@ -319,4 +321,4 @@ compare final raw logits and top-ranked IDs
 | 复用不同 adapter 的缓存 | 快照一致 | 前缀结果污染 |
 | 全掩码 query 行进入 softmax | 有限 score 存在 | NaN 传播到 logits |
 
-Prefill 结束时只交付两个输出：提示 cache 与首步**原始** logits。温度、top-p、JSON grammar 和 repetition penalty 都尚未应用；它们属于[第三章的解码状态](ch03_logits_and_next_token.md)。
+首步 logits 已经就绪。下一步是[选择第一个 token](ch03_logits_and_next_token.md)。

@@ -1,6 +1,6 @@
 # 附录 A.1 优化基础：梯度下降与随机逼近
 
-本附录为卷一第二章的训练算法提供最小数学底座。重点是区分三件事：负梯度为何是局部下降方向，有限步长何时真的下降，以及随机梯度的收敛结论究竟依赖哪些假设。这里不把凸优化定理外推为深度网络的全局保证。
+梯度给出局部方向。要知道走出有限一步是否下降，还需控制沿途的梯度变化。使用随机小批量后，收敛证明还要处理每步的抽样噪声。
 
 ## A.1.1 记号与基本定义
 
@@ -39,7 +39,7 @@ F(y)\ge F(x)+\langle\nabla F(x),y-x\rangle
 +\frac\mu2\|y-x\|^2,
 $$
 
-则称 $F$ 为 $\mu$-强凸。可微强凸函数至多有一个全局极小点；若极小点 $\theta^*$ 存在于无约束域内部，则 $\nabla F(\theta^*)=0$。
+则称 $F$ 为 $\mu$-强凸。这里定义域是整个 $\mathbb R^d$。取 $x=0$，右侧的正二次项保证 $\|y\|\to\infty$ 时 $F(y)\to\infty$，因此连续函数 $F$ 取得全局最小值。强凸性给出唯一性。极小点 $\theta^*$ 满足 $\nabla F(\theta^*)=0$。
 
 ## A.1.2 下降引理与确定性梯度下降
 
@@ -51,21 +51,21 @@ F(y)\le F(x)+\langle\nabla F(x),y-x\rangle
 \tag{A.1.1}
 $$
 
-**证明** 令 $d=y-x$，由微积分基本定理，
+**证明** 令 $u=y-x$，沿线段 $x+tu$ 使用微积分基本定理，
 
 $$
-F(y)-F(x)=\int_0^1\langle\nabla F(x+td),d\rangle\,dt.
+F(y)-F(x)=\int_0^1\langle\nabla F(x+tu),u\rangle\,dt.
 $$
 
-减去 $\langle\nabla F(x),d\rangle$，再用 Cauchy--Schwarz 与 Lipschitz 条件：
+减去 $\langle\nabla F(x),u\rangle$，再用 Cauchy--Schwarz 不等式与梯度的 Lipschitz 条件。
 
 $$
 \begin{aligned}
-F(y)-F(x)-\langle\nabla F(x),d\rangle
+F(y)-F(x)-\langle\nabla F(x),u\rangle
 &=\int_0^1
-\langle\nabla F(x+td)-\nabla F(x),d\rangle\,dt\\
-&\le\int_0^1 Lt\|d\|^2\,dt
-=\frac L2\|d\|^2.
+\langle\nabla F(x+tu)-\nabla F(x),u\rangle\,dt\\
+&\le\int_0^1 Lt\|u\|^2\,dt
+=\frac L2\|u\|^2.
 \end{aligned}
 $$
 
@@ -80,13 +80,13 @@ F(x-\eta\nabla F(x))
 \tag{A.1.2}
 $$
 
-所以当 $0<\eta<2/L$ 且梯度非零时，这一步严格下降。该结论不覆盖非光滑目标，也不表示每个随机小批量更新都会降低完整训练损失。
+当 $0<\eta<2/L$ 且梯度非零时，这一步严格下降。取 $F(\theta)=L\theta^2/2$ 即可检验端点。若 $\eta=2/L$，更新把 $\theta$ 送到 $-\theta$，函数值保持不变。若 $\eta>2/L$ 且 $\theta\ne0$，函数值反而升高。
 
 <img src="images/gradient_descent_1d.png" width="60%" />
 
 ## A.1.3 经验风险、SGD 与条件无偏性
 
-对有限训练集，经验风险常写成
+对由 $N\ge1$ 个样本组成的有限训练集，经验风险常写成
 
 $$
 F(\theta)=\frac1N\sum_{i=1}^N\ell_i(\theta).
@@ -100,7 +100,7 @@ g_t=\nabla\ell_{I_t}(\theta_t),
 \mathbb E[g_t\mid\theta_t]=\nabla F(\theta_t).
 $$
 
-更严谨地，令 $\mathcal F_t$ 包含第 $t$ 步采样前的全部历史，则 SGD 假设写为
+令滤过 $\mathcal F_t$ 表示第 $t$ 步采样前的历史，其中 $\theta_t$ 已知，抽样所得的 $g_t$ 在 $\mathcal F_{t+1}$ 中可知。下面定理使用条件于完整历史的无偏性。
 
 $$
 \theta_{t+1}=\theta_t-\eta_tg_t,
@@ -114,8 +114,6 @@ $$
 大小为 $B$ 的独立小批量用梯度均值更新。在同分布且条件独立时，其噪声协方差相对单样本按 $1/B$ 缩放；真实训练中的重复样本、序列 packing 与分布式相关性会破坏这一理想比例。
 
 ## A.1.4 一个条件明确的 SGD 收敛定理
-
-下述定理是随机逼近的一个窄而完整版本，不是对任意深度网络训练的描述。
 
 **定理 A.1.4（强凸情形的几乎必然收敛）** 设：
 
@@ -143,7 +141,7 @@ $$
 \end{aligned}
 $$
 
-可微 $\mu$-强凸函数的梯度是 $\mu$-强单调的；结合 $\nabla F(\theta^*)=0$，
+在强凸不等式中交换 $x,y$ 后相加，得到 $\langle\nabla F(x)-\nabla F(y),x-y\rangle\ge\mu\|x-y\|^2$。取 $x=\theta_t$、$y=\theta^*$ 并利用 $\nabla F(\theta^*)=0$，可得
 
 $$
 \langle\nabla F(\theta_t),\theta_t-\theta^*\rangle
@@ -161,9 +159,9 @@ $$
 Robbins--Siegmund 超鞅收敛引理应用于 (A.1.4)，给出 $V_t$ 几乎必然收敛且
 $\sum_t\eta_tV_t<\infty$。若其极限在某个正概率事件上为 $c>0$，则该事件上最终有 $V_t\ge c/2$，与 $\sum_t\eta_t=\infty$ 矛盾。因此 $V_t\to0$，即 $\theta_t\to\theta^*$。$\square$
 
-二阶矩界只要求沿迭代成立；若想由模型本身推出它，常需紧参数域、投影、梯度界或其他稳定性条件。强凸函数在整个 $\mathbb R^d$ 上通常不可能同时具有全局有界梯度，因此不能把这些假设不加检查地拼在一起。
+二阶矩界只要求沿迭代成立。在 $d\ge1$ 时，上面的强单调性和 Cauchy--Schwarz 不等式给出 $\|\nabla F(\theta)\|\ge\mu\|\theta-\theta^*\|$，所以强凸函数在整个 $\mathbb R^d$ 上的梯度必无全局上界。要证明沿迭代成立的二阶矩界，须另找相应的稳定性依据。
 
-满足两项步长条件的幂律例子是 $\eta_t=(t+1)^{-\alpha}$，其中 $1/2<\alpha\le1$。$1/\sqrt{t+1}$ 的平方和发散，不满足本定理。
+满足全部步长条件的幂律例子是 $\eta_t=c(t+1)^{-\alpha}$，其中 $0<c\le1/(2\mu)$ 且 $1/2<\alpha\le1$。取 $\alpha=1/2$ 时平方和发散。
 
 ## A.1.5 结论边界与反例
 
@@ -187,7 +185,7 @@ $$
 =\frac{\eta\sigma^2}{2-\eta}>0.
 $$
 
-而且 $\operatorname{Var}(\xi_1)>0$ 意味着存在 $a>0$ 使 $p:=\Pr(|\xi_1|>a)>0$。由同分布性，$\sum_t\Pr(|\xi_t|>a)=\sum_t p=\infty$；再由独立性与第二 Borel--Cantelli 引理，$|\xi_t|>a$ 几乎必然发生无穷多次，所以 $\xi_t$ 不会几乎必然趋于零。若 $\theta_t\to0$，递推式反而会推出 $\xi_t=((1-\eta)\theta_t-\theta_{t+1})/\eta\to0$，矛盾。这说明常数学习率即使在强凸二次目标上也通常只到达噪声邻域，而非几乎必然收敛到最优点。这里的同分布性或等价的统一尾概率条件是必要假设；仅有独立、零均值和统一方差，不能推出上述几乎必然反例。实际深度学习使用 warmup、分段衰减、余弦调度或常数尾段时，应按其实际目标讨论有限时间优化，不应直接引用定理 A.1.4。
+而且 $\operatorname{Var}(\xi_1)>0$ 意味着存在 $a>0$ 使 $p:=\Pr(|\xi_1|>a)>0$。由同分布性，$\sum_t\Pr(|\xi_t|>a)=\sum_t p=\infty$。再由独立性与第二 Borel--Cantelli 引理，$|\xi_t|>a$ 几乎必然发生无穷多次。若 $\theta_t\to0$，递推式又会推出 $\xi_t=((1-\eta)\theta_t-\theta_{t+1})/\eta\to0$，矛盾。因此在这个例子里，几乎必然无法收敛到最优点。同分布性在此提供了尾概率之和发散。更一般地，独立噪声在某个固定阈值上的尾概率只要总和发散，就能使用同一个论证。统一方差本身不足以保证这一点。
 
 Adam、RMSProp 与 AdamW 的更新和边界见[附录 A.8](a.8_advanced_optimization.md)。
 

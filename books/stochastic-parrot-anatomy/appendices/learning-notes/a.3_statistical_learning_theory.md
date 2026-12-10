@@ -1,6 +1,6 @@
 # 附录 A.3 统计学习：偏差、容量与一致收敛
 
-本附录补足卷一第二章使用的两个经典结果：平方损失回归的偏差--方差分解，以及二分类假设类的 VC 一致收敛界。两者使用不同损失和概率空间；VC 结论不能直接替代语言模型交叉熵或生成分布的专门分析。
+同一个回归算法用不同训练集，可能给同一输入不同的预测，平方损失可把这类波动与测试噪声分开。二分类还要处理另一个问题，学习器在看过样本后才选定分类规则，因此需要同时控制一类规则的训练误差与总体风险之差。
 
 ## A.3.1 平方损失的偏差--方差分解
 
@@ -14,7 +14,7 @@ Y^*=f(x)+\varepsilon^*,
 \operatorname{Var}(\varepsilon^*\mid x)=\sigma^2(x).
 $$
 
-训练集 $\mathcal D$ 独立于测试噪声，并由学习算法产生预测 $\widehat f_{\mathcal D}(x)$。记
+训练集 $\mathcal D$ 独立于测试噪声，并由学习算法产生预测 $\widehat f_{\mathcal D}(x)$。若算法也随机化，可将独立的训练随机性纳入下标 $\mathcal D$ 所表示的随机对象。记
 
 $$
 \overline f(x)=\mathbb E_{\mathcal D}[\widehat f_{\mathcal D}(x)].
@@ -51,7 +51,7 @@ $$
 
 ## A.3.2 从固定假设到数据依赖选择
 
-令 $Z_1,\ldots,Z_N$ 独立同分布，二分类损失 $\ell_h(Z)\in\{0,1\}$，并定义
+对 $N\ge1$，令 $Z_1,\ldots,Z_N$ 独立同分布，二分类损失 $\ell_h(Z)\in\{0,1\}$，并定义
 
 $$
 R(h)=\mathbb E[\ell_h(Z)],
@@ -67,25 +67,25 @@ $$
 \tag{A.3.2}
 $$
 
-学习算法却会用同一批数据选择 $h$，所以不能在训练后把随机输出 $\widehat h(Z_{1:N})$ 当作预先固定的 $h$ 套用 (A.3.2)。极端例子是连续输入上的随机标签：记忆全部训练点、在其他点恒输出 $0$ 的规则有零训练误差，但独立测试误差仍为 $1/2$。控制数据依赖选择需要假设类上的统一界或算法稳定性等其他工具。
+在数据中选出的 $\widehat h(Z_{1:N})$ 已依赖训练样本。设输入分布无原子，标签独立于输入并均匀取 $\pm1$。规则可记住每个训练点的标签，在其余点恒输出 $-1$。训练点几乎必然互不相同，训练误差因此为零，独立测试点的误差概率仍为 $1/2$。控制数据依赖的选择需要假设类上的统一界或算法稳定性等条件。
 
 ## A.3.3 增长函数与 VC 维
 
-令 $\mathcal H\subseteq\{-1,+1\}^{\mathcal X}$。对有限点集 $S=\{x_1,\ldots,x_N\}$，定义限制集
+令 $\mathcal H\subseteq\{-1,+1\}^{\mathcal X}$ 非空。对有限点集 $S=\{x_1,\ldots,x_n\}$，定义限制集
 
 $$
 \mathcal H|_S
-=\{(h(x_1),\ldots,h(x_N)):h\in\mathcal H\},
+=\{(h(x_1),\ldots,h(x_n)):h\in\mathcal H\},
 $$
 
 以及增长函数
 
 $$
 m_{\mathcal H}(N)
-=\max_{|S|=N}\lvert\mathcal H|_S\rvert.
+=\max_{S\subseteq\mathcal X,\ |S|\le N}\lvert\mathcal H|_S\rvert.
 $$
 
-若 $\lvert\mathcal H|_S\rvert=2^N$，称 $\mathcal H$ 打散 $S$。VC 维定义为
+最多 $N$ 点的写法也适用于有限输入空间和含重复点的样本。若 $\lvert\mathcal H|_S\rvert=2^{|S|}$，称 $\mathcal H$ 打散 $S$。VC 维定义为
 
 $$
 \operatorname{VCdim}(\mathcal H)
@@ -119,7 +119,7 @@ $$
 
 令 $I=\{i:\lambda_i>0\}$、$J=\{i:\lambda_i<0\}$，并以正负系数和归一化，得到两个凸包的公共点 $z$。把 $I$ 标为 $+1$、$J$ 标为 $-1$，对 $\lambda_i=0$ 的点任意赋标。若某仿射分类器实现该标记，则从 $I$ 一侧的凸组合得到 $w^\mathsf Tz+b\ge0$，从 $J$ 一侧得到 $w^\mathsf Tz+b<0$，矛盾。故任意 $d+2$ 点都不能被打散。$\square$
 
-这个 Radon 分割证明覆盖凸位置、内点、共线和重合等情形。只画正方形的一种 XOR 标记不能单独证明上界，因为上界含有“任意点集”的量词。
+这个 Radon 分割论证适用于任意 $d+2$ 个相异点，包括其中有内点或共线点的情形。上界要求为每个这样的点集找到一种实现不了的标记。
 
 <img src="images/vc_dimension.png" width="90%" />
 
@@ -155,7 +155,14 @@ $$
 =\sum_{j=0}^d\binom Nj.
 $$
 
-基例 $N=0$ 或 $d=0$ 直接成立，得到 (A.3.3)；(A.3.4) 是标准二项式和估计。$\square$
+基例 $N=0$ 或 $d=0$ 的限制集至多有一种标记。对不足 $N$ 个点的集合，可先在其实际点数应用同一归纳结论，再用二项式和随 $N$ 不减，得到 (A.3.3)。为证 (A.3.4)，取 $t=d/N\in(0,1]$。因为 $t^d\le t^j$ 对 $0\le j\le d$ 成立，有
+
+$$
+t^d\sum_{j=0}^{d}\binom Nj
+\le (1+t)^N\le e^{Nt}=e^d.
+$$
+
+消去 $t^d$ 即得所需的估计。$\square$
 
 ## A.3.5 一致收敛界与 ERM 推论
 
@@ -194,7 +201,7 @@ $$
 \tag{A.3.5a}
 $$
 
-条件于合并后的 $2N$ 个观测，并对每对 $(Z_i,Z'_i)$ 独立随机交换。令 $\xi_i$ 为相应 Rademacher 符号；对固定 $h$，经验风险差与
+每对 $(Z_i,Z'_i)$ 都可以独立地以一半概率交换，所有样本的联合分布不变。现固定交换前的 $2N$ 个观测，令 $\xi_i$ 为对应的独立 Rademacher 符号。对固定 $h$，交换后的经验风险差等于
 
 $$
 \frac1N\sum_{i=1}^N
@@ -211,7 +218,7 @@ $$
 \le2e^{-N\epsilon^2/8}.
 $$
 
-$\mathcal G$ 在这 $2N$ 个带标签观测上产生的不同损失向量不超过 $m_{\mathcal H}(2N)$ 个。对这些向量取联合界，再代入 (A.3.5a)，即得 (A.3.5)。$\square$
+$\mathcal G$ 在这 $2N$ 个带标签观测上产生的不同损失向量不超过 $m_{\mathcal H}(2N)$ 个。先对这些向量取条件联合界，再对观测取期望。交换前后的联合分布相同，所以这个界可直接代入 (A.3.5a)，得到 (A.3.5)。$\square$
 
 若 $d=\operatorname{VCdim}(\mathcal H)$ 且 $N\ge d\ge1$，则对任意 $\delta\in(0,1)$，以至少 $1-\delta$ 的概率，
 
@@ -225,18 +232,17 @@ $$
 \tag{A.3.6}
 $$
 
-令右侧为 $\varepsilon_N$，并令经验风险最小化器
-$\widehat h\in\arg\min_{h\in\mathcal H}\widehat R_N(h)$ 存在。对任意 $h^*\in\arg\min_{h\in\mathcal H}R(h)$，在同一事件上
+令右侧为 $\varepsilon_N$。设算法返回 $\widehat h\in\mathcal H$，其经验风险至多比经验最小值高 $\delta_{\mathrm{opt}}\ge0$。精确 ERM 对应 $\delta_{\mathrm{opt}}=0$。对任意 $h\in\mathcal H$，在同一事件上
 
 $$
 R(\widehat h)
 \le\widehat R_N(\widehat h)+\varepsilon_N
-\le\widehat R_N(h^*)+\varepsilon_N
-\le R(h^*)+2\varepsilon_N.
+\le\widehat R_N(h)+\delta_{\mathrm{opt}}+\varepsilon_N
+\le R(h)+\delta_{\mathrm{opt}}+2\varepsilon_N.
 \tag{A.3.7}
 $$
 
-这才把统一偏差控制转化为学习器的风险界。它仍不保证优化器找到 ERM，也不控制假设类外的近似误差。在标准分布无关二分类 PAC 框架及适当可测性条件下，有限 VC 维刻画可学习性；该结论不是任意回归、结构化预测或生成任务的充要条件。
+对右侧取下确界即可与类内最优风险比较，即使这个风险没有被某个 $h$ 取到。界中的 $\delta_{\mathrm{opt}}$ 来自优化，$2\varepsilon_N$ 来自抽样。假设类本身的近似误差需要另算。
 
 ## A.3.6 来源
 

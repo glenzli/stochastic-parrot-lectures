@@ -1,27 +1,29 @@
 # 术语与缩略语表 (Glossary)
 
-本表用于统一本书中的核心术语。它给出阅读口径，不替代正文中的机制解释、数学推导或参考文献。
+本表列出本卷常用术语及其在正文中的含义。
 
 | 缩写 / 术语 | 全称 | 中文口径 | 本书中的使用边界 |
 | :--- | :--- | :--- | :--- |
 | AI | Artificial Intelligence | 人工智能，研究让机器表现出感知、推理、学习、规划或行动能力的技术总称。 | 是总领域名，不等同于某一种模型或产品。 |
 | ML | Machine Learning | 机器学习，从数据中估计规则、表示或决策函数的方法族。 | 是 AI 的重要分支，但 AI 还包括搜索、规划、知识表示等路线。 |
 | DL | Deep Learning | 深度学习，使用多层可微模型学习表示与任务映射。 | 是 ML 的一个主要分支，不覆盖所有机器学习方法。 |
-| Neural Network | Neural Network | 神经网络，由参数化层、非线性和训练目标组成的函数近似器。 | 本书关注其工程与数学机制，不把它解释为生物神经系统的等同物。 |
-| Foundation Model | Foundation Model | 基座模型，经过大规模预训练后可迁移到多任务的模型。 | 需要后训练、工具、检索和系统约束后，才可能成为稳定应用。 |
+| Neural Network | Neural Network | 神经网络，把参数化变换组合成输入到输出的函数，通常含非线性。 | 架构定义怎样计算，训练目标定义怎样评价输出并更新参数。 |
+| Foundation Model | Foundation Model | 基座模型，在广泛数据上训练、可适配多种下游任务的模型。 | 部署所需的适配、工具、检索或系统约束取决于具体应用。 |
 | LLM | Large Language Model | 大语言模型，主要在文本或 token 序列上训练的大规模生成模型。 | “语言模型”不自动意味着事实可靠、可行动或已对齐。 |
-| Token | Token | 模型处理的离散基本单元，可以是词、子词、字符片段或多模态 patch。 | token 数不是语义长度的直接等价物。 |
+| Token | Token | 文本模型中由词元化器给出离散编号的单元，可以对应词、子词、字节或控制标记。 | 多模态模型也常称序列中的图像块表示为 token。它可以是连续向量，也可以先经量化得到离散编号。 |
 | Embedding | Embedding | 将离散对象映射为连续向量的表示。 | 向量相近通常表示训练目标下的统计相似，不保证人类语义完全一致。 |
 | Transformer | Transformer | 以注意力、前馈层、残差连接和归一化为核心的序列架构。 | 不是所有现代模型都只用标准 Transformer，长序列和多模态系统常有变体。 |
-| Attention | Attention | 通过 query-key 匹配对 value 加权汇聚的信息选择机制。 | “注意力权重”可辅助解释，但不能直接当作完整因果解释。 |
-| KV Cache | Key-Value Cache | 自回归推理中缓存历史 key/value，以避免重复计算。 | 降低生成成本，但会占用显存并影响长上下文服务设计。 |
+| Attention | Attention | 按 query 与 key 的匹配分数，对可见 value 加权。 | 若要判断某个头是否影响任务结果，还需观察干预后的变化。 |
+| KV Cache | Key-Value Cache | 保存此前已经算出的 key/value 张量，供后续步骤读取。 | 随序列长度、并发与 KV 头数消耗显存。 |
+| TTFT / TPOT | Time to First Token / Time per Output Token | 首词元延迟 / 相邻词元的平均输出时间。 | 应说明从哪一侧计时，以及是否把末词元之后的收尾或流式打包计入。 |
 | MoE | Mixture of Experts | 混合专家，让路由器为每个 token 或样本选择部分专家子网络。 | 总参数量与每次激活参数量不同；MoE 不等同于免费提升能力。 |
-| SSM | State Space Model | 状态空间模型，用隐状态递推描述序列动力学的一类模型。 | Mamba 等方法提供注意力之外的长序列路线，但适用性取决于任务与实现。 |
-| RAG | Retrieval-Augmented Generation | 检索增强生成，先从外部语料取回证据，再把证据交给生成模型。 | 不能保证正确引用；仍需检索质量、证据约束和输出验证。 |
+| SSM | State Space Model | 状态空间模型，用输入和上一隐状态更新当前状态，输出可同时依赖当前状态和输入。 | 序列模型可借此把历史压入有限维状态。 |
+| RAG | Retrieval-Augmented Generation | 检索增强生成，从外部来源取回片段，供模型生成时使用。 | 可分别检查有没有召回相关材料，以及回答与引用是否准确使用了材料。 |
 | SFT | Supervised Fine-Tuning | 监督微调，用示范输入输出训练模型遵循任务格式或指令。 | 能改善行为接口，但不能单独解决偏好、安全和事实性问题。 |
 | RLHF | Reinforcement Learning from Human Feedback | 基于人类反馈的强化学习，通常用偏好数据训练奖励模型，再优化策略。 | 学到的是标注口径下的偏好近似，不是完整价值函数。 |
 | PPO | Proximal Policy Optimization | 近端策略优化，RLHF 中常见的策略优化算法。 | 是一种优化方法，不等同于 RLHF 全流程。 |
 | DPO | Direct Preference Optimization | 直接偏好优化，用成对偏好直接约束策略相对参考模型的概率。 | 常作为 RLHF/PPO 的替代或补充；效果依赖偏好数据质量和参考模型。 |
+| GRPO | Group Relative Policy Optimization | 组相对策略优化，基于同一提示下多个候选的组内反馈估计策略优势。 | 具体实现需要声明结果或过程反馈、长度归一化以及参考策略的 KL 项。 |
 | PEFT | Parameter-Efficient Fine-Tuning | 参数高效微调，只训练少量新增或低秩参数。 | 降低适配成本，但容量、兼容性和安全边界仍需单独评估。 |
 | LoRA | Low-Rank Adaptation | 低秩适配，在权重旁加入可训练低秩更新。 | 是 PEFT 的一种常见实现，不保证只学习风格或总能保留底模能力。 |
 | Quantization | Quantization | 量化，用较低比特表示权重、激活或 KV Cache。 | 可降低成本，但会引入精度、稳定性和任务退化风险。 |

@@ -1,10 +1,10 @@
 # 附录 A.4 正则化、MAP 与 Dropout 的边界
 
-本附录只保留卷一第二章需要的三条接口：范数约束与惩罚目标何时相关，L1/L2 与 MAP 在什么建模前提下对应，以及 dropout 的缩放与梯度怎样计算。AdamW 的算法细节放在[附录 A.8](a.8_advanced_optimization.md)。
+若训练时要限制参数大小，可以给范数设上限，也可以把它加进目标函数。两者何时得到同一个解，可以从最优性条件核对。另一个常用做法是训练时随机丢弃激活，其含义要从掩码产生的分布来算。
 
 ## A.4.1 约束问题与惩罚问题
 
-考虑
+在非空参数集合上取两个实值函数 $F,\Omega$，考虑
 
 $$
 \min_\theta F(\theta)
@@ -36,7 +36,7 @@ $$
 
 消去 $\lambda C$ 得 $F(\theta_\lambda)\le F(\theta)$。$\square$
 
-反方向需要更多条件。若 $F,\Omega$ 是正常（proper）、下半连续凸函数，存在属于其有效域相对内部的严格可行点 $\bar\theta$，满足 $\Omega(\bar\theta)<C$（Slater 条件），且约束最优解存在，则强对偶和 KKT 条件给出某个乘子 $\lambda^*\ge0$，满足
+反方向需要更多条件。例如，若 $\theta\in\mathbb R^d$，$F,\Omega$ 均为处处有限的凸函数，并存在严格可行点 $\bar\theta$，满足 $\Omega(\bar\theta)<C$（Slater 条件），则任一约束最优解 $\theta^*$ 对应某个乘子 $\lambda^*\ge0$。强对偶与凸函数的次微分求和规则给出
 
 $$
 0\in\partial F(\theta^*)+\lambda^*\partial\Omega(\theta^*),
@@ -44,18 +44,20 @@ $$
 \lambda^*(\Omega(\theta^*)-C)=0.
 $$
 
-此时 $\theta^*$ 也是相应惩罚问题的解。映射仍可能不唯一；约束不活跃时可有 $\lambda^*=0$。非凸网络、局部极小点和近似优化下，不能只凭拉格朗日直觉宣称两个训练过程等价。
+此时 $\theta^*$ 也是相应惩罚问题的解。映射仍可能不唯一。约束若严格不活跃，互补松弛要求 $\lambda^*=0$。若目标还通过扩展值引入有效域限制，求最优性条件时还须处理域边界。
+
+在离散参数集合中，反方向可以失败。设三项候选的 $(\Omega,F)$ 分别为 $(0,3),(1,2),(2,0)$。取 $C=1$ 时中间项最优。然而它的惩罚目标是 $2+\lambda$，要同时不大于 $3$ 和 $2\lambda$，需要 $\lambda\le1$ 且 $\lambda\ge2$。任何 $\lambda$ 都无法得到这个约束解。
 
 ## A.4.2 MAP 与范数惩罚
 
-设数据为 $\mathcal D$，参数相对于固定基准测度有先验密度 $p(\theta)$，似然为 $p(\mathcal D\mid\theta)$。若后验可正规化，则
+设数据为 $\mathcal D$，参数相对于固定基准测度有先验密度 $p(\theta)$，似然为 $p(\mathcal D\mid\theta)$。若乘积的积分为正且有限，则
 
 $$
 p(\theta\mid\mathcal D)
 \propto p(\mathcal D\mid\theta)p(\theta).
 $$
 
-MAP 点估计满足
+若后验密度取得最大值，MAP 点估计满足
 
 $$
 \theta_{\mathrm{MAP}}
@@ -86,9 +88,9 @@ $$
 $-\log p(\mathcal D\mid\theta)=\sum_{i=1}^N\ell_i(\theta)$，高斯先验给出系数 $1/(2\tau^2)$；若优化平均损失
 $N^{-1}\sum_i\ell_i$，同一个 MAP 问题中的 L2 系数变为 $1/(2N\tau^2)$。所以“L2 就是标准高斯先验”没有自动确定训练代码里的 weight decay 数值。
 
-### MAP 不是完整 Bayesian 推断
+### 从后验众数到预测分布
 
-Bayesian 预测分布需要积分
+在给定预测输入 $x$、且给定 $x,\theta$ 后新标签的分布不再依赖训练数据时，可以对参数后验做平均。这里把 $x$ 当作固定设计，直接使用由 $\mathcal D$ 更新得到的后验。
 
 $$
 p(y\mid x,\mathcal D)
@@ -171,14 +173,14 @@ $$
 
 ### 期望匹配不等于精确模型平均
 
-(A.4.7) 只匹配被 dropout 激活的一阶条件期望。一般有
+(A.4.7) 匹配的是 dropout 输出的一阶条件期望。经过非线性函数 $\phi$ 后，可能出现
 
 $$
 \mathbb E_r[\phi(\widetilde h)]
 \ne\phi(\mathbb E_r[\widetilde h])
 $$
 
-对非线性 $\phi$ 成立。例如 $q=1/2$、标量 $h\ne0$、$\phi(z)=z^2$ 时，$\widetilde h$ 以相同概率取 $0$ 或 $2h$，所以
+例如 $q=1/2$、标量 $h\ne0$、$\phi(z)=z^2$ 时，$\widetilde h$ 以相同概率取 $0$ 或 $2h$，所以
 
 $$
 \mathbb E[\widetilde h^2]=2h^2

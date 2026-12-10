@@ -1,6 +1,6 @@
 # 第八章 Circuits、路径与 Attribution Graphs
 
-机制解释的核心单位往往不是单个 neuron，而是一组按计算顺序连接的组件。circuit 研究试图找到一个比原模型更小、能预测目标行为及干预响应的计算子图。它是一项有损建模任务，不是从模型中读取唯一线路图。
+要把候选注意力头接成回路，得知道谁写入人名、谁把它送到答案位置，以及主路径受阻时谁补上。回路研究用一个较小的计算子图说明这些配合，再检查它能否预测原模型在新输入和干预下的响应。
 
 ## 8.1 相对于任务定义 Circuit
 
@@ -12,15 +12,7 @@ $$
 
 还必须附带补图如何处理的规则 $R$：置零、均值、resample、冻结或由 replacement model 近似。没有 $R$，仅给节点集合不能执行。
 
-一个 circuit 可追求：
-
-- **faithfulness**：保留 $C$ 后近似原模型目标行为与干预响应；
-- **completeness**：$C$ 覆盖目标相关计算，删除它显著损害行为；
-- **minimality**：移除内部元素会显著降低前两项；
-- **interpretability**：节点和边有可检验的功能规则；
-- **stability**：对样本、阈值、seed 与合理基线稳定。
-
-这些目标冲突，必须报告 Pareto 曲线而非单一“最佳图”。
+同一项研究可以给出不同尺寸的图。较小的图便于读懂，较大的图可能在主路径受扰时仍能复现备份路径。报告时给出保真度随图大小的变化，再说明图中的哪些边在换阈值或基线后仍会出现。
 
 ## 8.2 Keep 与 Remove 两种评估
 
@@ -42,9 +34,9 @@ F_{remove}
 [S_M(x)-S_{M\setminus C}(x)].
 $$
 
-keep 高说明 $C$ 在所用补图规则下较充分；remove 大支持必要性。二者可能同时不高，因为冗余路径、非线性交互或补图替换不自然。
+keep 比率接近一，且具体样本的输出误差也小，才支持 $C$ 在所用补图规则下足以复现目标。总体比率可因样本抵消而接近一，也可能因过度恢复而高于一。remove 大说明按指定方式删除 $C$ 会破坏目标。例如，若两条独立路径都能完成任务，只保留其中一条可维持得分，删去它时另一条也能补上。两次测试没有说明备份路径在何时参与。
 
-“completeness”在文献中命名并不统一，论文应直接给操作定义而不是只报词。
+在 GPT-2 Small 的 IOI 研究中，Wang 等人用另一项操作检查覆盖：取 $K\subseteq C$，比较从原模型与候选回路中删去同一组 $K$ 后的得分。这样能够发现被候选回路遗漏、却在原模型中接管的路径。即便某些抽样的 $K$ 没暴露误差，组合搜索仍找到了明显偏差。参见 [Wang 等（2023），第 4.1 节](https://arxiv.org/html/2211.00593#S4.SS1)。
 
 ## 8.3 QK/OV Composition
 
@@ -66,77 +58,35 @@ attention head 的 QK 决定选择，OV 决定读写。跨层 composition 可分
 3. OV 路径复制过去配对中的 `B` 信息；
 4. residual 写入提高 `B` 的 logit。
 
-这个案例的价值在于四类证据汇合：参数组合、行为签名、activation pattern 与 ablation。它不推出自然语言模型的全部 in-context learning 都由同一回路实现。
+Olsson 等在两层纯注意力模型中分解了这条复写路径，并在所测小型纯注意力模型上用消融检验了相关头对上下文学习的作用。较大模型的证据更多来自训练过程中的共同变化和行为测量。把复制重复模式的结果推广到一般上下文学习时，应区分这两类证据。[Olsson 等（2022）](https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html)
 
-训练与规模研究中即使同类算法复现，具体 head 编号也可能改变；应比较功能角色而非坐标身份。
+跨训练过程或规模找到相近的算法后，可以用功能来匹配注意力头，即使它们的编号变了。
 
 ## 8.5 Edge 与 path patching
 
-节点 patch 改变 sender 的全部下游影响。edge patch 只把 sender $u$ 对 receiver $v$ 的输入从 clean 替换进 corrupt run。对 path $P=(u_0,\ldots,u_k)$，连续隔离其传递。
-
-路径 effect 不是天然可加 credit。若两条路径在 receiver 非线性交互，分别 patch 的和不等于联合 patch。至少报告：
-
-- 单边、联合边与完整节点 effects；
-- patch 顺序；
-- residual identity 是否算 edge；
-- attention pattern 是否冻结；
-- 其他 sender 输入来自哪一个 run。
+检验回路中的一条边，先记下源部件写到了接收部件的哪一处输入。按照第七章的协议，分别做单边替换、联合替换与完整节点替换，比较三种效应。若单边都有作用，联合效应却偏小，可以查这两条路径是否向同一接收端写入了可互相替代的信息。报告时写清隔离边的办法、重算顺序和其余输入来自哪一次运行。[第七章的路径干预协议](ch07_interventions_patching.md#78-path-patching-与状态一致性)
 
 ## 8.6 Causal scrubbing 与高层假说
 
 给定高层计算图 $H$ 以及模型节点到高层变量的映射，causal scrubbing 对 $H$ 认为无关的输入差异重采样。如果 scrub 后目标行为保持，说明模型对这些变化的不变性与 $H$ 相容。
 
-该方法检验的是假说充分性，而不是发现唯一图。结果依：
-
-- 高层变量粒度；
-- 节点—变量映射；
-- resampling distribution；
-- 保留行为的 metric；
-- 对齐映射容量。
-
-应加入“错误但复杂度相同”的高层图作负对照，并在 held-out intervention pairs 上比较。
+例如，假说若只保留人名角色、忽略物品，就用角色相同而物品不同的输入取样。若行为改变，先检查变量是否对齐，以及混合后的激活是否常见于自然运行，再追查假说遗漏的因素。若行为保持，可用复杂度相近、角色指定有误的假说作对照，在未参与挑选映射的干预对上比较。
 
 ## 8.7 自动 Circuit Discovery
 
-自动方法大致分为：
-
-1. **逐节点/边 patch**：精确但前向次数高；
-2. **gradient attribution**：用一阶近似筛选 edge；
-3. **mask optimization**：学习稀疏门控使目标行为保留；
-4. **贪心搜索**：从输出向上游加入高 effect 边；
-5. **替代模型图**：在 SAE/transcoder features 上构图。
-
-所有方法都包含搜索超参数。阈值、稀疏正则和候选单位改变图；必须在独立验证集运行真实 ablation/patch，而不是用同一 attribution score 既发现又证明。
-
-梯度筛选受饱和和局部线性化影响，mask optimization 可能找到对训练 prompts 特化的子图，贪心法会遗漏只有联合加入才有作用的边。
+逐边替换可以直接测效应，但要跑许多次前向。AtP* 属于用梯度先缩小候选范围的办法。ACDC 则从完整图出发，按保留行为的程度逐步试删边。另一条路线是学习稀疏掩码，或先换成 SAE、transcoder 的表示再构图。梯度近似会受饱和影响，学习的掩码可能只适合搜索时用过的句子，逐边搜索也可能漏掉组合效应。挑阈值后，用独立样本和实际干预比较候选图。[AtP*](https://arxiv.org/abs/2403.00745) · [ACDC](https://arxiv.org/abs/2304.14997)
 
 ## 8.8 Faithfulness、Completeness 与 Minimality
 
-对目标距离 $d$，行为保真误差为
-
-$$
-L_{beh}(C)=\mathbb E_{x\sim\mathcal D_{\mathrm{eval}}}
-[d(F_C(x),F_M(x))].
-$$
-
-令 $\Pi(\cdot\mid x)$ 为给定输入后的干预核，更强的响应误差为
-
-$$
-L_{int}(C)
-=\mathbb E_{\substack{x\sim\mathcal D_{\mathrm{eval}}\\
-I\sim\Pi(\cdot\mid x)}}
-[d(F_C(I_C,x),F_M(I_M,x))].
-$$
-
-若干预与输入独立，$\Pi(\cdot\mid x)$ 退化为常数核。该联合分布是 circuit faithfulness 主张的一部分，不能只列干预名称而不列抽样规则。
+用第零章的自然运行误差和干预误差评价同一候选回路。计算干预误差前，要先确认每个抽象操作在原图和候选图上如何对应。若候选图删去了操作对象，可把“无对应对象”列为覆盖缺口，另报此类干预所占比例。对双方都有定义的操作，除了平均误差，还应拆出联合删除、来源替换等干预组的误差。[第零章的两种保真度误差](ch00_what_interpretability_studies.md#04-解释作为部分模型)
 
 minimality 可用删除每条边后的边际损失分布评估：
 
 $$
-m_e=L_{beh}(C\setminus\{e\})-L_{beh}(C).
+m_e=L_{\mathrm{beh}}(C\setminus\{e\})-L_{\mathrm{beh}}(C).
 $$
 
-若大量 $m_e\approx0$，图可能不是最小；但冗余边会使单边 $m_e$ 小而联合删除重要。还需组合或 group ablation。
+这个指标检查的是单边删除的局部结果。若候选图中有两条互为备份的路径，分别删除的影响都可能很小，同时删除却会破坏行为。轮流删边时还要在修改后的图上重新测量，并用组合干预检验遗漏的条件交互。
 
 ## 8.9 Replacement model 与误差节点
 
@@ -162,18 +112,11 @@ attribution graph 若忽略 $\varepsilon$，就把未解释计算静默删除。
 
 ## 8.10 Attribution graphs
 
-对固定 prompt，可把 input features、内部 sparse features、attention interactions 与 logits 作为节点，用局部 attribution 建边并按目标 effect 剪枝。这类图擅长展示一个运行中的候选信息流。
+对一次固定提示的前向计算，可以用输入特征、内部稀疏特征、注意力交互和 logits 作为节点。以局部归因连边，再按对目标的影响剪枝。图中留下的是这一次运行中值得检验的候选信息流。
 
-需要声明近似：
+读图先查哪些东西被固定。冻结注意力权重后，沿图改变一个特征，原模型可能随之改变路由，图却会沿用原有路径。还要查重构了哪些模块、是否只算一阶作用、何处保留误差，以及剪枝按哪种效应排序。对单个目标 token 画出的图，说明的是这个分数所在的一次运行。
 
-- attention pattern 是否冻结；
-- feature interactions 是否只取一阶项；
-- cross-layer transcoder 重构哪些模块；
-- 剪枝按绝对 effect、正 effect 还是路径累积；
-- error term 怎样进入；
-- 图只对一个 token 还是整段生成有效。
-
-[2025 年公开的 Circuit Tracing 方法报告](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)展示了大型模型局部 attribution graph 的可扩展构造；其后续 [attention QK 分析](https://transformer-circuits.pub/2025/attention-qk/index.html)也仍以替代模型和局部图为对象。replacement error、动态 attention 与局部化限制没有因此消失，不能将这些结果写成全模型已经完成解剖。
+2025 年公开的 Circuit Tracing 方法报告展示了如何在大型模型上构造局部归因图。随后的 QK 分析也以替代模型和局部图为对象。解释这些图时，还要计入替代模型的误差、随输入变化的注意力，以及图只描述局部运行的限制。[Circuit Tracing 方法报告（2025）](https://transformer-circuits.pub/2025/attribution-graphs/methods.html) · [注意力 QK 分析（2025）](https://transformer-circuits.pub/2025/attention-qk/index.html)
 
 ## 8.11 Local 到 Global
 
@@ -186,9 +129,9 @@ p_e(c)=\Pr_{x\sim\mathcal D_{\mathrm{eval}}}
 [e\in C(x)\mid c(x)=c]
 $$
 
-和 effect 分布，进一步学习可检验的 gating rule。若边在不同 context 下改变符号，平均 edge weight 没有明确机制含义。
+并估计效应分布，再据此提出一条规则，预测这条边在什么输入下会启用。若同一条边的效应随语境变号，应查清正负效应各在什么条件下出现，均值可能把这种差异抵消。
 
-全局化需要新样本上的图预测、条件规则和失败簇，不是更多可视化。
+要把局部图推广到更多输入，就在新样本上检验这些条件规则，并记录预测失败的输入有哪些共同点。
 
 ## 8.12 阈值、搜索与不确定性
 
@@ -204,31 +147,19 @@ $$
 
 ## 8.13 回路非唯一与可识别性
 
-不同节点基、补图规则和误差容忍可得到多个行为等价 circuit。若 $C_1,C_2$ 在测试分布与干预族上满足
+不同节点基、补图规则和误差容忍可得到多个候选 circuit。即使 $C_1,C_2$ 在测试分布与干预族上满足
 
 $$
-L_{beh}(C_1)\approx L_{beh}(C_2),
+L_{\mathrm{beh}}(C_1)\approx L_{\mathrm{beh}}(C_2),
 \qquad
-L_{int}(C_1)\approx L_{int}(C_2),
+L_{\mathrm{int}}(C_1)\approx L_{\mathrm{int}}(C_2),
 $$
 
-就没有证据称其中一个是唯一真实图。更合理的产物是：
+仍须比较逐样本和逐干预预测。例如，两条图可分别在一半样本上出错，平均损失相同，错误集合却不相交。若各图给出不同预测，可设计新的反事实来检验。若在定义的观测和干预族上给出相同预测，它们才属于同一观测等价类。报告可保留以下内容。
 
-- 共享的稳定 core；
-- 可互换的冗余 modules；
-- 输入条件决定的 branches；
-- 尚由 error nodes 承担的未解释部分。
+- 各个候选图共有的稳定部件。
+- 可以彼此替代的冗余部件。
+- 由输入条件决定的分支。
+- 仍由误差节点承担的未解释部分。
 
-机制解释可由等价类构成，而不必强求坐标级唯一性。
-
-## 8.14 方法审计表
-
-| 方法 | 问题/对象 | 操作与估计量 | 必要控制 | 能支持 | 不能支持与失效 |
-|---|---|---|---|---|---|
-| hand-built circuit | 已知角色能否组合实现行为 | keep/remove；$F_{keep},F_{remove}$ | 补图基线、失败样本、组合删除 | 目标分布上的组合机制 | 唯一全局图 |
-| path patching | sender 是否经 receiver 起效 | edge 隔离；路径 effect | 状态一致性、交互、双向 patch | 指定协议的路径效应 | 自然中介唯一性 |
-| causal scrubbing | 高层图的不变性是否匹配模型 | 条件 resample；行为保留 | 错误图、映射容量、held-out | 假说相容性 | 排除所有替代图 |
-| automated discovery | 能否高效定位稀疏子图 | attribution/mask/search | 独立真实 patch、阈值曲线 | 候选 circuit 与效率 | 搜索 score 即忠实性 |
-| attribution graph | 局部 feature 图怎样影响 logit | replacement + edge attribution | error nodes、attention 近似 | 局部替代机制 | 原模型全局完整解剖 |
-
-circuit 的合格结论不是“发现模型真正线路图”，而是“在声明的行为分布、节点基和干预协议下，这个较小计算模型以量化误差复现了原模型的部分行为与响应”。
+机制结论可以落在这组行为与干预预测相同的回路上。

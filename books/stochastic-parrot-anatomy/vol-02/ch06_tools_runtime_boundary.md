@@ -1,10 +1,10 @@
 # 第六章 工具调用：Schema、权限与提交边界
 
-模型生成一段结构化调用，不等于工具已经执行。一次工具交互至少包含候选生成、解析、schema 验证、语义规范化、授权、执行、结果编码与后续模型调用。本章只讨论这条执行链，不把它扩张成一般 Agent 方法论或组织治理讨论。
+假设模型提出在日历里添加一个事件。运行时会检查参数、核对账户和批准记录，随后才可能发出请求。服务已收到请求、事件已写入、模型已看到回执，是几个不同的状态。
 
 ## 6.1 四个不同对象
 
-工具系统首先要区分：
+下面四种记录分别对应接口、候选、执行和结果。
 
 ```text
 ToolSpec    # 当前运行时允许模型看到的版本化接口
@@ -72,7 +72,7 @@ PROPOSED
   -> OBSERVED
 ```
 
-旁路终态包括：
+调用还可能在外部执行前被拒绝，或进入执行后以其他状态结束：
 
 ```text
 PARSE_REJECTED
@@ -84,25 +84,19 @@ OUTCOME_UNKNOWN
 FAILED_AFTER_COMMIT
 ```
 
-不是每个只读工具都需要显式 PREPARED/COMMITTED；这两个状态主要用来说明写操作。关键是运行时不能从 PROPOSED 直接跳到 EXECUTING。
+PREPARED 指授权和必要确认已就绪。只读工具可以省去写入用的 COMMITTED 状态。OUTCOME_UNKNOWN 表示本次尝试结束时缺少结果证据，后来可通过对账确认已提交或未提交。核对的是同一逻辑操作。
 
 **不变量 6.1**
 
 1. 状态只能沿允许边转移，拒绝终态不能重新执行；
 2. 实际工具名和版本必须存在于本请求的 ToolSpec 集合；
-3. Invocation 参数必须是 Proposal 经确定性解析、规范化与验证的结果；
+3. Invocation 参数来自 Proposal 的解析、验证和规范化，且绑定已记录的参考时钟、时区与外部解析结果；
 4. 执行使用的权限不能超过当前主体被授予的 capability；
 5. COMMITTED 之后，取消当前模型请求不能把调用改写为“未发生”。
 
 ## 6.3 从 token 到 Proposal
 
-工具候选仍由普通 token 生成。运行时可以在生成结束后解析 JSON，也可以在[第三章的 grammar 处理器](ch03_logits_and_next_token.md#34-硬约束与语法状态)中限制可选 token。两条路径的差别是：
-
-- **事后解析**：模型可以先生成任意字节；解析失败后拒绝或请求修复；
-- **约束解码**：每一步只允许仍可完成合法结构的 token，降低语法失败；
-- **两者并用**：约束保证形式前缀，完成后仍由独立 parser 和 validator 检查。
-
-即使 grammar 保证输出是 JSON，Proposal 仍应保存原始参数字节与解析后的值。否则无法判断问题来自模型字节、JSON parser，还是后续规范化。
+[第三章的 grammar 处理器](ch03_logits_and_next_token.md#34-硬约束与语法状态)约束可生成的前缀。模型结束后，运行时仍要把该段字节交给独立 parser 和 validator。若需定位分歧，应分别比较 Proposal 字节、解析值和规范化结果。
 
 ## 6.4 Schema 验证的精确边界
 
@@ -121,11 +115,11 @@ FAILED_AFTER_COMMIT
 }
 ```
 
-验证必须绑定 schema dialect。JSON Schema 2020-12 中，一些 vocabulary 与 `format` 的行为取决于实现声明和配置；不能只写“使用 JSON Schema”而不记录 dialect、validator 版本与是否启用 format assertion。规范来源见[资料源](SOURCES.md#source-schema)。
+JSON Schema 2020-12 的默认方言把 `format` 用作注解。可以选用包含 Format-Assertion 的方言，也可以显式调用实现提供的日期校验。记录应说明实际采用的方言、验证器版本和检查方式。见[资料源](SOURCES.md#json-与-schema)。
 
 验证分为三层：
 
-1. **语法解析**：字节是否构成一个 JSON 值，是否拒绝重复键、非有限数字等实现扩展；
+1. **语法解析**。判断字节是否构成 JSON 值。JSON 数字语法禁止非有限数字。本卷的输入配置还拒绝同一对象内的重复键，以免不同解析器选中不同字段值。
 2. **结构验证**：字段、类型、枚举、范围、额外属性是否满足 schema；
 3. **语义规范化与前置条件**：城市别名、时区、相对日期、资源是否存在、版本号是否仍有效。
 
@@ -143,19 +137,17 @@ normalize_date(
 ) -> "2026-07-20"
 ```
 
-规范化接口必须固定 locale、时区、参考时钟、舍入和默认字段。对写操作，幂等请求摘要应基于**规范化后的语义参数**，否则同一意图可能因字段顺序或等价日期写法绕过去重。
+规范化接口必须固定 locale、时区、参考时钟、舍入和默认字段。本地时间若发生跳过或重复，应明确拒绝或消歧的规则，并让确认界面显示实际采用的时间。写操作的幂等请求摘要应基于规范化后的语义参数，避免等价日期写法和字段顺序改变摘要。
 
 一个参考规范请求摘要是
 
 $$
-d=H(
-\text{tenant}\parallel
-\text{tool name/version}\parallel
-\text{canonical normalized arguments}
-).
+d=H\bigl(\operatorname{Encode}(
+\text{tenant},\text{tool name/version},\text{normalized arguments}
+)\bigr).
 $$
 
-哈希只压缩比较对象；语义由前面的规范化规则定义。
+这里的 $\operatorname{Encode}$ 是有字段边界的确定性编码，避免直接拼接使不同字段组产生相同字节。时间和目标资源的含义由先前的规范化规则确定。可比较规范字节，也可在声明哈希算法的前提下比较摘要。
 
 ## 6.6 权限是运行时能力
 
@@ -168,17 +160,9 @@ $$
 \{\text{allow},\text{deny},\text{confirm}\}.
 $$
 
-运行时至少应实施：
+授权以规范化后的资源和操作为准，例如确认当前主体是否有权在指定日历创建事件。工具能力、委托与最小权限的设计见[卷一权限一节](../vol-01/ch11_agents_tools_systems.md#116-权限应绑定动作)。
 
-- 工具与版本 allowlist；
-- 主体、租户和会话绑定；
-- 资源范围，如路径前缀、数据库行、域名或日历 ID；
-- 只读、创建、修改、删除能力分离；
-- 金额、速率、数量和时间范围约束；
-- 高影响调用的用户确认；
-- 短期凭证与最小权限，凭证不进入模型上下文。
-
-用户确认也必须绑定规范化 Invocation。若确认界面显示“创建一个 9:00 提醒”，确认后却允许模型把参数换成另一时间，确认就没有约束意义。合理做法是让确认记录包含 invocation digest；参数变化后重新验证与确认。
+用户确认应绑定操作主体、工具版本、目标资源和规范化参数，并有明确有效期。界面显示“在指定日历创建 9:00 事件”时，执行器应按同一摘要验证实际参数。参数变化后重新验证与确认。待确认期间权限也可能改变，执行前仍需核对当前授权。
 
 ## 6.7 只读、写入与结果未知
 
@@ -192,9 +176,9 @@ $$
 
 因此 timeout 不是“未执行”的证据。对无法确定提交结果的写调用，状态应是 `OUTCOME_UNKNOWN`，而不是自动回到 PREPARED。
 
-**定义 6.2（提交边界）**　提交边界是外部系统首次保证目标副作用已经成为其状态的一部分、或已不可由本请求单方面阻止的事件。边界的具体位置由工具协议定义，不由语言模型叙述决定。
+**定义 6.2（提交边界）**　先声明要判定的目标副作用。提交边界是按外部协议该副作用首次成为已提交业务状态的时刻。提交事实和运行时获知提交的时刻可以分开记录。
 
-边界前取消可阻止执行；边界后取消只能停止后续步骤。撤销需要外部系统支持的逆操作、事务回滚或补偿工作流。
+入队属于受理。对于异步工具，服务可能已受理请求，但尚未完成目标操作。HTTP 202 就表示请求受理且处理尚未完成。只有在外部执行器确认取消早于提交时，才有依据报告该操作未提交。已提交操作的撤销依赖服务提供的逆操作或补偿机制。参见[资料源](SOURCES.md#幂等重试与提交语义)。
 
 ## 6.8 幂等键的正确契约
 
@@ -211,9 +195,9 @@ $$
 3. 若摘要不同，拒绝 key reuse；
 4. 若旧记录已过保留窗口，按照明确策略拒绝或视为新调用，而不能悄悄猜测。
 
-若业务写入和幂等记录位于同一数据库，可以在一个事务中原子提交。若副作用发生在远程系统，本地先写“准备执行”仍不能解决“远程已提交但本地未记录”的窗口；最好由远程 API 原生接受同一幂等键，或使用可查询的操作 ID、outbox/工作流与补偿协议。
+若业务写入和幂等记录位于同一数据库，可以在一个事务中原子提交。远程写入可能已经提交，本地却只记下“准备执行”。要安全核对或重试，需依赖远程服务识别同一逻辑操作的幂等契约，或使用可查询的操作 ID 和对账机制。调用方传了键值只说明它尝试使用该协议，保证来自执行方的实现及保留窗口。
 
-HTTP 对方法幂等性的标准定义只说明重复相同请求的预期效果；具体 POST 工具是否支持应用级幂等键，必须由该工具协议声明。标准来源见[资料源](SOURCES.md#source-transactions)。
+HTTP 对方法幂等性的标准定义只说明重复相同请求的预期效果；具体 POST 工具是否支持应用级幂等键，必须由该工具协议声明。标准来源见[资料源](SOURCES.md#幂等重试与提交语义)。
 
 ## 6.9 重试矩阵
 
@@ -224,11 +208,11 @@ HTTP 对方法幂等性的标准定义只说明重复相同请求的预期效果
 | parse/schema 失败 | 不重试同一候选 | 不重试 | 不重试 |
 | authorization deny | 不重试 | 不重试 | 不重试 |
 | 明确未到执行器 | 可按预算重试 | 可按预算重试 | 可谨慎重试 |
-| 429/临时 5xx | 退避并受 deadline 限制 | 同键退避重试 | 先判断是否可能提交 |
-| 响应超时、提交未知 | 可重试或重新读取 | 同键查询/重试 | 标为 UNKNOWN，先核对状态 |
-| 明确业务拒绝 | 只有参数改变后新调用 | 参数改变后新键 | 参数改变后新调用 |
+| 429/临时 5xx | 退避并受 deadline 限制 | 在协议与保留窗口内同键退避 | 确认未提交后再考虑重试 |
+| 响应超时、提交未知 | 按预算重试或重新读取 | 在协议与保留窗口内同键查询或重试 | 标为 OUTCOME_UNKNOWN，先核对状态 |
+| 明确业务拒绝 | 先处理拒绝条件 | 先处理拒绝条件，变更写意图时用新键 | 先处理拒绝条件 |
 
-重试计数、退避、jitter、总 deadline 和每次 invocation ID 都应进入事件轨迹。模型可以根据结构化错误提出新参数，但这是一项新的 Proposal，不是运行时对旧调用的透明重试。
+同一 Invocation 的重试沿用逻辑调用 ID，每次外部尝试使用独立的 attempt ID。事件还应记录重试计数、退避、jitter 和总 deadline。模型若改变参数，应生成新 Proposal，重新进入验证与授权。
 
 ## 6.10 工具结果再次成为输入
 
@@ -247,7 +231,7 @@ HTTP 对方法幂等性的标准定义只说明重复相同请求的预期效果
 }
 ```
 
-模型看到的是这个序列化表示，不是外部数据库本身。运行时必须明确：
+模型接收的是编码后的结果。协议应说明：
 
 - 大结果的截断、分页或摘要规则；
 - 二进制结果如何引用，引用何时过期；
@@ -256,80 +240,43 @@ HTTP 对方法幂等性的标准定义只说明重复相同请求的预期效果
 - tool call ID 是否与 Proposal/Invocation 一一对应；
 - 结果中的秘密、个人数据和凭证在回填前如何过滤。
 
-结果被截断时应有 `truncated=true` 和剩余数据的获取方式，不能把截断后的 JSON 伪装成完整结果。
+结果被截断时，应保留结构并标记 `truncated=true`。若工具支持分页或后续读取，可以一并交付受权限和预算约束的继续读取方式。
 
 ## 6.11 多轮工具循环
 
-一个有界运行时循环可以写成：
+外层循环已为模型调用预留预算。收到工具候选后，运行时按以下顺序推进本轮。
 
 ```text
-while budget.model_calls_remaining > 0:
-    response = call_model(context, visible_tool_specs)
-
-    if response.kind == FINAL_TEXT:
-        return response
-
+function handle_tool_turn(response, context, budget):
     proposal = parse_tool_proposal(response)
     invocation = validate_normalize_authorize(proposal)
 
+    confirmation = none
     if invocation.requires_confirmation:
-        confirmation = request_user_confirmation(invocation.digest)
-        if not confirmation.matches(invocation.digest):
+        confirmation = request_user_confirmation(invocation.digest, budget.deadline)
+        if not confirmation.valid_for(invocation, clock.now()):
             return cancelled_before_commit
 
-    result = execute_with_retry_policy(invocation)
-    context.append(encode_tool_result(result))
-    budget.consume(model_call=1, tool_call=1, time=result.elapsed)
+    if not budget.try_reserve_tool_call(invocation):
+        return budget_exhausted
 
-return budget_exhausted
+    result = execute_or_reconcile(invocation, confirmation, remaining_budget=budget)
+    record_tool_outcome(invocation.logical_operation_id, result)
+    exchange = encode_tool_exchange(response, result, budget.result_bytes_remaining)
+    return context + exchange
 ```
 
-预算至少限制模型调用数、工具调用数、总墙钟时间、累计结果字节与外部成本。循环终止是运行时决定，不应仅依赖模型愿意输出“完成”。
+`valid_for` 要求用户明确批准、确认摘要与这次实际调用一致，且确认尚未过期。工具额度的检查和预留是同一个原子操作，避免两个并发候选同时占到最后一份额度。执行器每次准备发出原写请求或重发时，都要再核对授权、所需确认的有效期、剩余时间与重试预算。查询结果时，按查询操作本身检查权限与预算。若写入结果未知，运行时保留原逻辑操作的标识和状态。同一步再次生成调用候选时，应先核对原操作，按服务契约继续，避免把待核对的写入再用新键发出。回填同时保留 assistant 调用和关联的 tool result，并计入结果字节预算。
 
 ## 6.12 写调用的具体状态轨迹
 
-考虑 `calendar.create_event@v1`，规范化参数是：
-
-```json
-{
-  "calendar_id": "primary",
-  "title": "带护照",
-  "start": "2026-07-20T09:00:00+08:00",
-  "duration_minutes": 10
-}
-```
-
-运行时状态如下：
-
-| 事件 | 状态 | 关键记录 |
-|---|---|---|
-| 模型生成参数 | `PROPOSED` | 原始 arguments bytes |
-| JSON 与 schema 通过 | `VALIDATED` | validator/dialect |
-| 日期与日历规范化 | `VALIDATED` | reference clock、normalized args |
-| 检查 `calendar.write` | `AUTHORIZED` | subject、calendar scope |
-| 用户确认摘要 | `PREPARED` | confirmation + invocation digest |
-| 以 key `req-42:create-event:1` 请求外部 API | `EXECUTING` | attempt 1 |
-| 外部 API 返回 event ID `evt_6K2` | `COMMITTED` | commit time、resource ID |
-| 结果写回模型上下文 | `OBSERVED` | tool result bytes |
-
-若 `COMMITTED` 后客户端取消，只能阻止后续自然语言总结；事件 `evt_6K2` 仍存在。若响应在提交后丢失，应以相同幂等键查询或重试，不能创建第二个提醒。
+[第七章的日历轨迹](ch07_end_to_end_traces.md#710-轨迹三的请求与-toolspec)从候选参数一路跟到回执。回放时可在同一工具调用上分别核对确认绑定、提交后取消和响应丢失三个分支。
 
 ## 6.13 事件记录与跨服务关联
 
-工具调用跨越模型服务、运行时与外部 API。每层应传播同一个 trace ID，并为 Proposal、Invocation 和外部 attempt 分配不同 span/event ID。W3C Trace Context 给出了跨 HTTP 服务传播 trace context 的标准接口，见[资料源](SOURCES.md#source-tracing)。
+工具调用跨越模型服务、运行时和外部 API。服务之间若能传递同一个 trace ID，就可用它关联事件，工具候选（Proposal）、逻辑调用（Invocation）和每次外部执行仍各有自己的标识。W3C Trace Context 规定如何在 HTTP 服务之间传递 trace 与父 span 字段。业务事件之间的关系由运行时记录。[资料源](SOURCES.md#分布式事件关联)
 
-最小记录要能回答：
-
-1. 模型看到了哪个 ToolSpec；
-2. 原始 Proposal 字节是什么；
-3. parser、schema validator 与规范化器分别产出什么；
-4. 谁以何种 capability 授权，是否经过确认；
-5. 实际执行的 Invocation 与每次重试是什么；
-6. 提交状态是未提交、已提交还是未知；
-7. 返回模型的 tool message 到底有哪些字节；
-8. 下一次模型调用使用了哪个上下文。
-
-这是一份执行事实记录，不是对输出真实性或制度责任的替代讨论。
+重放时先把工具规格（ToolSpec）与候选对齐，再比较验证结果、调用摘要和确认记录。外部请求与回执按尝试 ID 对齐，最后检查回填的工具消息是否进入下一次模型输入。
 
 ## 6.14 失败条件
 
@@ -344,5 +291,3 @@ return budget_exhausted
 | 同幂等键配不同参数 | idempotency store | 拒绝 key reuse |
 | 工具网页内容被提升为指令 | result encoding | 保持不可信 tool-data 边界 |
 | 取消后再次发送普通 delta | lifecycle | 终态后禁止输出 |
-
-工具执行在 `OBSERVED` 状态结束：外部结果已经以确定格式进入新上下文，或者失败/未知状态已经被明确记录。模型随后怎样措辞是一次新的生成；外部世界是否已经改变，则由提交状态而不是那段措辞决定。

@@ -1,8 +1,6 @@
 # 第三章 注意力与 Transformer
 
-循环网络按时间步更新状态，长距离信息必须穿过一条连续路径。注意力改用内容相关的读取：当前位置不只继承上一状态，而是直接计算它与其他位置的关系。Transformer 再把这种读取变成主要序列算子，使训练可以在位置维度上并行。
-
-本章回答结构问题：一层 Transformer 实际计算什么，张量形状怎样变化，位置信息和掩码怎样进入。服务优化留给第六章，单次自回归运行留给卷二。
+翻译长句时，句首的主语和刚出现的地名都可能影响当前要译的词。注意力为各个可见位置打分，再按权重汇合读到的信息。Transformer 把许多位置的这类计算合成矩阵运算，可以并行处理已知序列。
 
 ## 3.1 记号与内容寻址
 
@@ -18,9 +16,9 @@ $$
 X=(x_1,\ldots,x_n)^\top\in\mathbb R^{n\times d}.
 $$
 
-注意力为每个位置构造 query，并把它与所有可见位置的 key 比较，再对对应 value 加权。它是可微的内容寻址，不是数据库中的精确查找：输出通常是多个 value 的线性组合，寻址规则也由数据学习。
+每个位置先用 query 和各可见位置的 key 做匹配，再按匹配得分对 value 加权。匹配所用的向量来自学到的投影，同一个位置可以同时读取多个来源。
 
-最初的 encoder-decoder 注意力用于机器翻译：解码器在每一步读取编码器的不同位置。self-attention 则让 query、key 和 value 来自同一序列。
+早期的 encoder-decoder 注意力可见于 Bahdanau 等人的机器翻译模型。解码器在每一步读取编码器的不同位置。self-attention 的 query、key 和 value 则来自同一序列。参见[原论文](SOURCE_NOTES.md#ref-bahdanau-2015)。
 
 ## 3.2 单头缩放点积注意力
 
@@ -32,7 +30,7 @@ K=XW_K\in\mathbb R^{n\times d_h},\qquad
 V=XW_V\in\mathbb R^{n\times d_v}.
 $$
 
-第 $i$ 个 query 对第 $j$ 个 key 的分数、权重和输出分别为
+将 $Q,K,V$ 的相应行转成列向量，记为 $q_i,k_j,v_j$。第 $i$ 个 query 对第 $j$ 个 key 的分数、权重和输出分别为
 
 $$
 s_{ij}=\frac{q_i^\top k_j}{\sqrt{d_h}}+M_{ij},
@@ -51,7 +49,7 @@ $$
 \left(\frac{QK^\top}{\sqrt{d_h}}+M\right)V.
 $$
 
-$QK^\top\in\mathbb R^{n\times n}$ 是位置关系矩阵，输出 $Z\in\mathbb R^{n\times d_v}$。若某一行至少有一个可见位置，则 $a_{ij}\ge 0$ 且 $\sum_j a_{ij}=1$，所以该行输出位于 value 行向量的凸包中。后续输出投影和残差相加会打破这一凸组合限制。
+$QK^\top\in\mathbb R^{n\times n}$ 是位置关系矩阵，输出 $Z\in\mathbb R^{n\times d_v}$。若某一行至少有一个可见位置，且可见位置的分数有限，则 $a_{ij}\ge 0$ 且 $\sum_j a_{ij}=1$。在这一步的公式中，该行输出位于可见 value 行向量的凸包中。若实现还在权重上应用 dropout，或在加权后施加输出投影、残差相加，则需另行分析最终输出。
 
 ### 3.2.1 为什么除以 $\sqrt{d_h}$
 
@@ -63,11 +61,11 @@ $$
 =d_h.
 $$
 
-除以 $\sqrt{d_h}$ 后，分数方差保持在常数量级，softmax 不会仅因头维数增加而更容易饱和。训练后的分量并不满足上述独立同分布假设；这个推导解释的是初始化尺度，而不是对任意已训练模型分数分布的定理。
+在上述假设下，除以 $\sqrt{d_h}$ 使缩放后的点积分数方差等于 $1$，去除了头维数导致的这一项方差增长。实际的饱和程度还取决于同一行分数的相对差异。训练后的 query、key 分量可能有相关性，同一输入产生的 query 与 key 也未必独立。
 
 ### 3.2.2 数值稳定的 masked softmax
 
-实现中不会真的存储 IEEE 的 $-\infty$ 再盲目计算。对第 $i$ 行可见集合 $\mathcal V_i$，稳定写法是
+掩码可以用 $-\infty$、布尔张量或内核中的可见范围表示。下面假设第 $i$ 行的可见集合 $\mathcal V_i$ 非空，且其中的分数有限。先减去可见分数的最大值，可以避免指数上溢。
 
 $$
 m_i=\max_{j\in\mathcal V_i}s_{ij},
@@ -80,7 +78,7 @@ a_{ij}=
 \end{cases}
 $$
 
-每一行必须至少保留一个可见位置；否则分母为零，常见张量实现会产生 `NaN`。padding mask、因果 mask 与局部窗口 mask 应在定义可见集合时合并，而不是在 softmax 后再把权重清零，因为后者不再保证行和为 $1$。
+若一行完全不可见，例如因果注意力中的某些左填充 query，集合上没有最大值，对整行 $-\infty$ 做通常的 softmax 也可能产生 `NaN`。实现须跳过无效 query、明确为该行约定零输出，或保证所有需要输出的行至少有一个可见 key。填充、因果和局部窗口约束共同决定可见集合。先对整行归一化再把屏蔽位置清零，会把概率质量丢掉。
 
 注意力权重只是当前前向计算中的混合系数。它可以帮助观察信息汇聚，却不自动等于语义重要性或因果解释；这一区分在卷四展开。
 
@@ -110,6 +108,16 @@ $$
 
 BERT 一类双向编码器通常没有因果掩码，但仍需处理 padding；encoder-decoder 模型在 encoder 中双向读取，在 decoder 中使用因果 self-attention，并通过 cross-attention 读取 encoder 输出。
 
+用两个词元可以核对一次整段注意力和缓存续算。取 $d_h=d_v=1$，把投影后的三列写成
+
+$$
+Q=\begin{pmatrix}0\\1\end{pmatrix},\qquad
+K=\begin{pmatrix}0\\\log 3\end{pmatrix},\qquad
+V=\begin{pmatrix}2\\6\end{pmatrix}.
+$$
+
+第一行只能读第一个值，权重为 $(1,0)$。第二行可读两项，分数为 $(0,\log 3)$，归一化得到 $(1/4,3/4)$。于是两行输出依次是 $2$ 和 $\tfrac14\cdot2+\tfrac34\cdot6=5$。若先处理第一个词元，缓存它的键和值，续算时只需为第二个词元得到新的查询、键和值。虽然这次的查询张量只有一行，它在原序列中仍是第二个位置，应读到两个键，输出仍为 $5$。如果把本次行号当成序列位置，就会错把第二个键屏蔽掉，得到 $2$。用整段前向复核缓存的条件见[卷二 2.9 节](../vol-02/ch02_prefill_forward_pass.md#29-前缀缓存复用)。
+
 ## 3.4 多头、Multi-Query 与 Grouped-Query Attention
 
 设 query 头数为 $H_q$，KV 头数为 $H_{kv}$，通常令 $H_qd_h=d$，并假设 key 与 value 的每头维数都是 $d_h$。投影后 reshape 为
@@ -134,7 +142,7 @@ $$
 \left(Z^{(1)},\ldots,Z^{(H_q)}\right)W_O.
 $$
 
-三种常见情形只是 $g$ 的不同选择：
+在整除分组的 GQA 中，$H_{kv}$ 整除 $H_q$，每组有 $H_q/H_{kv}$ 个 query 头。以下三种结构都可用映射 $g$ 表示。
 
 | 结构 | $H_{kv}$ | KV 共享方式 |
 | --- | ---: | --- |
@@ -151,9 +159,9 @@ $$
 
 当 $H_qd_h=d$ 时，它等于 $2d^2+2dH_{kv}d_h$；标准 MHA 再令 $H_{kv}=H_q$，得到 $4d^2$。减少 KV 头既减少 $K,V$ 投影参数，也按比例减少第六章所述的 KV cache；query 数和输出宽度并未因此缩小。
 
-朴素实现会物化形状为 $B\times H_q\times n\times n$ 的分数或概率张量，注意力算术量为 $O(Bn^2d)$。FlashAttention 一类算法通过分块和在线 softmax 减少高带宽内存读写，不改变精确 attention 的数学函数，也不把其算术复杂度改成线性。
+朴素实现会物化形状为 $B\times H_q\times n\times n$ 的分数或概率张量，注意力算术量为 $O(Bn^2d)$。FlashAttention 一类算法通过分块和在线 softmax 减少高带宽内存读写，计算同一个稠密 attention 函数，算术量仍随 $n$ 二次增长。有限精度下，归约顺序变化可以造成舍入差异。
 
-不同头可以学习不同位置和内容关系，但“一个头对应一个人类概念”不是结构保证。头的功能取决于层、输入分布以及与其他组件的组合。
+以 $32$ 个 query 头共享 $8$ 个 KV 头为例，缓存只需保存原来四分之一组 key 和 value。计算仍要处理全部 $32$ 个 query 头各自的读取得分。
 
 MQA、GQA 与 IO-aware 精确 attention 的来源分别见 [Shazeer, 2019](SOURCE_NOTES.md#ref-shazeer-mqa-2019)、[Ainslie et al., 2023](SOURCE_NOTES.md#ref-ainslie-gqa-2023) 和 [Dao et al., 2022](SOURCE_NOTES.md#ref-dao-flashattention-2022)。
 
@@ -171,9 +179,11 @@ X_{\ell+1}=U_\ell+
 \operatorname{MLP}_\ell(\operatorname{Norm}_{\ell,2}(U_\ell)).
 $$
 
-dropout、残差缩放或额外 gate 可插在子层输出处；它们是否存在属于模型定义。所谓 **residual stream** 不是额外模块，而是 $X_0,U_0,X_1,\ldots$ 这条不断被各子层读取和写回的主表示通道。
+各子层依次从 $X_0,U_0,X_1,\ldots$ 读取表示并加回自己的输出，这条更新路径称为残差流（residual stream）。有些架构会再对加回的分量做 dropout、缩放或门控。
 
-对单个 token 向量 $x\in\mathbb R^d$，LayerNorm 与 RMSNorm 可分别写为
+2017 年原始 Transformer 在每个子层与残差相加后做 LayerNorm，即 post-norm。这里的两式采用 pre-norm，并省略了 encoder-decoder 原架构中的 cross-attention 子层。比较论文或配置时，要先对上这两个区别。参见[原始架构](SOURCE_NOTES.md#ref-vaswani-2017)。
+
+对单个 token 向量 $x\in\mathbb R^d$，令 $\mu(x)=d^{-1}\sum_{j=1}^d x_j$，并取 $\varepsilon>0$。LayerNorm 与 RMSNorm 可分别写为
 
 $$
 \operatorname{LN}(x)
@@ -206,7 +216,7 @@ RMSNorm 与 gated FFN 的研究入口见 [Zhang & Sennrich, 2019](SOURCE_NOTES.m
 
 ## 3.6 位置信息与 RoPE 的相对位移性质
 
-若不注入位置，self-attention 对输入位置的共同置换具有等变性，无法仅从内容区分先后顺序。绝对位置 embedding 直接把位置向量加到 token 表示。原始 Transformer 的正弦编码使用不同频率：
+若没有位置编码、位置相关偏置或依赖位置的掩码，全可见的 self-attention 对位置置换等变。重排输入会把分数矩阵的行列同时重排，行 softmax 和加权求和也按同样的方式重排输出。固定因果掩码已通过可见范围引入顺序，通常不保有任意置换的等变性。绝对位置 embedding 则为内容增加了显式的位置向量。原始 Transformer 的正弦编码使用频率 $\theta_i=10000^{-2i/d}$。
 
 $$
 \operatorname{PE}(p,2i)=\sin(p\theta_i),
@@ -240,9 +250,9 @@ q_p^\top k_s
 =\widetilde q_p^\top R(s-p)\widetilde k_s.
 $$
 
-因此位置对点积的作用显式依赖相对位移 $s-p$，同时仍保留内容向量。相对位置 bias、ALiBi 等方法则直接在注意力分数中加入距离相关项。
+对固定的旋转前内容向量，位置旋转给点积引入的显式依赖只经过相对位移 $s-p$。更深层的内容向量仍会受前序层和掩码影响。相对位置 bias、ALiBi 等方法则直接在注意力分数中加入距离相关项。
 
-位置插值或频率缩放可以把既有位置范围映射到更长索引，但“张量能够运行”不等于“模型已经学会长距离检索与组合”。外推质量还取决于训练长度、长文本数据、attention 实现和评测任务。
+位置插值或频率缩放可使位置编码适用于更长的输入。要检验这样的扩展是否保住了远处的信息，可以在输入中移动关键证据并重新测量回答。第十章会用这种评测方式讨论长上下文。
 
 RoPE 的原始构造见 [Su et al., 2021](SOURCE_NOTES.md#ref-su-rope-2021)。
 
@@ -262,17 +272,17 @@ token ids [B, n]
 -> logits
 ```
 
-以 $B=2,n=4,d=8,H_q=H_{kv}=2,d_h=4$ 为例，单层主要张量为：
+以 $B=2,n=3,d=8,H_q=H_{kv}=2,d_h=4$ 为例，单层主要张量如下。
 
 | 张量 | 形状 |
 | --- | --- |
-| $X$ | $[2,4,8]$ |
-| $Q,K,V$ reshape 后 | $[2,2,4,4]$ |
-| 每头分数 $QK^\top$ | $[2,2,4,4]$ |
-| 每头加权结果 | $[2,2,4,4]$ |
-| concat 后 | $[2,4,8]$ |
-| attention 输出投影后 | $[2,4,8]$ |
-| logits | $[2,4,|V|]$ |
+| $X$ | $[2,3,8]$ |
+| $Q,K,V$ reshape 后 | $[2,2,3,4]$ |
+| 每头分数 $QK^\top$ | $[2,2,3,3]$ |
+| 每头加权结果 | $[2,2,3,4]$ |
+| concat 后 | $[2,3,8]$ |
+| attention 输出投影后 | $[2,3,8]$ |
+| logits | $[2,3,\lvert V\rvert]$ |
 
 把最后隐藏状态 $h_i\in\mathbb R^d$ 视为列向量，unembedding 得到
 
@@ -308,7 +318,7 @@ $$
 
 ## 3.9 MoE 与条件计算
 
-Mixture-of-Experts 通常把部分逐 token MLP 替换为 $E$ 个专家。对 token 表示 $x$，路由器给出
+Mixture-of-Experts 通常把部分逐 token MLP 替换为 $E$ 个专家。对 token 表示 $x$，路由器计算门控系数 $p_e(x)$，并选出系数最高的 $k$ 个专家的索引 $S(x)$，其中 $1\le k\le E$。
 
 $$
 p_e(x)=\frac{\exp(w_e^\top x)}{\sum_{j=1}^{E}\exp(w_j^\top x)},
@@ -316,16 +326,18 @@ p_e(x)=\frac{\exp(w_e^\top x)}{\sum_{j=1}^{E}\exp(w_j^\top x)},
 S(x)=\operatorname{TopK}\{p_e(x)\}_{e=1}^{E}.
 $$
 
-在选中集合内重新归一化后，输出为
+一种做法是在选中集合内重新归一化。此时输出为
 
 $$
 y=\sum_{e\in S(x)}
 \frac{p_e(x)}{\sum_{j\in S(x)}p_j(x)}E_e(x).
 $$
 
-MoE 扩大总参数容量，同时只让每个 token 激活 $k$ 个专家。它还引入三个普通 dense MLP 没有的约束：
+这个公式在 $k=1$ 时会把选中专家的系数变成 $1$。Switch Transformer 的 top-1 路由保留选中专家在全体专家 softmax 中的原系数，因此在该公式中应使用 $y=p_e(x)E_e(x)$。这是两种不同的门控。
 
-1. 每个专家的容量有限。若 batch 中分给某专家的 token 超过容量，系统必须丢弃、重路由或扩大缓冲。
+MoE 扩大总参数容量，每个 token 只选择 $k$ 个专家。实现还要处理三个问题。
+
+1. 若实现给每个专家设置每批容量上限，路由超额时须丢弃、重路由或扩大缓冲。
 2. Top-$k$ 选择会造成负载不均。以 top-1 路由为例，一类辅助项写成
 
    $$
@@ -333,8 +345,8 @@ MoE 扩大总参数容量，同时只让每个 token 激活 $k$ 个专家。它�
    =E\sum_{e=1}^{E}f_e\bar p_e,
    $$
 
-   其中 $f_e$ 是实际分给专家 $e$ 的 token 比例，$\bar p_e$ 是 batch 内平均路由概率。具体模型还可能加入 router z-loss 或使用无辅助损失的均衡策略。
-3. 专家跨设备放置时，token 表示需要 all-to-all 通信；激活 FLOPs 相近不保证墙钟时间相近。
+   在 Switch Transformer 的这项损失里，$f_e$ 是按最大门控系数选中专家 $e$ 的 token 比例，$\bar p_e$ 是 batch 内对专家 $e$ 的平均门控系数。仅统计经过容量截断后实际处理的 token 会改变该公式的含义。模型还可选用其他均衡策略。
+3. 若路由把词元派给远端专家，设备之间就要分发表示并汇回结果，常见实现采用 all-to-all。激活 FLOPs 相近时，通信开销仍可能不同。
 
 因此必须分开报告总参数、每 token 激活参数、路由负载和通信成本。
 
@@ -350,7 +362,7 @@ $$
 y(t)=Ch(t)+Dx(t).
 $$
 
-若在步长 $\Delta$ 内把输入视为常量，精确离散化给出
+取 $\Delta>0$，令 $x_t$ 在第 $t$ 个长度为 $\Delta$ 的区间内保持常量，并在区间末读取状态。对该区间积分得到精确的零阶保持离散化。
 
 $$
 \bar A=e^{\Delta A},
@@ -379,17 +391,4 @@ $$
 
 ![选择性状态空间模型的信息流](chapter_03/images/mamba_ssm_flow.svg)
 
-## 3.11 本章边界与核对清单
-
-看到一份 Transformer 配置时，至少应能回答：
-
-1. $d,L,H_q,H_{kv},d_h,d_{ff}$ 分别是多少；
-2. attention mask 与 loss mask 是否被区分；
-3. 使用哪种位置机制，训练与部署长度各是多少；
-4. norm、MLP、bias、weight tying 和残差顺序怎样定义；
-5. 若使用 MoE，每 token 选几个专家，容量与均衡如何处理；
-6. 输出 logits 的词表与 tokenizer 是否匹配。
-
-Transformer 规定一次前向怎样计算，却没有说明参数为何形成某种能力。预训练目标、数据和优化把结构变成模型；后训练再改变它如何响应用户。第四章进入预训练模型谱系，第五章讨论后训练。
-
-主要来源包括 Transformer、RMSNorm、GLU 变体、MQA/GQA、RoPE、Switch Transformer 与状态空间模型，统一登记在[卷内来源表](SOURCE_NOTES.md)。需要逐元素核对基础 attention 推导时，参见[Transformer 数学附录](../appendices/learning-notes/a.10_transformer_math.md)。
+逐元素推导见[Transformer 数学附录](../appendices/learning-notes/a.10_transformer_math.md)。第四章沿用这里的注意力与掩码，比较在不同数据上训练时各位置要预测什么。

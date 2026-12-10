@@ -7,15 +7,15 @@
 <a id="ref-mcculloch-pitts-1943"></a>
 *   **[McCulloch & Pitts, 1943]** *A Logical Calculus of the Ideas Immanent in Nervous Activity*. (M-P 神经元模型的提出)
 <a id="ref-turing-1950"></a>
-*   **[Turing, 1950]** *Computing Machinery and Intelligence*. (图灵测试)
+*   **[Turing, 1950]** [*Computing Machinery and Intelligence*](https://doi.org/10.1093/mind/LIX.236.433). (以模仿游戏改写“机器能否思考”的提问)
 <a id="ref-dartmouth-1955"></a>
 *   **[McCarthy et al., 1955]** [*A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence*](http://www-formal.stanford.edu/jmc/history/dartmouth/dartmouth.html). (人工智能夏季研究项目提案)
 <a id="ref-rosenblatt-1958"></a>
-*   **[Rosenblatt, 1958]** *The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain*. (感知机)
+*   **[Rosenblatt, 1958]** [*The Perceptron: A Probabilistic Model for Information Storage and Organization in the Brain*](https://doi.org/10.1037/h0042519). (历史上的感知机模型)
 <a id="ref-novikoff-1962"></a>
 *   **[Novikoff, 1962]** [*On Convergence Proofs for Perceptrons*](https://cs.uwaterloo.ca/~y328yu/classics/novikoff.pdf). (感知机错误次数界的经典证明)
 <a id="ref-minsky-papert-1969"></a>
-*   **[Minsky & Papert, 1969]** *Perceptrons*. (单层感知机能力边界及相关分析)
+*   **[Minsky & Papert, 1969]** [*Perceptrons*](https://mitpress.mit.edu/9780262534772/perceptrons/). (感知机的表示边界，链接为出版社扩充版入口)
 <a id="ref-rumelhart-1986"></a>
 *   **[Rumelhart, Hinton & Williams, 1986]** *Learning representations by back-propagating errors*. (反向传播的经典应用)
 <a id="ref-cybenko-1989"></a>
@@ -71,15 +71,16 @@
 *   **[Hochreiter & Schmidhuber, 1997]** *Long Short-Term Memory*. (LSTM 的提出)
 <a id="ref-cho-gru-2014"></a>
 *   **[Cho et al., 2014]** *Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation*. (GRU 与 Seq2Seq)
-*   **[Bahdanau, Cho & Bengio, 2014]** [*Neural Machine Translation by Jointly Learning to Align and Translate*](https://arxiv.org/abs/1409.0473). (加性注意力)
+<a id="ref-bahdanau-2015"></a>
+*   **[Bahdanau, Cho & Bengio, 2015]** [*Neural Machine Translation by Jointly Learning to Align and Translate*](https://arxiv.org/abs/1409.0473). (2014 年预印本，ICLR 2015，§3.1 的加性注意力与软对齐)
 *   **[Luong, Pham & Manning, 2015]** [*Effective Approaches to Attention-based Neural Machine Translation*](https://arxiv.org/abs/1508.04025). (乘性注意力)
 <a id="ref-peters-2018"></a>
-*   **[Peters et al., 2018]** [*Deep Contextualized Word Representations*](https://arxiv.org/abs/1802.05365). (ELMo: 动态词向量)
+*   **[Peters et al., 2018]** [*Deep Contextualized Word Representations*](https://aclanthology.org/N18-1202/). (ELMo，§3.1–3.2 的双向训练、共享参数与下游层组合)
 
 ## 4. Transformer 与预训练语言模型 (Transformer & PLMs)
 
 <a id="ref-vaswani-2017"></a>
-*   **[Vaswani et al., 2017]** [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762). (Transformer 架构)
+*   **[Vaswani et al., 2017]** [*Attention Is All You Need*](https://papers.neurips.cc/paper/7181-attention-is-all-you-need). (Transformer 架构，§3.1 的 post-norm 与 §3.5 的正弦位置编码)
 *   **[Ba, Kiros & Hinton, 2016]** [*Layer Normalization*](https://arxiv.org/abs/1607.06450). (LayerNorm)
 <a id="ref-zhang-rmsnorm-2019"></a>
 *   **[Zhang & Sennrich, 2019]** [*Root Mean Square Layer Normalization*](https://arxiv.org/abs/1910.07467). (RMSNorm)
@@ -98,13 +99,13 @@
 *   **[Dao et al., 2022]** [*FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*](https://arxiv.org/abs/2205.14135). (IO-aware 精确注意力)
 *   **[Dao, 2023]** [*FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning*](https://arxiv.org/abs/2307.08691). (更高并行度的注意力 kernel)
 <a id="ref-switch-transformer-2021"></a>
-*   **[Fedus, Zoph & Shazeer, 2021]** [*Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity*](https://arxiv.org/abs/2101.03961). (稀疏专家、容量与路由均衡)
+*   **[Fedus, Zoph & Shazeer, 2021/2022]** [*Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity*](https://jmlr.org/papers/v23/21-0998.html). (2021 年预印本，2022 年期刊版，§2 的 top-1 门控、容量与均衡损失)
 <a id="ref-gu-mamba-2023"></a>
 *   **[Gu & Dao, 2023]** [*Mamba: Linear-Time Sequence Modeling with Selective State Spaces*](https://arxiv.org/abs/2312.00752). (选择性状态空间模型)
 <a id="ref-dao-gu-mamba2-2024"></a>
 *   **[Dao & Gu, 2024]** [*Transformers are SSMs: Generalized Models and Efficient Algorithms Through Structured State Space Duality*](https://arxiv.org/abs/2405.21060). (Mamba-2 与 SSM/Attention 统一视角)
 <a id="ref-devlin-2018"></a>
-*   **[Devlin et al., 2018]** [*BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*](https://arxiv.org/abs/1810.04805). (BERT)
+*   **[Devlin et al., 2018/2019]** [*BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding*](https://aclanthology.org/N19-1423/). (2018 年预印本，NAACL 2019，§3.1 的 MLM 与 NSP)
 <a id="ref-liu-roberta-2019"></a>
 *   **[Liu et al., 2019]** [*RoBERTa: A Robustly Optimized BERT Pretraining Approach*](https://arxiv.org/abs/1907.11692). (移除 NSP 并联合调整数据与训练配方)
 <a id="ref-radford-2018"></a>
@@ -114,9 +115,9 @@
 <a id="ref-brown-2020"></a>
 *   **[Brown et al., 2020]** [*Language Models are Few-Shot Learners*](https://arxiv.org/abs/2005.14165). (GPT-3)
 <a id="ref-raffel-2020"></a>
-*   **[Raffel et al., 2020]** [*Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*](https://arxiv.org/abs/1910.10683). (T5)
+*   **[Raffel et al., 2020]** [*Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*](https://www.jmlr.org/papers/v21/20-074.html). (T5，§3.1.4 与图 2 的占位词元目标)
 <a id="ref-lewis-bart-2019"></a>
-*   **[Lewis et al., 2019]** [*BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension*](https://arxiv.org/abs/1910.13461). (BART)
+*   **[Lewis et al., 2019/2020]** [*BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension*](https://aclanthology.org/2020.acl-main.703/). (2019 年预印本，ACL 2020，§2 的多种破坏过程与重建目标)
 <a id="ref-kudo-sentencepiece-2018"></a>
 *   **[Kudo & Richardson, 2018]** [*SentencePiece: A simple and language independent subword tokenizer and detokenizer for Neural Text Processing*](https://aclanthology.org/D18-2012/). (从原始句子训练的子词 tokenizer)
 <a id="ref-loshchilov-adamw-2019"></a>
@@ -164,7 +165,8 @@
 *   **[Dubey et al., 2024]** [*The Llama 3 Herd of Models*](https://arxiv.org/abs/2407.21783). (开放权重模型、预训练与后训练技术报告)
 *   **[OpenAI, 2026-07-09]** [*Introducing GPT-5.6*](https://openai.com/index/gpt-5-6/). (GPT-5.6 Sol / Terra / Luna 已 GA；图像输入等能力以发布页为准；核验于 2026-07-12)
 *   **[DeepSeek, 2026]** [*DeepSeek API Change Log*](https://api-docs.deepseek.com/updates) 与 [*Models and Pricing*](https://api-docs.deepseek.com/quick_start/pricing). (`deepseek-v4-pro` / `deepseek-v4-flash` 官方 API 标识；核验于 2026-07-12)
-*   **[Hinton et al., 2015]** [*Distilling the Knowledge in a Neural Network*](https://arxiv.org/abs/1503.02531). (知识蒸馏)
+<a id="ref-hinton-distillation-2015"></a>
+*   **[Hinton et al., 2015]** [*Distilling the Knowledge in a Neural Network*](https://arxiv.org/abs/1503.02531). (知识蒸馏与 §2 的温度、梯度缩放)
 *   **[Wang et al., 2022]** [*Self-Instruct: Aligning Language Models with Self-Generated Instructions*](https://arxiv.org/abs/2212.10560). (合成指令数据)
 <a id="ref-tofu-unlearning-2024"></a>
 *   **[Maini et al., 2024]** [*TOFU: A Task of Fictitious Unlearning for LLMs*](https://openreview.net/forum?id=q0eyIBnE2t). (面向个体虚构资料的遗忘集/保留集、多指标评测与重训参照；基准结果不证明任意观察下的精确遗忘)
@@ -181,7 +183,7 @@
 *   **[Yadav et al., 2023]** [*TIES-Merging: Resolving Interference When Merging Models*](https://arxiv.org/abs/2306.01708). (模型合并干扰处理)
 *   **[Yu et al., 2023]** [*Language Models are Super Mario: Absorbing Abilities from Homologous Models as a Free Lunch*](https://arxiv.org/abs/2311.03099). (DARE 与模型合并)
 <a id="ref-leviathan-speculative-2023"></a>
-*   **[Leviathan et al., 2023]** [*Fast Inference from Transformers via Speculative Decoding*](https://arxiv.org/abs/2211.17192). (保持目标分布的投机解码)
+*   **[Leviathan et al., 2023]** [*Fast Inference from Transformers via Speculative Decoding*](https://proceedings.mlr.press/v202/leviathan23a.html). (ICML 2023，§2.3、算法 1 与附录 A 的拒绝修正及分布保持)
 *   **[Cai et al., 2024]** [*Medusa: Simple LLM Inference Acceleration Framework with Multiple Decoding Heads*](https://arxiv.org/abs/2401.10774). (多解码头推理加速)
 *   **[Li et al., 2024]** [*EAGLE: Speculative Sampling Requires Rethinking Feature Uncertainty*](https://arxiv.org/abs/2401.15077). (特征级投机解码)
 
@@ -198,21 +200,21 @@
 <a id="ref-alayrac-flamingo-2022"></a>
 *   **[Alayrac et al., 2022]** [*Flamingo: a Visual Language Model for Few-Shot Learning*](https://arxiv.org/abs/2204.14198). (冻结视觉与语言组件之间的 Perceiver Resampler、门控交叉注意力及交错图文训练)
 <a id="ref-li-blip2-2023"></a>
-*   **[Li et al., 2023]** [*BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models*](https://arxiv.org/abs/2301.12597). (Q-Former 作为冻结图像编码器与语言模型之间的查询瓶颈)
+*   **[Li et al., 2023]** [*BLIP-2: Bootstrapping Language-Image Pre-training with Frozen Image Encoders and Large Language Models*](https://proceedings.mlr.press/v202/li23q.html). (ICML 2023，§3.1–3.3 的查询变换器及两阶段训练)
 <a id="ref-radford-whisper-2022"></a>
-*   **[Radford et al., 2022]** [*Robust Speech Recognition via Large-Scale Weak Supervision*](https://arxiv.org/abs/2212.04356). (Whisper 的 log-Mel 输入、编码器—解码器结构与多任务语音训练)
+*   **[Radford et al., 2022/2023]** [*Robust Speech Recognition via Large-Scale Weak Supervision*](https://proceedings.mlr.press/v202/radford23a.html). (2022 年预印本，ICML 2023，§2.2 的对数 Mel 特征和编码器—解码器结构)
 <a id="ref-kingma-vae-2013"></a>
 *   **[Kingma & Welling, 2013]** [*Auto-Encoding Variational Bayes*](https://arxiv.org/abs/1312.6114). (证据下界、重参数化估计与变分自编码器)
 <a id="ref-goodfellow-gan-2014"></a>
 *   **[Goodfellow et al., 2014]** [*Generative Adversarial Nets*](https://arxiv.org/abs/1406.2661). (原始 GAN 极小极大目标、最优判别器与 Jensen--Shannon 散度分析)
 <a id="ref-ho-ddpm-2020"></a>
-*   **[Ho, Jain & Abbeel, 2020]** [*Denoising Diffusion Probabilistic Models*](https://arxiv.org/abs/2006.11239). (离散高斯前向过程、反向模型与简化噪声预测目标)
+*   **[Ho, Jain & Abbeel, 2020]** [*Denoising Diffusion Probabilistic Models*](https://proceedings.neurips.cc/paper_files/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html). (§3 的离散时间高斯前向过程、量化像素的末步解码、简化噪声预测目标)
 <a id="ref-song-ddim-2020"></a>
 *   **[Song, Meng & Ermon, 2020]** [*Denoising Diffusion Implicit Models*](https://arxiv.org/abs/2010.02502). (与 DDPM 共享训练目标的非 Markov 采样过程及确定性极限)
 <a id="ref-song-score-sde-2021"></a>
 *   **[Song et al., 2021]** [*Score-Based Generative Modeling through Stochastic Differential Equations*](https://arxiv.org/abs/2011.13456). (反向时间 SDE、概率流 ODE 与连续时间 score 模型)
 <a id="ref-austin-d3pm-2021"></a>
-*   **[Austin et al., 2021]** [*Structured Denoising Diffusion Models in Discrete State-Spaces*](https://arxiv.org/abs/2107.03006). (D3PM 的离散转移矩阵与反向去噪)
+*   **[Austin et al., 2021]** [*Structured Denoising Diffusion Models in Discrete State-Spaces*](https://proceedings.neurips.cc/paper_files/paper/2021/hash/958c530554f78bcd8e97125b70e6973d-Abstract.html). (D3PM 的离散转移矩阵及吸收态)
 <a id="ref-rombach-2022"></a>
 *   **[Rombach et al., 2022]** [*High-Resolution Image Synthesis with Latent Diffusion Models*](https://arxiv.org/abs/2112.10752). (Latent Diffusion / Stable Diffusion 基础)
 <a id="ref-peebles-xie-2023"></a>
@@ -244,7 +246,7 @@
 <a id="ref-hansen-tdmpc2-2024"></a>
 *   **[Hansen et al., 2024]** [*TD-MPC2: Scalable, Robust World Models for Continuous Control*](https://arxiv.org/abs/2310.16828). (潜空间局部模型、价值学习与基于 CEM 的模型预测控制)
 <a id="ref-assran-ijepa-2023"></a>
-*   **[Assran et al., 2023]** [*Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture*](https://arxiv.org/abs/2301.08243). (I-JEPA)
+*   **[Assran et al., 2023]** [*Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture*](https://openaccess.thecvf.com/content/CVPR2023/papers/Assran_Self-Supervised_Learning_From_Images_With_a_Joint-Embedding_Predictive_Architecture_CVPR_2023_paper.pdf). (CVPR 2023，I-JEPA 用图像上下文预测目标区域的表示)
 <a id="ref-bruce-genie-2024"></a>
 *   **[Bruce et al., 2024]** [*Genie: Generative Interactive Environments*](https://arxiv.org/abs/2402.15391). (从视频学习可交互环境)
 <a id="ref-rt2-2023"></a>
@@ -268,7 +270,7 @@
 <a id="ref-greshake-indirect-injection-2023"></a>
 *   **[Greshake et al., 2023]** [*Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection*](https://arxiv.org/abs/2302.12173). (攻击者控制的外部数据通过有权限应用触发间接 prompt injection)
 <a id="ref-lewis-rag-2020"></a>
-*   **[Lewis et al., 2020]** [*Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://arxiv.org/abs/2005.11401). (RAG)
+*   **[Lewis et al., 2020]** [*Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*](https://papers.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html). (NeurIPS 2020，§2 的 RAG-Sequence 与 RAG-Token)
 <a id="ref-robertson-bm25-2009"></a>
 *   **[Robertson & Zaragoza, 2009]** [*The Probabilistic Relevance Framework: BM25 and Beyond*](https://www.staff.city.ac.uk/~sbrp622/papers/foundations_bm25_review.pdf). (BM25 的概率相关性框架、词频饱和与文档长度归一化)
 <a id="ref-karpukhin-dpr-2020"></a>
@@ -278,7 +280,7 @@
 <a id="ref-malkov-hnsw-2018"></a>
 *   **[Malkov & Yashunin, 2018]** [*Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs*](https://arxiv.org/abs/1603.09320). (HNSW 图索引与近似最近邻的延迟—召回折中)
 <a id="ref-liu-lost-middle-2023"></a>
-*   **[Liu et al., 2023]** [*Lost in the Middle: How Language Models Use Long Contexts*](https://arxiv.org/abs/2307.03172). (多文档问答与键值检索中的证据位置效应；结论受模型和任务协议约束)
+*   **[Liu et al., 2023/2024]** [*Lost in the Middle: How Language Models Use Long Contexts*](https://aclanthology.org/2024.tacl-1.9/). ([2023 年预印本](https://arxiv.org/abs/2307.03172)，TACL 2024。研究多文档问答与键值检索中的证据位置效应，结论受模型和任务协议约束)
 <a id="ref-mcp-2025-11-25"></a>
 *   **[Model Context Protocol, 2025-11-25]** [*Specification*](https://modelcontextprotocol.io/specification/2025-11-25). (模型应用与工具、资源、提示模板等上下文集成；`latest` 核验于 2026-07-12)
 <a id="ref-a2a-2026"></a>

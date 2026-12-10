@@ -14,10 +14,10 @@
 | $K_{\theta,\delta}(\cdot\mid c)$ | 固定基础模型经声明的解码协议 $\delta$ 后诱导的解码输出分布；不默认包含路由、过滤或工具执行 |
 | $P_{\mathrm{sys}}(\cdot\mid r)$ | 给定版本化请求 $r$ 时，包含路由、过滤、工具与失败处理的系统可观察结果分布 |
 | $Y$ | 一次运行产生的随机输出；其值域必须说明是 token、文本、媒体、调用候选还是外部结果 |
-| $z\in\mathbb R^{|V|}$ | 词表上的 logits |
+| $z\in\mathbb R^{\lvert V\rvert}$ | 词表上的 logits |
 | $T>0$ | softmax temperature；greedy 另行定义，不把 $T=0$ 直接代入 softmax |
 | $h_{\ell,p}$ 或 $x_{\ell,p}$ | 层 $\ell$、位置 $p$ 的 hidden/residual state |
-| $W_U\in\mathbb R^{|V|\times d}$ | 采用列向量约定的 unembedding 矩阵：$z=W_Uh+b_U$；batch 实现若把 hidden state 放在最后一轴，则等价地右乘 $W_U^\top$ |
+| $W_U\in\mathbb R^{\lvert V\rvert\times d}$ | 采用列向量约定的 unembedding 矩阵：$z=W_Uh+b_U$；batch 实现若把 hidden state 放在最后一轴，则等价地右乘 $W_U^\top$ |
 
 $p_\theta$ 与 $q_\theta$ 不是两类模型。前者是卷一、卷二常用的生成模型记号；卷三用 $q_\theta$，是为了把模型近似与数据侧的 $P_D$、$P_{\mathrm{train}}$ 明确分开。局部章节若使用 VAE 等领域惯例，会在使用处重新声明 $p_\theta$ 与 $q_\phi$。
 
@@ -29,8 +29,8 @@ $p_\theta$ 与 $q_\theta$ 不是两类模型。前者是卷一、卷二常用的
 | $P_D$ | 经采集与处理形成的数据分布 |
 | $P_{\mathrm{train}}$ | 来源混合和抽样权重实际定义的训练分布 |
 | $\widehat P_n$ | $n$ 个观测定义的经验分布 |
-| $\Omega$ | 数据顺序、初始化、数值内核等训练随机状态 |
-| $\Theta=A(S,\Omega)$ | 训练算法 $A$ 在样本 $S$ 与随机状态 $\Omega$ 下输出的参数随机变量 |
+| $\Omega$ | 训练运行中需要固定或随机化的条件，例如数据顺序、初始化与数值环境 |
+| $\Theta=A(D,\Omega)$ | 训练算法 $A$ 在数据工件 $D$ 与运行条件 $\Omega$ 下输出的参数随机变量 |
 | $H(p)$ | 离散 Shannon 熵，默认使用自然对数 |
 | $H(p,q)$ | 交叉熵 $-\sum p\log q$ |
 | $D_{\mathrm{KL}}(p\Vert q)$ | KL divergence；非对称，不是距离 |

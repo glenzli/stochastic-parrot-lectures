@@ -12,22 +12,22 @@
 | post-training | SFT、偏好优化、RL、蒸馏和安全调优等预训练后阶段 |
 | inference | 固定模型接收输入并产生表示、logits 或生成状态的计算 |
 | serving | 批处理、缓存、调度、并行、量化与网络接口组成的推理服务 |
-| logit | softmax 前的候选实数分数；差值决定赔率 |
-| token probability | 在固定模型和实际条件下的下一 token 分布，不是事实真值概率 |
-| sequence probability | 沿真实前缀条件化得到的 token 概率乘积 |
-| decoding | 把 logits 分布转成 token 路径的 greedy、sampling、search 或约束策略 |
+| logit | softmax 前的实数分数。对同一分布，两个 logits 之差等于对应概率之比的对数 |
+| token probability | 给定固定模型和实际输入，一个词元成为下一项的概率 |
+| sequence probability | 固定前缀的概率按各位置连乘。要算恰好结束的完整序列，还要计入终止事件 |
+| decoding | 将逐步分数与运行状态变成输出路径的规则，包括贪心、抽样、搜索和约束 |
 | KV cache | 自回归推理中缓存历史 attention key/value 的张量 |
 | diffusion | 从受扰状态经多步去噪生成整体样本的方法族 |
-| flow matching | 回归时间相关速度场，并通过 ODE 数值积分把基分布输运到数据分布的方法族 |
+| flow matching | 沿指定概率路径学习速度场，再用 ODE 积分近似输运基分布 |
 | multimodal model | 联合处理文本、图像、音频、视频或其他模态的模型 |
 | world model | 对环境状态转移和观测进行预测的模型；“世界”由接口和数据限定 |
-| RAG | 检索资料并把结果组装进生成上下文的系统模式 |
+| RAG | 用检索资料约束生成的方法，包括将候选拼入上下文和对文档条件概率做混合 |
 | Agent | 反复观察、生成候选动作、调用工具并更新状态的工程闭环 |
 | tool proposal | 模型生成的结构化调用候选；本身不是外部执行 |
 | idempotency key | 让服务识别同一逻辑写操作重试的键 |
-| data distribution | 数据采集、来源混合、过滤与抽样共同定义的观测权重 |
+| data distribution | 由数据的记录、采集、筛选与构造所诱导的观测分布 |
 | hidden context | 未进入模型输入但影响数据结果的条件 |
-| calibration | 在声明总体上，预测分数与经验事件频率的对应性质 |
+| calibration | 在给定总体和事件定义下，报告值与报出该值时的条件事件频率相符 |
 | entropy | 概率质量分散程度；不自动表示模型是否“知道” |
 | perplexity | 平均 token NLL 的指数；跨 tokenizer 不宜直接比较 |
 | model variation | 不同训练运行、数据或 checkpoint 造成的预测差异 |
@@ -39,10 +39,10 @@
 | activation patching | 在配对运行间替换内部 activation 并测量行为变化 |
 | circuit | 相对于目标行为和输入分布定义的一组内部组件与路径 |
 | superposition | 多个稀疏特征以非正交方向共享有限表示维度的假说 |
-| SAE | 用重构和稀疏约束学习过完备 activation 字典的模型 |
-| feature | 由神经元、方向、probe、SAE 或 transcoder 定义的分析单位 |
+| SAE | 用重构目标和稀疏约束学习激活表示及解码字典的自编码器。字典常取过完备 |
+| feature | 按具体方法定义的内部分析单位，例如神经元、特定方向或稀疏字典的一项 |
 | interpretability faithfulness | 解释是否对应原模型实际计算和干预响应 |
-| CoT faithfulness | 可见推理文本是否真实参与并反映答案形成过程的程度 |
+| CoT faithfulness | 可见推理文字对答案形成依据的反映程度。改动这段文字是否影响后续答案还可另做检验 |
 | hallucination | 生成内容缺少事实根据或与可核验世界不符的现象；不只由采样造成 |
 | alignment | 通过训练、规则和系统设计使行为更符合指定目标与约束的过程 |
 | 第一人称接口 | 助手用“我”进行协作的语言设计；不自动证明主体性 |

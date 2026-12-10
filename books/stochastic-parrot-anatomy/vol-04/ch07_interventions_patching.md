@@ -1,10 +1,10 @@
 # 第七章 Ablation、Patching 与因果追踪
 
-模型前向传播是已知计算图，因此研究者可以把内部节点设置为指定值并重新计算下游输出。这比相关读出更接近因果实验；但结论仍相对于节点定义、替换值、输入分布与允许干预族，不能自动解释为人类概念的唯一自然中介。
+同一个注意力头，可以把写入设成零，也可以把它换成另一句话中的写入。前者问少了这笔写入会怎样，后者问改传别的内容会怎样。两次实验产生不同结果很正常，因为改变的条件不同。
 
 ## 7.1 前向图作为确定性结构模型
 
-把内部节点按拓扑顺序写成
+在固定模型配置、给定输入并控制前向随机性的条件下，把内部节点按拓扑顺序写成
 
 $$
 U_k=f_k(\operatorname{pa}(U_k);\theta),
@@ -28,7 +28,7 @@ $$
 \Delta_I(x)=S(M_{I}(x))-S(M(x)).
 $$
 
-分布平均效应为
+若干预还要从对照组重采样，该差值须先按声明的条件采样规则平均，或对输入与来源的联合分布取期望。对固定干预，分布平均效应为
 
 $$
 \tau_I(\mathcal D_{\mathrm{eval}})
@@ -37,7 +37,7 @@ $$
 
 应报告均值、分位数、符号一致率和 cluster bootstrap 区间。平均接近零可能来自正负效应抵消；只展示最大恢复样本则会严重选择偏差。
 
-模型是确定性的并不消除抽样不确定性：$\mathcal D_{\mathrm{eval}}$ 上的有限样本仍决定我们能否推广。
+即使模型每次给出确定的结果，$\mathcal D_{\mathrm{eval}}$ 上仍只测了有限样本。要把结果推广到其他样本，仍须估计抽样不确定性。
 
 ## 7.3 Ablation 及其基线语义
 
@@ -50,9 +50,7 @@ $$
 - projection：删除子空间 $P_Vu$；
 - edge ablation：只阻断 sender 到 receiver 的贡献。
 
-这些操作估计不同量。zero 问“没有该向量加数时怎样”，mean 问“替换为总体中心怎样”，resample 问“替换为对照实例状态怎样”。它们不应被平均成一个无条件必要性分数。
-
-mean 可能从不在自然数据出现；resample 较接近真实 activation，却可能携带对照样本的多种属性。选择基线必须对应要消除的因素。
+在残差加法处置零，可以取消一个加数。换成均值则保留平均写入，即使这个均值从未在自然运行中出现。从另一条句子重采样能取得真实激活，也会带来那条句子的其他属性。选择哪一种，取决于要去掉的是整笔写入还是其中某种信息。
 
 ## 7.4 Clean/corrupt activation patching
 
@@ -75,26 +73,15 @@ $$
 R_u=\frac{S_{patched}-S_r}{S_c-S_r}
 $$
 
-仅在分母远离零时稳定，且可小于 $0$ 或大于 $1$。必须同时报告 $S_c,S_r,S_{patched}$ 与未归一化 effect。
+若两个配对的原始差分别是 $1$ 和 $0.01$，同样恢复 $0.02$，一个得到 $2\%$，另一个得到 $200\%$。同时报告原始分数、未归一化效应和分母的分布。若筛掉 $S_c\le S_r$ 的句子，要给出比例，并把结论限制到剩余样本。逐对归一化后再平均，与先取均值再相除，给各配对的权重也不同。
 
 ## 7.5 Corruption 是实验的一半
 
-patch effect 依赖 clean/corrupt 差异。若 corrupt 同时改变主体、句长与答案位置，patch 恢复可能修复任何一个因素。
-
-必要设计包括：
-
-- 多种 corruption 机制；
-- token 数、位置与频率匹配；
-- semantic 与 surface corrupt 分离；
-- clean/corrupt 双向 patch；
-- 在原模型均成功但答案不同的 pairs 上测试；
-- 检查 corruption 是否造成广泛 loss 崩坏。
-
-“某 site 携带答案”应进一步区分它生成答案信息、传递上游信息，还是仅把整体 state 拉回 clean 区域。
+若对照句同时改了主体、长度和答案位置，就无法单凭恢复分数知道哪一项被修复。可以用原模型都能答对但正确答案不同的两个等长句子做正反向替换，再与只更改表面格式的对照比较。若改句后大量无关词的预测损失也变差，则优先检查这次对照是否过度破坏了输入。
 
 ## 7.6 Necessity 与 Sufficiency 的操作定义
 
-对候选组件集 $C$，设 $M_{\setminus C}$ 为按规定删除 $C$ 的模型，$M_C$ 为只保留 $C$ 的受限模型。可定义
+对候选组件集 $C$，设 $M_{\setminus C}$ 为按规定删除 $C$ 的模型，$M_C$ 为按同一基线替换其余可干预组件后的模型，$M_{base}$ 为所有可干预组件都按该规则替换的参照。可定义
 
 $$
 N_C=\mathbb E_{x\sim\mathcal D_{\mathrm{eval}}}
@@ -106,7 +93,7 @@ Q_C=\mathbb E_{x\sim\mathcal D_{\mathrm{eval}}}
 [S(M_C(x))-S(M_{base}(x))].
 $$
 
-$N_C$ 是指定删除下的必要性证据，$Q_C$ 是指定基线与保留规则下的充分性证据。神经网络有冗余：删除单组件无效不证明未参与；只保留一个 direction 后 steering 有效也不证明自然前向依赖它。
+$N_C$ 量化指定删除下的行为损失。$Q_C$ 量化从基线恢复了多少，若要称 $C$ 在此设定下足以复现行为，还需比较 $M_C$ 与完整模型的行为误差及分布尾部。神经网络可能有备份路径，删除单组件后任务仍可成功。加入一个方向得到控制效应，还须验证它在自然前向中是否实际参与。
 
 必要与充分都不是组件的内在二元属性，而是 $(C,\mathcal D_{\mathrm{eval}},S,I)$ 的关系。
 
@@ -114,14 +101,13 @@ $N_C$ 是指定删除下的必要性证据，$Q_C$ 是指定基线与保留规�
 
 普通节点 patch 允许替换值沿全部下游路径传播，测量 total intervention effect。若只允许 sender $A$ 的变化经 receiver $B$ 到达输出，则研究 path-specific effect。
 
-线性无交互图中可以把效应相加；一般网络中
+对同一基准与赋值规则，联合干预可与两个单独干预比较。差值
 
 $$
-\Delta(A\cup B)
-\ne\Delta(A)+\Delta(B).
+\Delta(A\cup B)-\Delta(A)-\Delta(B)
 $$
 
-LayerNorm、softmax 和门控使路径相互依赖。所谓 direct/indirect effect 必须由具体边阻断与缓存协议定义，不能直接套用线性中介公式。
+若显著偏离零，说明在这个干预协议下存在非加性交互。LayerNorm、softmax 和门控都可能造成此类依赖。所谓 direct/indirect effect 必须由具体边阻断与缓存协议定义。
 
 ## 7.8 Path patching 与状态一致性
 
@@ -133,13 +119,13 @@ path patching 通常经历：
 4. 其他 sender-to-receiver edges 保持 corrupt；
 5. 比较目标 score。
 
-不同实现对 receiver 的哪些输入固定、是否重新计算 attention pattern、是否包含 residual identity 并不相同。论文应给出计算图示意或伪代码。
+各实现固定的接收端输入不同，也可能选择重算注意力权重，或纳入残差的恒等路径。报告应以计算图或伪代码写清这些选择。
 
 混合多个 run 的节点可能形成没有任何自然输入产生的状态。path-specific 结论因此是“该人工组合中的传递效应”，而非自动可识别的自然路径效应。
 
 ## 7.9 Causal tracing
 
-causal tracing 在位置和层上扫描 clean restoration，形成恢复热图。它适合定位事实回忆或实体信息的候选路径。
+因果追踪（causal tracing）会依次恢复各层各位置在干净输入下的激活，画出目标得分的恢复热图。若研究的是事实回忆或实体信息，可以从这些恢复站点开始找候选路径。
 
 热图峰值支持：在给定 corruption 下恢复该 site 能有效恢复目标。它不证明：
 
@@ -148,7 +134,7 @@ causal tracing 在位置和层上扫描 clean restoration，形成恢复热图�
 - 不同 prompt、关系和语言使用同一路径；
 - 参数编辑该层不会有非局部副作用。
 
-位置—层扫描还涉及多重发现，应在独立 pairs 上复验峰值，而不是在同一热图上发现和验证。
+逐层逐位置扫描会反复比较许多候选点。热图上的峰值需另取一组独立配对复验。
 
 ## 7.10 Activation steering 与剂量反应
 
@@ -165,24 +151,15 @@ g(\alpha)=\mathbb E_{x\sim\mathcal D_{\mathrm{eval}}}
 [S(M_{\alpha v}(x))].
 $$
 
-一个可信控制方向应在小幅区间表现出可重复、方向一致的 effect，并报告：
-
-- $v$ 与 $h$ 的 norm 比；
-- 正负 $\alpha$；
-- 多层与多位置；
-- matched random directions；
-- perplexity、格式与非目标能力；
-- 大 $\alpha$ 下的分布外崩坏。
-
-steerability 证明方向具有控制作用；只有自然 activation、下游读取和删除证据共同成立时，才支持正常机制参与。
+同时画正负剂量。比较不同向量时，可用实际改动 $\|\alpha v\|$ 匹配同层同位置的随机对照。若还要相对于原状态报告尺度，原向量非零时可用 $\|\alpha v\|/\|h\|$。若得分在大剂量才上升，而语言质量或其他任务同时崩坏，应把这些结果一起报告。要追问这个方向在正常前向中的作用，可从自然激活与下游读出再回到删除实验。
 
 ## 7.11 Off-manifold 的定义与诊断
 
-自然 activation 集记为
+令 $X\sim\mathcal D_{\mathrm{eval}}$，把目标站点的自然 activation 分布的支持集记为
 
 $$
 \mathcal M_{\mathrm{eval}}
-=\{u(x):x\sim\mathcal D_{\mathrm{eval}}\}.
+=\operatorname{supp}\bigl(\operatorname{Law}(u(X))\bigr).
 $$
 
 任意干预值 $u'$ 可能远离 $\mathcal M_{\mathrm{eval}}$。高维数据没有可靠统一距离，常用诊断包括：
@@ -195,18 +172,18 @@ $$
 
 SAE 重构或生成式 projection 也只是另一个模型定义的近似 manifold，不会自动解决问题。
 
-缓解策略是使用真实对照 resample、小幅剂量、norm/covariance matching、多个干预实现与副作用检查。最终结论仍应注明干预族。
+只看该站点的边缘分布还不够。例如，自然样本上两个站点总是同时开启或关闭，分别取自自然运行的一开一关就可能从未共现。匹配来源样本、检查与未替换站点的联合状态、做小幅干预和复验多种替换规则，有助于说明结论对这种偏离有多敏感。
 
 ## 7.12 Causal abstraction 与 interchange intervention
 
-设低层模型输入空间为 $\mathcal X_M$，内部状态 $U(x)\in\mathcal U$，输出位于 $\mathcal O_M$；高层假说 $H$ 的输入空间为 $\mathcal X_H$，内部变量 $Z\in\mathcal Z$，输出位于 $\mathcal O_H$。给出输入映射 $\alpha_X:\mathcal X_M\to\mathcal X_H$、内部对齐 $\alpha_U:\mathcal U\to\mathcal Z$ 与输出比较映射 $\alpha_O:\mathcal O_M\to\mathcal O_H$。若两模型共用输入空间，可取 $\alpha_X$ 为恒等映射。interchange intervention 从 source input $x_s$ 取内部变量值，替换 base input $x_b$ 的对应表示，并检查低层模型输出经 $\alpha_O$ 后是否匹配高层模型的同类反事实。
+设 $U(x)$ 是低层模型的候选站点，$Z_H(x_H)$ 是高层假说 $H$ 在输入 $x_H$ 上自然计算出的变量。用 $\alpha_X$ 对齐输入，用 $\alpha_O$ 把低层输出映射到高层输出空间。interchange intervention 在两边各自运行 source：低层得到 $U(x_s)$，高层得到 $Z_H(\alpha_X(x_s))$。再把这两个来源值分别换入各自的 base 运行。若另训练内部对齐读出器 $\alpha_U$，可独立检查 $\alpha_U(U(x_s))$ 是否匹配高层变量；未做这项检查时，让拟合的读出器定义高层的参考值会削弱检验。
 
-给 $\mathcal O_H$ 指定度量或任务损失 $d_O$，并固定容差 $\epsilon\ge0$。单个 pair 的一致性判据为
+给高层输出指定比较函数 $d_O$，并固定容差 $\epsilon\ge0$。单个 pair 的一致性判据为
 
 $$
 d_O\!\left(
 \alpha_O\bigl(M_{U\leftarrow U(x_s)}(x_b)\bigr),
-H_{Z\leftarrow\alpha_U(U(x_s))}
+H_{Z\leftarrow Z_H(\alpha_X(x_s))}
 \bigl(\alpha_X(x_b)\bigr)
 \right)
 \le \epsilon.
@@ -220,12 +197,12 @@ $$
 \left[
 d_O\!\left(
 \alpha_O(M_{U\leftarrow U(X_s)}(X_b)),
-H_{Z\leftarrow\alpha_U(U(X_s))}(\alpha_X(X_b))
+H_{Z\leftarrow Z_H(\alpha_X(X_s))}(\alpha_X(X_b))
 \right)\le\epsilon
 \right].
 $$
 
-高 $\operatorname{IIA}_\epsilon$ 只支持这些输入、内部与输出映射在 $\Pi_{\mathrm{pair}}$ 和给定容差下的近似因果抽象。若允许任意高容量映射，对齐可能变得空泛；必须限制映射类别、在 held-out interchange pairs 上估计置信区间，并比较随机或错误高层图。离散输出常取 $d_O(a,b)=\mathbf 1\{a\ne b\}$、$\epsilon=0$，此时该定义退化为通常的 interchange-intervention accuracy。
+高 $\operatorname{IIA}_\epsilon$ 表明在这个配对分布、对齐方案和容差上，两模型的干预响应相合。应分别报告高层变量确实变化的配对、自然运行一致率，以及恒定输出和错误高层图的基线。离散输出可取 $d_O(a,b)=\mathbf 1\{a\ne b\}$、$\epsilon=0$。若调整了对齐方式，最终区间须在未用于选择映射的独立配对上估计。
 
 ## 7.13 干预下的可识别性
 
@@ -239,16 +216,4 @@ $$
 - 对齐映射容量足以拟合所有 interchange pairs；
 - 干预集合没有覆盖组合或反方向操作。
 
-研究报告应列出仍与数据相容的主要替代假说，而不是把“找到一个有效干预”写成唯一解释。
-
-## 7.14 方法审计表
-
-| 方法 | 问题/对象 | 操作与估计量 | 必要控制 | 能支持 | 不能支持与失效 |
-|---|---|---|---|---|---|
-| ablation | 组件在删除下是否必要 | zero/mean/resample；$N_C$ | 多基线、副作用、组合删除 | 指定删除效应 | 无效即未参与；基线依赖 |
-| activation patching | clean state 能否恢复 corrupt 行为 | run 间替换；$\Delta^{patch}$ | corruption、双向 patch、raw score | 指定 site 的恢复效应 | 信息生成位置或唯一存储 |
-| path patching | effect 是否经指定 edge/path | 多 run 边隔离；路径恢复 | 实现图、状态一致性、交互 | 人工路径协议下的 effect | 唯一自然中介 |
-| steering | 方向是否具有控制能力 | $h+\alpha v$；剂量曲线 | random direction、负向、副作用 | 指定方向控制效应 | 正常前向依赖 |
-| interchange intervention | 表示是否实现高层变量 | source/base 交换；IIA | 映射容量、错误图、held-out pairs | 受限映射类的因果抽象 | 唯一或完整算法 |
-
-干预路线能建立模型内部的操作性因果效应。它的严谨性来自明确的赋值与对照，而不是把 `do` 符号写在任意 activation 上。下一章把节点和边组织为可组合的回路假说。
+报告有效干预时，一并列出仍与数据相容的主要替代假说。

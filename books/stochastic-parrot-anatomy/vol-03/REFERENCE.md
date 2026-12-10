@@ -53,7 +53,7 @@
 | proper score | 期望上由报告目标分布达到最优的概率评分规则 |
 | strictly proper | 期望最优报告唯一为目标分布 |
 | distribution calibration | $P(Y=k\mid Q)=Q_k$ 对每类几乎处处成立 |
-| classwise calibration | $P(Y=k\mid Q_k=s)=s$ |
+| classwise calibration | $\mathbb E[\mathbf 1\{Y=k\}\mid Q_k]=Q_k$ 对每类几乎处处成立 |
 | confidence calibration | 最大类预测正确率在给定最大置信下等于该置信 |
 | ECE | 基于分箱的经验校准误差；依赖分箱和有限样本，不是校准证明 |
 | coverage | 选择器愿意回答的样本比例 |
@@ -72,7 +72,7 @@
 | paired comparison | 在同一实验单位上比较两个系统并分析差值 |
 | cluster/hierarchical bootstrap | 按真实依赖层级重采样，而非把全部输出视为独立 |
 | importance weight | 目标分布相对于源分布的密度比 $dQ/dP$ |
-| support / positivity | 目标有质量处源分布也必须有质量，方可由重加权识别 |
+| absolute continuity | 重加权要求源分布下的零概率事件在目标下也为零。有限离散情形等价于目标有正质量的点在源分布下也有正质量 |
 | identifiable | 所有产生同一观测分布的机制都给出相同目标量 |
 | $do(X=x)$ | 因果模型中主动设置 $X$ 的干预，不等同于观察条件 $X=x$ |
 

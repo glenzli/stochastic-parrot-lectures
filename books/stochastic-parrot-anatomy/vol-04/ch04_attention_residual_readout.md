@@ -1,6 +1,6 @@
 # 第四章 Attention、Residual 与 Logit Lens
 
-attention 热图是 Transformer 最直观的内部图像，但“向哪里分配权重”不是“哪个输入导致输出”的完整答案。本章只研究模型已经计算出的路由、写入和线性读出，不把它们提前升级为因果回路。
+一个注意力头给第一个词 80% 的权重。如果这个位置的 value 恰好为零，写回时带来的向量仍为零。权重只有 20% 的第二个词反而可以主导这次写入。读热图时，可以接着问各位置传来了什么，以及下游又读了什么。
 
 ## 4.1 三个不同研究问题
 
@@ -10,7 +10,7 @@ attention 热图是 Transformer 最直观的内部图像，但“向哪里分配
 2. **content**：这些位置的 value 携带什么；
 3. **effect**：head result 怎样直接或间接改变目标 $S$。
 
-head 输出为
+在第一章的无偏置 value 投影约定下，head 写入为
 
 $$
 o_p^h=\sum_j c_{p\leftarrow j}^{h},
@@ -26,18 +26,18 @@ $A_{p,j}^h$ 只属于第一问，$c_{p\leftarrow j}^h$ 同时包含路由与线�
 研究 pattern 时，常用：
 
 - 对目标 source set $J$ 的 mass $\sum_{j\in J}A_{p,j}^h$；
-- pattern entropy $-\sum_jA_{p,j}^h\log A_{p,j}^h$；
+- pattern entropy $-\sum_jA_{p,j}^h\log A_{p,j}^h$，其中 $0\log0:=0$；
 - argmax source 的命中率；
 - 相对位置或语法关系条件下的平均权重；
 - paired input 前后的 pattern 差。
 
-平均权重要按有效序列长度和 mask 对齐。把 padding、BOS 或 delimiter 的高权重混入实体平均，会产生位置 shortcut。跨样本汇总还应报告分布而不是只画平均 heatmap。
+平均权重宜按有效序列长度和 mask 对齐。正确屏蔽的 padding 质量为零，把它计入平均仍可能稀释有效位置的权重。BOS 与分隔符可以合法获得高权重，应与实体位置分开汇总。跨样本报告分布可以保留平均热图掩盖的差异。
 
 高权重 source 的 $W_Vr_j$ 可能很小，或经 $W_O$ 写入与目标无关方向。相反，小权重乘大 value 仍可重要。
 
 ## 4.3 QK 与 OV 分解
 
-若 query/key 投影后没有位置相关变换，并忽略 bias，score 可写为
+对允许参与 attention 的位置，若 query/key 投影后没有位置相关变换且忽略 bias，归一化前的 score 可写为
 
 $$
 s_{p,j}^h
@@ -58,7 +58,7 @@ $$
 - OV 是否复制 token、抑制候选或写入关系信息；
 - 哪个下游组件读取该写入。
 
-权重矩阵分析是全局潜能，实际 activation 分析是输入条件下的实现。仅凭 QK/OV 的 singular vectors 不能说明自然语料上确实启用。
+QK 和 OV 的权重矩阵及其奇异向量，可以提示某条读写路径能做什么。要看它是否在自然语料上实际启用，还要测具体输入下的激活。
 
 ## 4.4 Source contribution 与 norm 陷阱
 
@@ -83,9 +83,9 @@ d_{p\leftarrow j}^{h,(1)}
 c_{p\leftarrow j}^h.
 $$
 
-只有忽略 normalization，或已把冻结 normalization 的线性部分吸收到 $u$ 中时，才可把 $\widetilde d$ 直接称为 DLA。norm 指标不关心方向，一阶 DLA 只关心当前点的直接 logit 方向。大 norm 可能被后续抑制；小直接投影可能通过改变下游 attention 产生大间接效应。二者不能互称“真实贡献”。
+省略归一化，或把冻结归一化的线性部分吸收到 $u$ 中时，可以用 $\widetilde d$ 表示直接 logit 归因。范数度量写入有多大，一阶归因估计的是写入沿直接读出方向对当前 logit 差的影响。大写入可能随后被抑制。直接投影很小的写入，也可能改动下游注意力，产生很大的间接效应。
 
-LayerNorm/RMSNorm 还会耦合 residual 坐标。若把 source contributions 分别归一化再求和，通常不等于对总和归一化后的 logit，应明确采用冻结 norm、局部线性化还是实际重跑。
+LayerNorm 和 RMSNorm 会使残差各坐标相互影响。分别归一化每一笔写入，再将它们相加，所得 logit 通常不同于先相加再归一化。报告应写清采用冻结归一化、局部线性近似，还是实际重跑。
 
 ## 4.5 功能标签是一条分布主张
 
@@ -98,11 +98,11 @@ previous-token、induction、name-mover 或 delimiter head 是行为摘要，不
 - 通过 ablation/patching 检查行为效应；
 - 测试其他任务是否也使用该 head。
 
-同一 head 可多功能，同一功能可由多个 heads 冗余实现。标签应带输入条件，如“在分布 $\mathcal D_{\mathrm{eval}}$ 的答案位置执行 name-copying”，而不是“这是名字神经元”。
+一个注意力头可以在不同输入下发挥不同作用。多个头也可能完成同一个功能，彼此接管。给头命名时应带上输入条件，例如“在 $\mathcal D_{\mathrm{eval}}$ 的答案位置复制人名”。
 
 ## 4.6 Attention rollout 与 flow
 
-rollout 常把每层平均 attention 与 identity 混合，例如
+令 $A^\ell$ 为第 $\ell$ 层各头的平均注意力矩阵，按相同序列位置排列。rollout 可以用 $\alpha\in[0,1]$ 把它与恒等矩阵混合，例如
 
 $$
 \widetilde A^{\ell}=\alpha A^{\ell}+(1-\alpha)I,
@@ -111,19 +111,19 @@ R^{L\leftarrow0}
 =\widetilde A^{L-1}\cdots\widetilde A^0.
 $$
 
-它估计在只保留 attention mixing 的近似图中，输入位置到高层位置的可达权重。它通常忽略：
+rollout 沿层乘矩阵，累积简化图中的路径权重。Abnar 与 Zuidema 另提出 attention flow，将边权重用作容量，在指定高层位置与输入位置间计算最大流。两种方法都用给定输入的注意力权重建图，并省略以下计算。[Abnar、Zuidema（2020）](https://aclanthology.org/2020.acl-main.385/)
 
 - value 与 output projections；
 - head 间符号和方向差异；
 - MLP 路径；
 - normalization 与门控；
-- attention pattern 对 activation 的输入依赖。
+- 输入改变或施加干预后，注意力权重如何随之变化。
 
 所以 rollout 是结构流近似。它可与删除或 gradient 指标相关，但这种相关不把它变成输出贡献守恒分解。
 
 ## 4.7 Residual decomposition
 
-最终 residual 的加法分解为
+沿用无额外写回偏置的约定，最终 residual 可分解为
 
 $$
 x_L=x_0+
@@ -132,7 +132,7 @@ x_L=x_0+
 +\sum_{\ell=0}^{L-1}m_{\ell}.
 $$
 
-这允许把各 module result 投影到某一 output direction。对 pre-norm 模型，module result 是自然加法单位；对并行 block、post-norm 或混合架构，需要按实际计算图重写。
+若实现另有 attention output bias，分解时须把它计入相应层的写回。模块写入是否能直接相加，取决于实际 residual 更新方程。并行 pre-norm block 也可以有精确加法分解，post-norm 中的归一化则会作用在已经合并的向量上。
 
 分解回答“最终向量由哪些加数构成”，不唯一回答“哪些组件应获得因果 credit”。若早期 head 只为后期 MLP 准备 feature，其 direct projection 可以接近零。
 
@@ -144,27 +144,20 @@ $$
 z_{\ell}^{lens}=W_U\operatorname{Norm}_f(x_\ell)+b_U.
 $$
 
-它估计“若用最终读出器读取当前 state，什么 token 可线性读出”。可报告：
-
-- 目标 token rank、logit 或 logit difference；
-- 与最终 next-token distribution 的 KL divergence；
-- 层间候选排序的变化；
-- 在原模型成功/失败样本上的差异。
-
-中间层没有被要求处于最终 residual 分布。读出较差可能是坐标错位，不表示信息不存在；读出较好也不证明此 token 已被下游采用。
+把中间状态交给最终读出头，可以看到目标 token 的排名、分数差和候选分布随层数怎样变化。可分别画原模型成功和失败的例句。中间层即使已含有相关信息，坐标若未对齐最终层，最终头也未必能读出它。
 
 ## 4.9 Tuned lens 与读出器容量
 
-tuned lens 为每层学习 translator $T_\ell$：
+经典 tuned lens 为每层学习仿射 translator $T_\ell(x)=A_\ell x+b_\ell$，随后应用模型原有的最终归一化与词表投影。部分变体还保留最后一个 Transformer block。参见 [Belrose 等](https://arxiv.org/abs/2303.08112)。
 
 $$
-z_\ell^{tuned}=W_UT_\ell(x_\ell)+b_U.
+z_\ell^{tuned}=W_U\operatorname{Norm}_f(T_\ell(x_\ell))+b_U.
 $$
 
 它可以更准确预测最终 distribution，却引入辅助模型。必须报告：
 
 - $T_\ell$ 是 affine、低秩还是非线性；
-- 训练语料、目标与正则化；
+- 训练语料、蒸馏目标与正则化。若用 KL，声明比较方向，例如以最终分布为参照的 $D_{\mathrm{KL}}(p_{\mathrm{final}}\Vert p_{\mathrm{tuned}})$；
 - 相对 identity、均值和随机 translator 的增益；
 - held-out domain 与 token positions；
 - translator 是否只校正层间尺度/旋转，还是执行复杂计算。
@@ -179,39 +172,16 @@ $$
 \sum_jA'_jv_j\approx\sum_jA_jv_j.
 $$
 
-这说明仅从输出不总能反推唯一 attention pattern；但原模型实际计算出的 $A$ 仍是计算图中的真实变量。正确问题不是“attention 是不是解释”，而是：当前主张需要 pattern 的真实性、输出敏感性，还是完整机制？
+若两个位置的 value 向量相同，在两者间转移部分权重，混合结果就保持不变。记录原模型的注意力权重仍有价值。想知道模型依赖哪条路由，则应说明要检验哪种替换，让两条候选路由产生可观察的差异。
 
-替代 pattern 实验还必须满足 simplex、mask 和自然 score 约束。任意优化出的 $A'$ 可能不是任何合法 query/key activation 会产生的 pattern。
+若实验把 $A'$ 当作注意力分布，应满足非负、行和为一以及 mask 约束。直接替换分布是合法的内部干预。要进一步把它当作自然运行的候选，还需检查这种 pattern 能否由目标模型的 query/key 及合法输入产生。
 
 ## 4.11 从观察到因果验证
 
-候选 head/route 的最低验证链是：
-
-1. pattern 在 held-out 输入上满足预注册关系；
-2. source contribution 与目标内容相符；
-3. head result 预测目标 $S$ 的变化；
-4. 替换 source token 或 key feature 后，pattern 按假说改变；
-5. patch/ablate head 或 edge 后，行为 effect 符合预测；
-6. matched random head、同层其他 head 与位置基线较弱；
-7. 副作用和替代路径被报告。
-
-前四步产生机制候选，第五步才加入显式内部干预。
+假设这个头负责把接收者的名字送到答案位置。换名后，路由应跟随新名字，写入也应偏向新候选。先在未参与发现的句子上核对这两项预测，再只替换该头向下游指定部件的贡献。把效应与同层匹配的头和位置对照比较，同时检查其他候选的分数。改输入和改内部 key 回答的是两种不同的问题。[节点与路径干预](ch07_interventions_patching.md)
 
 ## 4.12 多模态 readout 的边界
 
-cross-attention 权重可映射文本到视觉 tokens，但视觉 token 可能覆盖 patch、region 或压缩混合表示。插值到像素的热图增加了视觉平滑，不能当作像素级因果 mask。
+交叉注意力权重能显示文本位置与视觉词元之间的对齐。视觉词元可能对应一个图像分块、某个区域，或多个区域的压缩表示。插值到像素后，热图看起来更平滑，仍需另行检验像素级干预的效果。
 
-若声称模型依据某物体回答，应联合使用区域反事实、视觉 feature patch 与答案效应。attention 对齐物体只支持路由共现。
-
-## 4.13 方法审计表
-
-| 方法 | 问题/对象 | 操作与估计量 | 必要控制 | 能支持 | 不能支持与失效 |
-|---|---|---|---|---|---|
-| pattern analysis | head 路由到哪里 | 观察 $A$；mass/熵/关系命中 | padding、位置、matched heads | 条件路由规律 | value 内容、输出原因 |
-| source contribution | 路由后写入什么 | $A_{pj}W_OW_Vr_j$；norm；$u^\top J_{\mathrm{Norm}_f}(x_L)c$ | final norm 约定、正负 effect | 局部一阶线性写入 | 后续完整效应 |
-| rollout/flow | 跨层位置连接如何累积 | attention 矩阵乘积 | residual 权重、ablation 比较 | 简化图中的可达性 | 全模型信息流 |
-| residual DLA | 哪些加数直接对齐输出 | 加法分解与 $u^\top J_{\mathrm{Norm}_f}(x_L)c$ | 线性化点、竞争 token | 局部一阶直接读出 | 间接因果 credit |
-| logit lens | 中间层能否被最终头读取 | final norm + unembedding | 成败样本、层分布偏移 | 最终坐标下可读性 | 下游实际使用 |
-| tuned lens | 简单 translator 能否预测终态 | 训练 $T_\ell$；KL/accuracy | 容量、数据、identity baseline | 指定读出器可解码性 | 原模型已有显式 logits |
-
-attention、residual decomposition 和 lens 都是原模型内部的真实读出面，但支持的是不同强度的可读性与路由结论。它们最适合生成候选路径；关于“被使用”与“必要”的结论留给干预章节。
+若怀疑模型依据某个物体作答，可以改变相应区域，或替换与它有关的视觉特征，再测答案怎样变。仅观察注意力对齐，能先确定两者在哪些输入上一同出现。

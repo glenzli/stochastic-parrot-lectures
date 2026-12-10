@@ -1,6 +1,6 @@
 # 来源导航
 
-本书把来源放在最接近其主张的位置。根目录不再维护与各卷重复的巨型引用账本。
+论文、技术规范和版本说明随各卷列出。
 
 ## 分卷来源
 
@@ -9,6 +9,14 @@
 - [卷三资料源](vol-03/SOURCES.md)：概率与信息论、语言建模目标、校准、不确定性和模型概率分析。
 - [卷四资料源](vol-04/SOURCES.md)：归因、attention、probes、patching、circuits、SAE、训练动力学和 CoT。
 - [卷五思想来源](vol-05/SOURCES.md)：随机鹦鹉隐喻、意向立场、语言使用、grounding、扩展心智与叙事身份。
+
+## 配套算例
+
+书中对应小节连接到可操作或离线重算的工程例子。以下三处可以直接入手。[模型工程 Wiki](https://glenzli.com/books/ai-stuffs/)
+
+- 算一次更新怎样重新分配概率。[DPO 三候选算例](https://glenzli.com/books/ai-stuffs/posttraining-deep/#dpo-likelihood)
+- 从候选排名查到答案真正引用的原文。[检索证据链](https://glenzli.com/books/ai-stuffs/retrieval-project/#rag-evidence-chain)
+- 先定失败率上界，再倒推需要多少次独立试验。[零失败算例](https://glenzli.com/books/ai-stuffs/model-evaluation/#zero-failure-bound)
 
 ## 引用原则
 

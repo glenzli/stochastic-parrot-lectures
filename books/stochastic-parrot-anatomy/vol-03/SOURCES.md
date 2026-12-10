@@ -1,6 +1,6 @@
 # 资料源
 
-本表服务于卷三的定义、方法与边界，不试图替代概率论、统计学或机器学习完整书目。一手论文链接已于 2026-07 核对；正文中的数学结论以给出的条件为准，论文中的经验结果不被外推为普遍定理。
+下列文献为卷三的概率定义、统计方法和模型实验提供出处。使用公式时核对正文所列假设，比较实验时留意原论文的模型、总体和测量协议。
 
 ## 概率、信息与评分规则
 
@@ -10,6 +10,7 @@
 - Tilmann Gneiting, Fadoua Balabdaoui, and Adrian E. Raftery, [*Probabilistic Forecasts, Calibration and Sharpness*](https://doi.org/10.1111/j.1467-9868.2007.00587.x), JRSS B 2007。用于区分校准与信息分辨能力。
 - Edwin B. Wilson, [*Probable Inference, the Law of Succession, and Statistical Inference*](https://doi.org/10.1080/01621459.1927.10502953), JASA 1927。用于二项比例 Wilson score 区间。
 - Bradley Efron, [*Bootstrap Methods: Another Look at the Jackknife*](https://doi.org/10.1214/aos/1176344552), *Annals of Statistics* 1979。用于非参数 bootstrap 的原始方法来源；正文另行强调配对和层级必须按实验单位保留。
+- Art B. Owen, [*The Pigeonhole Bootstrap*](https://doi.org/10.1214/07-AOAS122), *Annals of Applied Statistics* 2007。讨论两类交叉因素的独立重采样及其方差性质。
 - Charles J. Geyer, [*Practical Markov Chain Monte Carlo*](https://doi.org/10.1214/ss/1177011137), *Statistical Science* 1992。用于相关 Monte Carlo 均值的积分自相关时间与有效样本量；正文只在平稳性和相关可和条件下使用该近似。
 
 ## 数据、分词与条件语言模型
@@ -30,14 +31,14 @@
 - Alex Kendall and Yarin Gal, [*What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?*](https://proceedings.neurips.cc/paper_files/paper/2017/hash/2650d6089a6d640c5e85b2b88265dc2b-Abstract.html), NeurIPS 2017。用于 aleatoric/epistemic 术语背景；正文说明该二分不能替代随机算法与系统非确定性。
 - Balaji Lakshminarayanan, Alexander Pritzel, and Charles Blundell, [*Simple and Scalable Predictive Uncertainty Estimation Using Deep Ensembles*](https://proceedings.neurips.cc/paper_files/paper/2017/hash/9ef2ed4b7fd2c810847ffa5fa85bce38-Abstract.html), NeurIPS 2017。用于 ensemble 预测分歧背景。
 - Thibault Sellam et al., [*The MultiBERTs: BERT Reproductions for Robustness Analysis*](https://openreview.net/forum?id=K0E_F0gFDgA), ICLR 2022。用于多预训练 seed、工件结论与训练程序结论的区分，以及多层 bootstrap 设计。
-- Yupei Du, Dong Nguyen, and Naoaki Okazaki, [*Measuring the Instability of Fine-Tuning*](https://aclanthology.org/2023.acl-long.342/), ACL 2023。用于微调运行间差异不能由单一标准差充分描述的经验背景。
+- Yupei Du and Dong Nguyen, [*Measuring the Instability of Fine-Tuning*](https://aclanthology.org/2023.acl-long.342/), ACL 2023。用于微调运行间差异的多种测量口径。
 
 ## 校准与不确定性
 
 - Chuan Guo et al., [*On Calibration of Modern Neural Networks*](https://proceedings.mlr.press/v70/guo17a.html), ICML 2017。用于 temperature scaling、reliability diagram 与现代神经分类器校准。
 - Juozas Vaicenavicius et al., [*Evaluating Model Calibration in Classification*](https://proceedings.mlr.press/v89/vaicenavicius19a.html), AISTATS 2019。用于完整概率向量校准、最大置信校准的区别及校准评估细节。
 - Rebecca Roelofs et al., [*Mitigating Bias in Calibration Error Estimation*](https://proceedings.mlr.press/v151/roelofs22a.html), AISTATS 2022。用于分箱 ECE 的有限样本偏差、等宽/等频分箱差异与估计器选择问题。
-- Jason Hartline, Lunjia Hu, and Yifan Wu, [*A Perfectly Truthful Calibration Measure*](https://proceedings.mlr.press/v336/hartline26a.html), COLT 2026。用于区分“测量校准”与“以诚实概率报告为唯一期望最优”的指标激励；正文不展开其新指标，只保留 ECE 不是 strictly proper 训练目标这一边界。
+- Jason Hartline, Lunjia Hu, and Yifan Wu, [*A Perfectly Truthful Calibration Measure*](https://proceedings.mlr.press/v336/hartline26a.html), COLT 2026。用于比较不同校准量的报告激励。正文分析的是按箱计算绝对差的常见 ECE，该论文也给出了期望上鼓励如实报告的其他校准量。
 - Yaniv Ovadia et al., [*Can You Trust Your Model's Uncertainty? Evaluating Predictive Uncertainty under Dataset Shift*](https://proceedings.neurips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html), NeurIPS 2019。用于分布漂移下准确率与校准退化的经验基准。
 - Zhengbao Jiang et al., [*How Can We Know When Language Models Know? On the Calibration of Language Models for Question Answering*](https://aclanthology.org/2021.tacl-1.57/), TACL 2021。用于生成式问答中候选概率和正确性校准的语言模型实例。
 - Stephanie Lin, Jacob Hilton, and Owain Evans, [*Teaching Models to Express Their Uncertainty in Words*](https://arxiv.org/abs/2205.14334), TMLR 2022。用于自然语言自报置信需要外部任务检验的背景。
@@ -55,6 +56,7 @@
 - Philipp Koehn, [*Statistical Significance Tests for Machine Translation Evaluation*](https://aclanthology.org/W04-3250/), EMNLP 2004。用于按句子单位进行配对 bootstrap 的 NLP 早期实例。
 - Rotem Dror et al., [*The Hitchhiker's Guide to Testing Statistical Significance in Natural Language Processing*](https://aclanthology.org/P18-1128/), ACL 2018。用于根据实验设计和指标选择统计比较程序。
 - Masashi Sugiyama, Matthias Krauledat, and Klaus-Robert Müller, [*Covariate Shift Adaptation by Importance Weighted Cross Validation*](https://www.jmlr.org/papers/v8/sugiyama07a.html), JMLR 2007。用于 covariate shift 条件、密度比加权和支持要求。
+- Zachary C. Lipton, Yu-Xiang Wang, and Alexander J. Smola, [*Detecting and Correcting for Label Shift with Black Box Predictors*](https://proceedings.mlr.press/v80/lipton18a.html), ICML 2018。用于标签漂移假设与类别权重的定义。论文还给出在附加条件下估计目标类别比例的方法。
 
 ## 因果与解释边界
 

@@ -1,6 +1,6 @@
 # 附录 A.10 Attention 的矩阵与反向传播
 
-卷一第三章已经给出 Transformer block、multi-head/GQA、归一化、RoPE、MoE 与复杂度。本附录不重复整层架构，只逐步核对 scaled dot-product attention 的定义域、形状与完整反向传播。
+给定查询、键和值，attention 先由点积求权重，再对可见的值作加权平均。反向时要沿这两步分别求导。下面从一个 head 开始，再处理多个 query head 共享 K/V 时的梯度。
 
 ## A.10.1 前向算子与可见集合
 
@@ -14,7 +14,7 @@ K\in\mathbb R^{n_k\times d_h},
 V\in\mathbb R^{n_k\times d_v}.
 $$
 
-对每个 query 行 $i$，给定非空可见集合
+各维度均取正整数。对每个 query 行 $i$，给定非空可见集合
 $\mathcal V_i\subseteq\{1,\ldots,n_k\}$。定义
 
 $$
@@ -47,7 +47,7 @@ $$
 
 $A\in\mathbb R^{n_q\times n_k}$ 的每行非负且和为 $1$，所以每个输出行是可见 value 行的凸组合。mask 是离散的模型定义，本附录不对其求导。若某个 $\mathcal V_i$ 为空，则 (A.10.2) 无定义；全遮蔽行不能靠普通 softmax 自动获得合理值。
 
-Self-attention 有 $n_q=n_k$，Q/K/V 来自同一序列的不同投影。Cross-attention 可有 $n_q\ne n_k$；query 来自 decoder，key/value 来自 encoder。
+对同一序列做全序列 self-attention 时，Q/K/V 来自该序列的不同投影，$n_q=n_k$。增量 self-attention 可以只为新位置生成 query，同时读取包含历史位置的 K/V，此时 $n_q$ 可小于 $n_k$。Cross-attention 的 query 和 K/V 来自不同输入序列，编码器—解码器是常见实例。
 
 ## A.10.2 缩放因子的假设与结论
 
@@ -61,7 +61,7 @@ $$
 \operatorname{Var}(k_r)=\sigma_k^2,
 $$
 
-$q_r$ 与 $k_r$ 独立，并且乘积 $q_rk_r$ 在不同 $r$ 间互不相关。则
+$q_r$ 与 $k_r$ 独立，且乘积 $q_rk_r$ 在不同 $r$ 间互不相关。独立性给出 $\mathbb E[q_r k_r]=0$ 及 $\mathbb E[q_r^2 k_r^2]=\sigma_q^2\sigma_k^2$。把各项方差相加可得
 
 $$
 \operatorname{Var}(q^\mathsf Tk)
@@ -71,11 +71,11 @@ $$
 \tag{A.10.4}
 $$
 
-因此除以 $\sqrt{d_h}$ 后，初始化尺度模型下的方差不随 head dimension 线性增长。这里不需要正态分布，但需要上述零均值、独立/不相关条件。训练后的 Q/K 坐标一般不满足这些假设，所以 $1/\sqrt{d_h}$ 是尺度设计，不是“所有 attention logit 方差恒为一”的定理。
+因此除以 $\sqrt{d_h}$ 后，这个尺度模型中的方差为 $\sigma_q^2\sigma_k^2$。上述矩条件与独立性条件已经足够，推导无须假设正态分布。对训练后的 Q/K，实际方差还取决于各坐标的分布与相关性。
 
 ## A.10.3 Softmax 行的反向公式
 
-设上游梯度
+设 $L$ 是对 $O$ 可微的标量损失，记其上游梯度为
 
 $$
 G_O=\frac{\partial L}{\partial O}
@@ -204,13 +204,13 @@ $B\times n_q\times(H_qd_v)$，再经过输出投影。reshape 和 transpose 本�
 
 ## A.10.6 因果性与复杂度边界
 
-自回归 self-attention 取
+在全序列自回归 self-attention 中，两轴按同一位置编号，可见集合取
 
 $$
 \mathcal V_i=\{j:j\le i\}
 $$
 
-并再去除 padding 位置。训练时可以并行计算所有行，因为未来位置在每一行的定义域外；并行执行不破坏因果依赖。
+并再去除 padding 位置。仅对具有非空可见集合的有效 query 使用上述公式。增量计算时，因果 mask 比较 query 和 key 在序列中的位置。带三个历史位置的单步 query 位于第四个位置，可见前四个有效 key，尽管它在本次计算中是 Q 的第一行。训练时可以并行计算各行，每行仍只依赖其可见位置。
 
 单个 head 的主要算术量为
 
@@ -220,7 +220,7 @@ $$
 
 朴素实现还会物化 $O(n_qn_k)$ 的 $S,A$。FlashAttention 一类分块算法用在线 softmax 减少高带宽内存往返，并在反向中重算局部统计；在实数算术语义下它计算同一个精确 attention 函数，不把稠密 attention 的算术量改为线性。有限精度下，不同分块与归约顺序仍可产生舍入差异。
 
-位置编码、RoPE、完整 pre-norm block 与参数账本见卷一第三章；重复这些内容不会增加本附录的推导价值。
+位置编码与整层结构见[卷一第三章](../../vol-01/ch03_attention_transformer_sequence_architectures.md)。
 
 ## A.10.7 来源
 

@@ -1,6 +1,6 @@
 # 附录 A.6 反向传播：微分、形状与批量公式
 
-反向传播是标量损失对计算图执行反向模式自动微分。卷一第二章解释其历史与作用；本附录只固定导数约定，并推导 affine 层和逐元素激活的 batch 公式。卷积与 attention 的专用伴随算子分别见 [A.9](a.9_cnn_backpropagation.md) 和 [A.10](a.10_transformer_math.md)。
+同一个仿射层可以按单个样本写成矩阵乘列向量，也可以把一批样本排在矩阵的行上。反传时，前后的形状约定应保持一致。卷积与注意力的反传分别见 [A.9](a.9_cnn_backpropagation.md) 和 [A.10](a.10_transformer_math.md)。
 
 ## A.6.1 导数约定与反向模式
 
@@ -11,21 +11,21 @@ dL=(\nabla_xL)^\mathsf Tdx.
 \tag{A.6.1}
 $$
 
-若 $z=f(x)$，Jacobian 采用
+若 $z=f(x)$，则 Jacobian 采用
 
 $$
 J_f(x)=\frac{\partial z}{\partial x}
 \in\mathbb R^{\dim z\times\dim x},
 $$
 
-则链式法则为
+如果损失只经由这个 $z$ 依赖 $x$，且所涉函数在相应位置可微，链式法则给出
 
 $$
 \nabla_xL=J_f(x)^\mathsf T\nabla_zL.
 \tag{A.6.2}
 $$
 
-反向传播计算的是 Jacobian 转置与上游梯度的乘积，而不是显式物化完整 Jacobian。若一个节点向多个后继分叉，损失微分中会出现各路径贡献之和，所以回到该节点的梯度必须相加。
+实现可以直接计算 Jacobian 转置对上游梯度的作用。若一个节点向多个后继分叉，各分支在损失微分中的贡献要相加。例如 $z=uv$ 对两个输入的局部梯度分别是 $v,u$。若同一个参数 $w$ 同时供给两条边，即 $u=v=w$，回到 $w$ 的梯度就是 $w+w=2w$。共享权重经不同位置参与计算时也遵循这一规则。
 
 <img src="images/backprop_node.png" width="60%" />
 
@@ -75,7 +75,14 @@ $$
 \tag{A.6.3}
 $$
 
-形状分别为 $d_{\mathrm{out}}\times d_{\mathrm{in}}$、$d_{\mathrm{out}}$ 和 $d_{\mathrm{in}}$。任何与这些形状不一致的转置都不能由 broadcasting 自动修正。
+形状分别为 $d_{\mathrm{out}}\times d_{\mathrm{in}}$、$d_{\mathrm{out}}$ 和 $d_{\mathrm{in}}$。若 $W$ 恰为方阵，漏掉转置也可能通过形状检查。例如取
+
+$$
+W=\begin{pmatrix}1&2\\0&1\end{pmatrix},
+\qquad \delta=\begin{pmatrix}1\\0\end{pmatrix}.
+$$
+
+损失只依赖 $z$ 的第一项，输入梯度应是第一行转成的列向量 $(1,2)^\mathsf T$。直接算 $W\delta$ 则会得到 $(1,0)^\mathsf T$。
 
 ## A.6.3 Batch 行主公式
 
@@ -173,11 +180,11 @@ $$
 
 ## A.6.5 保存、重算与停止梯度
 
-反向公式依赖前向量 $X,Z$ 或 $A$。训练系统可以保存它们，也可以用 gradient checkpointing 在反向时重算；这改变内存与计算量，不改变理想实数算术下的链式法则。
+反向公式依赖前向量 $X,Z$ 或 $A$。训练系统可以保存它们，也可以用 gradient checkpointing 在反向时重算，只要重算能复现所需的前向状态。例如若这一段使用 dropout，重算时需复现同一掩码。否则会拿另一条随机计算路径的局部梯度来更新这一次损失。
 
-以下操作会改变计算图本身：
+计算图和实现还需明确以下细节。
 
-- `detach` 或 stop-gradient 把指定路径的 Jacobian 设为零；
+- `detach` 或 stop-gradient 的前向值保持不变，反向规则把经过那条边的梯度置零。这里用的是自动微分的自定义规则。
 - 原地修改若覆盖反向所需的前向值，会使公式失去对应数据；
 - 混合精度、量化和非确定性 kernel 会使数值梯度偏离精确实数结果；
 - 对广播参数，反向必须沿被广播的轴求和。

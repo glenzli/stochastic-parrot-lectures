@@ -1,6 +1,6 @@
 # 第一章 文本、Token 与实际上下文
 
-用户看到字形，网络传输字节，应用处理消息对象，tokenizer 输出整数 ID。一次生成能否被重放，首先取决于这四层是否被明确区分。本章不给出通用分词算法综述，而是规定从请求到模型输入的确定性接口。
+同一句提问套用不同的聊天模板，可能得到不同的输入 ID。重放时先找回消息和渲染结果，再核对分词结果、送入模型的掩码与位置编号。
 
 ## 1.1 输入管线
 
@@ -27,11 +27,11 @@ I=\operatorname{Assemble}_{\pi}
 \bigl(\operatorname{Tok}_{\tau}(\operatorname{Render}_{\kappa}(R))\bigr),
 $$
 
-其中 $R$ 是规范化请求，$\kappa$ 是模板版本，$\tau$ 是 tokenizer 版本，$\pi$ 是上下文预算策略；$I$ 包含 `input_ids`、mask 和位置。公式的作用只是列出三个不能省略的版本参数。
+公式采用先分词、再应用预算的路径。$R$ 是规范化请求，$\kappa$ 是模板版本，$\tau$ 是 tokenizer 版本，$\pi$ 是预算策略。$I$ 包含 `input_ids`、mask 和位置。模板若直接插入控制 token，分词阶段保留这些 ID，仅处理需要分词的文本段。
 
 ## 1.2 字节、码点与规范化
 
-UTF-8 把 Unicode 码点编码为一到四个字节；一个屏幕字形可能由多个码点组成。字符串“é”既可能是单个码点 `U+00E9`，也可能是 `U+0065 U+0301`。两者可以渲染相同，却具有不同字节序列。
+UTF-8 把 Unicode 标量值编码为一到四个字节。代理码点 `U+D800` 至 `U+DFFF` 不能单独编码为合法 UTF-8。字符串“é”既可能是 `U+00E9`，也可能是 `U+0065 U+0301`，两种形式可以渲染相同，却具有不同字节序列。
 
 Unicode 定义 NFC、NFD、NFKC 与 NFKD 等规范化形式，但应用不能擅自假定 tokenizer 使用其中某一种。NFKC 还会折叠兼容字符，可能改变对全角字符、上标或排版差异的保留方式。正确做法是：
 
@@ -40,7 +40,7 @@ Unicode 定义 NFC、NFD、NFKC 与 NFKD 等规范化形式，但应用不能擅
 3. 若应用在 tokenizer 前另做规范化，记录算法和 Unicode 数据版本；
 4. 比较输入时优先比较最终字节与 token IDs，而不是渲染外观。
 
-Unicode 规范化的标准定义见[资料源](SOURCES.md#source-input)。
+Unicode 规范化的标准定义见[资料源](SOURCES.md#输入unicode-与-tokenization)。
 
 **输入不变量 1.1**　同一执行配置中，规范化不能取决于机器 locale、界面字体或未记录的数据库排序规则。
 
@@ -98,7 +98,7 @@ render(messages, tools, template_artifact) -> RenderedInput {
 }
 ```
 
-相同参数必须产生逐字节相同的 `payload`；若模板包含动态时钟、随机 ID 或服务注入内容，这些值必须作为显式参数进入执行记录。
+相同参数应产生相同的字节或 token 段。模板若包含动态时钟、随机 ID 或服务注入内容，执行记录应保存这些实际输入值。
 
 ## 1.5 Tokenizer 的四个阶段
 
@@ -116,7 +116,7 @@ T_{\tau}:\text{byte/string input}\longrightarrow(i_1,\ldots,i_n),
 \qquad i_j\in\{0,\ldots,|V|-1\}.
 $$
 
-token ID 的意义只在给定 $\tau$ 时成立。同一个 ID 在另一词表中可能对应完全不同的字节；同一句话在两个 tokenizer 下也可能具有不同长度和边界。SentencePiece 等具体实现的设计来源见[资料源](SOURCES.md#source-input)。
+token ID 的意义只在给定 $\tau$ 时成立。同一个 ID 在另一词表中可能对应完全不同的字节；同一句话在两个 tokenizer 下也可能具有不同长度和边界。SentencePiece 等具体实现的设计来源见[资料源](SOURCES.md#输入unicode-与-tokenization)。
 
 反分词器实现另一个接口：
 
@@ -129,7 +129,7 @@ decoder.finish()       -> remaining bytes or decoding error
 
 ## 1.6 一个可手算的输入夹具
 
-为了把“模板会改变 token”变成可检验事实，定义一个只用于本书的合成 tokenizer。它使用最长匹配，词表片段如下：
+下面的合成 tokenizer 对普通文本按最长匹配切分。当前位置无词表项可用时，消费一个 Unicode 标量值并输出一个 `<unk>`。词表如下。
 
 | ID | token |
 |---:|---|
@@ -148,7 +148,7 @@ decoder.finish()       -> remaining bytes or decoding error
 | 12 | `？` |
 | 13 | `<unk>` |
 
-模板固定渲染为：
+模板拼接普通文本段与控制 ID。下面显示这些段的拼接外观，标记形状相同的普通文本仍走普通分词。
 
 ```text
 <bos><system>简洁回答</system><user>天空为什么是蓝色？</user><assistant>
@@ -160,14 +160,12 @@ decoder.finish()       -> remaining bytes or decoding error
 [1, 2, 7, 3, 4, 8, 9, 10, 11, 12, 5, 6]
 ```
 
-这个夹具可以作为输入层单元测试。至少应加入以下反例：
+可以改动一个输入段来核对接口。
 
 - 删除 `<assistant>` 后长度变为 11，测试 generation prompt；
 - 把 `？` 换成 ASCII `?`，在词表无该项时得到 `<unk>`；
 - 在 `天空` 中插入不可见空格，确保 token 序列改变；
-- 把普通用户文本写成 `<system>`，确保它不获得控制 token 权限。
-
-夹具不声称模拟某个商用 tokenizer；它固定了足够小的接口，使模板、特殊 token 与词表版本的关系可以手工验证。
+- 对与保留标记外观相同的普通文本，验证它未产生对应的控制 token。
 
 ## 1.7 上下文组装与预算
 
@@ -182,35 +180,35 @@ system/developer instructions
 -> assistant generation prefix
 ```
 
-设模型窗口上限为 $N$，保留输出预算为 $g$，则送入 prefill 的长度必须满足
+设本次执行的窗口上限为 $N$，服务若承诺预留 $g$ 个输出位置，则送入 prefill 的长度必须满足
 
 $$
 n_{\text{input}}+g\leq N,
 $$
 
-除非服务允许生成时再动态拒绝或扩展上下文。预算策略不能只对各段字符数求和，因为模板边界和 tokenization 会改变长度。
+未预留输出空间的服务仍要在实际选择时检查其上下文上限。模板边界和 tokenizer 会改变长度，所以应按最终输入 token 数计预算。
 
 一个确定的消息级预算算法可以是：
 
 ```text
-function fit_context(required, history, optional_docs, max_input_tokens):
-    keep all required segments atomically
-    render and tokenize required
-    if length > max_input_tokens: reject
+function fit_context(required_segments, optional_groups, max_input_tokens):
+    kept = required_segments
+    result = render_and_tokenize_in_context_order(kept)
+    if result.token_count > max_input_tokens: reject
 
-    for segment in priority_order(history, optional_docs):
-        tentatively add segment
-        render and tokenize the whole candidate
-        if length <= max_input_tokens:
-            keep segment
+    for group in priority_order(optional_groups):
+        candidate = render_and_tokenize_in_context_order(kept + group)
+        if candidate.token_count <= max_input_tokens:
+            kept = kept + group
+            result = candidate
 
-    assert current user message is present
-    assert every tool result keeps its matching tool call
-    assert exactly one assistant generation prefix exists
-    return final rendered input and tokenization
+    assert keeps_current_user_message(kept)
+    assert keeps_tool_calls_and_results_together(kept)
+    assert has_one_assistant_generation_prefix(result)
+    return result
 ```
 
-生产实现可用缓存避免每次完整分词，但其结果必须等价。直接从 token 序列左侧切掉若干 ID 更便宜，却可能切入消息、JSON 或多模态占位内部；若采用这种策略，就必须明确允许的结构破坏及模型所见结果。
+`optional_groups` 是可整体取舍的片段组，比如一轮工具调用及结果。优先级决定先尝试保留哪组，上下文次序决定它们实际渲染在哪里。缓存优化应给出同样的输入。若直接裁剪 token 序列，则需要单独检查消息边界、工具调用和多模态占位是否仍完整。
 
 **上下文不变量 1.2**
 
@@ -234,7 +232,7 @@ image bytes + media type
 -> projected visual tokens or cross-attention memory
 ```
 
-要重放输入，应保存原始媒体摘要、解码错误策略、尺寸、裁剪/分块坐标、像素归一化参数、视觉编码器与投影器版本。图片 URL 不是稳定工件：内容可能变化，访问权限也可能过期。多模态架构本身由卷一说明；本章只要求输入媒体、视觉张量与文本占位或 cross-attention memory 之间存在可验证的映射，即使一张图片对应多个内部位置。
+要重放输入，须能够在获授权的环境中取回原始媒体，并用摘要确认所取字节。还应记录解码错误策略、尺寸、裁剪坐标、像素归一化参数、视觉编码器与投影器版本。普通图片 URL 的内容和可访问性都可能变动。一张图片可以对应多个内部位置，输入媒体、视觉张量与文本占位或 cross-attention memory 之间仍须有可验证的映射。多模态架构见[卷一](../vol-01/README.md)。
 
 ## 1.9 模型真正接收的张量
 
@@ -267,19 +265,6 @@ padding token 本身不会自动“消失”；attention mask 必须使填充位
 | padding mask 或 position IDs 错位 | 模型入口 | 相同 ID 产生不同前向结果 |
 | 图片重编码或旋转未记录 | 模态预处理 | 视觉张量无法复现 |
 
-这些错误都发生在模型推理解释之前。将它们误诊为“模型忘记了上下文”，会绕过最直接的证据。
-
 ## 1.11 最小复现包
 
-输入阶段的最小复现包应包含：
-
-1. 请求 schema 版本与规范化后的消息对象；
-2. 动态注入字段，例如时区、当前时间、检索结果和工具目录；
-3. 模板工件的不可变 ID 或内容摘要；
-4. tokenizer 配置、词表、合并/Unigram 工件与特殊 token 表；
-5. 渲染后的字节或 token 段；
-6. 最终 `input_ids`、attention mask、position IDs 和有效长度；
-7. 截断、摘要与多模态预处理决定；
-8. 任何输入错误与替换策略。
-
-复现实验先断言第 1.6 节夹具的 ID 序列，再对真实请求逐项比较上述对象。一旦最终输入张量一致，才进入[第二章的 prefill](ch02_prefill_forward_pass.md)；若这里已经不同，后续 logits 的差异无需诉诸更深的解释。
+重放输入时，保存规范化后的消息、实际注入值，以及模板、分词器和预算策略的版本。依次比较渲染段、词元 ID、掩码和位置编号，并记录发生过的截断和替换。模型输入一致后，就可以核对[首步 logits 怎样从 prefill 得到](ch02_prefill_forward_pass.md)。

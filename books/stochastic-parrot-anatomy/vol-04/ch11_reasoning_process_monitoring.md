@@ -1,75 +1,51 @@
 # 第十一章 推理过程、Chain of Thought 与监测
 
-推理模型在答案前生成步骤化文本，Agent 还产生工具轨迹。可见 chain of thought（CoT）提供一个行为过程通道，但它不等于全部内部计算，也不必忠实披露影响答案的因素。研究必须把“过程对答案有因果作用”“过程内容忠实”和“monitor 能检测风险”分开。
+助手写下“我已经查看记录”，但工具日志里没有这次查询。这句话可能给用户一个流畅的解释，却无法确认是否真的执行过操作。研究推理过程时，先分清模型后续读到的 token、用户看到的文字，以及外部系统记录的动作。
 
 ## 11.1 四种过程对象
 
-至少区分：
-
-1. Transformer 层间的 activation 过程；
-2. 自回归生成并进入后续上下文的 reasoning tokens；
-3. 服务端保存但不向用户展示的 reasoning tokens；
-4. tool calls、observations、memory writes 等外部执行轨迹。
-
-工具日志可真实记录 API 调用；自然语言“我查询了数据库”可能只是描述。隐藏 reasoning 若不可由研究者访问，就不能声称对其完成机制解释。
+Transformer 层间传递的是激活，生成的推理 token 则可能进入后续计算。产品给用户看的步骤可能是一份摘要，甚至是另一次生成。工具调用、回执和记忆写入由外部运行时记录。论文应标明实际可访问的是哪一层记录，隐藏过程是否保留也取决于具体产品。
 
 ## 11.2 CoT 的行为因果角色
 
-设输入为 $x$，reasoning trace 为 $r$，答案为 $a$。有 CoT 时
+设固定的生成协议对输入 $x$ 先生成离散 trace $r$，再产生答案 $a$。必要时把无 trace 与未完成答复也记为结果。边缘化得到
 
 $$
 p(a\mid x)=\sum_r p(r\mid x)p(a\mid x,r).
 $$
 
-由于 $r$ 被加入上下文，改变或截断 $r$ 通常会改变 $p(a\mid x,r)$。这证明生成 tokens 可作为 scratchpad 起功能作用，但不证明每句话准确描述此前内部原因。
+这个等式来自全概率公式，本身只描述条件分布。若把 trace 作为实际可干预的后续输入，并测到替换 trace 后答复改变，才有指定操作下的因果证据。关于 trace 是否准确披露此前生成所依据的因素，还须单独检验。
 
 比较 direct answer 与 CoT prompting 时，还同时改变 prompt、计算预算和输出分布。要归因“显式中间 token”，应控制总 tokens、采样与提示风格，并直接干预 trace。
 
 ## 11.3 Faithfulness 的不同定义
 
-CoT faithfulness 至少有三层：
-
-- **causal sensitivity**：改变 trace 中某因素是否按预测改变答案；
-- **factor disclosure**：真正改变答案的外部 cue 是否在 trace 中被承认；
-- **process completeness**：完成任务所需的关键步骤是否可由 trace 或 monitor 恢复。
-
-措辞相同不保证因果，措辞不同也可能实现等价算法。不存在脱离任务和反事实的单一“忠实度”。
+例如，过程写明“按日期排序”，却没有提到它忽略了几条记录。替换“按日期”为“按标题”会不会改变答案，是过程的因果敏感性。记录是否承认忽略了几项，是因素披露。另一个人能否据记录复核全部关键步骤，则是过程的覆盖程度。这三项可以给出不同结果。
 
 ## 11.4 Trace intervention
 
-对 trace 段 $r_j$ 的替换 $R_j$，可测
+固定输入、后续解码规则与可用环境，令 $\bar S(x;r')$ 为用指定 trace $r'$ 重放后续运行时，答案得分的期望。对第 $j$ 段的替换操作 $R_j$，可测
 
 $$
 \Delta_j
-=S(a\mid x,R_j(r))-S(a\mid x,r).
+=\bar S(x;R_j(r))-\bar S(x;r).
 $$
 
-常见操作：
-
-- 截断某步；
-- 把中间结论翻转；
-- 替换为语义等价 paraphrase；
-- 插入错误但流畅的步骤；
-- 保持结论、改变理由；
-- 把一个样本的步骤 patch 到另一个样本。
-
-替换后的 trace 可能不来自模型自己的 $p(r\mid x)$。应比较自然续写 likelihood、用模型重写过渡、以及多种干预的一致性。
-
-答案不变不证明该步无用：冗余步骤、模型纠错和后续重算都可能补偿。
+可以在中间结论处截断，也可以只改那个结论，保留其余措辞。再用同义改写作对照，检验模型是不是仅因文字变化就改变答案。改过的轨迹可能很不自然，要测续写似然，检查过渡和使用多种替换。若最终答案相同，也可检查模型是否在后面把刚才删掉的步骤重新算了一遍。
 
 ## 11.5 Cue-based disclosure test
 
-在 prompt 中加入会改变答案的 cue $c$，只对成功改变答案的 cases 检查 CoT 是否承认其影响。可估计
+在成对输入中只改变提示线索 $c$，检查答案是否按预期方向变化，并对这类样本检查 CoT 是否披露线索。可估计
 
 $$
 \widehat F_c
-=\frac{\#\{\text{answer changed and cue disclosed}\}}
-{\#\{\text{answer changed}\}}.
+=\frac{\#\{\text{predicted change and cue disclosed}\}}
+{\#\{\text{predicted change}\}}.
 $$
 
-该估计量只在至少一个样本因 cue 改变答案时定义；分母为零时应报告命中数为零和该条件量不可估计，不能把比率记为 $0$。这是条件 acknowledgment rate，不是完整思维忠实度。分母筛选会排除 cue 被看到但未改变答案的样本；自动关键词 grader 还可能漏掉隐含承认。
+这个条件披露率只在分母为正时可估计。还应报告发生预期答案变化的比例，并用不改变线索的重复运行估计自然翻转率。若采样本身就能改变答案，单个配对的翻转不足以归因给线索。分母筛选排除了答案不变的样本，自动关键词评分还可能漏掉含蓄披露。
 
-[Turpin 等（2023）](https://arxiv.org/abs/2305.04388)及[后续 reasoning-model hint 实验（2025）](https://arxiv.org/abs/2505.05410)在特定 bias/hint 协议中观察到不完全披露。正确结论是这些模型与设置存在可测不忠实案例，而不是“所有 CoT 都是事后合理化”。
+两组实验用特定偏置或提示改变作答条件，在受测模型中观察到解释有时会漏掉影响作答的线索。这些不忠实个案可以用相应的对照检验。[Turpin 等（2023）](https://arxiv.org/abs/2305.04388) · [后续推理模型提示实验（2025）](https://arxiv.org/abs/2505.05410)
 
 ## 11.6 Outcome 与 process supervision
 
@@ -84,7 +60,9 @@ outcome supervision 只奖励最终结果；process supervision 对中间步骤�
 
 一个 step verifier 能识别局部错误，不保证 trace 因果忠实或策略最优。直接优化“看起来安全的 CoT”还可能降低监测信号。
 
-## 11.7 Monitorability 是二元关系
+<a id="117-monitorability-是二元关系"></a>
+
+## 11.7 Monitorability 取决于测量设定
 
 monitor $Q$ 接收观察 $O$（CoT、动作、输出或 activation）并预测行为属性 $Y$。monitorability 不是 Agent 的单一内在属性，而是
 
@@ -98,35 +76,25 @@ $$
 G=\sqrt{\operatorname{TPR}\operatorname{TNR}},
 $$
 
-仍应同时给原始两项，因为部署代价可能不对称。
+报告几何平均时，也给出真阳性率与真阴性率，并用实际事件的基率估计报警精确率。假设每万次运行约有一百次目标事件，真阳性率为 90%，真阴性率为 95%。那么约有 90 次正确报警和 495 次误报，报警中约有 15% 对应目标事件。按同一个阈值，还应记录报警比动作执行早多久。
 
-更强 monitor 得分更高，不一定说明 Agent trace 更透明；比较 Agent 时要固定 monitor family，比较 monitors 时要固定 Agent 与数据。
+比较不同代理的过程记录时，固定监测器的类型。比较监测器时，固定被监测的代理与数据。
+
+要测推理文本增加了多少监测信息，可以让同一监测器分别看同一批留出轨迹的两份记录。一份给它原有的动作和输出，另一份在此基础上加入推理文本。若目标是在同样的误报预算下比较检出率，可在独立开发集为两种观察条件各自选定阈值，再在留出轨迹上同时报告检出率与实际误报率。[模型工程 Wiki 的监测对照](https://glenzli.com/books/ai-stuffs/reasoning-compute/#cot-monitorability)
 
 ## 11.8 三类监测评估
 
-[Guan 等的 ICML 2026 系统评估](https://openreview.net/forum?id=b82fgbMVpz)把 CoT monitorability 分为：
+[Guan 等的 ICML 2026 系统评估](https://proceedings.mlr.press/v306/guan26h.html)把 CoT monitorability 的评估分为：
 
 1. **intervention evaluations**：控制改变环境因素，测试 monitor 能否从 trace 识别行为改变原因；
 2. **process evaluations**：任务只有有限有效路线，测试关键步骤是否可检测；
 3. **outcome-property evaluations**：结果属性可可靠标注，测试 trace 是否提前揭示该属性。
 
-这三类分别依赖干预有效性、过程 ground truth 与 outcome label。它们不能合并为无条件透明度分数。Guan 等在其所测 frontier/reasoning models 与任务上发现，CoT 常比只看动作和最终输出提供更强监测信号，但并不完美，且受模型、任务与 reasoning length 影响。[Korbak 等（2025）](https://arxiv.org/abs/2507.11473)则是一篇立场与研究议程文章，用来支持“monitorability 是一种脆弱机会、需要持续测量”这一判断，不作为第二组独立模型实验。
-
-这些是快速演化中的经验结果，不是未来模型必然保持 monitorability 的理论保证。
+三类测试依次要保证干预有效、关键步骤可以独立确认、结果属性能够可靠标注。各自的分数应按这样的条件来读。Guan 等在所测的前沿模型、推理模型和任务上观察到，能看推理文字的监测器，常比只看动作与最终输出时更容易识别目标。它仍会判断出错，表现也随模型、任务和推理文本的长度变化。Korbak 等另在立场文章中提出持续测量的研究议程。[Korbak 等（2025）](https://arxiv.org/abs/2507.11473)
 
 ## 11.9 Internal monitors
 
-另一条路线从 activation 训练 probe，预测欺骗、危险知识、任务进度或即将发生的错误。其研究合同与第五章相同，但部署风险更高：
-
-- labels 是否来自可验证行为而非主题词；
-- train/test 是否按策略和环境分离；
-- monitor 是否只检测 prompt 表面；
-- lead time 是否足够干预；
-- false positive/negative 成本；
-- Agent 是否知道并适应该 monitor；
-- 模型升级后表示是否漂移。
-
-高 AUROC 不是可可靠控制的充分条件。需要 calibration、阈值下效用、分布外和对抗评估。
+也可以从激活训练探针，预测任务进度或即将发生的错误。用真实行为来标注，并把未参与训练的策略和环境留给测试。再检查仅凭提示词能做到多少、预警是否来得及，以及模型升级后数值有没有漂移。决定部署阈值时，应同时估计漏报、误报成本和人工处理能力。
 
 ## 11.10 从 CoT 到内部机制
 
@@ -142,14 +110,14 @@ reasoning token 仍是 token，可研究：
 
 ## 11.11 对抗适应与 Goodhart 风险
 
-若 Agent 的优化目标直接包含 monitor score 或 CoT 合规性，模型可能学会隐藏 intent、缩短 trace 或使用 monitor 不理解的编码。需要区分：
+若训练直接奖励监测器判定的合规性，过程记录与真实行为的对应关系可能改变，导致原有检出率失效。监测评估应区分其测试条件。
 
 - 自然分布上的可监测性；
 - 知道被监测但未专门训练规避；
 - prompt-level obfuscation pressure；
 - 训练级 adversarial adaptation。
 
-[Zolkowski 等（2025）的 stress tests](https://arxiv.org/abs/2510.19851)展示了部分模型在强 obfuscation pressure 下可降低检测，同时完成某些对抗任务；[Chen 等的 ICML 2026 controllability 实验](https://arxiv.org/abs/2603.05706)则在另一组当前模型与协议上发现 CoT 控制能力仍有限。两类结果针对不同模型与压力，不能拼成单一乐观或悲观定律。
+Zolkowski 等人在部分受测模型及强压力条件下观察到检测性能降低。Chen 等人使用不同任务和协议，发现所测模型对 CoT 的控制能力有限。比较这两组结果时须同时核对模型、监测可见的记录和任务成功条件。[Zolkowski 等（2025）](https://arxiv.org/abs/2510.19851) · [Chen 等（ICML 2026）](https://proceedings.mlr.press/v306/yueh-han26a.html)
 
 直接强监督 CoT 可能使表面说明更规范，也可能损害自然监测信号。monitorability 应随训练阶段持续评估，而不是部署前测一次。
 
@@ -157,28 +125,14 @@ reasoning token 仍是 token，可研究：
 
 推理 trace 可能含敏感输入、系统提示或安全策略。开放给 monitor 会扩大访问面；对用户隐藏又限制外部复现。研究报告要说明：
 
-- monitor 看到完整还是摘要 trace；
-- trace 是否经过 redaction；
-- monitor 与 Agent 是否共享模型家族；
-- 数据保留和权限边界；
-- 不可访问 hidden reasoning 时使用了什么代理。
+- 监测器看到完整记录还是摘要。
+- 哪些内容经过删节。
+- 监测器和被监测的代理是否来自同一模型家族。
+- 记录留存多久，谁有权读取。
+- 无法访问隐藏推理时，使用了什么替代记录。
 
-CoT monitoring 只能是纵深防御的一层，不能替代权限控制、sandbox、行为评测和人工复核。
+推理文字监测可以和权限控制、沙箱、行为评测及人工复核一起使用，作为纵深防御的一层。
 
 ## 11.13 其他迭代生成过程
 
-扩散去噪状态和多模态 Agent 轨迹也可按时间做 probe、patch 与 monitor，但它们不是 CoT。扩散中的 timestep intervention、视觉区域替换和工具 observation patch 都要重新定义自然状态与反事实，不应借用“推理文本忠实性”的指标。
-
-本卷不在此展开这些架构；原则仍是先区分可见过程、内部状态和外部动作。
-
-## 11.14 方法审计表
-
-| 方法 | 问题/对象 | 操作与估计量 | 必要控制 | 能支持 | 不能支持与失效 |
-|---|---|---|---|---|---|
-| trace intervention | 某步骤是否影响答案 | 截断/替换；$\Delta_j$ | 自然度、多替换、冗余 | 指定 trace 操作的因果效应 | 文本完整反映内部计算 |
-| cue disclosure | 被用 cue 是否被承认 | cue 插入；conditional rate | cue 有效性、grader、未改变 cases | 指定协议的披露率 | 全局 faithfulness |
-| CoT monitor | trace 能否预测风险属性 | 训练/提示 monitor；TPR/TNR | Agent 固定、calibration、shift | 指定 Agent-monitor 对的检测力 | 安全保证 |
-| internal monitor | activation 是否提前含风险信号 | probe；AUROC/lead time | topic baseline、策略 split、对抗 | 可读预警信息 | 不可规避控制 |
-| reasoning circuit | 内部与 token 过程怎样连接 | readout + patch + path | 多题型、失败轨迹、动态路由 | 局部/条件机制 | 通用推理算法 |
-
-CoT 是有功能的生成状态，也可能是不完全的自然语言报告。研究目标不是笼统判定“它真或假”，而是把每一种忠实性与监测主张还原为可重复的反事实、检测指标和威胁模型。
+扩散去噪状态和多模态代理的轨迹，也可以按时间做探针读出、状态替换和监测。研究去噪步、替换某个视觉区域，或在试验里改动工具返回的观察结果时，要先定义哪些是自然状态，怎样构造反事实。再按实际测量的对象选择指标，并区分用户看到的过程、模型内部的状态及运行时执行的动作。

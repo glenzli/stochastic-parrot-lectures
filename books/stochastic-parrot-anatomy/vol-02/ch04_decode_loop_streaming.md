@@ -1,22 +1,19 @@
 # 第四章 解码循环、Streaming 与终止状态机
 
-上一章定义了如何从一列 logits 选出一个 token。本章把这个局部转移嵌入完整请求：模型状态、解码状态、增量反分词、停止串缓冲、调度与取消必须一起前进，并在唯一终态收束。
+一个 token 选出后，可能把字节交给界面，也可能让循环立刻结束。若客户端此时取消，设备还可能在计算下一步。下面分别跟踪模型计算、文字交付与请求终态。
 
 ## 4.1 请求生命周期
 
-一个文本生成请求至少经历以下状态：
+下图列出一次文本请求允许的状态转移。
 
 ```text
 CREATED -> QUEUED -> PREFILLING -> DECODING -> DRAINING -> FINISHED
-               |          |            |           |
-               +----------+------------+-----------+-> FAILED
-                          cancel request
-                                |
-                                v
-                       CANCEL_REQUESTED -> CANCELLED
+CREATED / QUEUED / PREFILLING / DECODING / DRAINING -> FAILED
+CREATED / QUEUED / PREFILLING / DECODING / DRAINING
+    -> CANCEL_REQUESTED -> CANCELLED
 ```
 
-这只是允许转移图，不表示取消可以抢占任意设备指令。状态含义如下：
+运行时可以先登记取消，设备则可能继续当前计算，直到可安全清理的位置。各状态的含义如下。
 
 | 状态 | 已成立的事实 | 允许的下一动作 |
 |---|---|---|
@@ -24,7 +21,7 @@ CREATED -> QUEUED -> PREFILLING -> DECODING -> DRAINING -> FINISHED
 | `QUEUED` | 尚未占用模型执行槽 | 调度 prefill、取消、超时 |
 | `PREFILLING` | 正计算提示 cache | 完成、失败、登记取消 |
 | `DECODING` | 至少有下一步 logits 或在计算下一步 | 选择、decode、登记取消 |
-| `DRAINING` | 不再选择 token，仍有安全字节/终态事件待发送 | 发送完成、连接失败 |
+| `DRAINING` | 不再选择 token，仍有安全字节或终态事件待处理 | 排入终态、连接失败、登记取消 |
 | `CANCEL_REQUESTED` | 取消已被接受但资源可能仍在执行 | 到安全点清理 |
 | `FINISHED` | 正常终止原因已固定 | 只允许读取结果 |
 | `CANCELLED` | 取消终态已固定 | 只允许读取部分结果/元数据 |
@@ -48,108 +45,99 @@ StepState_t = {
 }
 ```
 
-条件分布写为
+把原始 logits 在完整词表上归一化，可得到基础模型的条件分布
 
 $$
 p_\theta(y_t\mid x_{1:m},y_{1:t-1}).
 $$
 
-选择 $y_t$ 后有两条路径：
+实际选择规则还包括第三章的处理器和选择器。选择 $y_t$ 后有两条路径：
 
 1. 若 EOS、停止串、长度、取消或错误使请求终止，不需要再计算 $z_{t+1}$；
-2. 若继续，`decode_one(cache, y_t, position=m+t-1)` 把 $y_t$ 的 K/V 追加到所有层，并返回 $z_{t+1}$。
+2. 若继续，`decode_one` 把 $y_t$ 的 K/V 追加到逻辑槽 $m+t-1$，并返回 $z_{t+1}$。从零开始连续编号时，位置 ID 等于逻辑槽号。其他位置规则使用 cache 约定的下一位置描述。
 
-因此“已选 token 数”可以比“cache 中输出 token 数”多 1，但只存在于选择后、下一次 decode 前的短暂状态。事件记录应区分 `token.selected(t)` 与 `decode.completed(t)`。
+“已选 token 数”可以比“cache 中输出 token 数”多 $1$。若当前 token 导致终止，这个差值会保留到计算结束。事件记录应区分 `token.selected(t)` 与 `decode.completed(t)`。
 
 ## 4.3 完整的单路径循环
 
-下面给出参考伪代码。它省略设备并行，却不省略影响返回字节的顺序：
+下面的参考循环采用 EOS、字节停止串、语法、长度和运行时信号。输出计数包括已选控制 token，上下文上限约束提示长度与已选输出数之和。
 
 ```text
 function generate(request):
-    transition(CREATED, QUEUED)
-    normalized = normalize_request(request)
-    inputs = assemble_input(normalized)
-
-    check_cancel_or_deadline()
-    transition(QUEUED, PREFILLING)
-    logits, cache = prefill(inputs)
-    decoder = init_decoder_state(normalized.generation_config)
-    text = init_incremental_detokenizer()
-    stopper = init_stop_matcher(normalized.stop_sequences)
     stream = init_ordered_stream()
-    transition(PREFILLING, DECODING)
+    resources = new_resource_owner()
+    try:
+        normalized = normalize_request(request)
+        transition(CREATED, QUEUED)
+        inputs = assemble_input(normalized)
+        check_cancel_or_deadline()
+        transition(QUEUED, PREFILLING)
+        logits, cache = prefill(inputs, resources)
+        decoder = init_decoder_state(normalized.generation_config)
+        text = init_incremental_detokenizer()
+        stopper = init_stop_matcher(normalized.stop_sequences)
+        transition(PREFILLING, DECODING)
 
-    while true:
-        if cancellation_requested():
-            transition(DECODING, CANCEL_REQUESTED)
-            break
-        if deadline_exceeded():
-            finish_reason = "deadline_exceeded"
-            break
-
-        token, decision_record = choose(logits, decoder)
-        record token.selected(token, decision_record)
-        decoder.consume(token)
-
-        if token_is_eos(token):
-            finish_reason = "eos"
-            break
-
-        new_bytes = text.push(token)
-        safe_bytes, stop_hit = stopper.push(new_bytes)
-        stream.emit_delta_if_nonempty(safe_bytes)
-
-        if stop_hit:
-            finish_reason = "stop_sequence"
-            break
-        if decoder.generated_count >= max_output_tokens:
-            finish_reason = "max_output_tokens"
-            break
-        if cache.logical_length + 1 >= model_context_limit:
-            finish_reason = "context_limit"
-            break
+        selected_count = 0
         if grammar_requires_termination(decoder.grammar_state):
             finish_reason = "grammar_complete"
-            break
+        else:
+            finish_reason = limit_reason(selected_count, inputs.valid_length, normalized)
+        while finish_reason is none:
+            check_cancel_or_deadline()
+            token, decision_record = propose_selection(logits, decoder)
+            register_selection_or_raise(token, decision_record)
+            decoder.consume_selection(token, decision_record)
+            selected_count += 1
 
-        logits, cache = decode_one(
-            token,
-            cache,
-            position=cache.next_logical_position
-        )
-        record decode.completed(cache.logical_length)
+            if token_is_eos(token):
+                finish_reason = "eos"
+                break
 
-    if lifecycle == CANCEL_REQUESTED:
-        wait_until_model_safe_point()
-        discard_non_safe_stop_buffer()
-        release_model_resources()
-        transition_and_emit_terminal(
-            CANCEL_REQUESTED, CANCELLED, reason="cancelled"
-        )
-        return partial_result
+            safe_bytes, stop_hit = stopper.push(text.push(token))
+            stream.enqueue_delta_if_active(safe_bytes)
+            if stop_hit:
+                finish_reason = "stop_sequence"
+            elif grammar_requires_termination(decoder.grammar_state):
+                finish_reason = "grammar_complete"
+            else:
+                finish_reason = limit_reason(
+                    selected_count, inputs.valid_length + selected_count, normalized
+                )
+            if finish_reason is not none: break
 
-    transition(DECODING, DRAINING)
-    if finish_reason == "stop_sequence":
-        text.discard_pending_after_stop()
-        stopper.discard_from_first_match()
-    else:
-        final_decoded_bytes = text.finish()
-        safe_bytes, final_stop_hit = stopper.push(final_decoded_bytes)
-        stream.emit_delta_if_nonempty(safe_bytes)
-        if final_stop_hit:
-            finish_reason = "stop_sequence"
+            check_cancel_or_deadline()
+            logits, cache = decode_one(token, cache, position=cache.next_position)
+            record decode.completed(cache.logical_length)
+
+        check_cancel_or_deadline()
+        transition(DECODING, DRAINING)
+        if finish_reason == "stop_sequence":
+            text.discard_pending_after_stop()
             stopper.discard_from_first_match()
         else:
-            stream.emit_delta_if_nonempty(stopper.flush_safe_suffix())
-    release_model_resources()
-    transition_and_emit_terminal(
-        DRAINING, FINISHED, reason=finish_reason
-    )
-    return final_result
+            safe_bytes, final_stop_hit = stopper.push(text.finish())
+            stream.enqueue_delta_if_active(safe_bytes)
+            if final_stop_hit:
+                finish_reason = "stop_sequence"
+                stopper.discard_from_first_match()
+            else:
+                stream.enqueue_delta_if_active(stopper.flush_unmatched_suffix())
+        check_cancel_or_deadline()
+        return stream.finish_once(FINISHED, finish_reason)
+    catch CancelRequested:
+        discard_pending_output()
+        return stream.finish_once(CANCELLED, "cancelled")
+    catch ExecutionError as error:
+        discard_pending_output()
+        return stream.finish_once(FAILED, error.reason)
+    finally:
+        resources.release_once_at_safe_point()
 ```
 
-stop matcher 的第一次命中是吸收事件：命中位置及其后字节永不进入返回流，匹配器也不再接受可见输出。若停止串已命中，反分词器中尚未形成字符的尾部属于停止点之后的数据，应直接丢弃；此时调用 `text.finish()` 既无必要，也可能把被丢弃的不完整 UTF-8 尾部误报为请求失败。其他正常终止原因必须调用 `text.finish()`，排出合法尾部，并在残留字节不能构成合法文本时产生 decoding error；该异常进入 `FAILED`。finish 产生的字节仍经过 stop matcher，因而不能绕过停止串规则。`transition_and_emit_terminal` 在同一受控临界区固定终态并排入唯一终态事件，避免取消与正常完成各写一次结果。具体协议可以在终态后继续释放不影响结果的后台统计资源，但对客户端可见的 `completed` 必须在所有普通 delta 之后。异常路径还要保证 cache 只释放一次。
+首次选择前先检查语法是否已经要求终止，例如协议要求一到接受状态就交付、而空串已合法。否则 `limit_reason` 先查输出预算，再查上下文上限。以第七章长度为 12 的有效提示为例，将输出预算设为 0 时，参考循环仍完成 prefill，缓存逻辑长度仍为 12，选中词元数和普通增量数都是 0。若语法没有要求立即结束，且运行没有遇到取消和超时，唯一的终态事件序号为 0，原因是 `max_output_tokens`。正常终止时，反分词器排出的尾部仍须经过停止匹配。若已命中停止串，则直接丢弃从匹配起点开始的内容，包括尚未完成的字符尾部。
+
+取消、超时、选择登记、增量入队和终态入队由同一状态协调器裁决。`propose_selection` 只准备候选和本步对应的新随机状态，选中历史与随机游标在选择登记成功后才推进。若取消先被登记，`register_selection_or_raise` 抛出 `CancelRequested`。若先到截止时刻，则抛出带 `deadline_exceeded` 的 `ExecutionError`。两种情况都不会增加已选计数。已登记的取消也阻止新 delta 入队，之前入队的 delta 仍按序交付。入队函数跳过空字节片段。deadline 进入 `FAILED` 并保留 `deadline_exceeded`。出错时保留已入队的安全前缀，丢弃尚未提交的尾部。`finish_once` 在同一次裁决中检查已登记的取消和截止时刻，再固定终态并追加终态事件。已经固定的终态不会被迟来的取消改写。若连接已断，终态可只保留在服务端。设备计算到安全点后释放模型资源。启用 token ID 停止序列时，应在反分词前暂存仍可能构成停止序列的 token 后缀。
 
 ## 4.4 单 token decode 的模型转移
 
@@ -169,7 +157,7 @@ $$
 2LH_{kv}d_h
 $$
 
-个标量。总缓存量随已处理上下文长度线性增长。物理分页、连续批处理和设备并行属于卷一的服务实现；本章只要求这些优化保持逻辑 token 顺序和 cache 不变量。系统背景见[资料源](SOURCES.md#source-serving)。
+个标量。总缓存量随已处理上下文长度线性增长。物理分页、连续批处理和设备并行属于卷一的服务实现；本章只要求这些优化保持逻辑 token 顺序和 cache 不变量。系统背景见[资料源](SOURCES.md#cache-管理与连续批处理)。
 
 ## 4.5 增量反分词器
 
@@ -183,14 +171,14 @@ DetokenizerState = {
 }
 ```
 
-选择一个 token 不保证立即产生显示字符。字节级 token 可能只给出多字节 UTF-8 的前半部分；某些 tokenizer 的清理规则还依赖相邻 token。增量实现必须与批量 `decode(all_selected_tokens)` 在声明的接口下相容：
+例如 UTF-8 的“蓝”由 `E8 93 9D` 三个字节组成。若两个 token 依次产生 `E8 93` 和 `9D`，第一个还不能显示字符。某些 tokenizer 处理空格时也依赖相邻 token。在采用同一清理规则并正常结束时，所有增量与最后排出的尾部应与批量反分词相容。
 
 $$
-\operatorname{concat}(\text{all emitted bytes},\text{final buffer})
+\operatorname{concat}(\text{all detokenized chunks},\text{flushed suffix})
 =\operatorname{Decode}(y_{1:T})
 $$
 
-或明确记录为了停止串、控制 token 与清理规则而删除的区段。不能对每个 ID 独立调用无状态 `decode` 后简单拼接，除非 tokenizer 保证这种同态性质。
+这里比较的是停止匹配和传输之前的反分词结果。比较时也须沿用相同的控制 token 过滤规则。
 
 ## 4.6 停止串必须跨 token 匹配
 
@@ -202,7 +190,7 @@ $$
 - grammar acceptance：由约束自动机决定；
 - 长度、deadline、取消与错误：由运行时决定。
 
-对一组字节停止串，streaming 层不能立刻发送每个新字节。它必须保留当前输出中仍可能成为某个停止串前缀的**最长后缀**。只有更早的字节是安全的。
+停止串必须是非空的合法 UTF-8 字符串。反分词器按字节顺序读取，每读完一个合法字符，就把该字符的编码交给停止匹配器。缓冲区保留仍可能延伸为停止串的最长后缀，之前的字节可以发送。读到非法编码，或正常排空时还有残缺字符，请求以 `text_decode_error` 结束。匹配成功后，余下字节不再处理。[UTF-8 编码规则](https://www.rfc-editor.org/rfc/rfc3629.html#section-3)
 
 可手算夹具如下：
 
@@ -214,7 +202,7 @@ stop sequence = "BCD"
 
 选择 token 101 后，`A` 可以发送，`B` 必须留在 stop buffer；选择 token 102 后，缓冲成为 `BCD` 并完整命中，三个停止字节均不发送。最终返回 `A`。若服务在第一次选择后发送 `AB`，它就无法在不要求客户端回滚的情况下隐藏停止串。
 
-多个停止串同时匹配时需要确定规则，例如“选择最早结束；同一结束位置选择最长；再按配置顺序打破并列”。规则影响返回文本与 finish metadata，必须版本化。
+多个停止串可能在同一批新增字节中匹配。参考规则按流中的位置逐字节考察，取最早结束的匹配，同一结束位置取最长，仍并列时按配置顺序。这样一次交付长字节块或分开交付多块，会选中同一个停止点。
 
 ## 4.7 有序流式协议
 
@@ -256,7 +244,7 @@ response.completed(sequence_no=N, finish_reason, usage)
 
 1. **已请求**：客户端或系统控制器发出取消；
 2. **已观察**：网关/调度器把请求标记为 `CANCEL_REQUESTED`；
-3. **已生效**：不再安排模型步骤，资源到安全点后释放，终态成为 `CANCELLED`。
+3. **已生效**：不再安排模型步骤，终态成为 `CANCELLED`。仍在使用的设备资源等到安全点再释放。
 
 GPU kernel 通常不能在任意指令处由业务请求单独回滚。取消发生在 prefill 或 decode 执行中时，本次 kernel 可能完成；其结果应被丢弃，不能在取消终态后继续发送。客户端断开连接也不必自动等价于取消：服务可能为了缓存、计费或后台任务继续执行，协议必须明确。
 
@@ -276,6 +264,7 @@ cancelled
 deadline_exceeded
 content_interrupted
 model_error
+text_decode_error
 transport_error
 ```
 
@@ -292,14 +281,14 @@ selected(101) -> delta("A") -> decode(101)
 -> selected(102) -> stop_hit("BCD") -> completed(stop_sequence)
 ```
 
-断言返回字节恰为 `A`，cache 是否写入 token 102 由终止优化决定，但不能再产生下一步 token。
+按第 4.3 节的顺序，返回字节恰为 `A`，token 102 不写入 cache，也不会再选下一个 token。再用依次产生 `E8 93` 和 `9D` 的两个 token 匹配停止串“蓝”。两步都不发送 delta，第二步报 `stop_sequence`。单独把 `93 9D` 配成停止串，应在配置时拒绝。
 
 **实验 B：decode 中取消。** 使用一个在 `decode.started(step=3)` 后、`decode.completed(step=3)` 前注入的取消信号。允许设备完成本步，但断言：
 
 1. 不发生 `token.selected(step=4)`；
 2. 最终状态是 `CANCELLED`；
 3. 终态后没有 delta；
-4. cache 与批处理 slot 最终释放一次；
+4. 缓存与批处理槽位最终各释放一次；
 5. 已发送前缀保持不变，不发送伪造的回滚事件。
 
 ## 4.12 失败条件与可观测字段
@@ -313,5 +302,3 @@ selected(101) -> delta("A") -> decode(101)
 | 背压缓冲无上限 | 有界资源 | 慢客户端耗尽内存 |
 | 断连被记为 EOS | 原因语义 | 把传输失败误作模型决定 |
 | 重连不按序号去重 | 流有序性 | 客户端显示重复片段 |
-
-一次完整循环的记录至少包括：生命周期转移、每步 token 选择、cache 逻辑长度、停止匹配器状态、已发送字节序号、取消观察时刻、终止原因和资源释放结果。至此，自回归文本的执行语义已经完整描述；下一章用同样的“状态、更新、停止”框架比较其他生成方式。

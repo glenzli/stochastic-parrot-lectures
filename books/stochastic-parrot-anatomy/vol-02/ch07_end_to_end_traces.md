@@ -1,6 +1,10 @@
 # 第七章 三条完整执行轨迹
 
-本章用三个固定夹具检验前六章的接口：纯文本自回归、文本到图像的潜空间扩散，以及带确认与写副作用的工具调用。夹具中的小模型、tokenizer 和数值是教学用合成对象，不冒充任何线上产品；它们的价值在于每一步都有确定输入、形状、状态与预期事件。
+下面跟踪三次请求。文字轨迹可以用预置分数逐步选出词元，图像轨迹给出每步张量形状和可手算的二维更新，日历轨迹则对照确认记录和模拟服务的回执。
+
+把[离线复算脚本](examples/replay_traces.py)保存为 `replay_traces.py`，在文件所在目录运行 `python3 replay_traces.py`。脚本只用 Python 标准库，结果会以 JSON 打印在终端。
+
+第一次可以先看 `text.cache_final_length`。[词元选择表](#74-轨迹一逐-token-decode)最后一行选中 EOS（编号 `18`），生成到此结束，缓存仍为 `16`。接下来可用 `diffusion.z1` 核对[二维去噪的中间向量](#78-轨迹二的二维数值内核)，再用 `calendar.timeout_reconciliation.if_commit_recovered` 核对[提交后响应丢失的结果](#715-轨迹三的失败注入)。
 
 ## 7.1 轨迹记录格式
 
@@ -18,7 +22,7 @@
 }
 ~~~
 
-事件序号只在一条 trace 内排序；墙钟时间另行记录。张量事件至少保存 shape、dtype、逻辑位置和可选摘要。工具事件还保存 commit status。对敏感生产数据可以只留摘要，但本章夹具直接列出小规模 token IDs。
+顺序编号表示每条合成轨迹的一种合法排列。要还原异步系统的时序，还需查组件内序号和跨组件依赖。张量事件要保存形状、数据类型和逻辑位置，可附摘要。工具事件还要保存提交状态。
 
 ## 7.2 轨迹一的固定工件
 
@@ -30,9 +34,9 @@
 
 | ID | token |
 |---:|---|
-| 14 | 短波蓝光 |
-| 15 | 的散射 |
-| 16 | 通常更强 |
+| 14 | 空气分子 |
+| 15 | 使蓝光 |
+| 16 | 比红光更易散射 |
 | 17 | 。 |
 | 18 | EOS |
 | 19 | reserved |
@@ -56,10 +60,11 @@ processor_order = [
 ]
 minimum_output_tokens = 1
 max_output_tokens = 8
+model_context_limit = 32
 stop_sequences = []
 ~~~
 
-所有权重是 fixture 的一部分，推理模式无 dropout。下文只列每步最高的几个 logits；夹具还规定未列项均低于表中第三名，因此足以唯一确定 greedy 结果。
+本轨迹以预置 logits 作为模型前向的输出。首步取第 7.3 节表中的三项，各后续步取第 7.4 节表中所列的最高项，未列项一律设为 $-1$。未启用的 grammar、惩罚等处理器保持分数不变。这给出可直接重放的 greedy 输入，张量形状依合成模型配置核对。
 
 ## 7.3 轨迹一：请求到首 Token
 
@@ -112,8 +117,8 @@ next_logits: [1,20]
 
 | token ID | token | raw logit |
 |---:|---|---:|
-| 14 | 短波蓝光 | 4.20 |
-| 15 | 的散射 | 3.80 |
+| 14 | 空气分子 | 4.20 |
+| 15 | 使蓝光 | 3.80 |
 | 17 | 。 | 1.10 |
 
 控制 mask 禁止 0、1、2、3、4、5、6、19；minimum-length mask 暂时禁止 EOS 18。其余处理器不改变前三名，greedy 选择 14。
@@ -122,9 +127,9 @@ next_logits: [1,20]
 |---|---|---|
 | e04 prefill.completed | model | cache length 12、raw logits [1,20] |
 | e05 token.selected | decoder | step 1、ID 14、greedy argmax |
-| e06 stream.delta | transport | seq 0、UTF-8 bytes for 短波蓝光 |
+| e06 stream.delta | transport | seq 0、“空气分子”的 UTF-8 字节 |
 
-注意 e05 后、第一次 decode 前，已选输出数是 1，cache 仍长 12。这正是[第四章的步首约定](ch04_decode_loop_streaming.md#42-步首状态与-off-by-one-约定)。
+e05 后、第一次 decode 前，已选输出数是 1，cache 仍长 12。见[第四章的步首约定](ch04_decode_loop_streaming.md#42-步首状态与-off-by-one-约定)。
 
 ## 7.4 轨迹一：逐 Token Decode
 
@@ -134,9 +139,9 @@ token 14 作为位置 12 的新输入进入两层模型。每层新 Q 为 [1,2,1
 
 | 选择步 $t$ | 步首 cache 长度 | raw top-1 | logit | 选择 | 是否 decode | decode 后 cache |
 |---:|---:|---:|---:|---|---|---:|
-| 1 | 12 | 14 | 4.20 | 14 短波蓝光 | 是 | 13 |
-| 2 | 13 | 15 | 5.00 | 15 的散射 | 是 | 14 |
-| 3 | 14 | 16 | 4.70 | 16 通常更强 | 是 | 15 |
+| 1 | 12 | 14 | 4.20 | 14 空气分子 | 是 | 13 |
+| 2 | 13 | 15 | 5.00 | 15 使蓝光 | 是 | 14 |
+| 3 | 14 | 16 | 4.70 | 16 比红光更易散射 | 是 | 15 |
 | 4 | 15 | 17 | 5.30 | 17 。 | 是 | 16 |
 | 5 | 16 | 18 | 6.00 | 18 EOS | 否 | 16 |
 
@@ -151,7 +156,7 @@ decode.completed(new_cache_length=cache_length+1)
 
 EOS 是例外：它被选择后直接终止，不显示，也不为再下一步建立 cache。最终返回：
 
-> 短波蓝光的散射通常更强。
+> 空气分子使蓝光比红光更易散射。
 
 终态事件为：
 
@@ -163,18 +168,9 @@ e23 response.completed(sequence_no=4, output_tokens_selected=5,
 e24 resources.released(cache_final_length=16)
 ~~~
 
-该句省略了完整瑞利散射解释，是合成夹具的输出，不用于评估科学质量。轨迹只验证 token 与状态怎样前进。
-
 ## 7.5 轨迹一的复现断言
 
-1. 输入 IDs 恰为 12 项固定序列；
-2. 两层 prefill cache 逻辑长度均为 12；
-3. 首步原始 top-1 为 ID 14；
-4. 选择序列恰为 [14,15,16,17,18]；
-5. 每个非 EOS token 使所有层 cache 增长 1；
-6. EOS 不进入返回文本；
-7. delta 序号为 0、1、2、3，终态序号为 4；
-8. 最终状态只出现一次 FINISHED，资源释放一次。
+对照阶段 A 检查完整输入张量，对照选择账本检查原始分数、选中序列与各层缓存长度。输出流应有四个按序排列的文本 delta 和一个终态事件，资源只释放一次。最后一个选中 token 是 EOS，因此已选数是 $5$，返回数与写入缓存的输出数都为 $4$。
 
 若输入 IDs 相同但 e04 logits 已不同，检查模型/数值路径；若 raw logits 相同而选择不同，检查处理器与 tie-break；若 token 相同而字节不同，检查 tokenizer decoder 与 transport。
 
@@ -194,7 +190,7 @@ prediction_type = epsilon
 latent_shape = [1,4,64,64]
 latent_dtype = float32
 image_shape = [1,3,512,512]
-timesteps = [999,749,499,249]
+schedule = [999,749,499,249,0]
 sampler = ddim-v1
 eta = 0
 guidance_scale = 5.0
@@ -204,11 +200,11 @@ normal_transform = box-muller-v1
 negative_prompt = ""
 ~~~
 
-这些标识只把接口固定下来；它们不指向真实发布模型。初始潜变量由 seed、PRNG、counter 0 和 normal transform 唯一生成。
+这些教学标识用于核对接口和形状。轨迹从计数器 0 开始，示意由 Philox 与 Box–Muller 生成初始潜变量。位级重放还需给出整数到浮点样本的映射、生成次序和数值实现。第 7.8 节给出可直接重放的二维输入。
 
 ## 7.7 轨迹二：条件、去噪与像素
 
-文本 tokenizer 得到长度 12 的 ID 序列，文本编码器产生：
+正提示和空的负提示分别套用同一模板，分词后填充到 12 个位置。空提示仍含模板中的控制 token。将负、正两行的 ID 和 attention mask 各拼成 [2,12]，mask 在实际 token 处为 1，在补齐位置为 0。编码器输出 [2,12,768]，按行拆出：
 
 ~~~text
 conditional_embedding   c_pos: [1,12,768]
@@ -235,7 +231,7 @@ $$
 
 | 事件 | 状态输入 | 网络输出 | scheduler 输出 |
 |---|---|---|---|
-| d00 condition.encoded | text IDs [1,12] | embeddings [2,12,768] | 不适用 |
+| d00 condition.encoded | text IDs、attention mask，各 [2,12] | embeddings [2,12,768] | 不适用 |
 | d01 latent.initialized | seed/counter | 不适用 | $z_{999}$ |
 | d02 denoise.updated | $z_{999},999$ | $\epsilon$ [2,4,64,64] | $z_{749}$ |
 | d03 denoise.updated | $z_{749},749$ | 同形 | $z_{499}$ |
@@ -245,7 +241,7 @@ $$
 | d07 image.encoded | postprocessed pixels | PNG bytes | result object |
 | d08 response.completed | image reference | 不适用 | FINISHED |
 
-每个 denoise step 都替换整个潜状态；d03 的预览不是在 d02 结果后追加新区域。若提供预览，流协议应使用 replace-frame 或带 step ID 的对象，而不是文本 delta 的拼接语义。
+这里有四次合批去噪前向，每次给出两份分支预测。时间索引 0 的潜状态直接交给 VAE。每步都更新整个潜状态，d03 的预览会替换 d02 的画面。若提供预览，可用整帧替换事件或带 step ID 的对象。
 
 ## 7.8 轨迹二的二维数值内核
 
@@ -289,16 +285,7 @@ $$
 
 ## 7.9 轨迹二的复现断言
 
-1. 文本、negative prompt 与编码器版本产生相同条件张量；
-2. seed 的 PRNG、normal transform、counter 和 latent shape 完全相同；
-3. CFG batch 顺序固定为 negative 后 positive；
-4. timestep 列表严格为 [999,749,499,249]；
-5. 每步 model output 与 latent shape 匹配；
-6. $\eta=0$ 时 denoise loop 不额外消费高斯噪声；
-7. VAE scaling、decoder 与像素后处理固定；
-8. 比较层级明确为 latent、pixel 或 PNG bytes。
-
-相同 seed 而 scheduler、尺寸或文本编码不同，不构成同一轨迹。
+图像轨迹应保持两份条件的 batch 顺序，在日程的前四个时刻评估网络，终点 $0$ 直接进入解码。$\eta=0$ 时，参考采样器只在初始化消费高斯噪声。二维夹具分别核对两个 $\widehat z_0$ 和中间的 $z_1$，借此定位误差进入 scheduler 的哪一步。
 
 ## 7.10 轨迹三的请求与 ToolSpec
 
@@ -308,7 +295,8 @@ $$
 clock = 2026-07-19T14:00:00+08:00
 timezone = Asia/Shanghai
 subject = user-42
-capabilities = [calendar.read, calendar.write:primary]
+tenant = workspace-42
+capabilities = [calendar.read, calendar.write:cal_42_primary]
 ~~~
 
 第一次和第二次模型调用还固定：
@@ -359,7 +347,7 @@ strategy = greedy_with_json_grammar
 
 ## 7.11 轨迹三：第一次模型调用
 
-模板把 system 指令、ToolSpec 与用户消息序列化。该夹具记录：
+模板序列化系统指令、ToolSpec、请求收到时的本地日期与时区，以及用户消息。运行时另外保留原始参考时钟，以核对“明天”对应的日期。
 
 ~~~text
 model_call_id = mc_01
@@ -396,38 +384,40 @@ finish_reason = tool_proposal_complete
 
 ## 7.12 轨迹三：规范化、授权与确认
 
-规范化器结合固定时区，得到 Invocation：
+通过结构校验后，规范化器会检查日期是否实际存在，再用参考时钟和时区解析时间。它把 `primary` 解析为当前工作区中用户的主日历 `cal_42_primary`，得到 Invocation：
 
 ~~~json
 {
   "invocation_id": "inv_01",
   "tool": "calendar.create_event@v1",
   "normalized_arguments": {
-    "calendar_id": "primary",
+    "calendar_id": "cal_42_primary",
     "title": "带护照",
     "start": "2026-07-20T09:00:00+08:00",
     "duration_minutes": 10
   },
   "subject": "user-42",
-  "required_capability": "calendar.write:primary"
+  "required_capability": "calendar.write:cal_42_primary"
 }
 ~~~
 
-授权通过，但用户要求提交前确认，所以状态从 AUTHORIZED 到 PREPARED，不进入执行。确认界面显示规范化后的时间、标题、目标日历和时区。确认记录绑定 Invocation digest：
+授权通过后进入 AUTHORIZED，等待用户确认。界面显示“在主日历创建‘带护照’，2026 年 7 月 20 日 09:00–09:10（Asia/Shanghai）。本次只创建事件，未设置或核验提醒。”确认通过才进入 PREPARED。
 
 ~~~text
 confirmation_id = confirm_01
-invocation_digest = H(canonical invocation inv_01)
+expires_at = 2026-07-19T14:05:00+08:00
+invocation_digest = H(Encode(tenant, subject, tool, normalized_arguments, expires_at))
+expected_invocation_digest = 97b96baccb335fb75de816d78b6f99ea00377acc0f0426e3e48e6fa2872363a5
 decision = approve
 ~~~
 
-若用户改时间，运行时必须创建新 Invocation 与 digest，再次确认。模型不能在确认后修改参数。
+本算例将字段依次装入 JSON 数组，对象内按键排序，省去多余空白，不加尾部换行。中文直接编码为 UTF-8，`H` 取 SHA-256。执行前按实际调用重新计算摘要，核对有效期和当前授权。用户若改时间，须用新参数重新确认。
 
 | 事件 | 状态 | 关键 payload |
 |---|---|---|
-| t04 invocation.normalized | VALIDATED | reference clock、timezone |
+| t04 invocation.normalized | VALIDATED | reference clock、timezone、resolved calendar ID |
 | t05 authorization.allowed | AUTHORIZED | subject、capability、scope |
-| t06 confirmation.requested | PREPARED | invocation digest |
+| t06 confirmation.requested | AUTHORIZED | invocation digest、expires_at |
 | t07 confirmation.approved | PREPARED | matching digest |
 
 ## 7.13 轨迹三：执行与提交
@@ -435,13 +425,13 @@ decision = approve
 运行时生成幂等键：
 
 ~~~text
-scope = user-42/primary
+scope = workspace-42/user-42/cal_42_primary
 tool_version = calendar.create_event@v1
 idempotency_key = req-42:create-event:1
-request_digest = H(normalized_arguments)
+request_digest = H(Encode(tenant, tool_version, normalized_arguments))
 ~~~
 
-第一次且唯一一次外部 attempt 返回：
+这条成功轨迹只进行一次外部写入。外部服务返回：
 
 ~~~json
 {
@@ -452,15 +442,15 @@ request_digest = H(normalized_arguments)
 }
 ~~~
 
-event ID 被外部系统确认的时刻就是本夹具的 commit boundary。
+本夹具的外部服务约定，以上结果明确确认事件已提交。提交时间是回执中的 `committed_at`，运行时读到回执后才得知这个事实。
 
 | 事件 | 状态 | 是否已有副作用 |
 |---|---|---|
 | t08 invocation.started | EXECUTING | 尚未确认 |
-| t09 external.committed | COMMITTED | 是，evt_6K2 已存在 |
-| t10 result.encoded | OBSERVED | 是，结果已成为 tool message |
+| t09 external.commit_confirmed | COMMITTED | 是，evt_6K2 已存在 |
+| t10 result.encoded | OBSERVED | 是，运行时已把回执编码为 tool message |
 
-若 t09 后收到取消，日历事件不消失；只能跳过第二次模型总结，最终请求状态标为 cancelled-after-commit，并返回可查询的 event ID 或恢复指引。
+若运行时在 t09 获知提交后、第二次模型调用开始前处理取消，可以跳过总结，将请求标为 CANCELLED。t10 尚未发生时，工具停在 COMMITTED。t10 已发生时，工具处于 OBSERVED。两种情况下事件都已提交，恢复查询可用 `evt_6K2` 定位它。
 
 ## 7.14 轨迹三：第二次模型调用
 
@@ -478,11 +468,11 @@ tool_result_status = ok
 tool_result_event_id = evt_6K2
 ~~~
 
-引擎可以复用与第一次调用完全相同的前缀 cache，但新增的 assistant proposal 与 tool message 必须经过 prefill；不能让模型在未看到结果时直接生成成功措辞。
+引擎可复用重新渲染后完全匹配、且符合第 2.9 节条件的前缀 cache。新增的 assistant 调用与 tool message 仍须进入第二次模型调用。此工具只报告创建了日历事件，返回值没有提供提醒设置。
 
 第二次调用返回：
 
-> 已在 2026 年 7 月 20 日上午 9:00 创建“带护照”提醒。
+> 已在主日历添加“带护照”，时间是 2026 年 7 月 20 日 09:00–09:10。这次只创建了事件，没有为它另设提醒。
 
 | 事件 | 组件 | 结果 |
 |---|---|---|
@@ -491,60 +481,41 @@ tool_result_event_id = evt_6K2
 | t13 response.completed | runtime | finish reason EOS |
 | t14 trace.closed | tracing | external commit = true |
 
-这句总结的依据是 tool result；真正的日历副作用已经在 t09 发生，而不是在 t12 的自然语言中发生。
+总结来自 tool result，t09 记录了运行时获知外部日历已经提交的事实。
 
 ## 7.15 轨迹三的失败注入
 
 同一个 fixture 应运行四个失败分支：
 
-1. **额外字段。** Proposal 增加 notify_all；因 additionalProperties=false，在 t03 前进入 VALIDATION_REJECTED，不得授权或执行。
-2. **确认不匹配。** 确认 digest 属于 9:00，Invocation 被改为 10:00；在 t07 拒绝，必须重新确认。
-3. **提交前超时。** 外部系统明确返回未提交；可按同一幂等键和预算重试。
-4. **提交后响应丢失。** 本地先看到 timeout，状态为 OUTCOME_UNKNOWN；以同一键查询得到 evt_6K2 后转为 COMMITTED，不得创建第二个事件。
-
-这些分支分别检验 schema、确认绑定、重试与提交边界，而不是检验模型是否能写出更有说服力的解释。
+1. **额外字段。** 让夹具返回一个超出 schema 的字段。断言验证进入 VALIDATION_REJECTED，授权和执行均未发生。
+2. **确认不匹配。** 让测试的确认摘要和待执行调用摘要不同。断言授权层拒绝使用原确认，后续执行需要重新确认。
+3. **超时，后来确认未提交。** 本地先记 OUTCOME_UNKNOWN。取得可信的未提交结果后，本次尝试转为 FAILED_BEFORE_COMMIT。授权、确认和剩余预算都允许时，可按同一幂等键重试。
+4. **提交后响应丢失。** 本地超时后先记 OUTCOME_UNKNOWN。以同一键查询并确认 `evt_6K2` 已提交，再转为 COMMITTED。查账单独计一次读取，原写入只执行一次。
 
 ## 7.16 三条轨迹的状态对照
 
 | 问题 | 文本轨迹 | 扩散轨迹 | 工具轨迹 |
 |---|---|---|---|
-| 初始确定对象 | 12 个提示 IDs | 条件张量 + 初始噪声 | 消息 + ToolSpec + 主体 |
-| 模型状态 | residual、KV、logits | 整体 latent、timestep | 两次模型调用各自 cache/logits |
-| 运行时更新 | processor、选择、stop | CFG、DDIM scheduler | parse、validate、authorize、execute |
-| 不可逆点 | 已发送字节通常不回滚 | 最终文件发布可另定义 | external commit t09 |
-| 随机入口 | 本夹具 greedy，无 RNG | 初始 latent RNG | 模型解码固定；外部 ID 由服务产生 |
-| 终止 | EOS | schedule 完成 | tool observed 后第二次文本 EOS |
-| 重放核心 | token 与事件序列 | tensor shape、schedule、RNG | Invocation、幂等键、commit status |
-
-同一个词“输出”在三列中分别指增量文本、整体媒体与外部结果后的自然语言。只有先确定状态与不可逆点，取消、复现和失败才有明确含义。
+| 连续返回什么 | 按序追加的安全字节 | 可整体替换的画面预览 | 提交状态与随后生成的文本 |
+| 如何独立核对 | 所选词元、缓存与事件序号 | 潜变量、像素与文件字节 | 调用摘要、外部回执与后续模型输入 |
+| 何时到达终点 | EOS 后排空安全字节 | 日程结束并完成媒体编码 | 运行时确认工具状态，请求再单独终止 |
 
 ## 7.17 第一次分歧算法
 
-对任意两条同类轨迹 $A,B$，按拓扑顺序比较：
+对具有同一记录契约的轨迹 $A,B$，先按模型调用、逻辑步骤和事件类型对齐。再用一致的拓扑次序比较：
 
 ~~~text
-for each corresponding event pair (a_i, b_i):
-    compare event type and parent relation
+for each aligned event key in stable topological order:
+    assert event is present in both traces
+    compare event type and parent relation after identity mapping
     compare immutable artifact IDs
     compare discrete state exactly
     compare tensors under declared tolerance
     compare RNG counter before random choice
-    compare external commit/result identity
+    compare external commit status and business result
     stop at the first failed comparison
 ~~~
 
-之后的差异通常是首个分歧的后果，不应倒过来用最终结果猜原因。跨范式轨迹不比较“第 10 步是否相同”，而比较各自的 state/update/terminal 契约是否被满足。
+首个分歧为追查提供起点。若轨迹有并行分支，后续差异是否由此引起仍要看依赖边。独立环境的新外部资源可能具有不同的服务端 ID，此时按操作与结果对齐。跨范式比较以各自的状态、更新和终止契约为准。
 
-## 7.18 本卷的结论边界
-
-至此，本卷可以对“一次生成如何发生”给出完整回答：
-
-1. 请求通过版本化模板与 tokenizer 变成确定输入张量；
-2. prefill 逐层建立提示 KV，并只产生首步原始 logits；
-3. 有序处理器把 logits 变成候选分布，选择器更新解码状态；
-4. decode、反分词、停止串与 streaming 按状态机推进；
-5. 扩散、离散修订与 flow 使用不同的整体状态和更新核；
-6. 工具 Proposal 只有经验证、授权和执行后才可能越过现实提交边界；
-7. 三类轨迹都能由事件、不变量、失败条件与重放记录检查。
-
-本卷不从执行事件推导训练概率为何如此，也不从某个张量直接命名内部概念，更不从成功 trace 推出输出必然真实。它只把机器实际完成的步骤讲清楚。概率的形成由卷三继续，可解释性方法由卷四继续。
+文本算例把每一步的分数预先给定，只跟踪贪心选择得到的一条路径。如果改用抽样，要知道读者最终看到那句话的概率，还得考虑哪些路径与停止条件？[卷三导论](../vol-03/ch00_why_probability.md)从这里区分基础模型给出的概率、解码结果和系统交付。

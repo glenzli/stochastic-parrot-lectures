@@ -1,6 +1,6 @@
 # 附录 A.7 Softmax、交叉熵与数值稳定性
 
-本附录推导从 logits 到多类负对数似然的完整接口，并说明分类 batch、语言模型 token mask 与 attention mask 中容易混淆的边界。概率校准与世界不确定性属于卷三；softmax 归一化本身不保证校准。
+两个相同的 logits 应给出各一半的概率。若它们都很大，先取指数可能上溢，先做一次加法再减回去也可能丢掉损失。下面从这个计算出发，推导交叉熵的梯度，再区分训练损失和 attention 的两种掩码。
 
 ## A.7.1 定义、平移不变性与 log-sum-exp
 
@@ -76,7 +76,7 @@ $$
 \tag{A.7.8}
 $$
 
-对任意 $v$，
+对任意 $v\in\mathbb R^K$，
 
 $$
 v^\mathsf T\nabla_z^2\ell\,v
@@ -96,31 +96,33 @@ Z\in\mathbb R^{B\times T\times K},
 Y\in\mathbb R^{B\times T\times K},
 $$
 
-以及 loss mask $M\in\{0,1\}^{B\times T}$。设
+以及 loss mask $M\in\{0,1\}^{B\times T}$。记有效位置集为 $\mathcal I=\{(b,t):M_{bt}=1\}$，并设
 
 $$
-N_{\mathrm{eff}}=\sum_{b,t}M_{bt}>0.
+N_{\mathrm{eff}}=|\mathcal I|>0.
 $$
 
-按有效 token 平均的损失是
+在每个有效位置，$P_{bt,:}=\operatorname{softmax}(Z_{bt,:})$，$Y_{bt,:}$ 是类别上的概率向量。按有效 token 平均的损失是
 
 $$
 L=-\frac1{N_{\mathrm{eff}}}
-\sum_{b,t}M_{bt}
+\sum_{(b,t)\in\mathcal I}
 \sum_{k=1}^KY_{btk}\log P_{btk}.
 \tag{A.7.9}
 $$
 
-若每个有效位置的目标权重和为 $1$，则
+由 (A.7.7)，
 
 $$
 \frac{\partial L}{\partial Z_{btk}}
-=\frac{M_{bt}}{N_{\mathrm{eff}}}
-(P_{btk}-Y_{btk}).
+=\begin{cases}
+(P_{btk}-Y_{btk})/N_{\mathrm{eff}},&(b,t)\in\mathcal I,\\
+0,&(b,t)\notin\mathcal I.
+\end{cases}
 \tag{A.7.10}
 $$
 
-按序列平均、按 token 平均和先对每条序列平均再对 batch 平均是不同目标；长度不同时，它们给样本的权重不同。padding、prompt token 和答案 token 是否进入 $M$ 必须由训练目标明确规定。
+按有效 token 求平均会给有效 token 较多的序列更大权重。先对每条非空序列求平均，再在序列间等权平均，会改变相对权重。训练目标应明确 padding、prompt token 和答案 token 是否进入 $M$。被忽略的位置可在取对数和读取标签之前跳过。整个 batch 无有效 token 时，(A.7.9) 的平均值无定义，训练循环需要显式处理该情形。
 
 ## A.7.4 数值稳定实现
 
@@ -142,15 +144,15 @@ $$
 
 $$
 \ell(z,c_{\mathrm{target}})
-=c+\log\sum_i e^{z_i-c}-z_{c_{\mathrm{target}}}.
+=\log\sum_i e^{z_i-c}-(z_{c_{\mathrm{target}}}-c).
 \tag{A.7.12}
 $$
 
-极小的 $e^{z_i-c}$ 仍可能下溢为零，但只要至少一个有限最大项存在，分母不会因此变成零；与先算 softmax、再对目标概率取 `log` 相比，(A.7.12) 避免了目标概率下溢后产生无穷损失的常见路径。低精度实现还需决定累加精度和 kernel 融合，数学等价式在浮点中不必逐位相同。
+至少一个最大项贡献 $e^0=1$。直接在对数域保留目标的移位分数，可以避开目标概率下溢造成的无穷损失。减法也应留在移位坐标里。以两个相同的浮点 logits $10^{20}$ 为例，损失应为 $\log 2$。若先把 $\log 2$ 加到 $10^{20}$，浮点舍入可能抹掉它，最后减回 $10^{20}$ 便得到零。软标签同理，把 (A.7.12) 的末项换成对移位 logits 加权的 $-\sum_i y_i(z_i-c)$。低精度实现还需选择累加精度。
 
 ## A.7.5 Masked softmax 的定义域
 
-attention mask 与 (A.7.9) 的 loss mask 作用位置不同。对一行分数 $s$ 和非空可见集合 $\mathcal V$，定义
+训练损失掩码选取计入平均值的位置。对 attention 的一行有限分数 $s\in\mathbb R^n$，掩码在归一化前选出非空可见集合 $\mathcal V\subseteq\{1,\ldots,n\}$。令
 
 $$
 m=\max_{j\in\mathcal V}s_j,

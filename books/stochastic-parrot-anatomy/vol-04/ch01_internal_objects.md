@@ -1,6 +1,6 @@
 # 第一章 我们在模型内部看什么
 
-解释方法操作的不是抽象“思想”，而是前向计算图中的参数、activation 与局部导数。一个内部单位是否有意义，取决于它在计算图中的位置、坐标约定和允许操作；同名张量在不同实现中未必是同一对象。
+说“把第六层的注意力置零”，究竟是把注意力头写回的向量置零，还是把加上该向量后的残差状态也置零？前一种操作保留进入这一层的状态，后一种连它也抹掉。本章先把模型内部可以读取或替换的量放回计算图。
 
 ## 1.1 前向计算图与索引约定
 
@@ -32,7 +32,7 @@ x_{\ell+1,p}=x'_{\ell,p}+m_{\ell,p},
 m_{\ell,p}=\operatorname{MLP}_{\ell}(s_{\ell,p}).
 $$
 
-这里至少已有六类可 hook 对象：`resid_pre`、normalized attention input、attention result、`resid_mid`、normalized MLP input 与 MLP result。把它们统称为“第 $\ell$ 层 activation”会丢失干预语义。
+同一层中，残差输入 $x_{\ell,p}$、归一化后的注意力输入 $r_{\ell,p}$、注意力写入 $a_{\ell,p}$ 和相加后的 $x'_{\ell,p}$ 各有自己的读写位置（hook site）。MLP 的输入和写入同样要分开记录。只写“替换第 $\ell$ 层激活”，读者无法判断你改了哪条计算路径。
 
 ## 1.2 Residual stream 是通信空间
 
@@ -44,13 +44,13 @@ x_{L,p}=x_{0,p}+
 \bigl(a_{\ell,p}+m_{\ell,p}\bigr).
 $$
 
-这是向量加法的精确恒等式，不是 credit assignment 定理。早层写入 $c$ 即使最终直接投影很小，也可能通过改变后续 query、gate 或 normalization 产生主要间接效应。
+这个等式只把最终向量写成加数之和。早层写入 $c$ 可能几乎不直接改变最终读出，却通过改变后续的查询、门控或归一化影响其他加数。
 
 一个方向可由多个模块写入，也可被多个下游模块读取。因而 residual 坐标不是彼此独立的语义寄存器；分析方向 $v$ 时要同时问：谁写入 $v$，谁对 $v$ 敏感，二者在什么输入上连接。
 
 ## 1.3 Attention head 的三类对象
 
-第 $h$ 个 head 的 query、key、value 为
+先看无投影偏置、无额外位置变换的标准自注意力头。省略层标后，第 $h$ 个 head 的 query、key、value 为
 
 $$
 q_p^{h}=W_Q^h r_p,\qquad
@@ -71,14 +71,7 @@ $$
 o_p^h=W_O^h\sum_j A_{p,j}^h v_j^h.
 $$
 
-所以“研究一个 head”至少可能指：
-
-1. QK score 或 attention pattern：选择了哪个 source position；
-2. value：source state 中什么内容被读取；
-3. result $o_p^h$：经 $W_O^h$ 后向 residual 写入什么；
-4. head 对下游节点或目标 logit 的效应。
-
-只有 pattern 没有 OV 与下游读出，最多得到路由假说。
+从 QK 分数可以看到这个头偏向哪些来源位置，从 value 及输出投影才知道各位置带来什么写入。对同一个头，路由、写入和目标 logit 的变化可以是三种不同的测量。
 
 ## 1.4 MLP neuron 与 gated feature
 
@@ -103,38 +96,28 @@ u_i=\operatorname{SiLU}(w_{g,i}^{\top}s)
 (w_{v,i}^{\top}s),
 $$
 
-不能只缓存其中一个分支便称为完整“神经元 activation”。模型实现还可能融合 kernel；研究代码要从数学计算点而不是变量名确定 hook。
+若实现把两个分支融合进同一个算子，应先核对读写位置缓存的是一个分支、乘积 $u_i$ 还是输出投影后的贡献。
 
 ## 1.5 Feature、Direction 与 Subspace
 
-“feature”没有唯一架构定义。它可指：
-
-- 原始 neuron 坐标；
-- residual 或 MLP 空间中的方向 $v$；
-- probe 的决策法向量；
--由 paired differences 得到的均值方向；
-- SAE latent 及其 encoder/decoder vectors；
-- transcoder feature；
-- 相对于行为定义的低维子空间。
-
-若 feature 是方向，只给向量不够。还需给 activation convention，例如
+论文中的 feature 可能是原始神经元、残差空间的方向、由探针或配对差得到的子空间，也可能是 SAE 或 transcoder 学到的坐标。若选的是一个方向 $v$，还要说明如何在一次前向中给它打分，例如
 
 $$
 f_v(x)=v^\top(x-\mu),
 $$
 
-其中是否中心化、$v$ 是否单位归一、在哪个 token position 计算都会改变数值。对非正交字典，encoder score 与 decoder 投影也不是同一个量。
+是否中心化、$v$ 的尺度和 token 位置都会改变数值。对非正交字典，encoder score 与 decoder 方向的内积一般不同。
 
 ## 1.6 坐标对称性与对象可识别性
 
-设隐藏表示作可逆换基 $x'=Ax$。若相邻权重相应变换，模型函数可以保持不变：
+设残差坐标作可逆换基 $x'=Ax$，从残差读出的线性映射及向残差写入的线性映射相应变换：
 
 $$
 W'_{in}=W_{in}A^{-1},\qquad
 W'_{out}=AW_{out}.
 $$
 
-一般 Transformer 的 normalization、逐元素非线性和 tied weights 会限制可允许的 $A$，但置换、缩放或局部等价仍足以说明：坐标值本身不总是函数可识别量。
+要保持整个模型的输入输出函数，还须把其他作用在换基空间上的算子一并变换。normalization、逐元素非线性和 tied weights 会限制哪些变换能在原架构内实现。一个简单的精确对称是置换同一 MLP 的中间单元，并同步置换对应的输入权重行、偏置与输出权重列。此时中间单元的编号改变，模型函数完全相同。
 
 因此应区分：
 
@@ -154,17 +137,9 @@ $$
 \frac{x}{\sqrt{d^{-1}\|x\|_2^2+\varepsilon}}.
 $$
 
-在 norm 前加方向 $\alpha v$ 会同时改变分母，因而影响所有归一化坐标；在 norm 后加同一方向则是不同操作。LayerNorm 还减去均值，使全一方向具有特殊不变性。
+在 norm 前加方向 $\alpha v$ 通常会改变分母，进而影响未直接修改的坐标。即使某个扰动碰巧保持范数，这一操作也与在 norm 后加同一方向有不同的定义。LayerNorm 还减去均值，因此对给同一向量各坐标加同一常数不变。
 
-研究必须记录：
-
-- norm 前还是后；
-- 替换整个向量还是一个投影；
-- 是否保持原向量范数；
-- 后续是否重新计算 normalization；
-- 混合精度和缓存值的 dtype。
-
-这些不是工程细节，而是干预定义的一部分。
+记录替换的是整个向量还是某个投影，是否匹配原范数，以及归一化统计量是否重算。比较缓存值时，还要保留原始张量和写回张量的数值精度。
 
 ## 1.8 Logits、读出与 Direct Logit Attribution
 
@@ -174,7 +149,7 @@ $$
 z=W_U\operatorname{Norm}_f(x_L)+b_U.
 $$
 
-对候选 $a,b$，定义 unembedding difference
+把 $W_{U,a}$ 与 $W_{U,b}$ 记为输出矩阵第 $a,b$ 行的转置。对候选 $a,b$ 定义
 
 $$
 u_{a,b}=W_{U,a}-W_{U,b},
@@ -190,7 +165,7 @@ $$
 =\bigl(J_{\operatorname{Norm}_f}(x_L)^{\top}u_{a,b}\bigr)^{\top}c.
 $$
 
-若把 normalization 忽略为恒等映射，上式才约化为 $u_{a,b}^{\top}c$；若在某个参考点冻结 normalization statistics，则应把相应仿射线性部分写入有效读出方向。严格说，最终 normalization 使 $S$ 不再是各 $c$ 的无条件线性和。常见处理有三种：使用实际 normalized decomposition、在当前点线性化，或明确声明忽略 normalization。三者不能静默混用。
+若把 normalization 忽略为恒等映射，上式约化为 $u_{a,b}^{\top}c$。另一种常见做法是按一次前向中观测到的分母分解 logits。写 $\operatorname{Norm}_f(x)=g\odot Cx/\sigma(x)+b$，其中 LayerNorm 的 $C$ 是中心化算子，RMSNorm 的 $C=I$。若 $x_L=\sum_i c_i$，每个加数在该次前向上的归因可写为 $u_{a,b}^{\top}(g\odot Cc_i)/\sigma(x_L)$。各项加总，再加上归一化偏移和输出偏置产生的常数 $u_{a,b}^{\top}b+b_{U,a}-b_{U,b}$，即得到原 logit difference。若删去某个加数，分母和下游路径可能改变。这个精确的单次分解、一阶导数与重跑所得的删除效应各有不同定义。
 
 ## 1.9 Weight、Activation、Gradient 与 Jacobian
 
@@ -205,7 +180,7 @@ $$
 \delta v\approx J_{v\leftarrow u}\delta u.
 $$
 
-大 weight 不保证 activation 常出现，大 activation 不保证目标重要，大 gradient 也可能由饱和、局部曲率和参数化改变。任何“重要性”都必须绑定目标与操作。
+权重、activation 和 gradient 各自度量不同对象。饱和可使局部梯度接近零，即使有限替换会产生明显效应。改变坐标单位也能改变梯度数值。报告重要性时须给出目标、坐标或干预尺度。
 
 ## 1.10 Token position 与生成时间
 
@@ -227,23 +202,10 @@ $$
 2. **recompute check**：缓存的局部计算应能重建模块输出；
 3. **batch invariance**：单样本与批处理结果应在数值容差内一致。
 
-还要记录 fused attention、dropout、quantization、tensor parallel 和 stochastic kernels。若 hook 改变了执行路径，后续差异可能来自研究工具而不是目标干预。
+还要记录是否使用融合注意力、dropout、量化、张量并行和随机内核。挂钩若改变了执行路径，应先检查研究工具本身是否就能造成观察到的差异。
 
 ## 1.12 其他架构中的对象
 
-视觉语言模型还包含 patch/token 表示、vision encoder、connector、cross-attention 与共享 decoder；一个视觉 token 可能是重采样后的混合区域。扩散模型包含时间条件、latent feature map、cross-attention 与每个去噪步的状态。MoE 还要记录 router logits、被选 experts 与合并权重。
+视觉语言模型可能用到图像分块或视觉词元、视觉编码器、连接模块、交叉注意力与共享解码器。一个视觉词元可能混合了重采样后的多个区域。扩散模型有时间条件、潜在特征图、交叉注意力和每个去噪步的状态。混合专家模型（MoE）还要记录路由分数、选中的专家与合并权重。
 
-本卷方法可以迁移，但不能把 decoder-only Transformer 的“层—位置—head”本体直接套用。首先应为目标架构重画可干预计算图。
-
-## 1.13 内部对象审计表
-
-| 对象 | 典型操作 | 直接估计量 | 能支持 | 不能单独支持 | 常见失效 |
-|---|---|---|---|---|---|
-| attention pattern | 观察/替换 pattern | source mass、熵、输出变化 | 路由规律或指定替换效应 | value 内容与完整原因 | 高权重低 value、替代 pattern |
-| residual direction | 投影/加向量 | projection、$\Delta S$ | 可读性或控制效应 | 唯一概念坐标 | 换基、norm、混杂方向 |
-| neuron | 缓存/删除 | activation、ablation effect | 坐标级相关或效应 | 单义概念 | polysemanticity、冗余 |
-| SAE latent | 编码/替换/steer | firing、reconstruction、行为差 | 学习基中的预测或控制 | 原模型天然 feature | 非唯一字典、误差路径 |
-| edge/path | path patch | 路径恢复量 | 指定路径效应 | 全局完整机制 | 不一致状态、交互 |
-| gradient | 求导 | 局部导数 | 当前点敏感性 | 有限自然反事实 | 饱和、坐标依赖 |
-
-本章的结论是方法论性的：内部对象先是计算图节点或分析坐标，后才可能成为语义与机制单位。后续每章都必须说明它读取、训练或干预了哪一个精确对象。
+迁移本卷的方法时，先为目标架构画出能施加干预的计算图，再定要检查的层、位置和部件。

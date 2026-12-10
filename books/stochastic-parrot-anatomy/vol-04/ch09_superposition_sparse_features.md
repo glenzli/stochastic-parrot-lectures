@@ -1,6 +1,6 @@
 # 第九章 Superposition、SAE 与稀疏表示
 
-原始 neuron 坐标常同时响应多种模式。superposition 假说认为，模型可把许多稀疏出现的特征编码在少量非正交方向中；SAE 与 transcoder 试图学习更稀疏的分析坐标。本章重点不是展示可命名 feature，而是说明字典何时可比较、何时不唯一，以及怎样检验替代表示保留机制。
+两个稀疏字典可能把同一批激活重构得一样好。假设一个字典用同一个特征表示星期，另一个把工作日和周末拆开。要选用哪个字典，还得看特征能否对齐，以及改动它们会带来怎样的行为变化。
 
 ## 9.1 线性 toy model 的解释范围
 
@@ -12,7 +12,7 @@ x=Wf,
 \quad m>d.
 $$
 
-当每个样本只有少量 $f_i$ 非零时，非正交列 $W_{:,i}$ 可以共享 $d$ 维空间；共同激活时产生 interference。这个模型说明“feature 数大于 neuron 数”在稀疏条件下可能实现。
+稀疏性有时允许辨认比坐标数更多的候选特征。例如，在二维平面里取三条两两不共线的射线，规定每次至多有一条射线上的非负系数可以非零。只要输出不为零，射线和系数都可识别。允许多个系数同时非零后，位于两条射线之间的第三条射线还可能由两侧特征相加得到，输出便不足以判定用了哪些特征。
 
 它不是关于真实 Transformer 的已证定理。真实 activation 可能没有固定线性生成字典，feature 可上下文依赖，attention 与 MLP 还构成动态非线性计算。toy model 的作用是生成可检验假说。
 
@@ -37,7 +37,7 @@ $$
 +\lambda\mathbb E\|f\|_1.
 $$
 
-TopK SAE 则只保留 preactivation 最大的 $k$ 个坐标；JumpReLU 学习非零阈值。不同稀疏门控定义不同 estimand，不能只用相同的“平均 $L_0$”直接比较。
+TopK SAE 按样本保留分数最高的一组坐标，在常见的非负实现中每个样本至多有 $k$ 个非零值。JumpReLU 为每个 latent 学习截断阈值，活跃数量可随输入变化。即使两者平均 $L_0$ 相同，逐样本活跃数量的分布也可能不同。比较时还应说明字典宽度、训练预算和评价数据。[Gao 等（2025）](https://proceedings.iclr.cc/paper_files/paper/2025/hash/42ef3308c230942d223c411adf182c88-Abstract-Conference.html) · [Rajamanoharan 等（2024）](https://arxiv.org/abs/2407.14435)
 
 必须报告：hook site、activation 预处理、字典宽度 $m$、稀疏机制、decoder 约束、训练 token 分布、dead-feature 处理与重构 dtype。
 
@@ -58,10 +58,10 @@ $$
 所以 reconstruction 不变，而
 
 $$
-\|f_i'\|_1=c\|f_i\|_1.
+\mathbb E|f_i'|=c\,\mathbb E|f_i|.
 $$
 
-若 decoder norm 无约束，取 $c\to0$ 可任意减小稀疏惩罚。这证明仅写“重构加 $L_1$”不足以定义优化问题。常见修复是约束
+若 decoder norm 无约束，取 $c\to0$ 可任意减小该坐标的惩罚，同时让 decoder 列幅度增长。目标函数仍有定义，但可沿这条缩放方向降低惩罚，因而失去预期的稀疏约束。常见修复是约束
 
 $$
 \|d_i\|_2=1
@@ -92,18 +92,7 @@ $$
 
 ## 9.5 Encoder、Decoder 与 Latent 不是同一对象
 
-第 $i$ 个 latent 的 encoder row 决定哪些 $x$ 触发它，decoder column $d_i$ 决定它怎样重构。非正交字典下二者不必平行。
-
-因此 feature 报告至少包含：
-
-- preactivation 与 post-gate firing；
-- encoder-selected 自然样本；
-- decoder 对 residual/logit 的直接写入；
-- 删除/插入 latent 的行为 effect；
-- 与相近 decoder features 的共同激活；
-- reconstruction error 的相关方向。
-
-把 decoder 高投影 token 当作输入语义，或把 top activation 样本当作输出功能，都会混淆两面。
+第 $i$ 个 latent 的编码器产生激活前的分数，门控再决定它是否写入。解码器的列向量 $d_i$ 则规定写入方向，两者在非正交字典中可以不同。找触发条件时，应检查实际被编码器选中的自然样本。研究输出功能时，比较解码方向、删除后的行为，以及相邻 latent 或重构误差是否补回了相关信号。
 
 ## 9.6 Reconstruction 与 sparsity 的基础指标
 
@@ -115,9 +104,9 @@ $$
 {\mathbb E\|x-\mathbb E x\|_2^2}
 $$
 
-和 cosine similarity。EV 只在 $\mathbb E\|x-\mathbb Ex\|_2^2>0$ 时定义；activation 在评价分布上几乎处处为常量时，应报告该退化情形而不是令分母为零。稀疏度可报告平均 $L_0$、firing frequency 分布与 activation entropy。
+和 cosine similarity。这里的 EV 以评价集均值预测作为零分基线，重构比它差时可以得到负值。EV 需要正的总体方差，余弦相似度需要双方非零。报告退化样本的比例和处理规则，并另外给出平均 $L_0$ 和 firing frequency 分布。
 
-这些指标回答“字典怎样压缩 activation”，不回答 feature 是否单义或有因果用途。[SAEBench（ICML 2025）](https://proceedings.mlr.press/v267/karvonen25a.html)组织了八项评估，而 [Chanin（2026）的复现实验与合成真值审计](https://arxiv.org/abs/2605.18229)发现部分指标对 reseed、可区分性和已知结构并不稳健。二者合在一起仍不足以建立“代理指标越高，下游解释用途必然越好”的可靠单调关系；后者尤其是新近预印本结果，应视为当前证据而非最终标准。
+SAEBench 还评估特征是否容易解释、能否彼此分开，以及在具体应用中的表现。Chanin 分别做了三项对照。固定 SAE，只换评估随机种子。用已知结构的合成数据验证分数。用跨训练轨迹的比较，测量分数能否区分不同质量的字典。某些常用指标在这些检查中表现不佳。读低重构误差或较高的代理分数时，还应看目标任务上的干预结果。[SAEBench（ICML 2025）](https://proceedings.mlr.press/v267/karvonen25a.html) · [Chanin 的预印本（2026）](https://arxiv.org/abs/2605.18229)
 
 ## 9.7 Mechanism preservation
 
@@ -148,24 +137,15 @@ $$
 
 - **dead**：几乎不在训练/验证数据激活；
 - **split**：一个粗模式分散到多个条件 feature；
-- **absorbed**：某模式在通常场景被另一 feature 表示，在关键例外中漏失；
+- **absorbed**：某个宽泛属性通常由较通用的 latent 表示，在部分正例中该 latent 却不激活。同一属性的信号可能被更专门的 latent 一并承担；
 - **duplicate**：多个 decoder direction 与 firing set 高度重合；
 - **composite**：一个 latent 在不同上下文混合多个机制变量。
 
-更宽字典不单调产生更真实 feature。评估 splitting 需要已知 labels 或跨字典层级匹配；只看 feature 名称会把细粒度拆分误认为发现更多概念。
+判断一个较宽字典增加的是新特征还是旧特征的细分，可以对齐两本字典在同一组输入上的激活，再看新的一组小特征合起来是否复现旧特征的效应。
 
 ## 9.9 Monosemanticity 与自动说明
 
-单义性不是可直接观察的二元真值。可分解为：
-
-- 输入说明在 held-out 样本上的预测性；
-- 反例选择性；
-- 不同语料 domain 的稳定性；
-- decoder effect 的一致性；
-- 干预后行为是否符合说明；
-- 与相邻 features 的可区分性。
-
-自然语言 grader 偏好容易命名的语义模式，可能低估纯计算 feature。自动解释分数高也可能由 token identity shortcut 获得；必须与随机方向、原 neurons 和 supervised task directions 比较。
+沿用第六章的激活预测与反例检验。再查字典里相近的潜变量有没有分担同一模式，以及重构误差中是否还保留相关信号。比较两个字典时，匹配稀疏度、评估样本和解释预算，并用原模型的神经元、随机方向及监督学习得到的方向作对照。自然语言评分容易偏爱一眼就能命名的模式。说明得分很高，仍要核对解码器写入的作用，并重做对照干预。[第六章的自动解释验证](ch06_neurons_features_automated_explanations.md#66-自动解释的发现验证分离)
 
 ## 9.10 任务级因果评估
 
@@ -188,17 +168,9 @@ $$
 C_{ij}=\langle d_i^{(1)},d_j^{(2)}\rangle
 $$
 
-做最大权重二分匹配，再同时比较 firing correlation 与干预 effect。对 ReLU/JumpReLU 编码，$d\mapsto-d$ 通常不能由 latent 符号翻转抵消，反向 decoder direction 对应相反干预，不能因绝对 cosine 相同就视为同一 feature。只有研究无向一维子空间时才可使用 $|\langle d_i,d_j\rangle|$，并必须把结果标作子空间匹配而非 SAE feature 匹配。只按 decoder cosine 匹配仍可能把 input-side 功能不同的方向视为同一 feature。
+做允许未匹配项的最大权重二分匹配，再在共同输入上比较 firing correlation 与干预 effect。强制全匹配会把无合适对应的特征也配在一起。对 ReLU/JumpReLU 编码，$d\mapsto-d$ 通常不能由 latent 符号翻转抵消，两列对应相反方向的干预。若研究对象是无向一维子空间，才用 $|\langle d_i,d_j\rangle|$ 比较。只按 decoder cosine 匹配仍可能把触发条件不同的方向视为同一 feature。
 
-稳定性应至少报告：
-
-- 可一对一匹配的 feature 比例；
-- matched cosine 与 activation correlation；
-- top-example/说明一致率；
-- 干预 effect 一致率；
-- unmatched features 是否落在共同子空间。
-
-[ICML 2026 的 identifiable SAE 工作](https://openreview.net/forum?id=miLK9YcxtA)给出了提高跨 run 稳定性的参数化与经验结果；它表明可识别性可被工程约束改善，但没有证明任意真实 activation 存在唯一语义字典。
+先报能一对一配上的比例，再对配上的特征比较自然触发和干预响应。没配上的部分还可比较它们是否落在共同的子空间，以免把拆分误记成消失。Nelson 等人给出了带条件的可识别性分析，并报告跨次训练稳定性的改善。[Nelson 等（ICML 2026）](https://proceedings.mlr.press/v306/nelson26a.html)
 
 ## 9.12 Transcoder 与 Cross-layer Transcoder
 
@@ -225,15 +197,3 @@ $$
 或直接修改 latent $f_i$，可改变主题、拒答或风格。评估要包含剂量曲线、反方向、matched random/neuronal directions、语言质量与非目标行为。
 
 feature label 与 steering utility 是不同指标。可命名 feature 不一定最好控制行为，强 steering direction 也可能通过异常大 norm 和广泛副作用起效。
-
-## 9.14 方法审计表
-
-| 方法 | 问题/对象 | 操作与估计量 | 必要控制 | 能支持 | 不能支持与失效 |
-|---|---|---|---|---|---|
-| SAE reconstruction | 稀疏字典能否压缩 activation | 编码/解码；EV、$L_0$ | decoder norm、dead rate、数据分布 | 指定字典的稀疏重构 | 真实 feature 恢复 |
-| auto-interpretation | latent 是否有可预测说明 | top/随机样本与模拟评分 | surface baselines、独立 grader | input-side 可说明性 | 下游机制 |
-| task causal eval | feature 是否承载目标变量 | delete/insert/counterfactual | neurons、probe、supervised dictionary | 指定任务功能 | 全局单义性 |
-| cross-seed matching | feature 是否可重复 | assignment + firing/effect 对齐 | random null、子空间比较 | 采用匹配规则的稳定性 | 唯一字典 |
-| transcoder graph | 稀疏替代能否复现模块计算 | 预测 module outputs | error nodes、原模型干预 | 替代机制与候选回路 | 原网络天然分解 |
-
-SAE 与 transcoder 提供有用的稀疏分析基，但 feature 的存在不是由名称决定，也不因重构损失低而获得机制地位。目前能稳健得到的结论是：它们是需要跨 seed、任务干预和替代误差共同验证的学习型坐标系。

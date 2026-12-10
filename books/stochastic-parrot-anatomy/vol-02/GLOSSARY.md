@@ -1,6 +1,6 @@
 # 符号与术语
 
-本表只规定卷二中的执行含义。同一词在训练理论、概率分析或可解释性研究中可能有更细定义。
+本表供核对卷二中的输入、状态和事件记录。
 
 ## 输入与模型
 
@@ -29,7 +29,7 @@
 | selection step | 对当前 logits 应用处理器并确定一个 token；发生在相应 decode step 之前 |
 | $z_t$ | 以提示和 $y_{1:t-1}$ 为条件、用于选择 $y_t$ 的 raw logits |
 | processed logits | mask、惩罚、温度等按版本化顺序作用后的 logits |
-| candidate support | 最终仍具有非零选择概率的 token 集合 |
+| candidate set | 处理器与截断保留的 token 集合。greedy 的实际选择分布仅在获选 token 上非零 |
 | decoder state | token 历史、计数、grammar/stop 自动机、RNG 游标和步号 |
 | processor order | logit 处理器的有序列表；顺序变化可改变候选和选择 |
 | grammar state | 结构化输出约束在当前字节前缀上的自动机状态 |
@@ -57,7 +57,7 @@
 | scheduler | 把模型预测、当前状态与时间参数组合成下一扩散状态的算法 |
 | prediction type | 模型输出被解释为 noise、sample、score、velocity 等哪一种参数化 |
 | guidance | 组合有条件与基线预测以修改 scheduler 输入的机制 |
-| NFE | number of function evaluations；数值求解中实际网络评估次数 |
+| NFE | number of function evaluations，卷二的 ODE 例中指向量场评估次数。一次向量场评估可以合批计算多份条件预测 |
 | integration step | ODE solver 使用一个或多个向量场评估更新连续状态的一步 |
 | discrete diffusion | 在有限状态空间中按扰动与逆转移更新整个离散序列/网格 |
 | mask set $M_k$ | 掩码式生成第 $k$ 轮仍未确认或待修订的位置集合 |
@@ -72,10 +72,11 @@
 | capability | 运行时授予主体、资源与操作范围的能力，不由模型自我声明 |
 | confirmation digest | 用户确认所绑定的规范化 Invocation 摘要 |
 | idempotency key | 在规定 scope 和工具版本内识别同一逻辑写意图的键 |
-| commit boundary | 外部副作用首次已成为系统状态或无法由当前请求单方面阻止的边界 |
-| OUTCOME_UNKNOWN | 调用可能已经提交，但当前运行时没有充分证据判定结果 |
+| accepted | 服务已受理请求。目标操作是否提交还要看服务协议及后续记录 |
+| commit boundary | 工具协议规定目标副作用成为已提交业务状态的时刻 |
+| OUTCOME_UNKNOWN | 本次尝试结束时缺少提交结果的证据，可以通过对账更新 |
 | tool result | 执行器的结构化结果或错误；编码后成为后续模型调用的新输入 |
-| trace | 由 trace ID 关联、带父子关系与单调事件序号的一次执行记录 |
+| trace | 由 trace ID 关联的执行记录，保留组件内次序和跨组件依赖 |
 
 ## 核心记号
 

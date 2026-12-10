@@ -1,22 +1,22 @@
 # 符号与术语
 
-本表固定卷四内部用法。术语不是模型本体类别；每项主张仍须注明模型、输入分布、hook site、目标指标和验证协议。
+本表供阅读卷四和查论文时使用。符号只在本卷声明的实验设定内解释。
 
 ## 通用符号
 
 | 符号 | 含义 |
 |---|---|
 | $M_\theta$ | 权重冻结在 $\theta$ 的模型 |
-| $\tau$ | tokenizer、序列化与 chat template |
+| $\tau$ | 分词、序列化、对话模板与截断规则 |
 | $\mathcal D_{\mathrm{eval}}$ | 可解释性主张针对的输入分布；不默认等于训练分布或部署流量 |
 | $S$ | 标量行为或内部目标 |
 | $\mathcal U$ | 可观察/干预的内部单位集合 |
 | $\mathcal I$ | 允许的干预族 |
-| $x_{\ell,p}$ | 层 $\ell$、位置 $p$ 的 residual state |
-| $A_{p,j}^{h}$ | head $h$ 从目标位置 $p$ 到 source $j$ 的 attention weight |
-| $u_{a,b}$ | 候选 token $a,b$ 的 unembedding difference |
+| $x_{\ell,p}$ | 第 $\ell$ 层在位置 $p$ 的残差状态 |
+| $A_{p,j}^{h}$ | 注意力头 $h$ 在目标位置 $p$ 分配给来源 $j$ 的权重 |
+| $u_{a,b}$ | 将残差投影到候选 $a,b$ 的两个词表读出向量之差 |
 | $F_M,F_E$ | 原模型与解释/替代模型的目标输出 |
-| $I$ | 一个明确赋值规则的 intervention |
+| $I$ | 一个明确规定了赋值规则的干预 |
 | $\Delta_I$ | 指定干预造成的目标差 |
 
 ## 内部对象
@@ -24,17 +24,17 @@
 | 术语 | 本卷含义与边界 |
 |---|---|
 | parameter / weight | 训练后保存、跨输入固定的模型参数 |
-| activation | 特定输入、层、位置和前向时刻产生的张量值 |
-| residual stream | Transformer 子层共同读写的 $d_{model}$ 维状态通道 |
-| hook site | 读取或修改张量的精确计算位置，含 norm/addition 前后约定 |
-| attention pattern | query 对 source positions 的归一化路由权重；不含 value 内容 |
-| head result | value 混合经 output projection 后写入 residual 的向量 |
-| QK / OV | attention 的 source 选择双线性形式 / value 读取与写入变换 |
+| activation（激活） | 某个输入在指定层、位置和前向时刻产生的张量值 |
+| residual stream（残差流） | Transformer 子层共同读写的 $d_{\mathrm{model}}$ 维状态 |
+| hook site（读写位置） | 在计算图中读取或修改张量的位置，须说明是在归一化、相加之前还是之后 |
+| attention pattern（注意力权重） | 查询在各来源位置上的归一化权重 |
+| head result（注意力头写入） | 值向量混合后经输出投影写入残差流的向量 |
+| QK / OV | QK 计算查询与键的相关分数，OV 把读取的值写回残差流 |
 | neuron | MLP 中间层的架构坐标；不天然对应单一概念 |
 | direction | 表示空间中的一维向量及其投影约定 |
 | subspace | 允许内部换基的一组方向张成空间 |
 | feature | 由 neuron、direction、probe、SAE 或 transcoder 明确定义的分析单位 |
-| latent | 分析器学习出的隐藏坐标；不是原模型天然存在的同义词 |
+| latent（潜变量） | 分析方法学出的隐藏坐标，例如 SAE 的编码坐标 |
 | read/write | 下游 weight 对方向敏感 / 上游模块向方向贡献 activation |
 | Jacobian | 一个内部变量对另一变量的局部导数矩阵 |
 
@@ -46,13 +46,13 @@
 | minimal pair | 尽可能只改变目标因素的一对输入；自然语言中仍需检查伴随变化 |
 | behavioral signature | 机制假说预先推出的一组外部行为预测 |
 | invariance / equivariance | 输入变换后输出不变 / 按指定表示同步变化 |
-| saliency | 目标对输入或 activation 的局部敏感性归因 |
+| saliency（显著性） | 用目标对输入或激活的局部敏感性衡量该位置的作用 |
 | Gradient × Input | 相对零缩放方向的一阶局部贡献近似 |
-| Integrated Gradients | 从指定基线沿指定路径积分梯度所得归因 |
-| attribution completeness | 归因项按定义加总为端点 score 差；不等于机制完整性 |
+| Integrated Gradients | 从基线到输入，沿直线积分得到的梯度归因 |
+| attribution completeness | 各归因项之和等于端点分数差。路径梯度满足这项性质的条件见第 3.4 节 |
 | occlusion | 删除、mask 或替换输入单位的有限反事实 |
 | Shapley value | 对给定 coalition value function 的公理化效应分配；不是唯一物理原因 |
-| direct logit attribution | residual contribution 对目标 logit difference 的局部直接读出；含 final norm 时一阶式为 $u^\top J_{\operatorname{Norm}_f}(x_L)c$，只有忽略或冻结 normalization 后才约化为 $u^\top c$ |
+| direct logit attribution | 残差加数到目标 logit difference 的直接归因。一阶方法用 $u^\top J_{\operatorname{Norm}_f}(x_L)c$。按观测到的归一化分母做加法分解时，应把冻结后的线性作用计入读出方向 |
 
 ## 读出、几何与说明
 
@@ -60,8 +60,8 @@
 |---|---|
 | probe | 从冻结 activation 预测研究标签的辅助读出器 |
 | decodability | 属性可由指定 probe 类在指定测试分布读出的性质 |
-| control task | 保留部分输入统计、随机化标签关系以检测 probe 记忆的任务 |
-| selectivity | 真实任务相对 control task 的读出性能增量；依控制构造 |
+| control task | 按指定规则随机化标签的对照任务，可检测 probe 在给定数据切分中利用类型记忆的能力 |
+| selectivity | 探针比较中指真实任务相对对照任务的读出分差。因果投影中指保留非目标属性的程度 |
 | MDL probing | 以在线编码长度操作化读出样本复杂度 |
 | CKA / CCA | 带不同不变性的表示相似性度量 |
 | probe equivalence | 多个读出方向在观察数据上近似同预测，因而不可区分 |
@@ -79,14 +79,14 @@
 |---|---|
 | ablation | 用零、均值、重采样值或投影等删除组件信息的指定干预 |
 | activation patching | 把 source run 的内部状态替换进 base run |
-| causal tracing | 扫描 patch sites 以定位行为恢复路径的方法族 |
+| causal tracing | 给定扰动和恢复操作，扫描哪些站点可恢复目标行为的分数 |
 | path patching | 只允许 sender effect 经指定 receiver/路径传播的多 run 干预 |
 | steering | 沿内部方向或 feature decoder 修改 activation |
 | off-manifold | 干预后状态偏离自然 activation 支持集；没有唯一通用距离 |
-| necessity | 删除组件后目标受损；只相对于删除规则、分布与目标成立 |
-| sufficiency | 只保留/加入组件可恢复目标；只相对于基线与保留规则成立 |
+| necessity | 指定删除规则下，组件删除后目标行为受损的程度 |
+| sufficiency | 用指定的补图规则只保留候选组件时，复现原模型目标行为的程度 |
 | causal abstraction | 低层模型的 interchange interventions 与受限高层因果模型相容 |
-| identifiability | 给定假说类、数据和干预族后，解释是否只剩一个等价类 |
+| identifiability | 给定可观察量、假说类和干预族后，完全相同预测对应的机制是否唯一到约定的等价 |
 | circuit | 相对于行为和补图处理规则定义的模型计算子图 |
 | edge | 一个计算节点对下游节点输入的明确贡献路径 |
 | causal scrubbing | 按高层假说对无关差异重采样并测试行为是否保持 |
@@ -102,14 +102,14 @@
 | 术语 | 本卷含义与边界 |
 |---|---|
 | superposition | 多个稀疏 feature 以非正交方向共享有限表示维度的假说 |
-| SAE | 以重构与稀疏目标学习过完备 activation 字典的模型 |
-| encoder direction | 决定 SAE latent 如何由 activation 触发的方向 |
+| SAE | 以重构与稀疏目标学习 activation 字典的模型，常取过完备字典 |
+| encoder direction | encoder 为某 latent 计算激活前分数的线性方向，最终触发还取决于偏置和门控 |
 | decoder direction | 决定 latent 如何重构原空间的方向 |
 | scale degeneracy | latent 与 decoder 反向缩放保持重构却改变稀疏惩罚的退化 |
 | permutation symmetry | 重排 latent 并相应重排 decoder 不改变重构的等价性 |
 | dead feature | 在目标数据上几乎从不越过 firing threshold 的 latent |
 | feature splitting | 一个较宽模式被多个条件 latent 分担 |
-| feature absorption | 某模式在关键上下文未由预期 latent 表示，而被其他 feature 吸收 |
+| feature absorption | 一般性 latent 在部分正例中未触发，相关属性的信号由更专门的 latent 一并承担 |
 | reconstruction error | 原 activation/模块输出与稀疏替代重构之差 |
 | transcoder | 从模块输入以稀疏 latent 预测模块输出的替代模型 |
 | cross-layer transcoder | 允许早层 features 直接预测多个后续模块输出的 transcoder |
@@ -122,7 +122,7 @@
 
 | 术语 | 本卷含义与边界 |
 |---|---|
-| chain of thought (CoT) | 答案前生成并通常进入后续上下文的步骤化 token 序列 |
+| chain of thought (CoT) | 答案前生成并通常供后续计算使用的步骤化 token 序列。展示给读者的过程摘要可能是另一次生成 |
 | trace intervention | 截断、替换或重排过程 token 后测答案变化 |
 | CoT causal sensitivity | 最终答案对指定 trace 因素的反事实依赖 |
 | factor disclosure | 真正影响行为的外部 cue 是否在 CoT 中被承认 |

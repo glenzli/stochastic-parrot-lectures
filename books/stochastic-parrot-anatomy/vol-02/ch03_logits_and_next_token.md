@@ -1,6 +1,6 @@
 # 第三章 从 Logits 到下一个 Token
 
-Prefill 或一次 decode 前向的直接结果是词表上的原始 logits。真正被选中的 token 还取决于运行时处理器、约束状态、截断规则与选择器。本章把这条路径写成确定的算法，并明确哪些 logprob 可以互相比较。
+原始分数最高的词元也可能被语法约束排除。抽样前，运行时还可以调整分数、删减候选并重新归一化。读接口返回的对数概率时，先查它对应哪一步的归一化分布。
 
 ## 3.1 四个不能混写的对象
 
@@ -15,8 +15,8 @@ $$
 
 1. **原始 logits** $z^{\mathrm{raw}}$：模型前向的直接读出；
 2. **处理后 logits** $z^{\mathrm{proc}}$：惩罚、mask 与温度按声明顺序作用后的分数；
-3. **候选支撑集** $C\subseteq V$：top-k、top-p 或 grammar 后仍可被选择的 token；
-4. **实际选择分布** $p^{\mathrm{sel}}$：在最终候选集上重新归一化的分布。
+3. **候选集** $C\subseteq V$：经过 grammar、top-k、top-p 等约束和截断后保留的 token。
+4. **实际选择分布** $p^{\mathrm{sel}}$：categorical sampling 使用最终候选的归一化概率。采用 greedy 时，选择器的实际分布把全部质量放在唯一获选的 token 上。
 
 同一个 token 在这四层可以有不同排名或根本不可选。API 返回的 `logprob` 若未说明位于哪一层，就不是完整定义。
 
@@ -61,21 +61,21 @@ raw logits
 10. greedy or categorical selection
 ```
 
-这个顺序不是宣称它优于所有实现，而是提供一个可复现约定。具体服务若采用别的顺序，必须记录有序处理器列表、每个版本和参数。尤其是温度、截断与非线性惩罚一般不可交换：
+服务若采用别的顺序，重放时须记录各处理器的次序、版本和参数。温度、截断与非线性惩罚一般不可交换。
 
 $$
 P_i(P_j(z))\neq P_j(P_i(z)).
 $$
 
-硬 mask 通常用 $-\infty$ 表示不可选 token。实现应在 softmax 前断言至少有一个有限候选；空支撑集必须返回约束失败，而不能从 NaN 或全零权重中继续采样。
+硬 mask 通常用 $-\infty$ 表示不可选 token。softmax 前要求至少一个有限候选，并检查未屏蔽分数中是否出现 NaN 或正无穷。空候选集触发约束失败，非法数值触发数值错误。
 
 ## 3.4 硬约束与语法状态
 
-对当前状态 $q_t$，grammar 或 schema 约束给出允许集合
+记普通文本 token 的集合为 $V_{\mathrm{text}}$。根据当前反分词状态，候选 $i$ 对应待消费字节 $\operatorname{bytes}_t(i)$。当前 grammar 状态 $q_t$ 给出的允许集合为
 
 $$
-A(q_t)=\{i\in V:\operatorname{bytes}(i)
-\text{ 仍可扩展为合法输出}\}.
+A_t=\{i\in V_{\mathrm{text}}:\delta(q_t,\operatorname{bytes}_t(i))
+\text{ 可到达接受状态}\}.
 $$
 
 处理器令
@@ -83,18 +83,18 @@ $$
 $$
 z_i'=
 \begin{cases}
-z_i,&i\in A(q_t),\\
--\infty,&i\notin A(q_t).
+z_i,&i\in A_t,\\
+-\infty,&i\in V_{\mathrm{text}}\setminus A_t.
 \end{cases}
 $$
 
-约束不能只看 token 的显示字符串。一个 token 可能包含半个转义序列、多个 JSON 字符或 UTF-8 片段；语法状态应消费 token 对应字节，并判断当前字节前缀是否仍可到达接受状态。选择 token $y_t$ 后更新
+一个 token 可以携带半段转义序列或不完整的 UTF-8 编码。语法状态应跟踪词表的输出字节及解码中间状态；对每个 ID 单独解码得到的显示字符串可能遗漏这些片段。选择 token $y_t$ 后更新
 
 $$
-q_{t+1}=\delta(q_t,\operatorname{bytes}(y_t)).
+q_{t+1}=\delta(q_t,\operatorname{bytes}_t(y_t)).
 $$
 
-grammar 保证的是形式语言成员关系。例如 JSON grammar 可以保证括号与字符串转义闭合，却不能保证城市存在、日期符合用户意图或操作有权限。工具调用的语义验证在[第六章](ch06_tools_runtime_boundary.md)完成。
+EOS 等控制 token 单独处理。要求输出完整 JSON 的协议应只在 grammar 已到接受状态且停止规则允许时放行 EOS。逐 token 约束能保留合法的前缀，达到长度上限或取消时仍可能只得到半个 JSON 值。工具调用需要独立解析、结构验证与语义检查。见[第六章](ch06_tools_runtime_boundary.md)。
 
 ## 3.5 历史相关惩罚
 
@@ -140,19 +140,21 @@ $$
 
 其中 $m=\max_{j\in C}\widetilde z_j$。$T<1$ 放大有限 logit 差，$T>1$ 压缩差异；它不添加信息，也不等同于整句事实置信度。
 
+实现时也可先取 $m_0=\max_{j\in C}z'_j$，再用 $(z'_i-m_0)/T$ 计算指数输入。由于 $T>0$，该表达式等于 $\widetilde z_i-m$，且可避免先将很大的公共偏移除以很小的温度。
+
 `temperature = 0` 不应代入上式除零。API 常把它约定为 greedy 的别名；严格接口应直接选择 `strategy = greedy`，或者明确该特殊值的分支语义。
 
 ## 3.7 Top-k 与 Top-p 的精确定义
 
-Top-k 在当前有限候选中保留分数最高的 $k$ 项。并列边界必须有稳定规则，例如以 token ID 升序打破并列。
+启用 top-k 时取正整数 $k$。当前有 $m$ 个有限候选，就保留分数最高的 $\min(k,m)$ 项。并列边界使用稳定规则，例如以 token ID 升序打破并列。
 
-Top-p 先按当前概率从高到低排序为 $i_1,\ldots,i_m$，再取满足
+Top-p 先将正概率候选按概率降序排列为 $i_1,\ldots,i_m$，并列沿用稳定排序规则，再取满足
 
 $$
 \sum_{r=1}^{K}p_{i_r}\geq p_0
 $$
 
-的最小 $K\geq1$，保留 $i_1,\ldots,i_K$。截断后重新归一化。参考管线先 top-k 后 top-p，所以 top-p 读取的是 top-k 后的归一化概率；若实现先 top-p，候选集可能不同。
+的最小 $K\geq1$，保留 $i_1,\ldots,i_K$。截断后重新归一化。$p_0=1$ 直接保留全部正概率候选，避免浮点累计略低于 $1$ 时找不到前缀。参考管线先 top-k 后 top-p，所以 top-p 读取 top-k 后的归一化概率。两者换序可以得到不同候选集。
 
 边界条件应显式规定：
 
@@ -162,7 +164,7 @@ $$
 - 至少保留几个 token；
 - 浮点累计到阈值附近时使用何种精度与比较规则。
 
-Nucleus sampling 的原始工作见[资料源](SOURCES.md#source-decoding)。
+Nucleus sampling 的原始工作见[资料源](SOURCES.md#解码约束与随机数)。
 
 ## 3.8 选择器与随机数消费
 
@@ -172,7 +174,7 @@ $$
 y_t=\arg\max_{i\in C}z_i^{\mathrm{proc}},
 $$
 
-并使用已声明的 tie-break。categorical sampling 则从最终 $p^{\mathrm{sel}}$ 取样。一种参考实现是：按 token ID 升序排列候选，生成 $u\in[0,1)$，选择首个满足累计概率大于 $u$ 的 token。
+并使用已声明的 tie-break。若 API 同时报告归一化候选分数，应声明其只是参考分布。categorical sampling 从最终 $p^{\mathrm{sel}}$ 取样。参考实现按 token ID 升序排列通过验证的正概率候选，生成 $u\in[0,1)$，选择首个累计概率大于 $u$ 的 token。
 
 ```text
 function categorical(candidate_ids, probabilities, rng):
@@ -186,7 +188,7 @@ function categorical(candidate_ids, probabilities, rng):
     return last_candidate, rng.updated_state  # rounding guard
 ```
 
-相同 seed 不自动给出相同 token。还必须固定 PRNG 算法、初始 stream/subsequence、每一步消费几个随机数、候选排序和浮点累计。动态 batch 若共享一个全局 RNG，会使其他请求改变本请求的随机数消费；更容易重放的做法是为每个请求维护独立 counter-based stream。
+要用同一个种子重放词元选择，还得固定伪随机数生成算法、起始随机数流及其子序列、各步读取的随机数个数，以及候选排序和浮点累计方式。动态批处理若共用全局随机源，其他请求就可能改变本次请求读到的随机数。给每个请求分配独立的计数器式随机数流，可以避免这种干扰。
 
 ## 3.9 一次完整的手算选择
 
@@ -222,7 +224,7 @@ $$
 
 按 `A`,`B` 的累计区间，若参考 PRNG 本步给出 $u=0.63$，选择 `B`。该例同时说明：`B` 的原始 softmax、惩罚后 softmax 和最终选择概率并不相同；记录“`B` 的概率”时必须说明是哪一个。
 
-这个例子的复现断言是：处理器顺序不变时，最终支撑集恰为 `{A,B}`，$u=0.63$ 选择 `B`。若先做 top-p 再做惩罚，断言没有理由成立。
+把阈值改成 $0.87$ 就能看到顺序的影响。以这里的三个原始分数归一化时，A、B 的概率之和约为 $0.878$，此时先做 top-p 会去掉 C。若按本章先做惩罚和温度再截断，A、B 的概率之和约为 $0.855$，C 仍会保留。
 
 ## 3.10 选择后的状态转移
 
@@ -231,14 +233,14 @@ $$
 ```text
 selected_token_ids.append(y_t)
 token_counts[y_t] += 1
-sequence_constraint_state.consume(y_t)
-grammar_state.consume(token_bytes(y_t))
-stop_matcher_state.observe(y_t, token_bytes(y_t))
+if is_text_token(y_t):
+    sequence_constraint_state.consume(y_t)
+    grammar_state.consume(bytes_for_grammar(y_t))
 rng_state = rng_state_after_selection
 step_index += 1
 ```
 
-若 token 是 EOS、达到输出上限、grammar 已接受并要求终止，或者 stop matcher 命中，状态可以直接进入终态。否则该 token 交给下一次 `decode_one`，写入 KV 并生成新的原始 logits。
+字节停止匹配器在增量反分词后接收待显示字节。EOS 走已声明的控制路径。若达到输出上限、grammar 已要求终止或 stop matcher 命中，可停下模型计算。输出流还可能处于第四章定义的 DRAINING 状态。若继续生成，当前 token 交给 `decode_one`，写入 KV 并产生新的原始 logits。
 
 语法接受与停止不是同一个概念。一个 JSON 值已经闭合时，grammar 可处于接受状态，但协议可能仍允许尾随空白；运行时必须明确是立即停止、只允许空白/EOS，还是继续普通生成。
 
@@ -253,7 +255,7 @@ $$
 
 其中 $\ell_t^{(b)}$ 是累计分数，$K_t^{(b)}$ 是 KV 逻辑分支，$d_t^{(b)}$ 是约束、停止与处理器状态。扩展后选出全局得分最高的若干分支；长度惩罚、EOS 完成规则和并列处理都属于算法。把 beam width 改为 1 不一定等价于随机采样，通常接近 greedy。
 
-本卷后续以单路径 greedy/categorical 为主，因为它最清楚地展示流式生成；多路径算法只需遵守同样的状态所有权与停止不变量。
+这里的流式算例只走一条路径，可以用贪心选择或按分布抽样。处理多条路径时，同样要遵守状态所有权与停止约定。
 
 ## 3.12 失败条件与诊断字段
 
@@ -267,4 +269,4 @@ $$
 | 返回 raw logprob 却标作 sampled logprob | 观测语义错误 | 字段名区分阶段与归一化集合 |
 | 浮点 NaN 参与排序 | 排名不稳定 | 检测并失败，不依赖库排序行为 |
 
-一次 token 选择的最小记录包括：step、原始 logits 的可比较摘要或指定候选值、处理器有序列表、各阶段候选集大小、最终候选及 logprob、PRNG 标识与计数器、所选 token、约束状态前后值。下一章把这一转移嵌入完整的 decode、stop 与 streaming 状态机。
+定位选择分歧时，依次核对原始分数、处理器次序、最终候选与随机数。第一个不同的词元还要经过[停止匹配和流式交付](ch04_decode_loop_streaming.md)，才可能造成界面上的差异。
