@@ -272,14 +272,6 @@
       "file": "E_higher_categorical_technical_models.md"
     },
     {
-      "id": "f-scope-boundary-and-external-input-policy",
-      "file": "F_scope_boundary_and_external_input_policy.md"
-    },
-    {
-      "id": "g-final-textbookization-audit",
-      "file": "G_final_textbookization_audit.md"
-    },
-    {
       "id": "comprehensive-exercises",
       "file": "COMPREHENSIVE_EXERCISES.md"
     },
@@ -300,10 +292,6 @@
       "file": "TERM_INDEX.md"
     },
     {
-      "id": "glossary",
-      "file": "GLOSSARY.md"
-    },
-    {
       "id": "sources",
       "file": "SOURCES.md"
     },
@@ -314,14 +302,6 @@
     {
       "id": "theorem-dependencies",
       "file": "THEOREM_DEPENDENCIES.md"
-    },
-    {
-      "id": "math-review",
-      "file": "MATH_REVIEW.md"
-    },
-    {
-      "id": "skill",
-      "file": "SKILL.md"
     }
   ]
 }

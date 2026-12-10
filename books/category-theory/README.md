@@ -133,20 +133,7 @@
 - [附录 C：常用泛性质证明模板](C_universal_property_templates.md)
 - [附录 D：资料源定理索引](D_theorem_source_index.md)
 - [附录 E：高阶范畴的技术模型](E_higher_categorical_technical_models.md)
-- [附录 F：范围边界与外部输入政策](F_scope_boundary_and_external_input_policy.md)
-- [附录 G：教材终稿验收](G_final_textbookization_audit.md)
 
 ## 证明与资料
 
 正文对本书承担证明的结果给出推导。标为“外部输入定理”的结果可按章号查其适用条件、来源和书内用途。参见 [章节来源注释](CHAPTER_SOURCE_NOTES.md)、[定理来源索引](D_theorem_source_index.md)与 [外部输入依赖图](THEOREM_DEPENDENCIES.md)。
-
-## 审稿辅助文件
-
-- [GLOSSARY.md](GLOSSARY.md)：术语表标准入口，指向核心术语索引。
-- [TERM_INDEX.md](TERM_INDEX.md)：核心术语索引。
-- [CHAPTER_SOURCE_NOTES.md](CHAPTER_SOURCE_NOTES.md)：逐章资料源、书内证明范围和外部输入边界。
-- [THEOREM_DEPENDENCIES.md](THEOREM_DEPENDENCIES.md)：外部输入定理依赖图。
-- [MATH_REVIEW.md](MATH_REVIEW.md)：数学审查清单和收口结果。
-- [SKILL.md](SKILL.md)：本书的数学写作和校订约定。
-- [G_final_textbookization_audit.md](G_final_textbookization_audit.md)：终稿化审查标准。
-- [validate.py](validate.py)：检查总目录与阅读器顺序、内部链接、外部定理编号、章节结构和题解配对。

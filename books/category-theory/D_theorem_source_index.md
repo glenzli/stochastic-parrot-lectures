@@ -1,8 +1,6 @@
 # 附录 D：资料源定理索引
 
-## 本章目标
-
-本附录按主题记录正文中外部输入定理的主要资料源，方便外部依赖核对、用途追踪和校订。
+本附录按主题列出正文采用的定理来源。按章号查找外部输入及其书内用途，可从[正文编号索引](THEOREM_DEPENDENCIES.md#正文编号索引)开始。
 
 ## D.1 普通范畴论
 
@@ -74,7 +72,3 @@
 - 稳定 $\infty$-范畴、谱、映射谱、smash product、t-结构和谱序列：Lurie HA；BBD；Hovey-Schwede-Shipley；Nikolaus-Scholze 讲义可作辅助。
 - 高阶 topos、hypercompletion、effective epimorphisms 和几何态射：Lurie HTT；Rezk；Toën-Vezzosi。
 - 高阶代数、$\infty$-operad、$E_n$-代数、模范畴、bar 构造、Morita 理论、smooth/proper 可对偶性、因子化同调和 cobordism hypothesis：Lurie HA；May；Boardman-Vogt；Cisinski-Moerdijk；Toën；Francis；Ayala-Francis；Baez-Dolan。
-
-## D.6 校订规则
-
-若正文中某个外部输入定理属于范畴论本体且适合转为书内证明，应先在 `MATH_REVIEW.md` 中开项，再在相应章节加入证明路线。外部领域深定理保持外部输入身份；不得在未检查来源的情况下把外部输入改写为“显然成立”或“标准可得”。

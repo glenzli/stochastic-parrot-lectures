@@ -43,7 +43,7 @@ def fail(message: str, failures: list[str]) -> None:
     failures.append(message)
 
 
-def check_links(md_files: list[Path], failures: list[str]) -> None:
+def check_links(md_files: list[Path], reader_pages: set[Path], failures: list[str]) -> None:
     for path in md_files:
         text = path.read_text(encoding="utf-8")
         for match in MARKDOWN_LINK.finditer(text):
@@ -53,8 +53,15 @@ def check_links(md_files: list[Path], failures: list[str]) -> None:
             target_path = target.split("#", 1)[0]
             if not target_path:
                 continue
-            if not (path.parent / target_path).resolve().exists():
+            destination = (path.parent / target_path).resolve()
+            if not destination.exists():
                 fail(f"missing link in {path.name}: {target}", failures)
+            elif (
+                path in reader_pages
+                and destination.suffix == ".md"
+                and destination not in reader_pages
+            ):
+                fail(f"reader page {path.name} links to unlisted Markdown: {target}", failures)
 
 
 def read_section(path: Path, heading: str, failures: list[str]) -> str:
@@ -66,9 +73,10 @@ def read_section(path: Path, heading: str, failures: list[str]) -> str:
     return section.group(1)
 
 
-def check_contents(md_files: list[Path], failures: list[str]) -> None:
-    contents = read_section(ROOT / "README.md", "总目录", failures)
-    available = {path.name for path in md_files if CONTENTS_FILE.fullmatch(path.name)}
+def check_contents(md_files: list[Path], failures: list[str]) -> set[Path]:
+    readme = ROOT / "README.md"
+    contents = read_section(readme, "总目录", failures)
+    available = {path.name for path in md_files if CHAPTER_FILE.fullmatch(path.name)}
     ordered = [
         target for target in MARKDOWN_LINK.findall(contents) if CONTENTS_FILE.fullmatch(target)
     ]
@@ -85,12 +93,19 @@ def check_contents(md_files: list[Path], failures: list[str]) -> None:
         registered = Counter(book_files)
     except (OSError, ValueError, KeyError, TypeError) as error:
         fail(f"cannot read the Markdown Book chapter list: {error}", failures)
-        return
+        return set()
 
-    if registered != Counter(path.name for path in md_files):
-        fail("Markdown Book must list every manuscript page exactly once", failures)
-    if book_files[: len(ordered) + 1] != ["README.md", *ordered]:
+    readme_targets = {
+        target.partition("#")[0]
+        for target in MARKDOWN_LINK.findall(readme.read_text(encoding="utf-8"))
+    }
+    expected = {path.name for path in md_files if path.name in readme_targets}
+    expected.add(readme.name)
+    if registered != Counter(expected):
+        fail("Markdown Book pages do not match the reader pages linked from README.md", failures)
+    if book_files[: len(ordered) + 1] != [readme.name, *ordered]:
         fail("Markdown Book chapter order does not match the contents", failures)
+    return {path for path in md_files if path.name in registered}
 
 
 def check_external_index(md_files: list[Path], failures: list[str]) -> None:
@@ -231,8 +246,8 @@ def main() -> int:
     chapter_files = [path for path in md_files if CHAPTER_FILE.match(path.name)]
     failures: list[str] = []
 
-    check_links(md_files, failures)
-    check_contents(md_files, failures)
+    reader_pages = check_contents(md_files, failures)
+    check_links(md_files, reader_pages, failures)
     check_external_index(md_files, failures)
     check_structure(chapter_files, failures)
     check_forbidden_markers(md_files, failures)
@@ -240,6 +255,7 @@ def main() -> int:
     comprehensive_count = check_comprehensive_answers(failures)
 
     print(f"markdown_files={len(md_files)}")
+    print(f"reader_pages={len(reader_pages)}")
     print(f"structured_chapters={len(chapter_files)}")
     print(f"chapter_and_appendix_exercises={exercise_count}")
     print(f"comprehensive_exercises={comprehensive_count}")

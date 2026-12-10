@@ -88,5 +88,3 @@
 | C 泛性质模板 | 本书总结 | 证明模板 | 无 |
 | D 资料源定理索引 | 本书总结 | 来源索引 | 无 |
 | E 高阶技术模型 | Lurie HTT、Kerodon、Gagna–Harpaz–Lanari | join 的单纯结构、普通锥范畴与高阶切片的比较、Kan 复形的逆填充、scaled nerve 的低维数据 | Joyal 与 Cartesian 模型结构、Cartesian 边的末角判据、普通纤维化的 nerve、scaled 模型结构 |
-| F 范围与外部输入 | 本书总结 | 范畴论本体与专题接口的范围约定 | 无 |
-| G 终稿化审查标准 | 本书总结 | 终稿标准、逐章审查表、外部输入审查表 | 无 |
