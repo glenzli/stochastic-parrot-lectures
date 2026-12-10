@@ -206,11 +206,11 @@ $$
 
 ## 6.5 单值性推出函数外延性
 
-**定理 6.11（同一 universe 内，univalence 推出依赖函数外延性）.** 设 $A:\mathcal U_i$、$B:A\to\mathcal U_i$，并假设这个同时容纳基底与所有 fibers 的宇宙 $\mathcal U_i$ 满足 $\mathsf{UA}_i$。则定义 6.1 的每个 $\mathsf{happly}_{f,g}$ 都是等价。
+**定理 6.11（同一 universe 内，univalence 推出依赖函数外延性）.** 在采用 HoTT Book 的 $\Pi$ 判断式 $\eta$ 规则及 $\Sigma$ 依赖消去规则的口径下，设 $A:\mathcal U_i$、$B:A\to\mathcal U_i$，并假设 $\mathcal U_i$ 满足 $\mathsf{UA}_i$。则定义 6.1 的每个 $\mathsf{happly}_{f,g}$ 都是等价。
 
 **验证状态：精确外部输入。** 本书不重证完整长证明。HoTT Book 第 4.9 节先在定理 4.9.4 中由同一个 universe 的 univalence 推出该 universe 内的弱函数外延性，再在定理 4.9.5 中推出强依赖函数外延性；本书使用的精确版本和层级边界见附录 T。该外部输入只适用于公理 6.8 的 universe univalence，不能由 categorical、directed 或其他弱单值原则替代。
 
-本书正文允许两种一致口径：可把层级多态函数外延性与单值性都显式列为第六章后的原则；也可只列单值性，并用定理 6.11 得到基底与 fibers 同属 $\mathcal U_i$ 的函数外延性实例。若 $A:\mathcal U_k$、$B:A\to\mathcal U_i$ 且 $k\ne i$，本书的非累积宇宙中不得隐式把二者放入共同 universe；这种混合层级实例仍须使用公理 6.2 的层级 $(k,i)$ 实例，或另行给出显式 lift 及其保持 $\Pi$、恒等类型与单值性的定理。
+正文在第一章的规则上显式采用层级多态的函数外延性与单值性。若另加来源的 $\Pi$ 判断式 $\eta$ 规则，可用定理 6.11 从单值性得到基底与 fibers 同属 $\mathcal U_i$ 的函数外延性实例。若 $A:\mathcal U_k$、$B:A\to\mathcal U_i$ 且 $k\ne i$，这种混合层级实例仍须使用公理 6.2 的层级 $(k,i)$ 实例，或另行给出显式 lift 及其保持 $\Pi$、恒等类型与单值性的定理。
 
 ## 6.6 外延原则真正提供了什么
 
@@ -218,7 +218,7 @@ $$
 
 ## 练习
 
-**练习 6.1.** 用命题 2.9.2 和函数外延性证明常值族上的 transport 函数等于恒等函数，并指出哪一步首次使用函数外延性。
+**练习 6.1.** 先由命题 2.9.2 得到逐点路径，再用函数外延性构造常值族 transport 函数到恒等函数的路径。比较这条构造路线与例 2.9 直接对函数相等使用 J 的路线。
 
 **练习 6.2.** 设 $P,Q:\mathcal U_i$ 是命题，证明 $(P\simeq Q)$ 是命题。
 

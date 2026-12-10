@@ -1,8 +1,8 @@
 # 附录 AA：Weak equivalence 与 Rezk 泛性质的外部输入
 
-Rezk 完备化的对象可以在预层范畴中直接写出，但其泛性质要求从“每个对象仅仅有一个原像”构造整个扩张函子。命题截断禁止任意选择代表，因此真正的证明要把每个待选数据组织成可收缩类型，再取其规范中心。本附录记录这一机制和本书采用的精确外部定理；它不把省略的 transport 与代表元相容计算冒充书内证明。
+Rezk 完备化的对象可以在预层范畴中直接写出，但其泛性质要求从“每个对象仅在命题截断中具有原像代表”构造整个扩张函子。来源证明把待构造的对象和态射组织成可收缩类型，再取其中心。这一构造只需要命题截断给出的存在性。本附录记录这一机制和本书采用的精确外部定理；它不把省略的 transport 与代表元相容计算冒充书内证明。
 
-固定预范畴 $\mathcal A,\mathcal B,\mathcal E$，并假设 $\mathcal E$ 是单值范畴。所有 Hom 都是集合，函数与自然变换相等使用函数外延性，essential surjectivity 使用命题截断。
+固定预范畴 $\mathcal A,\mathcal B,\mathcal E$。所有 Hom 都是集合，使用相应层级的函数外延性与命题截断。关于扩张函子对象的定理 AA.8 另假设目标 $\mathcal E$ 单值。
 
 ## AA.1 Weak equivalence 与限制函子
 
@@ -10,13 +10,13 @@ Rezk 完备化的对象可以在预层范畴中直接写出，但其泛性质要
 $$
 F_{a,a'}:\mathcal A(a,a')\to\mathcal B(Fa,Fa')
 $$
-是类型等价。
+是类型等价。若只要求对每个 $v:\mathcal B(Fa,Fa')$ 有 $\left\|\sum_{u:\mathcal A(a,a')}F(u)=v\right\|$，则称 $F$ 为满函子（full）。
 
 **定义 AA.2（essentially surjective）.** $F$ essentially surjective，若
 $$
-\prod_{b:\mathcal B}
+\prod_{b:\mathcal B_0}
 \left\|
-\sum_{a:\mathcal A}Fa\cong b
+\sum_{a:\mathcal A_0}Fa\cong b
 \right\|.
 $$
 
@@ -52,25 +52,24 @@ $\alpha_b=\beta_b$。对 $b$ 使用函数外延性，并用自然性证明的命
 
 存在性比唯一性困难，因为要实际定义 $\bar\gamma_b$。来源论文不是先挑一个代表再证明选择无关，而是使用如下可收缩候选类型。
 
-**构造 AA.6（分量候选）.** 给定 $\gamma:HF\Rightarrow KF$ 与 $b:\mathcal B$，令
+**构造 AA.6（分量候选）.** 设 $F$ 满且本质满，给定 $H,K:\mathcal B\to\mathcal E$ 与 $\gamma:HF\Rightarrow KF$。对 $b:\mathcal B_0$，定义
 $$
 \mathsf{Comp}(b)\coloneqq
 \sum_{u:\mathcal E(Hb,Kb)}
-\prod_{(a,i):\sum_{a:\mathcal A}Fa\cong b}
-\bigl(
-\gamma_a=K(i^{-1})\circ u\circ H(i)
-\bigr).
+\prod_{(a,i):\sum_{a:\mathcal A_0}Fa\cong b}
+\bigl(\gamma_a=K(i^{-1})\circ u\circ H(i)\bigr).
 $$
-若临时取代表 $(a_0,i_0)$，唯一可能的第一分量是
+该类型可收缩。可收缩性是命题，故可由本质满性暂取代表 $(a_0,i_0)$。令
 $$
-u_0\coloneqq
-K(i_0)\circ\gamma_{a_0}\circ H(i_0^{-1}).
+u_0\coloneqq K(i_0)\circ\gamma_{a_0}\circ H(i_0^{-1}).
 $$
-另一代表 $(a_1,i_1)$ 与它之间的比较同构
-$i_1^{-1}\circ i_0:Fa_0\cong Fa_1$
-由 fully faithful 性唯一提升到 $\mathcal A$ 中；$\gamma$ 对该提升的自然性恰好证明两种公式相等。由于 Hom 是集合，其余相容证明都是命题。
-
-这段说明给出了来源证明的关键等式，但本书没有展开：同构提升与复合的全部 transport、$\mathsf{Comp}(b)$ 的依赖对路径、以及由其中心组成自然变换时的自然性。因此下面的存在定理明确作为外部输入。
+对另一代表 $(a,i)$，由满性有 $\left\|\sum_{k:\mathcal A(a,a_0)}F(k)=i_0^{-1}\circ i\right\|$。候选相容式是 Hom 集合中的路径，所以可取其中的提升 $k$。由 $\gamma$ 在 $k$ 处的自然性，$K(Fk)\circ\gamma_a=\gamma_{a_0}\circ H(Fk)$。代入 $F(k)=i_0^{-1}\circ i$，再左复合 $K(i_0)$，得到
+$$
+K(i)\circ\gamma_a
+=K(i_0)\circ\gamma_{a_0}\circ H(i_0^{-1})\circ H(i)
+=u_0\circ H(i).
+$$
+左复合 $K(i^{-1})$ 即得候选相容式。若 $(u,e)$ 是任意候选，将 $e$ 应用于 $(a_0,i_0)$，并用逆律消去两端同构，得到 $u=u_0$。其相容式族由函数外延性和 Hom 集合性是命题，故底层态射的路径给出候选的路径。这证明了所需的可收缩性。$\square$
 
 ## AA.3 限制函子定理
 
@@ -80,7 +79,7 @@ F^*:[\mathcal B,\mathcal E]\to[\mathcal A,\mathcal E]
 $$
 fully faithful。
 
-**来源.** Ahrens--Kapulkin--Shulman 2015, Lemmas 8.1 与 8.2。Lemma 8.1 是引理 AA.5 的来源版本；Lemma 8.2 用与构造 AA.6 等价的可收缩类型（论文公式 (8.3)）构造扩张自然变换。本书不重证后一个可收缩性论证的全部依赖路径。
+**来源.** Ahrens–Kapulkin–Shulman 2015，Lemmas 8.1 与 8.2。AA.5 给出 Lemma 8.1 的唯一性论证。AA.6 展开 Lemma 8.2 公式 (8.3) 的分量候选。其中心构成自然变换以及该变换限制后恢复 $\gamma$ 的证明见原文。
 
 **外部输入定理 AA.8（weak equivalence 的限制泛性质）.** 若 $F:\mathcal A\to\mathcal B$ 是 weak equivalence，且 $\mathcal E$ 是单值范畴，则
 $$

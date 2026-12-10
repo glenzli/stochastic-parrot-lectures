@@ -38,9 +38,11 @@ $$
 
 ## AT.2 Closed modality 与 open modality
 
-**输入 AT.5（subuniverse by proposition）.** 给定命题 $P:\mathsf{Prop}$，可定义 closed modality 和 open modality，分别刻画“在 $P$ 上局部”与“在 $\neg P$ 上局部”的类型。其形式通常通过 reflective subuniverse 或 HIT localization 给出。
+**外部输入 AT.5（命题的开模态与闭模态）.** 设 $P:\mathcal U_i$ 是命题。
+同层开模态为 $X\mapsto(P\to X)$，其单位将 $x$ 送到常值函数。闭模态为
+$X\mapsto P*X$，其中 $P*X$ 是 $P\leftarrow P\times X\to X$ 的 pushout，单位从 $X$ 侧进入。闭局部性等价于 $P\to\mathsf{isContr}(X)$。见 [Rijke--Shulman--Spitters, Examples 1.7–1.8](https://lmcs.episciences.org/6015/pdf)。
 
-**使用边界.** 这些模态依赖命题、universe 和 resizing 口径。正文若使用 open/closed modality，必须说明是否假设 propositional resizing，或把相关 universe 提升显式写出。
+**层级.** 当 $P,X$ 都在 $\mathcal U_i$，这里使用同层的 $\Pi$、$\Sigma$ 和 pushout。
 
 ## AT.3 Cohesive HoTT 的四个算子
 

@@ -4,7 +4,7 @@
 
 ## BN.1 Mod 2 cohomology operations
 
-**输入 BN.1（Steenrod squares）。** 对每个 $i\ge0$，存在自然上同调运算
+**输入 BN.1（Steenrod squares）。** 对每个 $i\ge0$，存在自然的 $\mathbb F_2$-线性上同调运算
 $$
 \mathsf{Sq}^i:H^n(X;\mathbb F_2)\to H^{n+i}(X;\mathbb F_2).
 $$
@@ -25,7 +25,7 @@ $$
 
 **定义 BN.2（$\mathcal A_2$）。** Mod 2 Steenrod algebra $\mathcal A_2$ 是由 $\mathsf{Sq}^i$ 生成并模 Adem relations 的分次代数。乘法为 operations 的复合。
 
-**定义 BN.3（unstable module）。** 一个 unstable $\mathcal A_2$-module 是分次 $\mathbb F_2$-向量空间 $M^\ast$，带 $\mathsf{Sq}^i:M^n\to M^{n+i}$ 作用，满足 Adem、$\mathsf{Sq}^0=1$ 和 instability 条件。
+**定义 BN.3（unstable module）。** 一个 unstable $\mathcal A_2$-module 是分次 $\mathbb F_2$-向量空间 $M^\ast$，带 $\mathsf{Sq}^i:M^n\to M^{n+i}$ 作用，满足 Adem 关系、$\mathsf{Sq}^0=1$，以及对每个 $x\in M^n$、$i>n$ 有 $\mathsf{Sq}^i(x)=0$。等式 $\mathsf{Sq}^n(x)=x^2$ 还要有乘法，因此用于上同调代数。
 
 **命题 BN.4（cohomology is unstable module，证明架构）。** 对类型 $X$，$H^\ast(X;\mathbb F_2)$ 是 unstable $\mathcal A_2$-module。
 
@@ -65,16 +65,14 @@ $$
 
 ## BN.5 Adams convergence
 
-**定理 BN.8（classical Adams spectral sequence，外部输入）。** 对适当 connective finite type spectrum $X$，存在谱序列
+**外部输入定理 BN.8（经典 Adams 谱序列）。** 设 $X$ 为连通经典谱，$H^\ast(X;\mathbb F_p)$ 每次有限维。采用 Ravenel 的经典版本，有
 $$
 E_2^{s,t}=
-\mathsf{Ext}^{s,t}_{\mathcal A_p}(H^\ast(X;\mathbb F_p),\mathbb F_p)
-\Rightarrow
-\pi_{t-s}(X)^{\wedge}_p
+\mathsf{Ext}^{s,t}_{\mathcal A_p}(H^\ast(X;\mathbb F_p),\mathbb F_p),
+\qquad
+d_r:E_r^{s,t}\to E_r^{s+r,t+r-1}.
 $$
-或相应 $p$-complete stable homotopy groups 的 associated graded。
-
-**HoTT 接口.** 附录 AZ 提供 spectra 和 filtered convergence 口径；附录 AV 登记 Adams 谱序列模板。本定理的来源构造需要 Adams resolution、Eilenberg-Mac Lane spectrum 和 Steenrod algebra action。
+进一步假设 $\pi_k(X)$ 每次有限生成，则 $E_\infty^{s,t}$ 是 $\pi_{t-s}(X)\otimes_{\mathbb Z}\mathbb Z_p$ 的 Adams 过滤的伴随分次。$\mathbb Z_p$ 为 $p$-进整数，而该张量积在有限生成条件下给出逐次 $p$-进完备化。采用来源 Theorem 2.1.1，并参见 AV.10 的两变量版本。[Ravenel，第 2.1 节](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/ravenel2.pdf#page=54)
 
 ## BN.6 Low-dimensional named classes
 
@@ -83,7 +81,7 @@ $$
 $$
 h_0\in\mathsf{Ext}^{1,1}_{\mathcal A_2}(\mathbb F_2,\mathbb F_2),
 $$
-检测 $2$-adic filtration 中的 multiplication by $2$；
+检测球谱的稳定端同态 $2\in\pi_0(\mathbb S)^{\wedge}_2$；
 $$
 h_1\in\mathsf{Ext}^{1,2},
 $$
@@ -111,7 +109,9 @@ $$
 $$
 其中二项式系数取模 $2$。
 
-**HoTT 边界.** 要在 HoTT 中证明该公式，需要构造 $\mathbb RP^\infty$ 的 HIT 或 classifying type $B\mathbb Z/2$，证明其 cohomology ring，并构造 Steenrod squares。
+**推导.** 取经典上同调环及 BN.1 为输入。次数限制、顶次平方律给出 $\mathsf{Sq}^1(t)=t^2$，且 $\mathsf{Sq}^i(t)=0$ 对 $i>1$。按 Cartan 公式，$\mathsf{Sq}^i(t^k)$ 对应从 $k$ 个因子中取 $i$ 次 $\mathsf{Sq}^1$，其它取 $\mathsf{Sq}^0$，因而得到 $\binom{k}{i}$ 个 $t^{k+i}$。当 $i>k$ 时没有这样的项。
+
+**HoTT 边界.** 要解释这些输入，需要构造 $\mathbb RP^\infty$ 的 HIT 或 classifying type $B\mathbb Z/2$，证明其 cohomology ring，并构造 Steenrod squares。
 
 ## BN.8 经典计算与内部构造的边界
 

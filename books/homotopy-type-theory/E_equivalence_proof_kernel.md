@@ -119,7 +119,11 @@ $$
 $$
 ((f(a),q),(a,\mathsf{refl}_{f(a)})).
 $$
-第一层差异由左单位律 $\mathsf{refl}\cdot q=q$ 给出；第二层 fiber 分量在 transport 后仍为反身路径。应用 $\Sigma$ 路径刻画两次得到所需路径。
+左单位律给出 $\mathsf{refl}\cdot q=q$。对该路径施加
+$$
+s\longmapsto ((f(a),s),(a,\mathsf{refl}_{f(a)}))
+$$
+的 $\mathsf{ap}$，即得到这两个点之间的路径。
 
 因此 $\Phi_c$ 和 $\Psi_c$ 互为准逆意义下的双向同伦。这里不把它升级为 $\mathsf{isEquiv}$，以避免依赖第五章等价定义比较定理。$\square$
 

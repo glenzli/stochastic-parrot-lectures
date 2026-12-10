@@ -39,7 +39,7 @@ $$
 \simeq
 \sum_{r:x=y}\mathsf{transport}^{P}(r,p)=q.
 $$
-第二分量位于命题 $P(y)$ 中，因此自动唯一。故
+$\mathsf{transport}^{P}(r,p)$ 与 $q$ 都属于命题 $P(y)$，因此有一条连接二者的路径。命题也是集合，这条路径类型自身为命题，因而可收缩。故
 $$
 ((x,p)=(y,q))\simeq(x=y).
 $$
@@ -114,7 +114,7 @@ $$
 
 ## AH.3 Yoneda 本质像
 
-**推论 AH.9（Yoneda 本质像 Rezk 嵌入）.** 对 Yoneda 嵌入
+**推论 AH.9（Yoneda 本质像 Rezk 嵌入）.** 在 R.2 的宇宙和单值性假设下，对 Yoneda 嵌入
 $$
 y:\mathcal C\to\mathsf{PSh}(\mathcal C),
 $$
@@ -122,7 +122,7 @@ $$
 $$
 \eta:\mathcal C\to\mathsf{Im}(y)
 $$
-essentially surjective；若 Yoneda fully faithful，则 $\eta$ fully faithful。
+充分忠实且本质满。
 
 **证明.** 预层范畴单值性由 R.2 / X.10-X.11 给出。应用 AH.5-AH.8。Yoneda fully faithful 由 U.11-U.12。$\square$
 
@@ -134,4 +134,4 @@ $$
 $$
 \left\|\sum_{c:\mathcal C}y(c)\cong P\right\|.
 $$
-在单值预层范畴中二者等价，因此两种定义给出等价的 full subcategory。
+逐个 $c$ 用预层范畴的 $\mathsf{idtoiso}$ 及其逆，在两个未截断的依赖和之间得到双向映射。再用命题截断的消去规则将它们送到两个谓词之间，由命题性得到两条逆律。这一等价改变对象的谓词证据，Hom 映射取恒等，因而得到两个满子范畴之间的同构。

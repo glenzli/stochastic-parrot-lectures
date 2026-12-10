@@ -33,7 +33,7 @@ $$
 $$
 H(x)\cdot(H(x)^{-1}\cdot p).
 $$
-由结合律和逆律化为 $p$。用 $\Sigma$ 路径刻画得到 $\Psi_H(\Phi_H(x,p))=(x,p)$。另一方向同理，使用 $H(x)^{-1}\cdot(H(x)\cdot q)=q$。可收缩性由 retract 保持可收缩或双向同伦直接转移。$\square$
+由结合律和逆律化为 $p$。用定义 D.4 的造路径构造得到 $\Psi_H(\Phi_H(x,p))=(x,p)$。另一方向同理，使用 $H(x)^{-1}\cdot(H(x)\cdot q)=q$。可收缩性由 retract 保持可收缩或双向同伦直接转移。$\square$
 
 ## G.2 准逆推出等价
 
@@ -112,7 +112,11 @@ $$
 \cdot
 \bigl(\mathsf{ap}_f(\eta_{g(f(x))})\cdot\epsilon_{f(x)}\bigr).
 $$
-准逆左同伦 $\eta:g\circ f\sim\mathsf{id}_A$ 对映射 $g\circ f$ 的自然性给出
+对任意同伦 $H:u\sim v$ 与路径 $p:a=b$，有自然性
+$$
+\mathsf{ap}_u(p)\cdot H(b)=H(a)\cdot\mathsf{ap}_v(p).
+$$
+对 $p$ 作路径归纳，反身分支由左右单位律得到。对准逆左同伦 $\eta:g\circ f\sim\mathsf{id}_A$，取 $p=\eta_x:g(f(x))=x$，再消去等式两端右侧的 $\eta_x$，得到
 $$
 \eta_{g(f(x))}
 =
@@ -156,7 +160,15 @@ $$
 $$
 r\coloneqq\mathsf{ap}_g(p^{-1})\cdot\eta_x:g(y)=x.
 $$
-用 $\Sigma$ 路径刻画，剩余目标为第二分量相容性。对 $p$ 作路径归纳，化为 $y\equiv f(x)$ 的情形；此时第二分量相容性正由三角相干 $\tau_x$ 和 transport 计算给出。故 fiber 中任意点等于中心。$\square$
+由定义 D.4，剩余目标是
+$$
+\mathsf{transport}^{z\mapsto(f(z)=y)}(r,\epsilon_y)=p.
+$$
+对 $p:f(x)=y$ 作路径归纳。反身分支中 $y\equiv f(x)$，而 $r$ 由左单位律等于 $\eta_x$。对任意 $s:a=b$ 和 $q:f(a)=y$，有
+$$
+\mathsf{transport}^{z\mapsto(f(z)=y)}(s,q)=\mathsf{ap}_f(s)^{-1}\cdot q.
+$$
+这个式子对 $s$ 作路径归纳，反身分支由左单位律给出。代入 $s=\eta_x$ 和 $q=\epsilon_{f(x)}$，再用 $\tau_x$，右端等于 $\epsilon_{f(x)}^{-1}\cdot\epsilon_{f(x)}$，由逆律化为 $\mathsf{refl}_{f(x)}$。故 fiber 中任意点等于中心。$\square$
 
 **推论 G.7（等价定义比较）.** 对任意 $f:A\to B$：
 
@@ -186,19 +198,18 @@ $$
 $$
 是等价。
 
-**证明.** 由定理 G.8 取 $f$ 的逆等价，底层函数为 $g:B\to A$，并有同伦
+**证明.** 由 D.14 和 G.4 取逆函数 $g:B\to A$、左右逆同伦 $\eta:g\circ f\sim\mathsf{id}_A$ 与 $\epsilon:f\circ g\sim\mathsf{id}_B$，以及 $\tau_x:\mathsf{ap}_f(\eta_x)=\epsilon_{f(x)}$。定义
 $$
-\eta:\prod_{z:A}g(f(z))=z.
+\Theta(q)\coloneqq
+(\eta_x^{-1}\cdot\mathsf{ap}_g(q))\cdot\eta_y:x=y
+\qquad (q:f(x)=f(y)).
 $$
-定义反向函数
+对 $p:x=y$ 作路径归纳，反身分支用单位律与 $\eta_x^{-1}\cdot\eta_x=\mathsf{refl}_x$，给出 $\Theta(\mathsf{ap}_f(p))=p$。反向复合由 $\mathsf{ap}$ 的逆、复合、函数合成公式和 $\tau$ 得
 $$
-\Theta:(f(x)=f(y))\to(x=y)
+\mathsf{ap}_f(\Theta(q))=
+(\epsilon_{f(x)}^{-1}\cdot\mathsf{ap}_{f\circ g}(q))\cdot\epsilon_{f(y)}.
 $$
-为
-$$
-\Theta(q)\coloneqq \eta_x^{-1}\cdot\mathsf{ap}_g(q)\cdot\eta_y.
-$$
-对 $p:x=y$，证明 $\Theta(\mathsf{ap}_f(p))=p$，对 $p$ 作路径归纳即可。对 $q:f(x)=f(y)$，证明 $\mathsf{ap}_f(\Theta(q))=q$，对 $q$ 作路径归纳后化为三角相干和路径代数。使用半伴随相干化后的逆数据可直接完成。由准逆到等价比较，$\mathsf{ap}_f$ 是等价。$\square$
+右逆同伦 $\epsilon$ 的自然性给出 $\mathsf{ap}_{f\circ g}(q)\cdot\epsilon_{f(y)}=\epsilon_{f(x)}\cdot q$。代入后，逆律和单位律把上式化为 $q$。因此 $\Theta$ 是准逆，应用 G.7 得 $\mathsf{ap}_f$ 是等价。$\square$
 
 ## G.6 等价保持同伦层级
 

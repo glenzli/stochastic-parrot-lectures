@@ -1,20 +1,14 @@
 # 附录 AQ：Exact Couples、谱序列与收敛接口
 
-本附录把“谱序列”从一句研究边界推进为严格代数接口。这里不证明特定拓扑谱序列的收敛定理，而是给出 exact couple、derived couple、页 $E_r$、微分和条件收敛的精确定义。
+本附录把“谱序列”从一句研究边界推进为严格代数接口。这里不证明特定拓扑谱序列的收敛定理，而是给出 exact couple、derived couple、页 $E_r$、微分，以及伴随分次与谱序列收敛的关系。
 
 ## AQ.1 Exact couple
 
-**定义 AQ.1（graded group）.** 一个 graded group 为族
-$$
-G_\ast:\mathbb Z\to\mathsf{Group}.
-$$
-若每个 $G_n$ 为阿贝尔群，则称为 graded abelian group。
+**定义 AQ.1（分次阿贝尔群）.** 固定分次指标 $I=\mathbb Z$ 或 $I=\mathbb Z^2$。分次阿贝尔群是族 $(G_u)_{u\in I}$，每个 $G_u$ 都是集合阿贝尔群。次数为 $a\in I$ 的齐次同态由 $G_u\to H_{u+a}$ 的群同态族给出。
 
-**定义 AQ.2（exact couple）.** exact couple 由 graded groups $D,E$ 和次数齐次同态
+**定义 AQ.2（exact couple）.** Exact couple 由同一 $I$ 上的分次阿贝尔群 $D,E$ 和次数齐次的同态
 $$
-i:D\to D,\qquad
-j:D\to E,\qquad
-k:E\to D
+i:D\to D,\qquad j:D\to E,\qquad k:E\to D
 $$
 组成，满足三处 exactness：
 $$
@@ -22,7 +16,7 @@ $$
 \mathsf{im}(j)=\ker(k),\qquad
 \mathsf{im}(k)=\ker(i).
 $$
-次数记号可为
+像由命题截断给出，例如 $y$ 属于相应次数的 $i$ 的像，表示 $\left\|\sum_x(i(x)=y)\right\|$。等式逐次在同一个齐次分量中理解。记
 $$
 \deg(i)=a,\quad\deg(j)=b,\quad\deg(k)=c.
 $$
@@ -49,11 +43,11 @@ $\square$
 
 ## AQ.2 Homology 与 derived couple
 
-**定义 AQ.5（homology of a differential）.** 若 $d:E\to E$ 且 $d^2=0$，定义
+**定义 AQ.5（微分的同调）.** 若 $E$ 是分次阿贝尔群，$d:E\to E$ 是齐次群同态且 $d^2=0$，定义各分量的
 $$
 H(E,d)\coloneqq\ker(d)/\mathsf{im}(d)
 $$
-为集合商或阿贝尔群商。HoTT 中该商使用集合商 HIT 或已构造的阿贝尔群商。
+为 cycle 子群模去 boundary 子群的阿贝尔群商。$d^2=0$ 保证 boundary 子群包含在 cycle 子群内。HoTT 中取附录 BH 的阿贝尔群商。
 
 **定义 AQ.6（derived couple）.** 给定 exact couple $(D,E,i,j,k)$，定义
 $$
@@ -64,7 +58,9 @@ $$
 
 1.  $i'$ 是 $i$ 在 $\mathsf{im}(i)$ 上诱导的映射；
 2.  $j'$ 把 $i(x)$ 送到 $[j(x)]$；
-3.  $k'$ 把 homology 类 $[e]$ 送到 $k(e)$，并视为 $\mathsf{im}(i)$ 中的元素。
+3.  $k'$ 把同调类 $[e]$ 送到 $k(e)$，并视为 $\mathsf{im}(i)$ 中的元素。
+
+这里各次的 $D'$ 继承 $D$ 的分次，所以 $i',j',k'$ 的次数依次为 $a,b-a,c$。
 
 **命题 AQ.7（derived couple well-definedness）.** $j'$ 和 $k'$ 定义良好。
 
@@ -72,15 +68,17 @@ $$
 $$
 j(x)-j(x')=j(k(e))=d(e),
 $$
-所以 $[j(x)]=[j(x')]$。对 $k'$，若 $e$ 为 cycle，即 $d(e)=j(k(e))=0$，则 $k(e)\in\ker(j)=\mathsf{im}(i)$，故 $k(e):D'$；若 $e$ 改变一个 boundary $d(e_0)=j(k(e_0))$，则
-$$
-k(d(e_0))=k(j(k(e_0)))=0,
-$$
-因此 $k'$ 不变。$\square$
+所以 $[j(x)]=[j(x')]$。这个结论为命题，可从 $x-x'$ 属于 $\mathsf{im}(k)$ 的截断中取原像完成证明。给定 $y:\mathsf{im}(i)$，满足“仅仅由一个 $i$ 的原像实现”的输出值 $[j(x)]$ 于是唯一。把这条条件附在输出类型 $E'$ 上，得到一个命题，可以从 $y$ 的截断像见证消去到这个命题，再取其中的唯一输出。这样定义 $j'$ 无须选择原像。对 $k'$，若 $e$ 为 cycle，则 $j(k(e))=0$，从而 $k(e)\in\ker(j)=\mathsf{im}(i)$。若 $e$ 改变一个 boundary $d(e_0)=j(k(e_0))$，则 $k(d(e_0))=0$，因此用商递归定义 $k'$。这两个映射在代表元上保持加法，故由像中命题消去和商归纳得群同态。$\square$
 
-**定理 AQ.8（derived couple exactness）.** $(D',E',i',j',k')$ 仍是 exact couple。
+**定理 AQ.8（Derived couple 的正合性）.** $(D',E',i',j',k')$ 仍是 exact couple。
 
-**证明状态.** 这是 exact couple 的标准代数证明。三处 exactness 分别由 AQ.2 的三处 exactness 和 AQ.7 的商定义推出；HoTT 内逐项展开时需使用集合商归纳和子群/商群接口。本书把其作为书内代数证明核。
+**证明（书内代数证明）.** 核和像的逐点成员关系都是命题，以下可在证明这些关系内使用命题截断消去。商类上的命题可由商归纳归约到代表元。代表元上，$j'i'(i(u))=[j(i(u))]=0$，$k'j'(i(u))=k(j(u))=0$，$i'k'([e])=i(k(e))=0$，故只需证明每个核都包含在前一箭头的像中。
+
+1.  若 $x=i(u)\in D'$ 且 $j'(x)=[j(u)]=0$，则 $j(u)=d(e)=j(k(e))$ 对某个 $e$ 成立。于是 $u-k(e)\in\ker(j)=\mathsf{im}(i)$，记为 $i(v)$。由 $i(k(e))=0$，得 $x=i(i(v))=i'(i(v))$。
+2.  若 $[e]\in E'$ 且 $k'([e])=0$，则 $k(e)=0$。由 $\ker(k)=\mathsf{im}(j)$ 有 $e=j(u)$，故 $[e]=j'(i(u))$。
+3.  若 $x\in D'$ 且 $i'(x)=0$，则 $x\in\ker(i)=\mathsf{im}(k)$，可写 $x=k(e)$。又因 $x\in\mathsf{im}(i)$，有 $j(x)=0$，故 $d(e)=0$ 且 $k'([e])=x$。
+
+第一步使用阿贝尔群商的零类正是所商掉的子群。这里的等式通过所取子群由命题值等价关系构造集合商；商群的构造见附录 BH，等价关系有效性由来源 Lemma 10.1.8 给出。[HoTT Book，第 10.1.3 节](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=352)$\square$
 
 ## AQ.3 谱序列页
 
@@ -107,7 +105,7 @@ $$
 
 ## AQ.4 过滤与收敛
 
-**定义 AQ.11（filtered group）.** 群 $G$ 的递减过滤为子群族
+**定义 AQ.11（递减过滤）.** 阿贝尔群 $G$ 的递减过滤为子群族
 $$
 \cdots\subseteq F^{p+1}G\subseteq F^pG\subseteq\cdots\subseteq G.
 $$
@@ -116,21 +114,13 @@ $$
 \mathsf{gr}^pG\coloneqq F^pG/F^{p+1}G.
 $$
 
-**定义 AQ.12（条件收敛）.** 谱序列 $E_r^{p,q}$ 条件收敛到 filtered group $G$，记作
+**说明 AQ.12（稳定页与伴随分次）.** 在每一双次数 $(p,q)$ 的项经过有限多页稳定的情形，记稳定项为 $E_\infty^{p,q}$。一种常见的收敛结论把它识别为给定目标过滤的伴随分次
 $$
-E_r^{p,q}\Rightarrow G^{p+q},
+E_\infty^{p,q}\cong\mathsf{gr}^p G^{p+q}.
 $$
-若存在 $r=\infty$ 页
-$$
-E_\infty^{p,q}
-$$
-并有同构
-$$
-E_\infty^{p,q}\cong \mathsf{gr}^pG^{p+q}.
-$$
-此外需给出过滤的 exhaustiveness、separatedness 或 completeness 条件，具体取决于谱序列类型。
+这是识别过滤各层商的陈述。强收敛还要说明目标群与过滤的关系，例如过滤穷尽、分离、完备及相关极限项的处理。即使得到伴随分次，扩张问题仍需另外求解。
 
-**警告 AQ.13（收敛不是形式结果）。** exact couple 给出页和微分，但不自动给出目标 $G$ 或收敛。收敛定理依赖过滤、完备性、界限条件和 exactness 假设；每个具体谱序列必须单独证明。
+**边界 AQ.13.** Exact couple 给出页和微分。稳定页、目标群和收敛需要从具体过滤或塔的假设推出。
 
 ## AQ.5 HoTT 中的使用接口
 

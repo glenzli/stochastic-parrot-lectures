@@ -72,42 +72,35 @@ $$
 $$
 为路径类型 $\mathsf{refl}_x=\mathsf{refl}_x$ 中的普通路径复合。
 
-**定义 AC.4（横向复合）.** 二重路径也可沿一重 loop 的复合诱导横向复合：
+**定义 AC.4（横向复合）.** 记 $r\coloneqq\mathsf{refl}_x$，令 $c:\Omega X\times\Omega X\to\Omega X$ 为一重路径的复合。对 $\alpha,\beta:r=r$，定义
 $$
-\alpha\diamond\beta
-:\mathsf{refl}_x\cdot\mathsf{refl}_x
-=
-\mathsf{refl}_x\cdot\mathsf{refl}_x,
+\alpha\diamond\beta\coloneqq
+\mathsf{ap}_c(\mathsf{pairpath}(\alpha,\beta)),
 $$
-再用左右单位律把端点识别回
-$$
-\mathsf{refl}_x=\mathsf{refl}_x.
-$$
-直观地，$\alpha\diamond\beta$ 是把 $\alpha$ 放在左方、$\beta$ 放在右方后进行 whiskering。
+其中 $\mathsf{pairpath}$ 把两条坐标路径合成积中的路径。由路径复合的反身计算，$c(r,r)\equiv r$，故其结果是 $r=r$ 的项。
 
-**引理 AC.5（共同单位）.** $\star$ 与 $\diamond$ 的单位同为
-$$
-\mathsf{refl}_{\mathsf{refl}_x}.
-$$
+**引理 AC.5（共同单位）.** $\star$ 与 $\diamond$ 的单位均为 $e\coloneqq\mathsf{refl}_r$。
 
-**证明.** 对 $\star$ 是路径复合单位律。对 $\diamond$，横向复合的定义中 $\mathsf{refl}_{\mathsf{refl}}$ 左右 whiskering 后仍由一重路径复合单位律化为自身。$\square$
+**证明.** $\star$ 的单位律是路径复合的单位律。积路径的构造及 $\mathsf{ap}$ 的复合律给出
+$$
+\alpha\diamond e=\mathsf{ap}_{t\mapsto t\cdot r}(\alpha),
+\qquad
+e\diamond\alpha=\mathsf{ap}_{t\mapsto r\cdot t}(\alpha).
+$$
+例如第一式先把 $(\alpha,e)$ 的积路径识别成 $t\mapsto(t,r)$ 作用于 $\alpha$ 的路径像。这个识别可对终点自由的一重坐标路径用 J，再特化到 $\alpha$。同伦 $t\cdot r=t$ 与 $r\cdot t=t$ 在 $r$ 处的值为反身路径。对一般同伦 $h:f\sim g$，沿 $p:s=t$ 的自然性等式为 $\mathsf{ap}_f(p)\cdot h(t)=h(s)\cdot\mathsf{ap}_g(p)$。对终点 $t$ 与 $p$ 用 J，反身情形由单位律得到。将此用于上述单位律同伦，得到两条路径像都等于 $\alpha$。$\square$
 
-**引理 AC.6（interchange law）.** 对
-$$
-\alpha,\beta,\gamma,\delta:\Omega^2X,
-$$
-有
+**引理 AC.6（interchange law）.** 对 $\alpha,\beta,\gamma,\delta:r=r$，
 $$
 (\alpha\diamond\beta)\star(\gamma\diamond\delta)
-=
-(\alpha\star\gamma)\diamond(\beta\star\delta).
+=(\alpha\star\gamma)\diamond(\beta\star\delta).
 $$
 
-**证明.** 这是恒等类型的二维路径代数。对四个二重路径依次作路径归纳；反身情形中两边都化为
+**证明.** 对任意两个积类型中的两组坐标可复合路径，积路径满足
 $$
-\mathsf{refl}_{\mathsf{refl}_x}.
+\mathsf{pairpath}(p,q)\cdot\mathsf{pairpath}(p',q')
+=\mathsf{pairpath}(p\cdot p',q\cdot q').
 $$
-若采用显式 whiskering 定义，中间只需要路径复合的结合律、左右单位律和 $\mathsf{ap}$ 对复合的计算。$\square$
+证明时保留每条坐标复合的起点、中点与终点为变量，依次对坐标路径用 J，反身情形两边按定义计算为反身路径。把该式应用于 $(\alpha,\beta)$ 与 $(\gamma,\delta)$，再用 $\mathsf{ap}_c$ 保持复合，得到所述相等。$\square$
 
 **定理 AC.7（二重 loop space 的复合交换）.** 对任意
 $$

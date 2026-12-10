@@ -50,10 +50,11 @@ $$
 $$
 \vdash t:\mathbb N
 $$
-都计算到某个标准 numeral
+都与某个标准 numeral
 $$
-\mathsf{succ}^k(0).
+\mathsf{succ}^k(0)
 $$
+判断相等，其中 $k$ 是元语言中的自然数。Homotopy canonicity 的结论使用闭恒等项，见定义 16.5。
 
 **定义 Z.13（normalization）.** Normalization 断言项可按给定归约关系化为正规形。Normalization 通常强于 canonicity，但具体关系取决于系统。
 

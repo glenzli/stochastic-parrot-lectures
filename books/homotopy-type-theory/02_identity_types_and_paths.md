@@ -102,19 +102,16 @@ $$
 
 **证明.** 这正是定义 2.7 中由 J 给出的 judgmental 计算规则。$\square$
 
-**例 2.9（常值族的层级区分）.** 设 $A:\mathcal U_i$、$B:\mathcal U_j$、$x,y:A$、$p:x=y$，并令 $P(z)\equiv B$。则 $\mathsf{transport}^{P}(p):B\to B$。仅凭本章规则，对每个 $u:B$ 可以构造路径
-
-$$
-\mathsf{transport}^{P}(p,u)=u.
-$$
-
-这只是逐点路径族。把它提升为函数路径
+**例 2.9（常值族的 transport 函数）.** 设 $A:\mathcal U_i$、$B:\mathcal U_j$、$x,y:A$、$p:x=y$，并令 $P(z)\equiv B$。在 $B\to B$ 的恒等类型中有路径
 
 $$
 \mathsf{transport}^{P}(p)=\mathsf{id}_B
 $$
 
-需要第六章的函数外延性；原始规则并不把沿任意 $p$ 的常值族 transport judgmentally 化为恒等函数。
+对 $p$ 作路径归纳，直接取这条函数相等为 motive。在反身分支，定义 2.7 把
+$\mathsf{transport}^{P}(\mathsf{refl}_x)$ judgmentally 化为 $\mathsf{id}_B$，故取
+$\mathsf{refl}_{\mathsf{id}_B}$。一般 $p$ 的结论是函数类型中的路径，证明只用 J。
+也可以先证明命题 2.9.2 的逐点路径，再按练习 6.1 用函数外延性合并。
 
 ### 2.3.1 依赖作用与 transport 定律
 

@@ -10,7 +10,7 @@ $$
 $$
 映射 $\|X\|_{n+1}\to\|X\|_n$ 由 $\|X\|_n$ 是 $n$-type 和 $|-|_n:X\to\|X\|_n$ 的泛性质诱导。
 
-**命题 BJ.2（塔映射相容性，书内证明核）。** 对 $m\le n$，存在规范映射
+**命题 BJ.2（塔映射相容性，书内证明核）。** 对 $k\le m\le n$，存在规范映射
 $$
 \tau_{n,m}:\|X\|_n\to\|X\|_m
 $$
@@ -20,7 +20,7 @@ $$
 $$
 在函数外延性下成立。
 
-**证明.** $\tau_{n,m}$ 由 $\|X\|_m$ 的 $m$-type 性和 $X\to\|X\|_m$ 的泛性质从 $X\to\|X\|_n$ 因子化得到。两个复合与 $\tau_{n,k}$ 预合成 $X\to\|X\|_n$ 后都等于 $X\to\|X\|_k$；由截断泛性质的唯一性和函数外延性得到相等。$\square$
+**证明.** $\tau_{n,m}$ 由 $\|X\|_m$ 也是 $n$-type 和 $X\to\|X\|_n$ 的泛性质从 $X\to\|X\|_n$ 因子化得到。两个复合与 $\tau_{n,k}$ 预合成 $X\to\|X\|_n$ 后都等于 $X\to\|X\|_k$；由截断泛性质的唯一性和函数外延性得到相等。$\square$
 
 ## BJ.2 同伦群作为截断塔 fiber
 
@@ -30,41 +30,19 @@ F_n(X)\coloneqq
 \mathsf{fib}_{\|X\|_n\to\|X\|_{n-1}}(|x_0|_{n-1}).
 $$
 
-**命题 BJ.4（fiber 的连通与截断范围，证明架构）。** 若 $X$ 连通且 $n\ge1$，则 $F_n(X)$ 是 $n$-type，且在适当连通假设下其唯一非平凡同伦群为 $\pi_n(X)$。
+**命题 BJ.4（截断塔纤维的层级）.** 设 $(X,x_0)$ 为带基点连通类型，$n\ge1$。$F_n(X)$ 是 $(n-1)$-连通的 $n$-type，并有 $\pi_n(F_n(X))\cong\pi_n(X)$。
 
-**证明架构.** 由 fiber of map into $(n-1)$-type 的路径空间计算和截断塔相容性证明 $F_n$ 的截断范围。通过 long exact sequence of homotopy groups applied to
-$$
-F_n(X)\to\|X\|_n\to\|X\|_{n-1}
-$$
-识别同伦群。长正合列证明核见附录 AP。
+**证明（条件化书内推导）.** 两个截断层都是 $n$-types，所以两层间映射的纤维也是 $n$-type。截断的两次泛性质给出 $\|\|X\|_n\|_{n-1}\simeq\|X\|_{n-1}$，并识别指定箭头为 $\|X\|_n$ 的 $(n-1)$-截断单位。由来源 Corollary 7.5.8，它是 $(n-1)$-连通映射。应用 AP.8，在 $\pi_{n+1}(\|X\|_{n-1})=0$ 与 $\pi_n(\|X\|_{n-1})=0$ 之间得到 $\pi_n(F_n(X))\cong\pi_n(\|X\|_n)$。来源 Corollary 8.4.8 作用于 $n$-连通单位 $X\to\|X\|_n$，识别后者为 $\pi_n(X)$。$\square$ [HoTT Book，第 7.5、8.4 节](https://homotopytypetheory.org/book/)
 
-**输入 BJ.5（Eilenberg-Mac Lane fiber）。** 在有足够 EM 型的口径中，若 $\pi_n(X)=G$，则第 $n$ 个 Postnikov fiber 等价于
-$$
-K(G,n).
-$$
-该结果依赖 EM 型存在性、连通性计算和截断塔 fiber 的唯一性。
+**输入 BJ.5（Eilenberg–Mac Lane 纤维的识别）。** 对 $n\ge2$，若给定与 $\pi_n$ 同构相容的 EM 分类比较，则纤维 $F_n(X)$ 可识别为 $K(\pi_n(X),n)$。在 $n=1$ 时，$\pi_1(X)$ 可为非阿贝尔群。该情形需要使用附录 BF 的连通 1-type 及其群的 delooping。
 
 ## BJ.3 Whitehead 定理
 
-**定义 BJ.6（weak equivalence on homotopy groups）。** 对 pointed connected types 的 pointed map
-$$
-f:X\to_\ast Y,
-$$
-称 $f$ 是 homotopy-group weak equivalence，若对每个 $n\ge0$，
-$$
-\pi_n(f):\pi_n(X)\to\pi_n(Y)
-$$
-是群同构，其中 $n=0$ 解释为 connected component 层。
+**定义 BJ.6（同伦群弱等价）。** 设 $f:X\to Y$。若 $\|f\|_0$ 是集合等价，且对每个 $x:X$ 及每个 $k\ge1$，$\pi_k(f):\pi_k(X,x)\to\pi_k(Y,f(x))$ 是群同构，则称 $f$ 为同伦群弱等价。
 
-**定理 BJ.7（Whitehead theorem，外部输入 / 证明架构）。** 对足够好的 HoTT 类型类，例如 CW-like HIT generated types 或具有收敛 Postnikov tower 的类型，若 $f:X\to Y$ 在所有同伦群上诱导同构，则 $f$ 是等价。
+**外部输入定理 BJ.7（截断类型的 Whitehead 定理）。** 设 $r\ge-2$ 为一个固定的有限截断次数。若 $X,Y$ 都是 $r$-type，且 $f:X\to Y$ 满足 BJ.6，则 $f$ 是等价。采用来源 Theorem 8.8.3，其归纳步对路径类型降低一次截断次数。[HoTT Book，第 8.8 节](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=306)
 
-**证明架构.** 对每个 $n$ 证明
-$$
-\|f\|_n:\|X\|_n\to\|Y\|_n
-$$
-是等价。归纳步使用 Postnikov fiber sequence 和五引理式的同伦群长正合列比较。最后用 Postnikov tower 收敛或 Whitehead 原理把所有截断层等价提升为 $X\simeq Y$。
-
-**边界 BJ.8.** 普通 HoTT 中“所有同伦群同构推出等价”需要类型类或收敛假设。对任意类型无条件声明该定理会把未证明的 hypercompleteness/Whitehead principle 偷渡进系统。
+**边界 BJ.8.** 一般类型可采用另一条条件化路线：若已知 $f$ 在每层诱导等价 $\|X\|_n\simeq\|Y\|_n$，给定自然相容的截断塔极限，且 $X,Y$ 到各自截断塔极限的比较都是等价，则 $f$ 是等价。其理由是逐层等价给出极限的等价，再用两端的比较。塔比较的等价性属于独立输入。
 
 ## BJ.4 Obstruction classes
 
@@ -77,23 +55,19 @@ $$
 \sum_{\tilde g:A\to E_{n+1}}(p\circ\tilde g=g).
 $$
 
-**定义 BJ.10（obstruction class，接口）。** 若 fiber of $p$ 等价于 $K(G,n+1)$，则 lift 的主要障碍属于
+**定义 BJ.10（常系数障碍类）。** 设 $n\ge1$、$G$ 是阿贝尔群，并给定 $k:E_n\to K(G,n+2)$。假设 $p:E_{n+1}\to E_n$ 在 $E_n$ 上等价于
 $$
-H^{n+2}(A;G)
+\left(\sum_{b:E_n}(k(b)=0)\right)\longrightarrow E_n.
 $$
-或带 local coefficient 的相应上同调群。该类通常由 $k$-invariant
-$$
-k:E_n\to K(G,n+2)
-$$
-拉回得到。
+对 $g:A\to E_n$，障碍类是 $[k\circ g]:H^{n+2}(A;G)$。在局部系数情形，相应的输入是一个扭曲 EM 族及该族中的分类截面，见附录 BM.16。
 
-**命题 BJ.11（障碍消失给出 merely lift，证明架构）。** 若 obstruction class $g^\ast k$ 为零，则 lifting type 的命题截断
+**命题 BJ.11（零障碍与仅仅存在的提升）。** 在 BJ.10 的常系数输入下，$[k\circ g]=0$ 当且仅当
 $$
 \left\|\sum_{\tilde g:A\to E_{n+1}}(p\circ\tilde g=g)\right\|
 $$
 成立。
 
-**证明架构.** $p$ 由 $k$ 的 homotopy fiber 给出。给出 $g^\ast k=0$ 等价于给出 $g$ 到该 homotopy fiber 的 lift。若 $k$ 只在截断或局部系数口径下给出，则结论相应位于命题截断中。
+**证明（条件化书内证明）.** 将 $E_{n+1}$ 换为 BJ.10 的依赖和。给定提升及其投影路径，把第二分量沿逐点投影路径 transport，得到 $\prod_{a:A}(k(g(a))=0)$。反向从该族直接取第一分量为 $g$ 的提升。双方互逆由 $\Sigma$-路径公式和函数外延性给出，因此未截断的提升类型等价于 $k\circ g=\operatorname{const}_0$。来源 Theorem 7.3.12 在集合截断上的路径类型公式，将 $[k\circ g]=0$ 识别为该路径类型的命题截断。$\square$ [HoTT Book，第 7.3 节](https://homotopytypetheory.org/book/)
 
 ## BJ.5 Postnikov classification
 
@@ -101,11 +75,8 @@ $$
 
 1.  同伦群族 $\pi_n$；
 2.  每层的 group action 或 local coefficient data；
-3.  $k$-invariants
-    $$
-    k_n:\|X\|_n\to K(\pi_{n+1},n+2);
-    $$
-4.  相干条件，使下一层是 $k_n$ 的 fiber。
+3.  对 $n\ge1$，取 BM.16 的 $L_n$ 后，给出扭曲族 $K(L_n,n+2)$ 在 $\|X\|_n$ 上的分类截面 $k_n$。若系数已给定为常值系统，它可写为到固定 EM 型的映射。
+4.  识别及相干条件，使下一层由分类截面与零截面的逐点路径族给出。
 
 **事实 BJ.13（分类接口）。** 在有 EM 型、局部系数和 tower 收敛的口径中，connected types 可由 Postnikov data 重建到相应等价。
 

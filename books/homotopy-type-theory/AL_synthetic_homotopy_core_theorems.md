@@ -67,7 +67,7 @@ $$
 
 ## AL.3 Freudenthal 悬挂定理
 
-**定义 AL.7（悬挂单位映射）.** 对 pointed 类型 $(X,x_0)$，定义悬挂单位
+**定义 AL.7（悬挂单位映射）.** 对带基点类型 $(X,x_0)$，以北极作为 $\Sigma X$ 的基点，定义悬挂单位
 $$
 \eta_X:X\to\Omega\Sigma X
 $$
@@ -75,6 +75,7 @@ $$
 $$
 \eta_X(x)\coloneqq \mathsf{merid}(x)\cdot\mathsf{merid}(x_0)^{-1}.
 $$
+路径逆律给出 $\eta_X(x_0)=\mathsf{refl}_{\mathsf{north}}$，所以它带基点。
 
 **外部输入定理 AL.8（Freudenthal，HoTT 形式）.** 若 $X$ 是 $n$-连通 pointed 类型，且 $n\ge0$，则
 $$
@@ -92,34 +93,21 @@ $$
 $$
 \pi_k(X)\to\pi_{k+1}(\Sigma X)
 $$
-在 $k\le 2n$ 范围内为同构，并在 $k=2n+1$ 为满射。
+在 $1\le k\le 2n$ 范围内为群同构，并在 $k=2n+1$ 为满射。采用 [HoTT Book，Corollary 8.4.8](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=283)。
 
 **推导.** 对 $\eta_X$ 应用所列标准输入，并代入 $r=2n$。悬挂诱导与 $\eta_X$ 在 loop 后的映射相同，故得到所述范围。$\square$
 
 ## AL.4 Hopf fibration
 
-**输入 AL.10（Hopf fibration 构造）.** 存在 fibration
+**外部输入定理 AL.10（Hopf 纤维化）.** 对按 HoTT 的悬挂 HIT 构造的球面，存在 $\mathbb S^2$ 上的类型族，其基点纤维等价于 $\mathbb S^1$，总空间等价于 $\mathbb S^3$。取基点纤维的单位后，这给出带基点的纤维序列
 $$
-\mathbb S^1\to\mathbb S^3\to\mathbb S^2
+\mathbb S^1\longrightarrow\mathbb S^3\longrightarrow\mathbb S^2.
 $$
-其总空间、底空间和 fiber 按 HoTT 的球面 HIT 定义，并满足长 fiber sequence 的标准性质。
+采用来源 Theorem 8.5.11。来源在 $\mathbb S^1$ 的乘法上作 Hopf 构造，并把 $\mathbb S^1\ast\mathbb S^1$ 识别为 $\mathbb S^3$。相应识别的构造由来源承担。[HoTT Book，第 8.5 节](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=283)
 
-**更具体的 HoTT 路线.** 可把 Hopf fibration 构造为与 $\mathbb S^1$ 在 $\mathbb S^3$ 上的作用相关的总空间，或通过 join/suspension 识别：
-$$
-\mathbb S^3\simeq \mathbb S^1\ast\mathbb S^1,\qquad
-\mathbb S^2\simeq \Sigma\mathbb S^1.
-$$
+**推论 AL.11（$\pi_3(\mathbb S^2)$）.** 采用 AL.10 及来源 Theorem 8.6.17 的球面计算，则 $\pi_3(\mathbb S^2)\cong\mathbb Z$。
 
-**定理 AL.11（$\pi_3(\mathbb S^2)$ 的生成元入口）.** Hopf fibration 给出
-$$
-\pi_3(\mathbb S^2)\to\pi_2(\mathbb S^1)
-$$
-相关的长正合序列边界信息，并导向经典同构
-$$
-\pi_3(\mathbb S^2)\cong\mathbb Z.
-$$
-
-**证明状态.** 同伦群长正合列的证明核见附录 AP。完整 $\pi_3(\mathbb S^2)$ 证明仍需要 Hopf fibration 的 fiber sequence 相干和球面低阶同伦群计算。本书只把 Hopf fibration 本身作为高级定理输入。
+**证明（条件化书内推导）.** 附录 AP.11 取三阶长正合段。圆的二阶与三阶同伦群消失，使 Hopf 映射诱导 $\pi_3(\mathbb S^3)\cong\pi_3(\mathbb S^2)$。Theorem 8.6.17 给出 $\pi_3(\mathbb S^3)\cong\mathbb Z$。$\square$
 
 ## AL.5 球面同伦群的计算边界
 

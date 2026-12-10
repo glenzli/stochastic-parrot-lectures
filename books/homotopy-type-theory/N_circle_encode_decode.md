@@ -44,20 +44,18 @@ $$
 $$
 s\coloneqq\mathsf{succEquiv}_{\mathbb Z}:\mathbb Z\simeq\mathbb Z.
 $$
-用圆递归原则 L.15 在宇宙 $\mathcal U$ 中定义
+归纳整数属于 $\mathcal U_0$。取 $\mathbb S^1\coloneqq\mathbb S^1_0$，用圆递归原则 L.15 以类型 $\mathcal U_0:\mathcal U_1$ 为目标定义
 $$
-\mathsf{code}:\mathbb S^1\to\mathcal U
+\mathsf{code}:\mathbb S^1\to\mathcal U_0
 $$
-使基点数据为 $\mathbb Z$，路径数据为 $\mathsf{ua}(s)$。即有计算路径
+使基点数据为 $\mathbb Z$，路径数据为 $\mathsf{ua}_0(s)$。点计算为
 $$
-c_0:\mathsf{code}(\mathsf{base})=\mathbb Z,
+\mathsf{code}(\mathsf{base})\equiv\mathbb Z,
 $$
+因此下面的两端属于同一个恒等类型，路径计算为
 $$
-c_\ell:\mathsf{ap}_{\mathsf{code}}(\mathsf{loop})
-=
-\mathsf{ua}(s).
+c_\ell:\mathsf{ap}_{\mathsf{code}}(\mathsf{loop})=\mathsf{ua}_0(s).
 $$
-在采用 judgmental 点计算的 HIT 口径下可把 $c_0$ 当作定义相等；本附录公式为可读性把 $\mathsf{code}(\mathsf{base})$ 直接写作 $\mathbb Z$。若系统只给 propositional computation，所有基点处公式需插入 $c_0$ 的 transport。
 
 **引理 N.3（沿 loop 的 transport）.** 对任意 $n:\mathbb Z$，
 $$

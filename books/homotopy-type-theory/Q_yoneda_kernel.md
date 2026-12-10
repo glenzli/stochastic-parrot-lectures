@@ -6,7 +6,7 @@
 $$
 P:\mathcal C^{op}\to\mathsf{Set}.
 $$
-证明只使用函数外延性、Hom 集合性和预范畴律，不使用单值范畴条件。
+设 $\mathcal C_0:\mathcal U_i$，$\mathcal C(x,y):\mathcal U_j$。预层取值于 $\mathsf{Set}_{\mathcal U_j}$。本附录使用相关层级的函数外延性、Hom 集合性和预范畴律。
 
 ## Q.1 集合值预层
 
@@ -14,7 +14,7 @@ $$
 
 1.  对象函数
     $$
-    P_0:\mathcal C_0\to\mathcal U;
+    P_0:\mathcal C_0\to\mathcal U_j;
     $$
 2.  集合性
     $$
@@ -67,11 +67,11 @@ $$
 \mathsf{Nat}(P,Q).
 $$
 
-**命题 Q.4（自然变换相等由分量决定）.** 若 $\alpha,\beta:\mathsf{Nat}(P,Q)$，则给出
+**命题 Q.4（自然变换相等由分量决定）.** 若 $\alpha,\beta:\mathsf{Nat}(P,Q)$，则路径 $\alpha=\beta$ 等价于
 $$
 \prod_{x:\mathcal C_0}\alpha_x=\beta_x
 $$
-即可得到 $\alpha=\beta$。
+所成的类型。
 
 **证明.** 自然变换是分量函数族加自然性证明的 $\Sigma$ 类型。自然性证明的目标位于 $Q_0(x)$ 的路径类型中；由于 $Q_0(x)$ 是集合，该路径类型是命题。因此自然性证明分量由命题性唯一。分量函数族的路径由函数外延性从逐对象路径得到。$\square$
 
@@ -160,12 +160,22 @@ $$
 
 ## Q.5 Yoneda 引理
 
-**定理 Q.9（Yoneda 引理）.** 对任意预范畴 $\mathcal C$、集合值预层 $P$ 和对象 $c:\mathcal C_0$，有等价
+**定理 Q.9（Yoneda 引理）.** 对任意满足本附录大小约定的预范畴 $\mathcal C$、集合值预层 $P$ 和对象 $c:\mathcal C_0$，有在 $P$ 中协变、在 $c$ 中反变的等价
 $$
 \mathsf{Nat}(y(c),P)\simeq P_0(c).
 $$
 
-**证明.** 取 $\Phi$ 为正向函数，$\Psi$ 为反向函数。命题 Q.7 和 Q.8 给出双向同伦，因此 $\Phi$ 有准逆。由推论 G.7，$\Phi$ 是等价。$\square$
+**证明.** 取 $\Phi_{c,P}$ 为正向函数，$\Psi$ 为反向函数。命题 Q.7 和 Q.8 给出双向同伦，由推论 G.7 知 $\Phi_{c,P}$ 是等价。对自然变换 $\tau:P\Rightarrow Q$ 和 $\alpha:y(c)\Rightarrow P$，按垂直复合的逐分量定义有
+$$
+\Phi_{c,Q}(\tau\circ\alpha)=\tau_c(\Phi_{c,P}(\alpha)).
+$$
+对 $h:c'\to c$，沿 $y(h)$ 预合成。Yoneda 态射作用见 U.7，结合单位律和 $\alpha$ 在 $h$ 处的自然性，得到
+$$
+\Phi_{c',P}(\alpha\circ y(h))
+=\alpha_{c'}(h)
+=P(h)(\Phi_{c,P}(\alpha)).
+$$
+这些等式给出两变量的自然性。$\square$
 
 **推论 Q.10（Yoneda 嵌入的 Hom 等价）.** 对任意 $c,d:\mathcal C_0$，自然变换
 $$

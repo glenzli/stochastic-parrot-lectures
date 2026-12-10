@@ -19,7 +19,7 @@
 |---|---|---|
 | 第 6-7 章 | HoTT Book §§2.9-2.10、4.9；Rijke 2025 Part II | 分层函数外延性、universe univalence、命题外延性、沿 $\mathsf{ua}$ 的 transport |
 | 附录 F/H/I/J/AG | HoTT Book；结构等同性原则文献 | 子类型外延性、universe 非集合性、SIP、代数结构 transport |
-| 附录 T | HoTT Book Definition 4.9.1、Theorems 4.9.4-4.9.5 | 精确外部输入：同一个单值 universe 中的基底与 fibers 得到强依赖函数外延性；不含隐式 lift |
+| 附录 T | HoTT Book §1.4、Corollary 2.7.3、Theorems 4.9.4–4.9.5 | $\Pi$-η 规则和 $\Sigma$ 命题唯一性；同一单值宇宙的基底与 fibers 得到强依赖函数外延性 |
 
 ## S.3 HIT、圆与基础合成同伦论
 
@@ -50,8 +50,10 @@
 
 | 范围 | 主要来源 | 用途 |
 |---|---|---|
-| 附录 AK/AR/AW/BA/BO | HoTT Book；构造性分析文献 | Cauchy/Dedekind 实数、连续性、紧致性、积分接口 |
-| 第 15-16 章 | Kapulkin--Lumsdaine arXiv:1211.2851；CCHM DOI 10.4230/LIPIcs.TYPES.2015.5；Huber DOI 10.1007/s10817-018-9469-1；Sterling--Angiuli arXiv:2101.11479 | 相对一致性、对象/元语言边界、CCHM univalence、canonicity、Cartesian cubical normalization |
+| 附录 AK/AR/AW/BA/BO | HoTT Book Definition 11.3.2、Theorems 11.3.48–11.3.49、§11.4；Brough arXiv:2604.24782v1；构造性分析文献 | Cauchy/Dedekind 实数、连续性、紧致性、积分接口；Cubical Agda 形式化 |
+| 第 15-16 章 | Kapulkin--Lumsdaine 3.4.2–3.4.3；CCHM §§4、6–8；Huber Cor. 4.21；Sterling--Angiuli Theorems 42–43、Cor. 47 | 相对一致性、对象/元语言边界、CCHM 单值性、canonicity、Cartesian cubical normalization |
+| 第 15.7、16.3.1 节 | [SOURCES §S8](SOURCES.md#s8-本轮核对的形式化与扩展语言) | Lean 布尔例、UniMath 定位、Cubical Agda transport 的路径证明 |
+| 第 16.5、17.4 节、附录 AN/BB | Gratzer--Weinberger--Buchholtz arXiv:2407.09146v2, Theorem 6.13；Cavallo--Riehl--Sattler arXiv:2607.02420v1, Theorem 6.2.5；Riehl--Shulman Theorems 9.1、9.5、Propositions 10.1–10.2 | 内部 directed univalence、模型中的逐维比较、合成 Yoneda 和可逆边 |
 | 附录 Z/BC/BG | CHM 2018；cubical model、2LTT、QIIT 文献 | HIT/QIIT 元理论、cubical 变体边界、strict equality；不得回流为基础规则 |
 | 附录 AO | Cavallo--Höfer arXiv:2605.00812v1, Definitions 1.1--1.4、Theorem 1.5/4.17、Proposition 5.3、Theorem 1.6/5.6；Bocquet arXiv:2311.05849v2, Definitions 5.1--5.2、Theorems 5.18、6.1；Cavallo--Sattler arXiv:2605.15080v1, Definition 23、Theorems 42、65、71；Rasekh arXiv:2508.07736v2, Definition 2.7、Theorems 2.13--2.14、Example 2.18、Corollaries 2.21--2.22 | categorical univalence 分离、strict Rezk completion、reversal 保守性、filter quotient；AO 逐项列出采用与未采用假设 |
 | 附录 AN/AS/AX/AT/BD | directed/simplicial type theory、cohesive HoTT、SDG/SAG 文献 | 扩展对象语言和几何模型边界 |

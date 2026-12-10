@@ -13,7 +13,7 @@ $$
 **定义 13.1.** 一个预范畴 $\mathcal C$ 包含：
 
 1.  对象类型 $\mathcal C_0:\mathcal U$；
-2.  对每个 $x,y:\mathcal C_0$，Hom 类型 $\mathcal C(x,y):\mathcal U$；
+2.  对每个 $x,y:\mathcal C_0$，Hom 类型 $\mathcal C(x,y):\mathcal V$；
 3.  每个 Hom 类型是集合；
 4.  恒等态射 $\mathsf{id}_x:\mathcal C(x,x)$；
 5.  复合
@@ -22,7 +22,7 @@ $$
     $$
 6.  左右单位律和结合律。
 
-这些律由于 Hom 是集合，可作为命题性公理处理。
+对象宇宙 $\mathcal U$ 与 Hom 宇宙 $\mathcal V$ 可不同。每条范畴律都在给定可复合态射的 Hom 类型中取路径。Hom 的集合性使这些路径类型为命题，函数外延性保证相应依赖函数类型也是命题。
 
 **定义 13.2.** 对象 $x,y:\mathcal C_0$ 的同构类型 $x\cong y$ 由态射 $f:\mathcal C(x,y)$、$g:\mathcal C(y,x)$ 和双向逆律组成。
 
@@ -40,7 +40,7 @@ $$
 
 ## 13.3 例子
 
-**例 13.6（集合范畴）.** 以集合为对象、函数为态射得到预范畴 $\mathsf{Set}_{\mathcal U}$。在单值性下，它是单值范畴。
+**例 13.6（集合范畴）.** 以 $\mathcal U_j$ 中的集合为对象、函数为态射得到预范畴 $\mathsf{Set}_{\mathcal U_j}$。其对象类型位于 $\mathcal U_{j+1}$，Hom 位于 $\mathcal U_j$。在 $\mathsf{UA}_j$ 和相应函数外延性的假设下，它是单值范畴。
 
 **证明（书内证明核）.** 见附录 P.8-P.10。对集合 $A,B$，集合范畴中的同构等价于类型等价 $A\simeq B$；单值性给出 $(A=B)\simeq(A\simeq B)$；$\mathsf{isSet}$ 的证明分量由推论 O.4 删除。$\square$
 
@@ -50,20 +50,25 @@ $$
 
 ## 13.4 等价范畴与同构范畴
 
-**定义 13.8（weak equivalence 与等价结构）.** 函子 $F:\mathcal C\to\mathcal D$ 是 weak equivalence，若它 fully faithful 且 essentially surjective；后者使用命题截断：
+**定义 13.8（weak equivalence 与等价结构）.** 设 $F:\mathcal C\to\mathcal D$ 为函子。若对任意 $c,c':\mathcal C_0$，$F$ 的 Hom 作用
 $$
-\prod_{d:\mathcal D}\left\|\sum_{c:\mathcal C}F(c)\cong d\right\|.
+\mathcal C(c,c')\longrightarrow\mathcal D(Fc,Fc')
 $$
-一个范畴等价结构还实际给出拟逆 $G:\mathcal D\to\mathcal C$、自然同构
-$1_{\mathcal C}\cong GF$、$FG\cong1_{\mathcal D}$ 以及三角相容。因而 weak equivalence 的本质满性只是性质，等价结构则包含选择后的拟逆数据。
+是类型等价，就称 $F$ 充分忠实（fully faithful）。称 $F$ 本质满（essentially surjective），若有
+$$
+\prod_{d:\mathcal D_0}\left\|\sum_{c:\mathcal C_0}F(c)\cong d\right\|.
+$$
+同时满足二者的函子称为弱等价（weak equivalence）。一个伴随等价结构给出函子 $G:\mathcal D\to\mathcal C$ 和自然同构 $\eta:1_{\mathcal C}\Rightarrow GF$、$\epsilon:FG\Rightarrow1_{\mathcal D}$，其分量满足
+$$
+\epsilon_{Fc}\circ F(\eta_c)=\mathsf{id}_{Fc},
+\qquad
+G(\epsilon_d)\circ\eta_{Gd}=\mathsf{id}_{Gd}.
+$$
+命题截断使本质满成为性质。伴随等价结构的拟逆函子和自然同构是给定的数据。
 
 **外部输入定理 13.9（单值范畴中的 weak equivalence）.** 设 $\mathcal C,\mathcal D$ 都是单值范畴，且函子 $F:\mathcal C\to\mathcal D$ fully faithful 并 essentially surjective。则 $F$ 是范畴等价；进一步，对单值范畴，范畴等价等价于“范畴同构”，后者指 $F$ fully faithful 且对象函数 $F_0:\mathcal C_0\to\mathcal D_0$ 是类型等价。
 
-**来源与未重证边界。** Ahrens--Kapulkin--Shulman, *Univalent categories and the Rezk completion*, Mathematical Structures in Computer Science 25 (2015), Lemma 6.8 与 Lemma 6.15，DOI `10.1017/S0960129514000486`。Lemma 6.8 用源范畴的单值性证明
-$$
-\sum_{c:\mathcal C}Fc\cong d
-$$
-是命题，从而可合法消去 essentially-surjective 的命题截断；Lemma 6.15 比较范畴等价与对象函数等价。本书不重抄其中函子记录相等和 transport 的逐项证明，后文只按上述精确版本调用。
+**来源与未重证边界。** Ahrens–Kapulkin–Shulman，[*Univalent categories and the Rezk completion*](https://doi.org/10.1017/S0960129514000486)，Lemma 6.8 与 Lemma 6.15。对固定的 $d:\mathcal D_0$，Lemma 6.8 的核心是证明 $\sum_{c:\mathcal C_0}Fc\cong d$ 是命题。给定两个代表 $(c,u),(c',v)$，充分忠实性将 $v^{-1}\circ u$ 唯一提升为 $i:c\cong c'$。源范畴单值性将 $i$ 变为路径。沿该路径搬运 $u$ 等于 $u\circ F(i)^{-1}=v$，于是两个代表在依赖对中相等。截断可向这个命题消去。论文随后从代表构造伴随等价，并在 Lemma 6.15 中将它与范畴同构比较。
 
 ## 13.5 同构何时足以替换对象
 

@@ -77,11 +77,11 @@ $\mathsf{Code}_{\mathbb N}(m,n)$。后者按定义递归化为 $\mathbf 0$ 或 $
 
 ## AE.2 和类型 no-confusion
 
-设 $A,B:\mathcal U$。
+设 $A:\mathcal U_i$、$B:\mathcal U_j$，置 $k=\max(i,j)$。以下取 $i=j=k$，使同侧的恒等类型都直接位于 $\mathcal U_k$。异侧使用规则 3.1 给出的 $\mathbf 0_k$。
 
 **定义 AE.5（和类型路径 code）.** 对 $u,v:A+B$，定义
 $$
-\mathsf{Code}_{+}(u,v):\mathcal U
+\mathsf{Code}_{+}(u,v):\mathcal U_k
 $$
 按 $u,v$ 分情形：
 $$
@@ -96,11 +96,11 @@ $$
 $$
 $$
 \mathsf{Code}_{+}(\mathsf{inl}(a),\mathsf{inr}(b))
-\coloneqq\mathbf 0,
+\coloneqq\mathbf 0_k,
 $$
 $$
 \mathsf{Code}_{+}(\mathsf{inr}(b),\mathsf{inl}(a))
-\coloneqq\mathbf 0.
+\coloneqq\mathbf 0_k.
 $$
 对每个 $u:A+B$，有规范点
 $$
@@ -129,9 +129,9 @@ $$
 
 **证明.** 两个方向为 AE.6。证明两个复合为恒等：对路径复合方向，对 $p:u=v$ 作路径归纳，反身情形按 $u$ 分情形化为反身路径；对 code 方向，按 $u,v$ 分情形，左左和右右情形再对路径 $q$ 作路径归纳，混合情形由空类型消去。$\square$
 
-**推论 AE.8（和类型保持集合性）.** 若 $A$ 与 $B$ 是集合，则 $A+B$ 是集合。
+**推论 AE.8（同层和类型保持集合性）.** 若 $A,B:\mathcal U_k$ 都是集合，则 $A+B$ 是集合。
 
-**证明.** 固定 $u,v:A+B$。由 AE.7，路径类型 $u=v$ 等价于 $\mathsf{Code}_{+}(u,v)$。若同侧，则 code 是 $A$ 或 $B$ 的路径类型，因 $A,B$ 是集合而为命题；若异侧，则 code 是 $\mathbf 0$，也是命题。等价保持命题性，故 $u=v$ 是命题。于是 $A+B$ 是集合。$\square$
+**证明.** 固定 $u,v:A+B$。由 AE.7，路径类型 $u=v$ 等价于 $\mathsf{Code}_{+}(u,v)$。若同侧，则 code 是 $A$ 或 $B$ 的路径类型，因 $A,B$ 是集合而为命题；若异侧，则 code 是 $\mathbf 0_k$，由空类型消去知也是命题。等价保持命题性，故 $u=v$ 是命题。于是 $A+B$ 是集合。$\square$
 
 **推论 AE.9（归纳整数是集合）.** $\mathbb Z_{\mathsf{ind}}\equiv\mathbb N+\mathbb N$ 是集合。
 

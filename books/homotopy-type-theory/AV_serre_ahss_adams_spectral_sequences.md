@@ -1,17 +1,17 @@
 # 附录 AV：Serre、Atiyah-Hirzebruch 与 Adams 谱序列接口
 
-附录 AQ 给出 exact couple 的代数核。本附录把三类经典谱序列写成 HoTT 可引用的严格输入格式：Serre cohomology spectral sequence、Atiyah-Hirzebruch spectral sequence 和 Adams spectral sequence。这里的重点是清楚列出输入、页、微分、收敛目标和证明架构。
+附录 AQ 给出 exact couple 的代数核。本附录先把过滤的 cofiber 长正合列写成 exact couple，再陈述 Serre、Atiyah–Hirzebruch 与 Adams 谱序列的采用范围。三者的页和收敛目标依赖不同的几何输入。
 
 ## AV.1 过滤对象到 exact couple
 
 **定义 AV.1（filtered cohomology object）.** 给定类型或谱对象 $X$ 的递增过滤
 $$
-\varnothing=X_{-1}\to X_0\to X_1\to\cdots\to X,
+0=X_{-1}\to X_0\to X_1\to\cdots\to X,
 $$
-以及上同调理论 $E^\ast(-)$。令
+以及约化上同调理论 $\widetilde E^\ast(-)$。$0$ 为单点带基点空间或零谱，约定 $X_p=0$ 对 $p<-1$。令
 $$
-D_1^{p,q}\coloneqq E^{p+q}(X_p),\qquad
-E_1^{p,q}\coloneqq E^{p+q}(X_p,X_{p-1}).
+D_1^{p,q}\coloneqq \widetilde E^{p+q}(X_p),\qquad
+E_1^{p,q}\coloneqq \widetilde E^{p+q}(X_p/X_{p-1}).
 $$
 
 **输入 AV.2（cofiber 长正合列）.** 每个 cofiber sequence
@@ -25,105 +25,73 @@ $$
 E_r^{p,q}.
 $$
 
-**证明（证明核）.** 对每个 $p$ 取 pair/cofiber 长正合列。令 $i$ 来自 $X_{p-1}\to X_p$ 的限制，$j$ 来自 $X_p\to(X_p,X_{p-1})$，$k$ 为连接同态。exactness 正是长正合列在三项处的 exactness。把双次数平移记录进 $i,j,k$ 的 degree，即得 AQ.2 的 exact couple。$\square$
+**证明（条件化书内证明）.** 取 AV.2 的长正合列片段
+$$
+\widetilde E^n(X_p/X_{p-1})\longrightarrow
+\widetilde E^n(X_p)\longrightarrow
+\widetilde E^n(X_{p-1})\longrightarrow
+\widetilde E^{n+1}(X_p/X_{p-1}).
+$$
+因此 $i:D_1^{p,q}\to D_1^{p-1,q+1}$ 是限制，$j:D_1^{p,q}\to E_1^{p+1,q}$ 是相邻一层的连接同态，$k:E_1^{p,q}\to D_1^{p,q}$ 由商映射诱导。长正合列恰好给出 AQ.2 要求的三处正合性。由 AQ.6 对 $j$ 次数的更新规则，$d_r=j_rk_r$ 的双次数为 $(r,1-r)$。$\square$
 
 ## AV.2 Serre cohomology spectral sequence
 
-**输入 AV.4（Serre fibration 的 HoTT 版本）.** 给定 fiber sequence
-$$
-F\to E\to B
-$$
-并假设 $B$ 具有有限骨架过滤或等价的 cellular/HIT 过滤，且上同调理论 $H^\ast(-;G)$ 满足 Eilenberg-Steenrod 型性质。
+**输入 AV.4（经典 Serre 纤维化）。** 设 $F\to X\to B$ 为经典空间的 Serre 纤维化，$B$ 是路径连通的有限 CW 复形，$F$ 连通。固定交换环 $R$，以 $\mathscr H^q$ 记各纤维的 $H^q(-;R)$ 及沿底空间路径的运输所成的局部系数系统。
 
-**定理 AV.5（Serre cohomology spectral sequence，外部输入 / 证明架构）.** 若 $\pi_1(B)$ 对 $H^q(F;G)$ 的作用平凡，存在一阶象限谱序列
+**外部输入定理 AV.5（Serre 上同调谱序列）。** 在 AV.4 的条件下有第一象限谱序列
 $$
-E_2^{p,q}\cong H^p(B;H^q(F;G))
-\Rightarrow H^{p+q}(E;G).
-$$
-微分次数为
-$$
+E_2^{p,q}\cong H^p(B;\mathscr H^q)\Rightarrow H^{p+q}(X;R),
+\qquad
 d_r:E_r^{p,q}\to E_r^{p+r,q-r+1}.
 $$
+若 $\mathscr H^q$ 的基点环路作用平凡，右侧的局部系数可用常系数群 $H^q(F;R)$ 表示。采用来源 Theorem 5.2，有限骨架给出的目标过滤是有限的。[McCleary，A User’s Guide to Spectral Sequences，第 2 版，第 5.1 节](https://doi.org/10.1017/CBO9780511618660)
 
-**证明架构.**
-
-1.  用 $B$ 的骨架过滤 $B_p$ 拉回得到 $E_p\to B_p$；
-2.  由 $E_{p-1}\to E_p\to E_p/E_{p-1}$ 的 cofiber 长正合列构造 exact couple；
-3.  识别 $E_1$ 页为 cellular cochains
-    $$
-    C^p(B;H^q(F;G));
-    $$
-4.  $d_1$ 识别为 cellular coboundary；
-5.  因此
-    $$
-    E_2^{p,q}\cong H^p(B;H^q(F;G));
-    $$
-6.  若过滤有限、exhaustive 且 separated，则谱序列收敛到 $H^\ast(E;G)$ 的 associated graded。
-
-**HoTT 边界.** 需要 cellular filtration 的 HIT 版本、局部系数、fiber transport 对上同调的作用，以及 cohomology long exact sequence。当前本书只把 AV.5 作为高级外部输入，不把它作为已完成书内定理。
+**使用边界。** 这是经典空间及其普通上同调的输入。要用于合成类型，还需给出所用骨架、纤维运输、上同调比较及相对层识别。AV.3 只提供这些数据出现后的代数步骤。
 
 ## AV.3 Atiyah-Hirzebruch spectral sequence
 
-**输入 AV.6（广义上同调理论）.** 设 $E$ 为 spectrum，定义广义上同调
+**输入 AV.6（广义约化上同调）。** 设 $E$ 为经典谱。对带基点空间 $X$，取
 $$
-E^n(X)\coloneqq\|X\to_\ast E_n\|_0
+\widetilde E^m(X)\coloneqq[\Sigma^\infty X,\Sigma^mE],
+\qquad
+\widetilde E_m(X)\coloneqq\pi_m(E\wedge\Sigma^\infty X).
 $$
-或等价的 spectrum mapping group，并假设它满足 cofiber 长正合列与悬挂公理。
+两式的次数可为任意整数。采用 cofiber 序列的长正合列和悬挂公理。系数群是 $\widetilde E^q(\mathbb S^0)=\pi_{-q}(E)$ 和 $\widetilde E_q(\mathbb S^0)=\pi_q(E)$。
 
-**定理 AV.7（AHSS，外部输入 / 证明架构）.** 对具有 cellular filtration 的 pointed 类型 $X$，有谱序列
+**外部输入定理 AV.7（有限 CW 复形的 AHSS）。** 对以一个 0-胞为基点的有限 CW 复形 $X$，取其相对于基点的骨架过滤。经典的上同调与同调版本分别为
 $$
-E_2^{p,q}\cong H^p(X;E^q(\ast))
-\Rightarrow E^{p+q}(X).
+E_2^{p,q}\cong\widetilde H^p(X;\pi_{-q}E)
+\Rightarrow\widetilde E^{p+q}(X),
+\qquad
+E^2_{p,q}\cong\widetilde H_p(X;\pi_q E)
+\Rightarrow\widetilde E_{p+q}(X).
 $$
-在同调版本中：
-$$
-E^2_{p,q}\cong H_p(X;E_q(\ast))
-\Rightarrow E_{p+q}(X).
-$$
+两者都具有由有限骨架给出的有限收敛过滤。上同调版的 $d_1$ 是胞腔上边缘，相应的同调版用胞腔边缘。采用经典骨架过滤构造，见 Davis–Kirk 第 9.2、9.5 节。[Lecture Notes in Algebraic Topology](https://bookstore.ams.org/gsm-35)
 
-**证明架构.**
-
-1.  用 $X$ 的骨架过滤 $X_p$ 构造 exact couple；
-2.  识别相对层
-    $$
-    X_p/X_{p-1}
-    $$
-    为 $p$-球的 wedge；
-3.  由悬挂公理和 wedge 加性得到
-    $$
-    E^{p+q}(X_p,X_{p-1})\cong C^p(X;E^q(\ast));
-    $$
-4.  $d_1$ 是 cellular coboundary；
-5.  $E_2$ 页为 ordinary cohomology with coefficients in $E^q(\ast)$；
-6.  收敛依赖 filtration 的有限性或完备性条件。
-
-**证明核 AV.8（相对层识别）.** 若
+**命题 AV.8（相对层的系数计算）。** 若一层为有限个 $p$-球的 wedge，记这些球的指标集为 $I_p$，则
 $$
-X_p/X_{p-1}\simeq\bigvee_{\alpha\in I_p}\mathbb S^p,
-$$
-则
-$$
-E^{p+q}(X_p,X_{p-1})
+\widetilde E^{p+q}(X_p/X_{p-1})
 \cong
-\prod_{\alpha\in I_p}E^q(\ast).
+\prod_{\alpha\in I_p}\pi_{-q}(E).
 $$
-证明使用 wedge 的映射泛性质、spectrum 悬挂同构和有限/集合索引积。$\square$
+
+**证明（条件化推导）.** 从 wedge 映入代表谱的同伦类分解为各球的映射类。对每个球使用 $p$ 次悬挂同构，得到 $\widetilde E^q(\mathbb S^0)$，再用 AV.6。$\square$
 
 ## AV.4 Adams spectral sequence
 
-**输入 AV.9（Adams resolution）.** 固定 generalized homology/cohomology theory $E$，例如 mod-$p$ cohomology。对 spectrum 或 pointed type $X$，给出 Adams resolution：
+**输入 AV.9（经典 mod-$p$ Adams resolution）。** 取素数 $p$，令 $H=H\mathbb F_p$。在经典谱中，取逆向塔
 $$
-X\to X_0\to X_1\to X_2\to\cdots
+Y=Y_0\longleftarrow Y_1\longleftarrow Y_2\longleftarrow\cdots
 $$
-使得每层 cofiber 是 $E$-injective 或 $E$-module-like 对象。
+及映射 $Y_s\to K_s$。指定 $Y_{s+1}$ 为该箭头的纤维，$K_s$ 为局部有限个悬移 $H$ 的 wedge，并要求 $H^\ast(K_s;\mathbb F_p)\to H^\ast(Y_s;\mathbb F_p)$ 满射。采用来源 Definition 2.1.3。[Ravenel，Complex Cobordism and Stable Homotopy Groups of Spheres，第 2.1 节](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/ravenel2.pdf#page=54)
 
-**定理 AV.10（Adams spectral sequence，外部输入）.** 在经典 mod-$p$ 情形，对合适有限型 spectrum $X,Y$，存在谱序列
+**外部输入定理 AV.10（经典 mod-$p$ Adams 谱序列）。** 设 $X$ 是有限 CW 谱，$Y$ 是连通且有限型的经典谱。采用源谱在第一位的记号 $[X,Z]_k\coloneqq[\Sigma^kX,Z]$。谱序列
 $$
 E_2^{s,t}\cong
-\operatorname{Ext}_{\mathcal A}^{s,t}(H^\ast(Y;\mathbb F_p),H^\ast(X;\mathbb F_p))
-\Rightarrow [X,Y]_{t-s}^{\wedge}_p,
+\operatorname{Ext}_{\mathcal A_p}^{s,t}(H^\ast(Y;\mathbb F_p),H^\ast(X;\mathbb F_p))
+\Rightarrow [X,Y\wedge\widehat{\mathbb S}_p]_{t-s}
 $$
-其中 $\mathcal A$ 是 Steenrod algebra，右侧是 $p$-完备稳定同伦映射群。
+强收敛，其中 $\mathcal A_p$ 是 Steenrod 代数，$\widehat{\mathbb S}_p$ 为 $p$-完备球谱。有限源谱满足来源 Theorem 15.6 关于 mod-$p$ 同调逐次有限且高次数消失的假设。取 $X=\mathbb S$ 即计算目标谱在 $p$-完备化后的稳定同伦群。[Boardman，Conditionally Convergent Spectral Sequences，第 15 节](https://people.math.rochester.edu/faculty/doug/otherpapers/boardman-SS.pdf#page=38)
 
 **HoTT 边界.** 要在 HoTT 中内部化 AV.10，需要：
 

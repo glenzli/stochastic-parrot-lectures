@@ -47,9 +47,9 @@ $$
 
 **定义 BF.8（classifying type of $A$）。** 定义
 $$
-B\mathsf{Aut}(A)\coloneqq\sum_{X:\mathcal U}\|X=A\|_0
+B\mathsf{Aut}(A)\coloneqq\sum_{X:\mathcal U}\|X=A\|
 $$
-或等价地取 $A$ 在 universe 中的 connected component。
+其中第二项是命题截断。这是 $A$ 在宇宙中的连通分支，基点取 $(A,|\mathsf{refl}_A|)$。
 
 **命题 BF.9（loop of classifying type，证明核）。** 在单值性下，
 $$
@@ -100,7 +100,7 @@ $$
 $$
 (\ast=b)
 $$
-并以 loop group $\Omega BG\cong G$ 作用。反向从 torsor $X$ 构造其 classifying point。自由传递性给出两方向互逆。完整证明需要 truncation、univalence 和作用相干。
+并配备右作用 $p\cdot g\coloneqq\gamma_g^{-1}\cdot p$，其中 $\gamma_g$ 是与 $g$ 对应的 loop。反向从 torsor $X$ 构造其 classifying point。自由传递性给出两方向互逆。完整证明需要 truncation、univalence 和作用相干。
 
 **推论 BF.14（principal bundle classification，接口）。** 对类型 $X$，principal $G$-bundle over $X$ 由映射
 $$
@@ -129,7 +129,7 @@ $$
 =
 \mathsf{transport}^E(q)\circ\mathsf{transport}^E(p)
 $$
-方向依赖本书路径复合约定。该公式由路径归纳证明。$\square$
+该公式由路径归纳证明。令 $a\cdot p\coloneqq\mathsf{transport}^E(p,a)$ 得到右作用。若取左作用，则令 $p\cdot a\coloneqq\mathsf{transport}^E(p^{-1},a)$。$\square$
 
 ## BF.7 Cohomological viewpoint
 

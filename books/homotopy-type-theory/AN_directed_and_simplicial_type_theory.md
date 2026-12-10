@@ -29,13 +29,13 @@ $$
 
 **定理 AN.4（高维内 horn 相干，外部输入）.** 在把 simplicial type theory 表示为 HoTT 加一个 interval 型的口径下，若类型有唯一 $(2,1)$-horn fillers，则可导出所有 inner $(n,k)$-horn fillers 的唯一性。
 
-**证明状态.** de Jong-Kraus-Ljungström 2026 通过 HoTT 中的 Leibniz adjunction 证明该结果。书内只引用其定理形态。
+**证明状态.** 见 de Jong--Kraus--Ljungström，[arXiv:2601.21843, Theorem 4.9](https://arxiv.org/abs/2601.21843)。其结论使用论文的内部区间与 extension type 条件。
 
 ## AN.3 Directed univalence
 
 **定义 AN.5（离散类型宇宙）.** 在 triangulated/simplicial type theory 中，设 $\mathcal S$ 为离散类型的宇宙。
 
-**定理 AN.6（directed univalence）.** 对离散类型 $A,B:\mathcal S$，有等价
+**外部输入 AN.6（directed univalence）.** 在定理 16.12 所指定的 triangulated type theory 中，对 $A,B:\mathcal S$ 有等价
 $$
 \mathsf{hom}_{\mathcal S}(A,B)\simeq(A\to B).
 $$
@@ -46,7 +46,7 @@ $$
 $$
 方向不同：identity 对应 equivalence，directed hom 对应 homomorphism/function。
 
-**证明状态.** Gratzer-Weinberger-Buchholtz 2024/2026 构造了具有非平凡 hom 的类型并证明 $\mathcal S$ directed univalent。该结果是 simplicial HoTT 的基础例子，不是普通 HoTT 内部定理。
+**证明状态.** [Gratzer--Weinberger--Buchholtz, Theorem 6.13](https://arxiv.org/abs/2407.09146v2) 证明从 directed morphism 到函数的规范映射是等价。
 
 ## AN.4 结构同态原则
 
@@ -66,7 +66,7 @@ $$
 
 **输入 AN.9（$\infty$-category of spaces）.** Simplicial type theory 中可构造空间的 $\infty$-范畴，其对象为离散/空间型数据，态射由 directed hom 给出。
 
-**输入 AN.10（$\infty$-category of $\infty$-categories）.** 2026 年 Gratzer-Weinberger-Buchholtz 构造了 $\infty$-范畴的 $\infty$-范畴，并在该口径下恢复 straightening-unstraightening。
+**输入 AN.10（$\infty$-category of $\infty$-categories）.** Gratzer--Weinberger--Buchholtz 在加入相应模式与 Gluing 的扩展语法中构造了 $\infty$-范畴的 $\infty$-范畴 $\mathsf{Cat}$；其 [arXiv:2602.02218, Corollary 6.6](https://arxiv.org/abs/2602.02218) 给出以 $\mathsf{Cat}$ 为值的 straightening–unstraightening。
 
 **使用边界.** 这些结果显著扩展 HoTT 的高阶范畴覆盖，但它们工作在 simplicial/directed type theory 中，不可直接作为本书第十三章普通单值范畴论的定理。
 
@@ -78,7 +78,7 @@ E\to B
 $$
 并满足 closure 和 composition 性质。
 
-**事实 AN.12（LARI adjunction 与 initial sections）.** Lossin 2026 在 Riehl-Shulman 的 synthetic simplicial type theory 中研究 cocartesian fibrations，并使用 LARI adjunction 与 initial sections 的等价证明闭包性质。
+**事实 AN.12（LARI adjunction 与 initial sections）.** Tobias Lossin 的 [*Fibrations in Directed Type Theory*](https://arxiv.org/abs/2604.18668) §§5–7 在 synthetic simplicial type theory 中给出 initial sections、LARI 与 cocartesian fibrations 的关系及闭包结果。
 
 **边界.** 该方向使用的 directed/simplicial 语法与公理化 HoTT 的 identity type 不同；引用时必须记录语法口径。
 

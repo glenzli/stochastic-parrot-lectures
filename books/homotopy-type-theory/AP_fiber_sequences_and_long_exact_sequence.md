@@ -1,6 +1,6 @@
 # 附录 AP：Fiber Sequence 与同伦群长正合列
 
-本附录补齐第十二章和附录 AL 留下的关键接口：如何从 pointed map 得到 homotopy fiber，如何得到 connecting map，以及长正合列的精确定理形态。完整证明需要大量 pointed transport 和截断相干；本附录把核心构造和 exactness 证明核写出。
+本附录补齐第十二章和附录 AL 留下的关键接口：如何从 pointed map 得到 homotopy fiber，如何得到 connecting map，以及长正合列的精确定理形态。先把纤维的基点、环路与连接映射写成对象语言中的构造，再以 HoTT Book 的定理给出长正合列。
 
 ## AP.1 Pointed fiber
 
@@ -60,69 +60,52 @@ $$
 =
 \mathsf{ap}_f(\ell)^{-1}\cdot f_\ast
 $$
-或按本书复合方向的等价形式。把该等式整理为
+所以 AP.4 的路径条件是 $\mathsf{ap}_f(\ell)^{-1}\cdot f_\ast=f_\ast$。先左乘 $\mathsf{ap}_f(\ell)$，再左乘 $f_\ast^{-1}$，得到 $\mathsf{refl}_{b_0}=f_\ast^{-1}\cdot\mathsf{ap}_f(\ell)\cdot f_\ast$。最后对两侧的比较路径取逆，得到
 $$
 f_\ast^{-1}\cdot\mathsf{ap}_f(\ell)\cdot f_\ast
 =\mathsf{refl}_{b_0}.
 $$
-不同文献中复合方向可能相反；逐项展开时需用附录 A 的 transport-paths 公式改写。$\square$
+路径的左复合与取逆均为等价，所以这三步可逆。$\square$
 
 ## AP.3 Connecting map
 
-**定义 AP.6（connecting map）.** 对 $n\ge0$，定义
+**定义 AP.6（连接映射）.** 令带基点映射
 $$
-\partial_n:\pi_{n+1}(B,b_0)\to\pi_n(F_f,f_0)
+\partial:\Omega(B,b_0)\longrightarrow_* (F_f,f_0),
+\qquad
+\alpha\longmapsto(e_0,f_\ast\cdot\alpha).
 $$
-为如下构造在 $0$-截断上的诱导：一个 $(n+1)$-loop
+右单位律和依赖对的路径公式给出 $\partial(\mathsf{refl}_{b_0})=f_0$。记 $\pi_0(X,x_0)\coloneqq (\|X\|_0,|x_0|_0)$ 为带基点分支集合。对 $n\ge0$，连接映射
 $$
-\alpha:\Omega^{n+1}(B,b_0)
+\partial_n:\pi_{n+1}(B,b_0)\longrightarrow \pi_n(F_f,f_0)
 $$
-可视为 $\Omega^n(\Omega B,\mathsf{refl})$ 的点；由 AP.5 中 fiber loop 对应的约束，把 $\alpha$ 提升为 $\Omega^n(F_f,f_0)$。
+由 $\Omega^n\partial$ 取集合截断得到。这里用到迭代环路的识别 $\Omega^n(\Omega B)\simeq_*\Omega^{n+1} B$。
 
-**说明.** 对 $n=0$，$\partial_0:\pi_1(B)\to\pi_0(F_f)$ 把基点处 loop $\alpha:b_0=b_0$ 送到 fiber 中点
-$$
-(e_0,f_\ast\cdot\alpha).
-$$
-高阶情形是该构造的迭代 loop 版本。
-
-**证明义务 AP.7（pointed 相干）.** 定义 AP.6 必须检查：
-
-1.  代表 loop 的同伦相等给出 fiber loop 的相等；
-2.  对 $n\ge1$，$\partial_n$ 保持群运算；
-3.  对 $n\ge2$，它是阿贝尔群同态；
-4.  截断下降合法，即目标同伦群为集合。
-
-这些义务由函数外延性、路径代数、Eckmann-Hilton 和截断递归完成。
+**说明 AP.7（基点与次数）.** 对一般带基点映射 $u:(X,x_0)\to_*(Y,y_0)$，带基点路径记为 $u_0:u(x_0)=y_0$。其环路映射把 $p$ 送到 $u_0^{-1}\cdot\mathsf{ap}_u(p)\cdot u_0$，它由 $\mathsf{ap}$ 的复合律和路径消去律保持环路复合。迭代后，取集合截断得到 $n\ge1$ 时的群同态；$n\ge2$ 时两边为阿贝尔群。$n=0$ 的映射只要求保持基点。
 
 ## AP.4 长正合列
 
-**定理 AP.8（homotopy fiber sequence 的长正合列，证明核 / 外部输入）.** 对 pointed map
-$$
-F_f\xrightarrow{i_f}E\xrightarrow{f}B
-$$
-有长序列
+**外部输入定理 AP.8（纤维序列的同伦长正合列）.** 给定 AP.1–AP.3 的带基点映射 $f$ 及其纤维 $F_f$。对每个 $n\ge1$，长正合列中的相邻各项为
 $$
 \cdots\to
 \pi_{n+1}(B)
 \xrightarrow{\partial_n}
 \pi_n(F_f)
-\xrightarrow{(i_f)_\ast}
+\xrightarrow{\pi_n(i_f)}
 \pi_n(E)
-\xrightarrow{f_\ast}
+\xrightarrow{\pi_n(f)}
 \pi_n(B)
 \xrightarrow{\partial_{n-1}}
-\pi_{n-1}(F_f)
-\to\cdots
+\pi_{n-1}(F_f)\to\cdots .
 $$
-并且它在每一项 exact。
+右端依次为带基点集合 $\pi_0(F_f)\to\pi_0(E)\to\pi_0(B)$。在每个同时具有入箭头、出箭头的项上，入箭头的像等于出箭头的基点纤维。对相邻带基点集合映射 $A\xrightarrow{u}C\xrightarrow{v}D$，这表示对每个 $c:C$ 有
+$$
+\left\|\sum_{a:A}(u(a)=c)\right\|
+\quad\Longleftrightarrow\quad v(c)=d_0.
+$$
+正次数之间的映射都是群同态；次数至少为 2 的各项是阿贝尔群。
 
-**证明核.** exactness 分三段：
-
-1.  $f_\ast\circ(i_f)_\ast=0$：fiber 元 $(e,p)$ 的投影经 $f$ 后由路径 $p:f(e)=b_0$ 收缩到基点，因此诱导的 loop 在 $\pi_n(B)$ 中为单位。
-2.  若 $\ell:\Omega^nE$ 在 $\pi_n(B)$ 中为单位，则存在 null-homotopy $H$ of $f_\ast(\ell)$；把 $\ell$ 与 $H$ 组成 AP.5 型的 fiber loop，得到 $\pi_n(F_f)$ 中的前像。
-3.  $\partial_n$ 的像等于 $(i_f)_\ast$ 的 kernel：边界元素投影到 $E$ 后由基点常值 loop 给出单位；反向使用上一项中 null-homotopy 的边界数据。
-
-所有等式最后都在 $0$-截断的同伦群中，因此 exactness 以命题形式表达。严格 proof term 需要把 loop space 的 iterated equivalence、transport 与 group operation compatibility 固定下来。
+**来源与使用边界。** 采用 The Univalent Foundations Program, *Homotopy Type Theory: Univalent Foundations of Mathematics*, Lemma 8.4.4、Theorem 8.4.6。纤维的迭代给出各环路项。来源在识别迭代纤维时出现的路径取逆可以省去，因为取逆保持相关的像与核。截断后的等式 $|z|_0=|z_0|_0$ 给出的是 $\|z=z_0\|_{-1}$，由来源 Theorem 7.3.12 识别，只能在证明相应的像成员关系时向命题消去。[HoTT Book，第 8.4 节](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=280)
 
 ## AP.5 Fiber sequence
 
@@ -138,22 +121,15 @@ $$
 
 **推论 AP.10（fiber sequence 的长正合列）.** 若 $F\to E\to B$ 是 fiber sequence，则有 AP.8 的长正合列，其中 $F_f$ 通过给定 pointed 等价替换为 $F$。
 
-**证明.** pointed 等价诱导同伦群同构；用该同构把 AP.8 的长正合列 transport 到 $F$。exactness 是命题，沿同构保持。$\square$
+**证明.** 带基点等价在正次数诱导群同构，在零次诱导带基点集合的等价。用这些等价改写 AP.8，像与基点纤维的逐项判据随之保持。$\square$
 
 ## AP.6 Hopf fibration 的接口
 
-**事实 AP.11.** 对 Hopf fibration
-$$
-\mathbb S^1\to\mathbb S^3\to\mathbb S^2
-$$
-应用 AP.10 得到低阶同伦群之间的长正合列。结合
-$$
-\pi_2(\mathbb S^3)=0,\qquad
-\pi_1(\mathbb S^1)\cong\mathbb Z
-$$
-等输入，可推出
-$$
-\pi_3(\mathbb S^2)\cong\mathbb Z.
-$$
+**命题 AP.11（Hopf 映射在三阶诱导的同构）.** 采用附录 AL.10 的 Hopf 纤维序列。Hopf 映射诱导 $\pi_3(\mathbb S^3)\cong\pi_3(\mathbb S^2)$。
 
-**边界.** 本书已证明 $\pi_1(\mathbb S^1)\cong\mathbb Z$；但 $\pi_2(\mathbb S^3)=0$、Hopf fibration 的完整 fiber sequence 相干和相关低阶球面连通性仍为高级合成同伦论输入。
+**证明（条件化书内推导）.** 由附录 N.11，$\Omega\mathbb S^1$ 等价于集合 $\mathbb Z$，因此 $\Omega^2\mathbb S^1$ 是有基点的命题而可收缩，$\Omega^3\mathbb S^1$ 也可收缩。AP.10 在三阶附近给出
+$$
+0=\pi_3(\mathbb S^1)\longrightarrow\pi_3(\mathbb S^3)
+\longrightarrow\pi_3(\mathbb S^2)\longrightarrow\pi_2(\mathbb S^1)=0.
+$$
+正合性给出中间箭头的零核和满射性，故它是群同构。再用 HoTT Book Theorem 8.6.17 的 $\pi_3(\mathbb S^3)\cong\mathbb Z$ 得 $\pi_3(\mathbb S^2)\cong\mathbb Z$。后一步的外部球面计算也见来源 Corollary 8.6.19。[HoTT Book，第 8.5–8.6 节](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=283)

@@ -38,9 +38,8 @@ Strict equality $a\equiv_s b$ 与 path equality $a=_A b$ 不可混用，除非�
 3.  二单纯形、三单纯形，直到维度 $n$；
 4.  面映射和所有 strict simplicial identities。
 
-**命题 BG.7（strict identities 的作用）。** Simplicial identities 需要写成 strict equality，才能避免在每一维引入新的高阶路径相干。
-
-**证明说明.** 若用 HoTT path equality 表达 face maps 的等式，则这些等式本身有路径，下一维又需要相干，导致无限塔。2LTT 的 strict equality 有 UIP，因此相干在 strict 层截断。
+**说明 BG.7（strict identities 的作用）.** 在本节的严格图表表示中，外层的 UIP
+保证面律等式的两份证明相等。这说明了这一表示为什么可以在外层组织相干；在内层写有限维数据时可直接用共享的面作索引。
 
 ## BG.4 Reedy fibrant diagrams
 
@@ -52,7 +51,7 @@ $$
 
 **用途.** Reedy fibrancy 使 semisimplicial types 和 complete Segal objects 的逐维构造可以在类型论内表达。
 
-**事实 BG.9（2LTT 应用）。** Annenkov-Capriotti-Kraus-Sattler 发展了 2LTT 工具，包括 Reedy fibrant diagrams，并把它用于 semisimplicial types 和 $(\infty,1)$-category 结构。
+**事实 BG.9（2LTT 应用）。** 见 Annenkov--Capriotti--Kraus--Sattler，[Two-level type theory and applications](https://arxiv.org/abs/1705.03307)，Theorem 4.8、Definition 4.21。例中的严格索引为 $\Delta_+^{op}$，匹配对象的 fibrancy 由相应有限性条件得到。
 
 ## BG.5 Strictification 与保守性
 

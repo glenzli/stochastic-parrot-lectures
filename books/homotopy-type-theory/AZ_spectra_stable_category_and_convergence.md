@@ -23,28 +23,23 @@ $$
 f_{n+1}\circ\sigma^E_n\simeq\sigma^F_n\circ\Sigma f_n.
 $$
 
-**定义 AZ.3（稳定等价）.** 谱映射 $f:E\to F$ 是稳定等价，若对所有 $k$，诱导的稳定同伦群
+**定义 AZ.3（稳定等价）。** 对整数 $k$，定义
 $$
-\pi_k^s(E)\to\pi_k^s(F)
+\pi_k^s(E)\coloneqq\operatorname*{colim}_{n:\,k+n\ge2}\pi_{k+n}(E_n).
 $$
-为同构。
+结构箭头先用悬挂映射，再应用 $\sigma_n$。所取尾段各项是阿贝尔群。若一个预谱映射对所有 $k$ 诱导这些群的同构，则称为稳定等价。
 
-**输入 AZ.4（stable homotopy category）.** 稳定同伦范畴 $\mathsf{Sp}$ 是谱关于稳定等价的同伦范畴或相应 $\infty$-范畴。HoTT 内部构造它需要 Rezk completion、localization 或 higher category machinery。
+**输入 AZ.4（经典稳定范畴）。** 本附录有关稳定余纤维与过滤的陈述采用经典谱的稳定 $\infty$-范畴 $\mathsf{Sp}$。其同伦范畴记为 $\operatorname{Ho}(\mathsf{Sp})$。AZ.1–AZ.3 给出预谱和稳定等价的基本数据，内部构造模型、局部化及其相干需要另外的输入。
 
 ## AZ.2 Exact triangles
 
-**定义 AZ.5（cofiber sequence of spectra）.** 谱映射
-$$
-E\to F\to G
-$$
-是 cofiber sequence，若逐层或稳定意义下 $G$ 是 $E\to F$ 的 cofiber，并与结构映射相容。
+**定义 AZ.5（谱的 cofiber sequence）。** 在 $\mathsf{Sp}$ 中，一个序列 $U\to V\to W$ 是 cofiber sequence，若 $W$ 连同所给箭头等价于 $U\to V$ 的同伦余纤维。
 
-**输入 AZ.6（long exact sequence of generalized cohomology）.** cofiber sequence 诱导长正合列
+**输入 AZ.6（广义上同调长正合列）。** 固定代表谱 $T$，记 $T^n(V)=[V,\Sigma^n T]$。Cofiber sequence $U\to V\to W$ 诱导
 $$
-\cdots\to E^n(G)\to E^n(F)\to E^n(E)\to E^{n+1}(G)\to\cdots.
+\cdots\to T^n(W)\to T^n(V)\to T^n(U)\to T^{n+1}(W)\to\cdots.
 $$
-
-**证明边界.** 该定理依赖 spectrum mapping space、fiber/cofiber 稳定等价和 loop-suspension 相容。可由稳定 $\infty$-范畴中的 fiber/cofiber triangle 推出。
+这是对稳定余纤维序列施加映入 $T$ 的谱对象，再取其同伦群长正合列所给出的经典接口。
 
 ## AZ.3 Filtered spectra
 
@@ -64,7 +59,7 @@ D_1^{p,q}=E^{p+q}(X_p),
 E_1^{p,q}=E^{p+q}(\mathsf{gr}_pX).
 $$
 
-**证明.** 由每个 cofiber sequence
+**证明.** 按 AV.3 的次数及箭头方向，由每个 cofiber sequence
 $$
 X_{p-1}\to X_p\to\mathsf{gr}_pX
 $$
@@ -78,13 +73,18 @@ G\to\lim_p G/F^pG
 $$
 为同构。
 
-**定理 AZ.10（强收敛判据，外部输入 / 证明核）.** 若 filtered spectrum $X_\bullet$ 有界下、每一总次数只有有限多个非零 $E_r^{p,q}$，并且目标过滤 exhaustive、separated 且 complete，则由 exact couple 产生的谱序列强收敛：
+**定理 AZ.10（有限过滤的收敛）。** 在 AZ.6、AZ.8 的口径下，设 $X_p=0$ 对 $p<0$，且对 $p\ge N$ 过滤常为 $X$。对目标取
 $$
-E_\infty^{p,q}\cong \mathsf{gr}^pE^{p+q}(X).
+F^p E^m(X)\coloneqq\ker\bigl(E^m(X)\longrightarrow E^m(X_{p-1})\bigr).
 $$
+则稳定页为 $E_\infty^{p,q}\cong F^p E^{p+q}(X)/F^{p+1} E^{p+q}(X)$。此过滤是穷尽、分离且完备的。
 
-**证明核.** 有界性保证对固定总次数，cycle-boundary filtration 在有限页后稳定；因此 $E_\infty$ 可定义为稳定值。exhaustive/separated/complete 条件把 associated graded 重建为目标群的过滤。扩张问题不由谱序列自动解决，需额外处理。$\square$
+**证明（条件化书内证明）.** $E_r^{p,q}$ 只在 $0\le p\le N$ 有项，所以 $r>N$ 时，次数为 $(r,1-r)$ 的微分全为零。由 AQ.6 迭代和 AV.3 的限制箭头，
+$$
+D_r^{p,q}=\operatorname{im}\bigl(E^{p+q}(X_{p+r-1})\longrightarrow E^{p+q}(X_p)\bigr).
+$$
+在 $0\le p\le N$ 取 $r>N+1$，此像来自 $X$，而 $j_r$ 到 $E_r^{p,q}$ 的源项在过滤次数 $p-r<0$，故为零。由 exact couple 正合性，$k_r$ 把 $E_r^{p,q}$ 识别为 $i_r:D_r^{p,q}\to D_r^{p-1,q+1}$ 的核。该核正是 $F^p E^{p+q}(X)$ 向 $E^{p+q}(X_p)$ 的限制像，限制的核是 $F^{p+1} E^{p+q}(X)$。得到上述分次商。过滤有限，且两端分别取全群和零。$\square$
 
 ## AZ.5 从各页到极限的边界
 
-Filtered spectrum、cofiber 长正合列和 exact couple 只构造谱序列各页。强收敛还需要有限性及目标过滤的 exhaustive、separated、complete 条件；每个具体谱序列都必须单独验证这些输入，不能从 exact couple 的存在自动推出。
+Filtered spectrum、cofiber 长正合列和 exact couple 只构造谱序列各页。AZ.10 使用两端都稳定的有限过滤。对无限过滤，需要单独比较极限及其导出项与目标过滤；即使识别了伴随分次，扩张问题仍需另外处理。

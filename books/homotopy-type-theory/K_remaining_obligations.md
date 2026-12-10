@@ -24,15 +24,17 @@ $$
 
 ## K.2 明确的外部输入
 
-**K.2.1 单值性推出函数外延性。** 附录 T 采用 HoTT Book Theorems 4.9.4--4.9.5，只覆盖基底与 fibers 位于同一单值 universe 的实例。非累积宇宙间没有隐式 lift。
+**K.2.1 单值性推出函数外延性。** 附录 T 采用 HoTT Book Theorems 4.9.4–4.9.5，使用来源的 $\Pi$-η 规则，只覆盖基底与 fibers 位于同一单值宇宙的实例。正文采用单独声明的层级多态函数外延性。
 
-**K.2.2 Rezk 限制泛性质。** 附录 AA 采用 Ahrens--Kapulkin--Shulman 2015, Theorem 8.4。代表元相容、对象路径对 Hom 的 transport、扩张函子律均留在外部来源证明中。
+**K.2.2 Rezk 限制泛性质。** 附录 AA 采用 Ahrens--Kapulkin--Shulman 2015, Theorem 8.4。AA.6 证明单个对象候选可收缩，完整的 transport 相容和扩张函子律由外部定理承担。构造和预层大小见附录 U、R。
 
 **K.2.3 高级不稳定同伦论。** Blakers--Massey 与 Freudenthal 采用 AL、AU、AY 中列出的精确外部版本，Hopf fiber sequence 另按 AL 的输入使用。Path-code 是来源证明机制，不是调用 Blakers--Massey 时额外要求读者提供的假设；实际调用只列定理中的连通性条件，但不得改变其编号约定或据此声称已内部构造一般 pushout 路径空间。
 
 **K.2.4 稳定同伦与上同调。** EM 型塔、谱模型、Steenrod operations、Adams resolution 和具体谱序列收敛分别是 Y、AZ、BN、AV 的高级输入。第十二章只在列出这些输入后作条件化推导。
 
 **K.2.5 模型元定理。** Simplicial univalent universe、CCHM Glue univalence、cubical canonicity/normalization 与 strict Rezk completion 都按第十五至十七章所列的具体语法和元理论假设引用。一个模型的结论不能改变另一语法的 judgmental equality。
+
+**K.2.6 机器检查。** 第十五章的 Lean 例以布尔自逆函数和 Lean 的 `cast` 为对象；机器检查的范围为该文件中的声明。Cubical Agda、UniMath 与 Brough 的形式化按所列文档或源码定位。
 
 ## K.3 扩展对象语言
 

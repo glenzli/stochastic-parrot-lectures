@@ -6,41 +6,24 @@
 
 ## Y.1 Eilenberg-Mac Lane 型输入
 
-**输入 Y.1（Eilenberg-Mac Lane 型塔）.** 对每个 $n:\mathbb N$，给定带基点类型
-$$
-K(A,n)
-$$
-并给定以下结构：
+**输入 Y.1（Eilenberg–Mac Lane 型塔）.** 固定一个 $i$-小阿贝尔群 $A$，并固定一个可容纳下列数据的层级 $\mathcal U_j$。对每个 $n\ge0$，给出带基点类型 $K_n\coloneqq K(A,n):\mathcal U_j$ 和基点等价 $e_n:\Omega K_{n+1}\simeq_*K_n$。所用性质如下。
 
-1.  $K(A,0)$ 是表示集合 $A$ 的 0-型；
-2.  对 $n\ge 0$，有基点等价
-    $$
-    \Omega K(A,n+1)\simeq K(A,n);
-    $$
-3.  $K(A,n)$ 是 $n$-型；
-4.  $K(A,n)$ 带有由 $A$ 的阿贝尔群结构诱导的交换 $H$-space 结构，使得映射类型的集合截断继承阿贝尔群结构。
+1.  第零层 $K_0$ 带从 $A$ 指定的等价及其加法结构，基点对应 $0_A$。对 $n\ge1$，$K_n$ 是 $(n-1)$-连通的 $n$-type。
+2.  各层带基点加法 $\mu_n:K_n\times K_n\to_*K_n$ 和取逆 $K_n\to_*K_n$。在相应的带基点映射类型中给定结合律、交换律、左右单位律和左右逆律的路径，单位取基点。第零层用 $A$ 的群律。
+3.  通过积类型的环路等价 $\Omega(K_{n+1}\times K_{n+1})\simeq_*\Omega K_{n+1}\times\Omega K_{n+1}$，$\Omega\mu_{n+1}$ 给 $\Omega K_{n+1}$ 加法。要求 $e_n$ 在带基点映射类型中保持这个加法。另要求 $e_0$ 在集合截断上把 $\Omega K_1$ 的环路复合送到 $A$ 的加法。
 
-**使用边界。** 该输入可由高阶归纳类型、谱或 Eilenberg-Mac Lane 对象构造给出。本书不把 EM 型塔作为基础规则；它是第十二章的高级构造输入。
+**使用边界。** 这些是本书采用的 EM 塔数据。第 8.10.3 定理提供单独 EM 型及其同伦群的原始背景；上面用到的整塔带基点运算和跨层相容性一并列为本附录的假设。[HoTT Book，第 8.10 节](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=311)
 
-**命题 Y.2（EM 型的同伦群特征）.** 在输入 Y.1 下，
+**命题 Y.2（EM 型的正阶同伦群）.** 在输入 Y.1 下，对 $k,n\ge1$，
 $$
 \pi_k(K(A,n))\cong
 \begin{cases}
-A, & k=n,\\
-0, & k\ne n,
+A,& k=n,\\
+0,& k\ne n.
 \end{cases}
 $$
-其中 $k,n\ge 1$ 时同构为群同构。
 
-**证明（证明核）。** 对 $n$ 作归纳。由
-$$
-\pi_k(K(A,n+1))=\pi_{k-1}(\Omega K(A,n+1))
-$$
-和输入 Y.1 的等价
-$$
-\Omega K(A,n+1)\simeq K(A,n)
-$$
-把命题降到低一阶。基步 $K(A,0)$ 是表示集合 $A$ 的 0-型：其 $0$-截断点集为 $A$，高阶 loop 截断平凡。群结构相容性由 EM 塔的 $H$-space 结构和等价保持群结构给出。$\square$
+**证明（条件化书内证明）.** 若 $k<n$，迭代使用 $e_{n-1},\ldots,e_{n-k}$ 及其环路等价，得到 $\Omega^k K_n\simeq_*K_{n-k}$。后者连通，所以集合截断可收缩。若 $k>n$，降为 $\Omega^{k-n}K_0$；因为 $K_0$ 是集合，它的基点路径类型和进一步的迭代环路均可收缩。若 $k=n$，把最后一个环路留到最后，先将 $\Omega^n K_n$ 化为 $\Omega K_1$；带基点等价施于环路时保持环路复合。最后用 $e_0$ 及 Y.1 第 3 条得到与 $A$ 的群同构。$\square$
 
 ## Y.2 上同调群
 
@@ -56,17 +39,9 @@ $$
 \|X\to_\ast K(A,n)\|_0.
 $$
 
-**命题 Y.5（上同调的阿贝尔群结构）.** 对 $n\ge1$，$H^n(X;A)$ 和 $\widetilde H^n(X;A)$ 继承阿贝尔群结构。
+**命题 Y.5（上同调的阿贝尔群结构）.** 在输入 Y.1 下，对 $n\ge0$，$H^n(X;A)$ 和 $\widetilde H^n(X;A)$ 继承阿贝尔群结构。
 
-**证明（证明核）。** 输入 Y.1 给出 $K(A,n)$ 的交换 $H$-space 运算
-$$
-\mu:K(A,n)\times K(A,n)\to K(A,n),
-$$
-单位和逆映射。对代表元 $f,g:X\to K(A,n)$，定义
-$$
-f+g\coloneqq \lambda x.\,\mu(f(x),g(x)).
-$$
-单位和逆逐点定义。结合律、单位律、交换律和逆元律在映射类型中由函数外延性逐点归约为 $K(A,n)$ 的 $H$-space 群律；再由集合截断递归下降到 $\|X\to K(A,n)\|_0$。带基点版本相同，需额外检查运算保持基点；这由 $K(A,n)$ 的基点是 $H$-space 单位给出。$\square$
+**证明（条件化书内证明）.** 代表元的和为 $(f+g)(x)\coloneqq\mu_n(f(x),g(x))$，零元为常值基点映射，取逆也逐点计算。对于带基点映射，先将 $(f,g)$ 视为到积的带基点映射，再与带基点的 $\mu_n$ 复合。结合律、交换律、单位律和逆律在带基点版本中直接通过预合成 Y.1 的带基点路径取得，在非约化版本中忘掉基点数据。由集合截断的递归和依赖消去分别传下运算和各条等式。$\square$
 
 ## Y.3 函子性
 
@@ -90,7 +65,7 @@ $$
 
 **证明.** 对集合截断代表元归纳，两个等式分别化为函数复合的 judgmental equality 或由函数外延性给出的路径。目标是集合，因此截断归纳合法。$\square$
 
-**命题 Y.8（群同态性）.** 对 $n\ge1$，$f^\ast$ 是阿贝尔群同态。
+**命题 Y.8（群同态性）.** 对 $n\ge0$，$f^\ast$ 是阿贝尔群同态。
 
 **证明.** 对代表元 $u,v:Y\to K(A,n)$，
 $$
@@ -104,12 +79,12 @@ $$
 
 ## Y.4 悬挂同构
 
-**输入 Y.9（pointed suspension-loop adjunction）.** 对带基点类型 $X$ 和带基点类型 $Y$，有自然等价
+**输入 Y.9（pointed suspension-loop adjunction）.** 对带基点类型 $X$ 和 $Y$，采用对两者自然并与积的典范映射相容的等价
 $$
 (\Sigma X\to_\ast Y)\simeq (X\to_\ast \Omega Y).
 $$
 
-这是悬挂 HIT 的标准消去/递归性质；本书第十章只给出基础入口，完整依赖形式见附录 L。
+[HoTT Book，第 6.5 节](https://homotopytypetheory.org/wp-content/uploads/2013/03/hott-online-611-ga1a258c.pdf#page=199)给出悬挂的映射性质。本书把带基点形式以及上述自然性作为本定理的输入。
 
 **定理 Y.10（约化上同调悬挂同构）.** 对 $n\ge0$，
 $$
@@ -138,7 +113,7 @@ $$
 \simeq
 (X\to_\ast K(A,n)).
 $$
-对等价取集合截断，并用等价保持阿贝尔群结构，得到所需同构。$\square$
+对等价取集合截断。由伴随等价关于目标的自然性及积相容性，$\mu_{n+1}$ 在悬挂端的逐点加法被送到环路端由 $\Omega\mu_{n+1}$ 给出的逐点加法；$e_n$ 再由 Y.1 第 3 条将其送到 $\mu_n$。所以得到阿贝尔群同构。$\square$
 
 ## Y.5 球面上同调计算
 
@@ -168,7 +143,7 @@ $$
 
 **证明（证明核）。** 使用球面的悬挂表示
 $$
-\mathbb S^{n+1}\simeq\Sigma\mathbb S^n
+\mathbb S^{n+1}\simeq_*\Sigma\mathbb S^n
 $$
 和悬挂同构 Y.10。归纳地把
 $$
@@ -194,11 +169,9 @@ A,& k=n,\\
 \end{cases}
 $$
 
-**证明.** 非约化上同调分解为基点分量与约化分量：
-$$
-H^k(X;A)\cong H^k(\mathbf 1;A)\oplus \widetilde H^k(X;A)
-$$
-在 $X$ 连通且带基点时成立。对 $\mathbb S^n$（$n\ge1$）使用连通性和 Y.12；$H^0(\mathbf 1;A)\cong A$，$H^k(\mathbf 1;A)=0$ 对 $k>0$。$\square$
+**证明.** 当 $k=0$ 时，向集合 $A$ 的映射通过球面的集合截断因子化。由于 $\mathbb S^n$ 在 $n\ge1$ 时连通，任一这样的函数等于取基点值所得常值函数，因此 $H^0(\mathbb S^n;A)\cong A$。
+
+当 $k>0$ 时，在任意带基点 $X$ 上，取带基点映射 $\operatorname{ev}: (X\to K_k)\to_*K_k$ 为在基点求值，其纤维就是 $X\to_*K_k$。常值函数给出 $\operatorname{ev}$ 的带基点截面，所以 $\pi_1(\operatorname{ev})$ 满射。由附录 AP.8，纤维到全映射类型对 $\pi_0$ 的映射只有零核，又因 $\pi_0(K_k)$ 可收缩而满射。它由 Y.5 保持阿贝尔群结构，所以 $\widetilde H^k(X;A)\cong H^k(X;A)$。取 $X=\mathbb S^n$ 并用 Y.12。$\square$
 
 ## Y.6 Cup product
 
@@ -216,7 +189,7 @@ $$
 $$
 u\smile v
 \coloneqq
-\smile_{p,q}\circ (u,v)\circ\Delta_X,
+\smile_{p,q}\circ (u\times v)\circ\Delta_X,
 $$
 即
 $$

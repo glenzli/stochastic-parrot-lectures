@@ -79,7 +79,7 @@ $$
 \mathsf{isProp}(\mathsf{isSet}(A)).
 $$
 
-**证明.** $\mathsf{isSet}(A)$ 是 $\mathsf{isOfHLevel}_2(A)$ 的展开。由定理 O.3 取 $n=2$。$\square$
+**证明.** 对任意 $X$，若给出 $h,k:\mathsf{isProp}(X)$，则 $h$ 使 $X$ 成为命题，故 F.1 使每个 $x=y$ 成为命题。因此 $h(x,y)=k(x,y)$，两次应用函数外延性得到 $h=k$。所以 $\mathsf{isProp}(X)$ 是命题。将这一结论用于每个路径类型 $x=y$，再对定义 4.6 的两层依赖积应用 O.1。$\square$
 
 ## O.3 对附录 N 的应用
 

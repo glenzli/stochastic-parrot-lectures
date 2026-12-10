@@ -2,17 +2,19 @@
 
 Yoneda 嵌入已经把预范畴 $\mathcal C$ 放入单值的预层范畴，但整个预层范畴远大于 $\mathcal C$。只取“仅仅可表”的预层，既保留原来的 Hom，又让对象谓词成为命题；所得 full subcategory 就是本附录采用的 Rezk 完备化。构造、单值性和嵌入的 weak-equivalence 性质在书内证明，向任意单值目标的泛性质则使用附录 AA 的精确外部输入。
 
+固定 $\mathcal C_0:\mathcal U_i$ 与 $\mathcal C(x,y):\mathcal U_j$，用 $\mathcal U_j$ 中的集合作为预层值。沿用第十四章的层级函数外延性、命题截断及 $\mathsf{UA}_j$。预层范畴与完备化的对象类型位于 $\mathcal U_{\max(i,j+1)}$，其 Hom 位于 $\mathcal U_{\max(i,j)}$。
+
 ## R.1 预层范畴输入
 
 **输入 R.1（预层范畴）.** 对预范畴 $\mathcal C$，存在预范畴
 $$
-\mathsf{PSh}(\mathcal C)\coloneqq[\mathcal C^{op},\mathsf{Set}]
+\mathsf{PSh}(\mathcal C)\coloneqq[\mathcal C^{\mathsf{op}},\mathsf{Set}_{\mathcal U_j}]
 $$
 其对象为附录 Q.1 的集合值预层，Hom 为自然变换，恒等和复合逐点定义。
 
 **证明（书内证明核）。** 见附录 U.1-U.5。对象和自然变换来自附录 Q；Hom 集合性由命题 U.1 给出；恒等、复合和范畴律由 U.2-U.4 逐点证明。
 
-**定理 R.2（预层范畴单值性）.** $\mathsf{PSh}(\mathcal C)$ 是单值范畴。
+**定理 R.2（预层范畴单值性）.** 在上述 $\mathsf{UA}_j$ 与函数外延性假设下，$\mathsf{PSh}(\mathcal C)$ 是单值范畴。
 
 **证明（书内证明核）。** 附录 U 把 $\mathsf{PSh}(\mathcal C)$ 展开为集合值反变函子和自然变换的预范畴。附录 X.10 证明：若目标范畴 $\mathsf{Set}$ 单值，则函子范畴 $[\mathcal C^{\mathsf{op}},\mathsf{Set}]$ 单值。集合范畴单值性由 P.10 给出。由 X.11，附录 U 的手写预层范畴与该函子范畴定义等价，因此 $\mathsf{PSh}(\mathcal C)$ 单值。$\square$
 
@@ -56,7 +58,7 @@ $$
 $$
 \widehat{\mathcal C}_0
 \coloneqq
-\sum_{P:\mathsf{PSh}(\mathcal C)}
+\sum_{P:\mathsf{PSh}(\mathcal C)_0}
 \left\|
 \sum_{c:\mathcal C_0}(y(c)=P)
 \right\|.
@@ -77,11 +79,11 @@ $$
 
 **命题 R.7（$\widehat{\mathcal C}$ 是单值范畴）.** $\widehat{\mathcal C}$ 是单值范畴。
 
-**证明.** 见附录 AH.3 和 AH.9。$\widehat{\mathcal C}$ 是单值范畴 $\mathsf{PSh}(\mathcal C)$ 的 full subcategory，其对象由命题性谓词
+**证明.** $\widehat{\mathcal C}$ 是 R.2 中单值范畴 $\mathsf{PSh}(\mathcal C)$ 的满子范畴，其对象由命题性谓词
 $$
 \left\|\sum_{c:\mathcal C_0}(y(c)=P)\right\|
 $$
-切出。命题性 full subcategory 保持单值性；这里使用预层范畴单值性 R.2，以及路径形式本质像与同构形式本质像在单值范畴中的等价。$\square$
+切出。由 AH.3，保留这些对象得到的满子范畴仍然单值。$\square$
 
 **定义 R.8（Rezk 嵌入）.** 定义函子
 $$

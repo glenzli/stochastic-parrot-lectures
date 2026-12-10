@@ -25,7 +25,7 @@ $$
 
 ## BL.2 排中律与双重否定消去
 
-**定义 BL.5（LEM）。** 命题排中律是原则
+**定义 BL.5（LEM）。** 固定宇宙。以 $\mathsf{Prop}$ 表示该宇宙内的类型连同其命题性证明，并以 $P$ 指其载体。下文使用各族所在层级的函数外延性。命题排中律是原则
 $$
 \mathsf{LEM}\coloneqq\prod_{P:\mathsf{Prop}}(P+\neg P).
 $$
@@ -41,7 +41,7 @@ $$
 
 **命题 BL.8（DNE 推出 LEM，书内证明核）。** $\mathsf{DNE}\to\mathsf{LEM}$。
 
-**证明.** 对命题 $P$，$P+\neg P$ 是命题需要命题外延或和类型在两个互斥命题下的命题性。先证明 $\neg\neg(P+\neg P)$：若 $k:\neg(P+\neg P)$，则可构造 $\neg P$，因为 $p:P$ 给出 $\mathsf{inl}(p)$ 与 $k$ 矛盾；于是 $\mathsf{inr}(\neg P):P+\neg P$，再与 $k$ 矛盾。由 DNE 得 $P+\neg P$。$\square$
+**证明.** 对命题 $P$，$\neg P$ 也是命题（BL.2），故 $P+\neg P$ 的同侧两项由该侧的命题性再施加 $\mathsf{ap}_{\mathsf{inl}}$ 或 $\mathsf{ap}_{\mathsf{inr}}$ 连接。异侧的一项 $p:P$ 和另一项 $n:\neg P$ 给出 $n(p):\mathbf 0$，再用空消去。因此 $P+\neg P$ 是命题。若 $k:\neg(P+\neg P)$，则 $p\mapsto k(\mathsf{inl}(p))$ 给出 $n:\neg P$，而 $k(\mathsf{inr}(n)):\mathbf 0$。这证明 $\neg\neg(P+\neg P)$。在命题 $P+\neg P$ 上应用 DNE，得所需判定。$\square$
 
 ## BL.3 Propositional resizing
 
@@ -75,11 +75,7 @@ $$
 \prod_{a:A}B(a).
 $$
 
-**证明.** 目标 $B(a)$ 不一定是命题，不能直接从截断消去取见证。先证明
-$$
-\sum_{b:B(a)}\prod_{b'}(b=b')
-$$
-是命题：两个中心由唯一性路径相等，第二分量由函数外延性和路径类型的相应命题性得到。于是可对命题截断消去，得到每个 $a$ 的唯一中心，再取第一投影。$\square$
+**证明.** 截断内的类型是 $\mathsf{isContr}(B(a))$。由 D.11，它在函数外延性下是命题，因而可以先消去截断到这个类型，再取第一投影得到 $B(a)$ 的项。$\square$
 
 ## BL.5 选择原则层级
 
@@ -90,28 +86,37 @@ $$
 \left\|\prod_{n:\mathbb N}B(n)\right\|.
 $$
 
-**定义 BL.14（依赖选择）。** 依赖选择断言：若关系 $R:A\to A\to\mathcal U$ 满足
+**定义 BL.14（依赖选择）。** 对集合 $A$ 和命题值关系 $R:A\to A\to\mathcal U_j$，设
 $$
-\prod_{a:A}\left\|\sum_{b:A}R(a,b)\right\|,
+\prod_{a:A}\left\|\sum_{b:A}R(a,b)\right\|.
 $$
-则从初值 $a_0:A$ 可仅仅构造序列 $a:\mathbb N\to A$，满足
+集合版依赖选择断言对每个初值 $a_0:A$ 都有
 $$
-a(0)=a_0,\qquad \prod_n R(a(n),a(n+1)).
+\left\|
+\sum_{\alpha:\mathbb N\to A}
+\left((\alpha(0)=a_0)\times\prod_{n:\mathbb N}R(\alpha(n),\alpha(n+1))\right)
+\right\|.
 $$
 
-**定义 BL.15（一般选择）。** 一般选择为
+**定义 BL.15（集合选择）。** 对指定宇宙中的集合 $A$ 与集合值族 $B$，集合选择断言
 $$
 \left(\prod_{a:A}\|B(a)\|\right)
 \to
 \left\|\prod_{a:A}B(a)\right\|.
 $$
-若结论未截断，则更强，通常不构造性。
+这是 HoTT Book 引理 3.8.2 的形式。基底的集合性是实质限制：HoTT Book 引理 3.8.5 在单值性下给出高阶基底的反例，其索引类型是布尔类型在宇宙中的连通分支。
+
+**命题 BL.15.1（全称未截断选择与单值性冲突）。** 设 $\mathcal U_i$ 含布尔类型并满足单值性。不存在对所有 $X:\mathcal U_i$ 及其集合性证明给出的选择函数 $\|X\|\to X$。因此，不能对所有这类集合值族把 BL.15 的结论改为未截断的依赖积。
+
+**证明.** 记 $T\coloneqq\sum_{X:\mathcal U_i}(\mathsf{isSet}(X)\times\|X\|)$。所述选择函数会给出截面 $s:\prod_{t:T}\mathsf{pr}_1(t)$。取 $t_0$ 的载体为 $\mathbf 2$，以附录 AE.8 的集合性和 $|\mathsf{false}|$ 作为后两个字段。用附录 H 的取反等价定义载体环路 $p\coloneqq\mathsf{ua}(\mathsf{negEquiv})$。后两个字段都是命题，故由 D.4 将 $p$ 提升为 $t_0$ 处的环路。对这个提升所得的环路应用第一投影，按 D.4 的构造恢复 $p$，这个计算对载体路径与第二分量路径归纳即可。截面 $s$ 的依赖作用给出沿此环路运输后的比较，而沿投影族的 transport 可化为沿投影路径 $p$ 的 transport，此公式也由路径归纳得到。由命题 6.9.1，该 transport 的值是 $\mathsf{negBool}(s(t_0))$，故取反有不动点。两个布尔分支均与 H.2 矛盾。若全称采用未截断选择，只要在单点索引和常值族 $X$ 上取它，再在唯一索引处求值，就会得到这种截面。$\square$
+
+**说明 BL.15.2（全类型排中律）。** 若对每个类型 $A:\mathcal U_i$ 都给出 $A+\neg A$，则也能从 $\|A\|$ 选点。左支直接返回 $A$ 的项；右支由 $\neg A$ 从 $\|A\|$ 消去至 $\mathbf 0$，再用空消去。所以这一全类型断言在上述单值宇宙中导致矛盾。HoTT Book 推论 3.2.7 给出同一限制。
 
 **事实 BL.16（选择影响）。** 可数选择常用于 Cauchy/Dedekind 比较、序列紧致性和实分析定理；依赖选择用于递归构造逼近序列；一般选择会显著改变构造性强度。附录 AW、BA、BI 中凡涉及选择均需标注具体版本。
 
 ## BL.6 Diaconescu 型风险
 
-**警告 BL.17（选择与排中律的相互作用）。** 在有足够 quotient、powerset 和 extensionality 的系统中，强选择原则可推出排中律。这类 Diaconescu 型结果说明：不能把“集合层选择”无条件加入并仍声称完全构造性。
+**外部输入 BL.17（Diaconescu）。** 在 HoTT Book §10.1.5 的单值理论中，集合选择 BL.15 推出命题排中律 BL.5。定理 10.1.14 使用命题 $P$ 的悬挂及其由布尔类型覆盖的映射，再用集合选择仅仅取一个截面，读出 $P$ 的判定。本书引用该定理。
 
 **使用规则 BL.18.** 本书允许三种模式：
 
@@ -121,7 +126,7 @@ $$
 
 ## BL.7 与 canonicity 的关系
 
-**原则 BL.19.** 若基础系统有计算 canonicity，加入非计算性公理如 LEM、choice 或 resizing 可能破坏 closed natural number term 的归约解释，除非采用 proof-irrelevant、公理化或 sheaf/realizability 模型给出替代语义。
+**边界 BL.19.** 某一特定系统的 canonicity 定理覆盖其陈述中的语法和归约规则。给系统另加排中律、选择或 resizing 后，若仍要证明闭自然数项归约到数码，须核对新公理在该语法中的计算规则，或引用扩张系统的独立元定理。
 
 **边界 BL.20.** Cubical univalence 的计算性不自动覆盖任意 classical axiom。把 cubical 口径下的证明与 classical HoTT 定理混用时必须区分数据内容和命题内容。
 

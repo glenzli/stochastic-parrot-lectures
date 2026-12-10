@@ -218,6 +218,19 @@ $$
 \mathsf{pr}_2(a,b)\equiv b:B(a).
 $$
 
+**规则 1.24.1（$\Sigma$ 的依赖消去）.** 写 $S\coloneqq\sum_{x:A}B(x)$。若在
+$\Gamma,z:S$ 中有 $C(z):\mathcal U_k$，并在 $\Gamma,a:A,b:B(a)$ 中给出
+$d(a,b):C((a,b))$，则对 $\Gamma\vdash z:S$ 有
+
+$$
+\Gamma\vdash\mathsf{ind}_{\Sigma,C}(d,z):C(z).
+$$
+
+在构造项上的计算规则为
+$\mathsf{ind}_{\Sigma,C}(d,(a,b))\equiv d(a,b):C((a,b))$。
+后文对任意依赖对按 $(a,b)$ 归纳时使用这条规则。两个投影可分别用常值 motive $A$
+和依赖 motive $z\mapsto B(\mathsf{pr}_1(z))$ 解释，后者在构造项上用第一投影的计算规则。
+
 **定义 1.25.** 若 $B$ 不依赖于 $x:A$，则 $\sum_{x:A}B$ 记为 $A\times B$。
 
 **命题 1.26（非依赖二元积的消去）.** 设 $A:\mathcal U_i$、$B:\mathcal U_j$、$C:\mathcal U_k$，且在语境 $x:A,y:B$ 中有 $c(x,y):C$。则存在函数

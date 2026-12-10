@@ -4,9 +4,9 @@
 
 ## BM.1 Local system
 
-**定义 BM.1（Abelian group local system）。** 对类型 $X$，一个阿贝尔群局部系数系统是族
+**定义 BM.1（阿贝尔群局部系统）.** 固定小群的层级 $i$。对类型 $X$，一个阿贝尔群局部系数系统是族
 $$
-L:X\to\mathsf{AbGroup}
+L:X\to\mathsf{AbGroup}_i
 $$
 其中 transport 沿路径
 $$
@@ -17,7 +17,7 @@ $$
 \mathsf{transport}^L(p):L(x)\cong L(y).
 $$
 
-**命题 BM.2（transport 给出 $\infty$-群胚作用，书内证明核）。** 对路径 $p:x=y$、$q:y=z$，
+**命题 BM.2（路径运输的复合律）.** 对路径 $p:x=y$、$q:y=z$，
 $$
 \mathsf{transport}^L(p\cdot q)
 =
@@ -35,43 +35,34 @@ $$
 
 ## BM.2 Local systems over delooping
 
-**定义 BM.4（$G$-module）。** 对群 $G$，$G$-module 是阿贝尔群 $M$ 加群同态
-$$
-G\to\mathsf{Aut}_{\mathsf{Ab}}(M).
-$$
+**定义 BM.4（$G$-模）.** 记 $\mathsf{Aut}_{\mathsf{Ab}}(M)$ 的乘法为普通函数复合。一个左 $G$-模是阿贝尔群 $M$ 配备群同态 $G\to\mathsf{Aut}_{\mathsf{Ab}}(M)$。
 
-**命题 BM.5（$BG$ 上局部系统等价于 $G$-module，证明架构）。** 若 $BG$ 是 $G$ 的 delooping，则 $BG$ 上的阿贝尔群局部系统等价于 $G$-module。
+**命题 BM.5（局部系统的基点作用）.** 若 $BG$ 是 $G$ 的 delooping，局部系统 $L$ 在其基点的 fiber $M$ 是左 $G$-模。
 
-**证明架构.** 从 $L:BG\to\mathsf{AbGroup}$ 取基点 fiber $M=L(\ast)$。每个 loop
+**证明.** 对应于环路 $p$ 的群元按
 $$
-\Omega BG\simeq G
+p\longmapsto\mathsf{transport}^{L}(p^{-1})
 $$
-经 transport 给出 $M$ 的自同构；BM.2 给出乘法相容。反向从 $G$-module 构造 associated family over $BG$，使用 $BG$ 的消去原则或 principal $G$-bundle 分类。两方向互逆依赖 delooping 的 encode-decode。
+作用。按 BM.2 和 $(p\cdot q)^{-1}=q^{-1}\cdot p^{-1}$，乘积 $p\cdot q$ 的作用等于 $p$ 的作用复合 $q$ 的作用。取反身路径得到恒等作用。若直接取正向 transport，则得到右作用 $m\cdot p\coloneqq\mathsf{transport}^L(p)(m)$。$\square$
+
+从给定模反构局部系统需要 $BG$ 的分类泛性质。对 $M$ 引入 $\mathsf{Aut}_{\mathsf{Ab}}(M)$ 的 delooping，并给出把群同态提升为带基点映射的分类定理后，才能通过该映射拉回相应的通用族。
 
 ## BM.3 Twisted Eilenberg-Mac Lane fibration
 
-**定义 BM.6（twisted EM fibration）。** 给定局部系统 $L:X\to\mathsf{AbGroup}$ 和 $n\ge1$，定义 over $X$ 的 fibration
-$$
-K(L,n)\to X
-$$
-其 fiber over $x:X$ 为
-$$
-K(L(x),n).
-$$
-沿路径的 transport 由 $L$ 的群同构诱导 EM 型之间的等价。
+**输入 BM.6（扭曲 Eilenberg–Mac Lane 族）.** 给定局部系统 $L:X\to\mathsf{AbGroup}_i$，对于每个 $n\ge0$，假设已经给定其扭曲 EM 类型族 $K(L,n):X\to\mathcal U_j$，点 $x:X$ 处取 Y.1 的 $K(L(x),n)$。族的数据包括零截面、加法、逆和群律同伦，以及纤维内逐次的环路等价，全部与路径运输相容。沿基底映射拉回时使用此族的预合成。
 
-**定义 BM.7（局部系数上同调）。** 定义
+**定义 BM.7（局部系数上同调）.** 记截面类型与其集合截断为
 $$
-H^n(X;L)\coloneqq
-\left\|\prod_{x:X}K(L(x),n)\right\|_0
+S_n(X;L)\coloneqq\prod_{x:X}K(L(x),n),
+\qquad H^n(X;L)\coloneqq\|S_n(X;L)\|_0.
 $$
-更准确地说，是 twisted EM fibration 的 section type 的 $0$-截断。
+零截面是 $S_n$ 的基点。阿贝尔群结构由 BM.6 的逐点运算和群律下降到截断。
 
-**边界 BM.8.** 若 $K(L,n)$ 的 total fibration 只作为外部输入给出，则 BM.7 是接口定义。完整书内定义需要 EM 型对群同构的 functoriality 和 universe-level fibration glueing。
+**边界 BM.8.** 对每个群分别选择 EM 型只提供点上的类型。BM.6 还要求 EM 结构沿群同构运输并在 $X$ 上形成相干类型族，本附录把这些数据列为输入。
 
 ## BM.4 Pullback
 
-**定义 BM.9（pullback local system）。** 对 $f:Y\to X$ 和 $L:X\to\mathsf{AbGroup}$，
+**定义 BM.9（pullback local system）。** 对 $f:Y\to X$ 和 $L:X\to\mathsf{AbGroup}_i$，
 $$
 f^\ast L(y)\coloneqq L(f(y)).
 $$
@@ -85,31 +76,23 @@ $$
 $$
 y\mapsto s(f(y)).
 $$
-再取集合截断。群结构保持由 EM 型点态群结构和函数外延性给出。$\square$
+再取集合截断。该映射逐点保持 BM.6 的加法和零元，所以截断映射是阿贝尔群同态。$\square$
 
 ## BM.5 Local coefficient long exact sequence
 
 **定义 BM.11（short exact sequence of local systems）。** $0\to L'\to L\to L''\to0$ 是逐点短正合，并且所有映射与 transport 群同构相容。
 
-**定理 BM.12（局部系数长正合列，证明架构）。** 短正合局部系统诱导长正合列
+**条件化推论 BM.12（局部系数长正合列）.** 对 BM.11 的短正合局部系统，假设 BM.6 的 EM 族被构造为对系数映射函子性的。进一步假设，对每一 $n\ge0$，$K(L',n)$ 在 $X$ 上通过与零截面及环路等价相容的识别，给出 $K(L,n)\to K(L'',n)$ 的逐纤维带基点纤维。于是有长正合列
 $$
 \cdots\to H^n(X;L')\to H^n(X;L)\to H^n(X;L'')
 \xrightarrow{\delta}H^{n+1}(X;L')\to\cdots .
 $$
 
-**证明架构.** 逐点短正合给出 EM fibration 的 fiber sequence
-$$
-K(L',n)\to K(L,n)\to K(L'',n).
-$$
-对 section type 应用 dependent mapping object 保持 fiber sequence，再取 $\pi_0$ 和 loop-space 识别。需要 EM 型的 delooping exactness。
+**证明（条件化推导）.** 取截面后仍是带基点纤维序列。对最后一个截面映射求零纤维，用函数外延性把“截面等于零”改写为逐点路径，再把逐点路径与截面合为逐纤维带基点纤维的截面。AP.8 因此适用。BM.6 的环路等价在截面上给出 $\pi_1 S_{n+1}(X;L'')\cong \pi_0 S_n(X;L'')$，对 $L'$、$L$ 同样成立。用输入中的相容性拼接各阶的 AP.8 片段得到所列正合列。$\square$
 
 ## BM.6 Twisted Mayer-Vietoris
 
-**定理 BM.13（Mayer-Vietoris with local coefficients，证明架构）。** 对 pushout cover
-$$
-X=U\cup_A V
-$$
-和局部系统 $L:X\to\mathsf{AbGroup}$，存在长正合列
+**条件化推论 BM.13（局部系数的 Mayer–Vietoris 序列）.** 设 $X$ 是 $U\leftarrow A\to V$ 的 homotopy pushout，$L$ 配备 BM.6 的 EM 族。采用沿 glue 的运输比较两侧在 $A$ 上的限制。假设逐阶限制映射及环路识别相容，则有长正合列
 $$
 \cdots\to H^n(X;L)\to
 H^n(U;L|_U)\oplus H^n(V;L|_V)
@@ -117,29 +100,21 @@ H^n(U;L|_U)\oplus H^n(V;L|_V)
 \xrightarrow{\delta}H^{n+1}(X;L)\to\cdots .
 $$
 
-**证明架构.** 与附录 BK 的常系数证明相同，但 mapping-out 对象换成 twisted EM fibration 的 section space。pushout 的 section 是两个限制 section 加上在 $A$ 上的相容路径。
+**证明（条件化推导）.** 在给定次数 $n$，对 $U,V$ 上的两个截面使用带基点映射 $(s,t)\mapsto s|_A-t|_A$。零纤维记录 $s,t$ 连同它们沿 glue 运输后在 $A$ 上的一条路径，因为减去同一截面是等价。依赖 pushout 消去及其计算规则把这一数据类型识别为 $X$ 上的截面类型。对该带基点纤维序列应用 AP.8，再用 BM.6 的环路识别拼接次数。$\square$
 
 ## BM.7 Postnikov coefficients
 
-**定义 BM.14（homotopy local system）。** 对 connected pointed type $X$，第 $n$ 同伦群族
-$$
-x\mapsto \pi_n(X,x)
-$$
-是 $X$ 上的局部系统。路径 transport 由改变基点同构给出。
+**定义 BM.14（同伦局部系统）.** 对类型 $X$ 和 $n\ge2$，取 $x\mapsto\pi_n(X,x)$。各 fiber 是附录 AC 构造的阿贝尔群。改变基点的同构由带基点换基与路径归纳给出，因此这是 BM.1 的局部系统。
 
-**命题 BM.15（$\pi_1$ 作用）。** 对 $n\ge2$，$\pi_1(X,x_0)$ 作用在 $\pi_n(X,x_0)$ 上。
+**命题 BM.15（$\pi_1$ 作用）.** 对 $n\ge2$，$\pi_1(X,x_0)$ 左作用于 $\pi_n(X,x_0)$。
 
-**证明.** loop $p:x_0=x_0$ 通过基点 transport 给出
-$$
-\Omega^n(X,x_0)\to\Omega^n(X,x_0).
-$$
-该映射保持 loop 复合，下降到集合截断得群自同构。BM.2 给出作用律。$\square$
+**证明.** 环路 $p:x_0=x_0$ 沿其逆路径对 BM.14 的纤维施加群自同构。群自同构类型是集合，因为函数到集合的类型是集合，且保运算和等价性是命题。故这个作用由集合截断递归下降到 $\pi_1(X,x_0)$。乘法律和单位律由 BM.5 给出。$\square$
 
-**定义 BM.16（twisted $k$-invariant）。** Postnikov tower 的第 $n$ 个 obstruction class 位于
+**说明 BM.16（扭曲 $k$-不变量的系数）.** 对 $n\ge1$，局部系统 $x\mapsto\pi_{n+1}(X,x)$ 的目标 $\mathsf{AbGroup}_i$ 是 1-type。其路径类型由第八章的结构等同性原则识别为群同构，而群同构类型是集合。故可按 L.7 沿 $X\to\|X\|_n$ 延拓此局部系统，记延拓为 $L_n$。使用来自 $L_n$ 的扭曲 EM 族时，Postnikov 的第 $n$ 个分类类应属于
 $$
-H^{n+2}(\|X\|_n;\pi_{n+1}(X))
+H^{n+2}(\|X\|_n;L_n).
 $$
-其中 $\pi_{n+1}(X)$ 按 BM.14 视为 $\|X\|_n$ 上的局部系统。
+这确定了系数和基底的类型。构造分类类并从中恢复下一层，另需附录 BJ 描述的分类输入。
 
 ## BM.8 扭曲系数的构造边界
 

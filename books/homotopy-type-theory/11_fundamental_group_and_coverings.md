@@ -34,9 +34,9 @@ $$
 \sum_{x:X}P(x).
 $$
 
-**例 11.6（圆的 universal cover 思路）.** 通过圆的递归原则定义族
+**例 11.6（圆上的整数覆盖）.** 本章取 $\mathbb S^1=\mathbb S^1_0$，并以 $\mathcal U_0$ 为下式的值域。通过圆的递归原则定义族
 $$
-\mathsf{code}:\mathbb S^1\to\mathcal U
+\mathsf{code}:\mathbb S^1\to\mathcal U_0
 $$
 使 $\mathsf{code}(\mathsf{base})\equiv\mathbb Z$，而沿 $\mathsf{loop}$ 的 transport 对应整数后继自等价。
 
@@ -52,13 +52,13 @@ $$
 $$
 \mathsf{ua}(\mathsf{succEquiv}_{\mathbb Z}):\mathbb Z=\mathbb Z.
 $$
-用圆递归原则 L.15 在宇宙中定义
+由于 $\mathbb Z:\mathcal U_0$，上述路径位于类型 $\mathcal U_0:\mathcal U_1$。以 $\mathcal U_0$ 为圆递归原则 L.15 的目标类型，定义
 $$
-\mathsf{code}:\mathbb S^1\to\mathcal U
+\mathsf{code}:\mathbb S^1\to\mathcal U_0
 $$
 并令
 $$
-\mathsf{code}(\mathsf{base})=\mathbb Z,
+\mathsf{code}(\mathsf{base})\equiv\mathbb Z,
 \qquad
 \mathsf{ap}_{\mathsf{code}}(\mathsf{loop})
 =
@@ -74,7 +74,7 @@ $$
 
 **定义 11.8.** 对圆，设
 $$
-\mathsf{code}:\mathbb S^1\to\mathcal U
+\mathsf{code}:\mathbb S^1\to\mathcal U_0
 $$
 为上节覆盖。定义
 $$
@@ -90,7 +90,7 @@ $$
 $$
 \mathbb Z\to(\mathsf{base}=\mathsf{base})
 $$
-由附录 M.15 的 loop 幂给出，把整数 $n$ 送到 $\mathsf{loop}^n$。关键相干条件由整数 successor 与右复合 $\mathsf{loop}$ 的关系给出。
+由附录 M.15 的 loop 幂给出，把整数 $n$ 送到 $\mathsf{loop}^n$。沿 $\mathsf{loop}$ 传输这个函数时，输入先沿逆向路径传输，因此相干方程为 $\mathsf{loop}^{\mathsf{pred}_{\mathbb Z}(n)}\cdot\mathsf{loop}=\mathsf{loop}^n$，见附录 N.5、N.7。
 
 **定理 11.10（圆的 loop space）.** 有等价
 $$
@@ -107,9 +107,17 @@ $$
 $$
 因此映射 $z\mapsto[\mathsf{loop}^z]$ 保持群运算，并与 encode 诱导的反向映射互逆。$\square$
 
-## 11.4 证明边界
+## 11.4 整数覆盖的总空间
 
-**警告 11.12.** $\pi_1(\mathbb S^1)\cong\mathbb Z$ 的完整证明不是一句“圆有一条环路”即可推出。关键是构造覆盖 $\mathsf{code}$，证明 transport 沿 $\mathsf{loop}$ 是后继，并建立 encode/decode 的逆性。
+**命题 11.12.** 整数覆盖的每个 fiber 都是集合，且总空间 $\sum_{x:\mathbb S^1}\mathsf{code}(x)$ 可收缩。
+
+**证明（书内证明）.** 各 fiber 的集合性由附录 N.9 给出。对每个 $x$，附录 N.8、N.10 给出 $(\mathsf{base}=x)\simeq\mathsf{code}(x)$ 的两条逆律，故逐纤维应用等价，在依赖对上给出
+$$
+\left(\sum_{x:\mathbb S^1}(\mathsf{base}=x)\right)
+\simeq
+\left(\sum_{x:\mathbb S^1}\mathsf{code}(x)\right).
+$$
+逆律在每个分量上由原纤维中的逆律和 $\Sigma$-路径公式得到。左边以 $(\mathsf{base},\mathsf{refl})$ 为中心可收缩，对第二分量中的路径应用固定起点的 J 即得收缩。因此右边也可收缩。$\square$
 
 ## 11.5 从 loop 数据到群同构
 

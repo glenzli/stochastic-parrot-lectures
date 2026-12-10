@@ -1,11 +1,11 @@
 # 资料源
 
-本书不是泛泛综述。每个核心定义、定理和外部输入都应能追溯到正式数学资料、教材、论文或经典文献。基础类型论、单值性、simplicial/cubical 语义、HIT、Rezk 与第十二章连通性来源于 2026-07-15 复核；附录 AO 的四组外部输入于 2026-07-12 按指定 arXiv 版本核查。引用版本可能变化时，必须重新核对版本、假设和定理编号。
+每个核心定义、定理和外部输入均以可定位的教材或论文为依据。2026-12-10 专题审校复核了修订涉及的 HoTT Book、Rezk 完备化、单值模型、Cubical 元理论及载于第十五至十七章的形式化来源。其余条目沿用 2026-07-15 前后的查核范围。引用版本变化时，需复核相应的假设和定理编号。
 
 ## S0 核心教材
 
 1.  The Univalent Foundations Program, *Homotopy Type Theory: Univalent Foundations of Mathematics*, Institute for Advanced Study, 2013, <https://homotopytypetheory.org/book/>.
-    用途：第 1-2 章的 universe/family 与 identity/transport 规则定位到 §§1.3、1.12、2.3 和 Appendix A；附录 D.1 的固定端点 J 及严格 $\beta$ 精确定位到 §1.12.2；函数外延性与单值性定位到 §§2.9-2.10、4.9；圆及其 induction/computation 定位到 Chapter 6。第 6 章定理 6.11 精确使用 Theorems 4.9.4-4.9.5，并限制到基底与 fibers 同属一个单值 universe 的实例。
+    用途：第 1–2 章的依赖类型、恒等类型和 transport 定位到 §§1.4、1.6、1.12、2.3 与 Appendix A；附录 D.1 的固定端点 J 精确定位到 §1.12.2。定理 6.11 使用 Theorems 4.9.4–4.9.5 的同宇宙实例及来源的 $\Pi$-η 规则；$\Sigma$ 使用依赖消去和命题性的 uniqueness，见 Corollary 2.7.3。排中律与选择的层级定位到 Corollary 3.2.7、§3.8（尤其 Lemma 3.8.5），商、基数和序数定位到 §§10.1–10.3。
 
 2.  Egbert Rijke, *Introduction to Homotopy Type Theory*, Cambridge University Press, 2025, DOI `10.1017/9781108933568`; prepublication version arXiv:2212.11082.
     用途：基础 HoTT、等价、h-level、univalence、truncation、circle 和 synthetic homotopy theory 的现代教材口径；涉及版本定位时优先使用 2025 年正式版。
@@ -16,7 +16,7 @@
 ## S1 模型论与 Cubical Type Theory
 
 4.  Chris Kapulkin, Peter LeFanu Lumsdaine, *The Simplicial Model of Univalent Foundations (after Voevodsky)*, JEMS 23 (2021), DOI `10.4171/JEMS/1050`, arXiv:1211.2851v5.
-    用途：第 15 章外部输入定理 15.5 与第 16 章 16.1；一个 univalent universe 的 simplicial set 模型、contextual-category coherence 和相对于带两个不可达基数的 ZFC 的一致性推论。该来源不支撑 HIT、normalization 或 judgmental computation。
+    用途：第 15 章 15.5–15.6 与第 16 章 16.1。Definition 1.2.10 与 Appendix A.2 指定理论，Theorems 3.4.2–3.4.3 给出模型与相对一致性。相对一致性使用带两个不可达基数的 ZFC。见 [arXiv:1211.2851v5](https://arxiv.org/abs/1211.2851v5)。
 
 5.  Cyril Cohen, Thierry Coquand, Simon Huber, Anders Mörtberg, *Cubical Type Theory: a constructive interpretation of the univalence axiom*, LIPIcs TYPES 2015 (2018), DOI `10.4230/LIPIcs.TYPES.2015.5`, arXiv:1611.02108.
     用途：第 16 章定义 16.2 与外部输入定理 16.3；interval/face lattice、$\mathsf{Path}$、composition/transport、Glue、univalence 和构造性 cubical set 语义。精确落点为 §§4、6、7.2、8；该对象语言的 $\mathsf{Path}$ 不与第 2 章的归纳 $\mathsf{Id}$ 静默等同。
@@ -25,10 +25,10 @@
     用途：第 9 章外部输入定理 9.11 和第 16 章 16.12.3；spheres、torus、suspensions、truncations、pushouts 的语法与语义、所有构造子的 judgmental computation、严格替换稳定性和 universe closure。论文不提供无条件的一般 HIT schema。
 
 7.  Simon Huber, *Canonicity for Cubical Type Theory*, Journal of Automated Reasoning 63 (2019), DOI `10.1007/s10817-018-9469-1`.
-    用途：第 16 章外部输入定理 16.6；CCHM calculus 中 name-variable contexts 的自然数 judgmental canonicity。不能自动推广到任意 cubical 变体或 HIT 扩展。
+    用途：第 16 章定理 16.6，name-variable contexts 的自然数 judgmental canonicity。定理定位 Corollary 4.21；规约使用 Lemma 4.11。见 [arXiv:1607.04156](https://arxiv.org/abs/1607.04156)。
 
-8.  Jonathan Sterling, Carlo Angiuli, *Normalization for Cubical Type Theory*, arXiv:2101.11479.
-    用途：第 16 章外部输入定理 16.6.1；univalent Cartesian cubical type theory 的 normalization、judgmental equality 可判定性和类型构造子单射性。
+8.  Jonathan Sterling, Carlo Angiuli, *Normalization for Cubical Type Theory*。
+    用途：定理 16.6.1。§I.D 指定含 $\Pi$、$\Sigma$、Path、Glue 和高阶归纳圆的 Cartesian cubical 语法，Theorems 42–43、Corollary 47 给出归一化、构造子单射性和判断相等可判定性。该论文的定理使用无宇宙构造子的版本。见 [arXiv:2101.11479v2](https://arxiv.org/abs/2101.11479v2)。
 
 9.  Michael Shulman, *The univalence axiom for elegant Reedy presheaves*.
     用途：presheaf models 和 univalence 的模型论背景；不替代第 16.1 节的 simplicial model 精确来源。
@@ -45,12 +45,12 @@
     用途：第 13 章外部输入定理 13.9 使用 Lemmas 6.8、6.15；第 14 章定理 14.11、附录 R.11 与 AA.8-AA.10 使用 Lemmas 8.1--8.2、Theorems 8.4--8.5 及 Remark 8.6。采用其 weak equivalence、单值目标限制函子和 Yoneda 本质像 Rezk completion 的精确版本；本书不把论文 Theorem 8.4 中的代表元相容、Hom transport 和函子律计算标为书内证明。Displayed categories、univalent bicategories 与合成高阶范畴另依附录 BE、BB 所列来源。
 
 13. Emily Riehl, Michael Shulman, *A type theory for synthetic $\infty$-categories*, Higher Structures 1 (2017), 147--224, DOI `10.21136/HS.2017.06`, arXiv:1705.07442v5, <https://doi.org/10.21136/HS.2017.06>.
-    用途：第 17 章外部输入接口 17.7 与附录 BB、AX；shapes/topes/extension types、Segal types、Rezk types、covariant families、dependent Yoneda lemma 和 bisimplicial Reedy 语义。该三层 simplicial type theory 的 directed hom 不与本书基础 identity type 混同。
+    用途：第 17 章 17.7 及附录 BB、AX。Theorems 9.1、9.5 给出合成 Yoneda 及其依赖形式；Propositions 10.1–10.2 给出 Segal type 中可逆边与其命题性。解释这些构造需使用该文的 shapes、topes 和 extension types。
 
 ## S3 合成同伦论与代数拓扑
 
 14. The Univalent Foundations Program, *Homotopy Type Theory: Univalent Foundations of Mathematics*, Chapter 8，特别是 Theorem 8.10.2（Blakers--Massey）与 Theorem 8.6.4（Freudenthal）。
-    用途：第十至十二章和附录 AD、AI、AL、AU、AY；本书采用 Theorem 8.10.2 的连通性结论，不把附录 AY 的抽象 path-code 包冒充该来源证明的内部重构。
+    用途：第十至十二章和附录 AD、AI、AL、AP、AU、AY。Lemma 6.8.2 给出 pushout 映射等价；Theorem 8.4.6 是纤维长正合列；Theorem 8.5.11、Theorem 8.6.17 和 Corollary 8.6.19 用于 Hopf 纤维与低阶球面计算。Blakers–Massey 与 Freudenthal 分别定位到 Theorems 8.10.2 和 8.6.4。
 
 15. Egbert Rijke, *The join construction*, arXiv:1701.07538，特别是 Theorems 2.2、6.9；另参 Brunerie、Licata、Finster、Lumsdaine、Shulman 等关于合成同伦论与球面同伦群的工作。
     用途：附录 AU 的 fiberwise join 与 join connectivity 外部输入，以及高级合成同伦论和低阶球面计算边界。
@@ -67,7 +67,7 @@
 ## S4 构造性数学与实数
 
 19. HoTT Book 中关于 Cauchy reals、Dedekind reals 和 HIT/HIIT 构造的章节。
-    用途：附录 AK、AR、AW 的构造性实数接口。
+    用途：附录 AK、AR、AW。Definition 11.3.2 和 Theorems 11.3.48–11.3.50 给出 Cauchy 实数的构造、序域结构与完备性；Theorem 11.2.14、Lemma 11.4.1、Corollary 11.4.3 给出嵌入及何时与 Dedekind 实数等价。
 
 20. Bishop and Bridges, *Constructive Analysis*.
     用途：构造性连续性、紧致性、级数、积分和选择原则边界。
@@ -108,6 +108,16 @@
 29. Nima Rasekh, *Non-Standard Models of Homotopy Type Theory*, arXiv:2508.07736v2, 2025-08-12, <https://arxiv.org/abs/2508.07736v2>.
     用途：附录 AO.4。Definition 2.7 定义 model/simplicial model filter；Theorems 2.13--2.14 给出模型范畴性质与类型构造的保持；Example 2.18 展示仍建模 HoTT 而失去 infinite (co)limits、local presentability、cofibrant generation 的 filter product；Corollaries 2.21--2.22 给出相应独立性与非标准自然数结论。
     采用/未采用：只在 Definition 2.7 的 model-filter 条件及需要时的 simplicial 条件下采用 Theorems 2.13--2.14；不推广到任意 filter、任意模型范畴或任意 HoTT 语法，也不把外部范畴性质转写成对象语言规则。
+
+## S8 本轮核对的形式化与扩展语言
+
+30. Lean Language Reference 的 Propositional Equality 与 Propositions。用于第十五章 15.7 的普通等式、`cast` 和定义性证明无关。源码以 Lean 4.35.0 复查。见 [Propositional Equality](https://lean-lang.org/doc/reference/latest/Basic-Propositions/Propositional-Equality/) 与 [Propositions](https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/)。
+31. Agda 2.9.0 手册，用于第十六章例 16.3.1，定位到 Glue 类型小节的 `ua`、`uaβ` 与 `transportRefl`。见 [Cubical](https://agda.readthedocs.io/en/v2.9.0/language/cubical.html#glue-types)。
+32. UniMath 快照 `d4de26f` 的 `UniMath.CategoryTheory.rezk_completion`，用于把第十四章的构造及限制函子本质满性对应到具体声明。见 [源码文档](https://unimath.github.io/doc/UniMath/d4de26f/UniMath.CategoryTheory.rezk_completion.html)。
+33. Daniel Gratzer、Jonathan Weinberger、Ulrik Buchholtz。Theorem 6.13 给出 triangulated type theory 中空间宇宙的 directed univalence；后续论文 Corollary 6.6 的 straightening–unstraightening 使用其 $\mathsf{Cat}$ 宇宙。见 [arXiv:2407.09146v2](https://arxiv.org/abs/2407.09146v2)、[arXiv:2602.02218](https://arxiv.org/abs/2602.02218)。
+34. Evan Cavallo、Emily Riehl、Christian Sattler，2026。§5 构造 simplicial 对象中的小 left fibration 分类子，Theorem 6.2.5 给出逐维比较，用于 16.12.0 的语义接口。见 [arXiv:2607.02420v1](https://arxiv.org/abs/2607.02420v1)。
+35. Jackson Brough，2026。用于附录 AK 的 Cubical Agda 阅读入口，覆盖 Cauchy 实数 HIIT、完备性及阿基米德有序域结构。见 [arXiv:2604.24782v1](https://arxiv.org/abs/2604.24782v1)、[hott-reals](https://github.com/utahplt/hott-reals)。
+36. Egbert Rijke、Michael Shulman、Bas Spitters，*Modalities in homotopy type theory*。Examples 1.7–1.8 给出附录 AT 所用的开、闭模态。见 [LMCS 16 (2020)](https://lmcs.episciences.org/6015/pdf)。
 
 ## 使用规则
 

@@ -10,7 +10,7 @@ X_\ast\coloneqq(X,x_0)
 $$
 其中 $X:\mathcal U$ 且 $x_0:X$。pointed 映射为
 $$
-f:X_\ast\to_\ast Y_\ast
+(X_\ast\to_\ast Y_\ast)
 \coloneqq
 \sum_{f:X\to Y}f(x_0)=y_0.
 $$
@@ -33,7 +33,7 @@ $$
 $$
 X\vee Y\to X\times Y,
 $$
-即 pushout
+其中 wedge 到积的箭头在两侧分别取 $x\mapsto(x,y_0)$ 与 $y\mapsto(x_0,y)$，基点粘合取反身路径。其 cofiber 的折叠点是 smash product 的基点。这个 cofiber 是 pushout
 $$
 \begin{array}{ccc}
 X\vee Y&\to&X\times Y\\
@@ -44,35 +44,19 @@ $$
 
 ## AM.2 基本泛性质
 
-**定义 AM.4（双基点消失映射）.** 给定 pointed 类型 $X,Y,Z$，一个双基点消失映射是函数
+**定义 AM.4（双基点消失映射）.** 给定带基点类型 $(X,x_0),(Y,y_0),(Z,z_0)$，一个双基点消失映射由 $f:X\times Y\to Z$、路径族
 $$
-f:X\times Y\to Z
+u:\prod_{x:X}f(x,y_0)=z_0,\qquad v:\prod_{y:Y}f(x_0,y)=z_0,
 $$
-连同路径
-$$
-\prod_{x:X}f(x,y_0)=z_0,\qquad
-\prod_{y:Y}f(x_0,y)=z_0
-$$
-以及在 $(x_0,y_0)$ 处的相干。
+以及路径 $u(x_0)=v(y_0)$ 组成。
 
-**命题 AM.5（smash product 递归）.** pointed 映射
-$$
-X\wedge Y\to_\ast Z
-$$
-等价于双基点消失映射 $X\times Y\to Z$。
+**命题 AM.5（smash product 的映射泛性质）.** $X\wedge Y\to_*Z$ 等价于上述双基点消失映射的类型。
 
-**证明（证明核）.** 由 AM.3 的 pushout 递归：从 $X\wedge Y$ 到 $Z$ 的 pointed 映射等价于从 $X\times Y$ 到 $Z$ 的映射，使得 $X\vee Y$ 的像被识别到 $z_0$。展开 wedge 的 pushout 递归，正得到两条基点消失条件及其交点相干。$\square$
+**证明（书内证明核）.** 先用 10.7 展开定义 AM.3 的 pushout。带基点映射在折叠点的值配有到 $z_0$ 的路径，因而可将余锥数据中单位类型上的映射收缩为以 $z_0$ 为值。剩余数据是 $f$ 及沿 $X\vee Y\to X\times Y$ 与常值 $z_0$ 的同伦。再按 L.20 用 wedge 的依赖消去展开这个同伦，得到 $u,v$ 与沿 wedge glue 的相容路径。沿 glue 在积中计算为反身路径，故相容性化为 $u(x_0)=v(y_0)$。反向用依赖消去组装同伦，再用 10.7 得到带基点映射。点、路径的计算给出数据一侧的逆律；对两个截面的逐点等式再用依赖消去及函数外延性得到另一侧。$\square$
 
-**命题 AM.6（球面 smash）.** 有等价
-$$
-\mathbb S^m\wedge\mathbb S^n\simeq\mathbb S^{m+n}.
-$$
+**条件化推论 AM.6（球面 smash）.** 对 $m,n\ge0$，采用 AM.7 及带基点等价 $\mathbb S^1\wedge T\simeq_*\Sigma T$、$\mathbb S^{k+1}\simeq_*\Sigma\mathbb S^k$。则 $\mathbb S^m\wedge\mathbb S^n\simeq_*\mathbb S^{m+n}$。
 
-**证明状态.** 证明对 $m,n$ 作归纳，使用 $\mathbb S^{k+1}\simeq\Sigma\mathbb S^k$ 与 smash 对悬挂的相容性
-$$
-\Sigma X\wedge Y\simeq\Sigma(X\wedge Y).
-$$
-后者需要 pushout 交换和更高相干。本书把该命题作为稳定方向的外部证明核。
+**证明（条件化推导）.** 对 $m$ 归纳。$m=0$ 用单位等价。归纳步将 $\mathbb S^{m+1}$ 改写为 $\mathbb S^1\wedge\mathbb S^m$，用结合等价把它与 $\mathbb S^n$ 的 smash 改写为 $\mathbb S^1\wedge(\mathbb S^m\wedge\mathbb S^n)$。再用归纳假设与悬挂识别。$\square$
 
 ## AM.3 对称幺半结构
 
@@ -89,51 +73,25 @@ $$
     $$
 4.  pentagon、triangle、hexagon 等 1-coherent 相干。
 
-**验证状态.** Ljungström 2024 给出该结构的证明。本书据此把 AM.7 作为可审计外部输入。
+**验证状态。** 采用 Ljungström，2024，Theorem 24，和 Remark 6 所给的 smash HIT 与 pushout 版本的识别。来源结论为 symmetric monoidal wild category，恰好提供所列层级的相干数据。[Symmetric monoidal smash products in homotopy type theory](https://doi.org/10.1017/S0960129524000318)
 
-**命题 AM.8（迭代 smash 的相干消解）.** 任意由 $n$ 个 pointed 类型通过 smash product 加括号和置换得到的两个表达式，在 AM.7 的相干约束下有规范等价。
-
-**证明状态.** 这是 symmetric monoidal coherence 的实例。传统证明需大量 pentagon/hexagon 检查；2024 工作给出适合 HoTT 的迭代 smash 归纳原则。本书只引用 1-coherent 层，不声称有完整 $\infty$-coherent symmetric monoidal 结构。
+**说明 AM.8（带次序的迭代 smash）。** 对一列有编号的带基点类型，给出两个括号化及一个指定的因子置换后，可用 AM.7 的结合、单位及交换等价组合出相应的带基点等价。具体相干等式沿用来源的 1-coherent 层级。若有重复因子，仍须保留指定的置换。
 
 ## AM.4 Cup product 的 smash 版本
 
-**定义 AM.9（外积）.** 对上同调代表元
+**定义 AM.9（约化外积的输入与构造）.** 固定交换环 $R$。假设附录 Y.14 的乘法 $K(R,p)\times K(R,q)\to K(R,p+q)$ 配有 AM.4 的零值路径及交点相干，因而诱导带基点乘法
 $$
-u:X\to K(R,p),\qquad v:Y\to K(R,q),
+m_{p,q}:K(R,p)\wedge K(R,q)\to_*K(R,p+q).
 $$
-外积为 pointed 映射
-$$
-X\wedge Y\to K(R,p+q)
-$$
-由 EM 乘法
-$$
-K(R,p)\wedge K(R,q)\to K(R,p+q)
-$$
-和 AM.5 的泛性质定义。
+给定约化上同调的带基点代表元 $u:X\to_*K(R,p)$、$v:Y\to_*K(R,q)$，外积由 $m_{p,q}\circ(u\wedge v):X\wedge Y\to_*K(R,p+q)$ 的类给出。普通上同调代表元不带基点数据，其乘法使用 Y.15 的笛卡尔积公式。
 
-**定义 AM.10（cup product 的对角定义）.** 对 $u,v:X\to K(R,\_)$，
+**定义 AM.10（约化 cup product）.** 对同一个带基点空间 $X$ 上的约化代表元 $u,v$，将 AM.9 的映射与约化对角
 $$
-u\smile v
+X\xrightarrow{\Delta}X\times X\longrightarrow X\wedge X
 $$
-可写为
-$$
-X\xrightarrow{\Delta}X\times X\to X\wedge X
-\xrightarrow{u\wedge v}K(R,p)\wedge K(R,q)
-\to K(R,p+q),
-$$
-其中 $X\times X\to X\wedge X$ 需在 reduced/pointed 口径下使用。
+复合。第二箭头在基点的相容由 smash 的折叠路径给出。
 
-**命题 AM.11（graded commutativity 的来源）.** cup product 的符号
-$$
-u\smile v=(-1)^{pq}v\smile u
-$$
-来自 smash product 的交换等价在球面因子
-$$
-\mathbb S^p\wedge\mathbb S^q\simeq\mathbb S^q\wedge\mathbb S^p
-$$
-上诱导的 Koszul 符号。
-
-**证明状态.** 完整证明需要 EM 型乘法、球面 smash、对称幺半相干和符号计算。附录 Y 把 graded commutativity 作为 EM 乘法输入；本附录说明该输入的几何来源。
+**说明 AM.11（交换与符号）。** 交换两个因子将约化对角与 smash 的交换等价相容地复合。因此，若要从 AM.10 证明 graded commutativity，尚需比较 $m_{p,q}$ 与经交换后所得的 $m_{q,p}$。该比较在集合截断后应给出因子 $(-1)^{pq}$。附录 Y.14 把这一符号律列为乘法输入。
 
 ## AM.5 谱的最小接口
 
@@ -158,6 +116,6 @@ $$
 
 ## AM.6 本附录的接口
 
-1.  附录 Y 的 cup product 输入 Y.14 可由 AM.7-AM.11 解释其相干来源。
+1.  附录 Y 的 cup product 输入 Y.14 在有 AM.9 所列数据时可用 smash 的带基点形式表示。
 2.  第十二章的谱入口应引用 AM.12-AM.15，而非只给一句纲要。
 3.  若后续要写稳定同伦论专章，第一步是把 AM.7 的 1-coherent 结构提升或替换为足以定义谱范畴的相干结构。

@@ -6,27 +6,25 @@
 
 ## 3.1 空类型与单位类型
 
-**规则 3.1（空类型形成）.** 在任意语境 $\Gamma$ 中，有
+**规则 3.1（空类型形成）.** 对每个宇宙层级 $i$，在任意合法语境 $\Gamma$ 中有
 $$
-\Gamma\vdash \mathbf 0:\mathcal U_0.
+\Gamma\vdash \mathbf 0_i:\mathcal U_i .
 $$
 
-**规则 3.2（空类型消去）.** 若 $\Gamma,x:\mathbf 0\vdash C(x):\mathcal U_i$，则有
+**规则 3.2（空类型消去）.** 若 $\Gamma,x:\mathbf 0_i\vdash C(x):\mathcal U_j$，则有
 $$
-\Gamma,x:\mathbf 0\vdash \mathsf{exfalso}_C(x):C(x).
+\Gamma,x:\mathbf 0_i\vdash \mathsf{exfalso}_C(x):C(x).
 $$
 
 空类型没有引入规则。
 
-**规则 3.3（单位类型）.** 在任意语境 $\Gamma$ 中，有 $\Gamma\vdash \mathbf 1:\mathcal U_0$，并有唯一规范构造子
+**规则 3.3（单位类型）.** 对每个 $i$，有 $\Gamma\vdash\mathbf 1_i:\mathcal U_i$ 及构造子 $\Gamma\vdash\star_i:\mathbf 1_i$。若 $\Gamma,x:\mathbf 1_i\vdash C(x):\mathcal U_j$，且 $\Gamma\vdash c:C(\star_i)$，则有
 $$
-\Gamma\vdash \star:\mathbf 1.
+\Gamma,x:\mathbf 1_i\vdash \mathsf{ind}_{\mathbf 1_i}(c,x):C(x),
+\qquad \mathsf{ind}_{\mathbf 1_i}(c,\star_i)\equiv c.
 $$
-其消去规则说：若 $\Gamma,x:\mathbf 1\vdash C(x):\mathcal U_i$，并且 $\Gamma\vdash c:C(\star)$，则可定义
-$$
-\Gamma,x:\mathbf 1\vdash \mathsf{ind}_{\mathbf 1}(c,x):C(x)
-$$
-并满足 $\mathsf{ind}_{\mathbf 1}(c,\star)\equiv c$。
+
+这些是各层分别给出的形成和消去规则。无下标的 $\mathbf 0,\mathbf 1,\star$ 指第 $0$ 层。
 
 **命题 3.4（单位类型有指定中心）.** 存在项
 $$
@@ -62,7 +60,7 @@ $$
 $$
 \neg A\coloneqq A\to\mathbf 0.
 $$
-合取可由 $\Sigma$ 型表示，析取可由和类型表示，存在量词可由 $\Sigma$ 型表示，全称量词可由 $\Pi$ 型表示。
+合取与全称量词分别由积与 $\Pi$ 型表示。和类型保存析取的分支，依赖和保存存在命题的见证。第八章会用命题截断给出只保留真值的析取与存在量词。
 
 **命题 3.9（爆炸律）.** 对任意类型 $A$，有函数 $\mathbf 0\to A$。
 
@@ -112,22 +110,23 @@ $$
 
 ## 3.4 布尔类型与可判定性
 
-**定义 3.16.** 布尔类型 $\mathbf 2$ 是有两个构造子的归纳类型：
+**定义 3.16.** 布尔类型取 $\mathbf 2\coloneqq\mathbf 1+\mathbf 1:\mathcal U_0$，规定
 $$
-\mathsf{false}:\mathbf 2,\qquad \mathsf{true}:\mathbf 2.
+\mathsf{false}\coloneqq \mathsf{inl}(\star),\qquad
+\mathsf{true}\coloneqq \mathsf{inr}(\star).
 $$
-它的消去规则要求分别给出两个分支。
+给出两个布尔分支后，用规则 3.3 把各分支扩张到对应的单位类型副本，再用规则 3.7 合并。两条布尔计算式由和类型和单位类型的 $\beta$ 规则给出。
 
 **定义 3.17.** 类型 $A$ 可判定，记为 $\mathsf{Dec}(A)$，若
 $$
 \mathsf{Dec}(A)\coloneqq A+\neg A.
 $$
 
-**警告 3.18.** 本书不默认每个类型都可判定，也不默认排中律
+**约定 3.18（排中律的量词）.** 命题排中律在每个指定层级断言
 $$
-\prod_{A:\mathcal U}(A+\neg A).
+\prod_{P:\mathcal U_i}\left(\left(\prod_{x,y:P}(x=y)\right)\to(P+\neg P)\right).
 $$
-若某章需要经典逻辑，必须显式声明。
+括号内的输入是第四章定义的命题性。第 BL 附录讨论这一可选原则以及在所有类型上断言可判定会产生的矛盾。
 
 ## 3.5 命题作为类型
 
@@ -137,8 +136,8 @@ $$
 | --- | --- |
 | $P\Rightarrow Q$ | $P\to Q$ |
 | $P\wedge Q$ | $P\times Q$ |
-| $P\vee Q$ | $P+Q$ |
-| $\exists x:A,\ P(x)$ | $\sum_{x:A}P(x)$ |
+| 保留分支的析取 | $P+Q$ |
+| 保留见证的存在量词 | $\sum_{x:A}P(x)$ |
 | $\forall x:A,\ P(x)$ | $\prod_{x:A}P(x)$ |
 | $\bot$ | $\mathbf 0$ |
 | $\top$ | $\mathbf 1$ |

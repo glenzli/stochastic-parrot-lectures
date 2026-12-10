@@ -67,8 +67,7 @@ $$
 $\mathsf{ua}(e),\mathsf{refl}_A:A=A$ 相等。对该路径作用
 $\mathsf{idtoequiv}$，再用单值性的逆律，得到
 $e=\mathsf{idEquiv}_A$，与假设矛盾。附录 H.7 取
-$A\equiv\mathbf 2$、$e\equiv\mathsf{negBool}$，并由
-$\mathsf{false}\ne\mathsf{true}$ 验证该自等价确实非平凡。$\square$
+$A\equiv\mathbf 2$，并取 $\mathsf{negBool}$ 及其等价性证明组成 $e$。该自等价在 $\mathsf{true}$ 上的取值与恒等等价不同，由 $\mathsf{false}\ne\mathsf{true}$ 验证。$\square$
 
 **警告 7.7.** 这不是矛盾。HoTT 允许 universe 具有高阶路径结构；它不要求所有类型都是集合。
 

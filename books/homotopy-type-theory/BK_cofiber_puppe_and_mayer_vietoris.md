@@ -24,7 +24,7 @@ $$
 \prod_{a:A}(g(f(a))=x_0).
 $$
 
-**证明.** 这是 pushout 非依赖递归原则的直接实例。左腿为 $f:A\to B$，右腿为常值映射 $A\to\mathbf 1$；在目标 $X$ 中的 cocone 数据正是 $g$、$x_0$ 和连接路径族。$\square$
+**证明.** 这是命题 10.7 的实例，采用函数外延性。左腿为 $f:A\to B$，右腿为常值映射 $A\to\mathbf 1$；在目标 $X$ 中的 cocone 数据正是 $g$、$x_0$ 和连接路径族。$\square$
 
 ## BK.2 Suspension as cofiber
 
@@ -47,44 +47,44 @@ A\xrightarrow{f}B\to\mathsf{cofib}(f)\to\Sigma A\to\Sigma B\to\Sigma\mathsf{cofi
 $$
 其中 $\mathsf{cofib}(f)\to\Sigma A$ 由 pushout 的边界映射给出。
 
-**命题 BK.5（边界映射构造，证明架构）。** 存在自然 pointed map
+**命题 BK.5（边界映射）.** 令 $A,B$ 的基点分别为 $a_0,b_0$，以折叠点为 $C_f\coloneqq\mathsf{cofib}(f)$ 的基点，并在本命题中取 $\Sigma A$ 的南极为基点。存在带基点映射
 $$
-\partial:\mathsf{cofib}(f)\to\Sigma A
+\partial:C_f\longrightarrow_*\Sigma A
 $$
-使得 $B\to\mathsf{cofib}(f)\to\Sigma A$ pointed-homotopic to constant。
+使 $i$ 后接 $\partial$ 等于常值带基点映射。
 
-**证明架构.** 用 BK.2 的递归泛性质定义 $\partial$。在 $B$ 上取 north；collapsed point 取 south；对每个 $a:A$，连接路径由 meridian $a$ 给出。相容性由 cofiber 的 pushout 路径构造子给出。
+**证明（书内证明）.** 用 BK.2 定义 $\partial$：在 $B$ 上取北极，折叠点取南极，对 $a:A$ 的 glue 取 $\mathsf{merid}(a)$。$\partial$ 在折叠点判断地等于南极。令 $i:B\to_* C_f$ 的基点路径为 $f$ 的基点路径之逆经 $i$ 的路径像，再接 $a_0$ 对应的 glue。于是 $\partial i$ 在各点取北极，其基点路径由 glue 的计算等于 $\mathsf{merid}(a_0)$。取逐点同伦 $\mathsf{merid}(a_0)$ 并用函数外延性得到到常值南极的函数路径；上述基点计算使它成为带基点映射类型中的路径。若取北极作为悬挂的基点，可沿 $\mathsf{merid}(a_0)^{-1}$ 改变目标基点。$\square$
 
-## BK.4 Puppe sequence
+## BK.4 从 cofiber 到映射纤维
 
-**定理 BK.6（Puppe sequence，证明架构 / 外部输入）。** 对 pointed map $f:A\to B$，迭代 cofiber 和 suspension 得到 Puppe 序列
+**命题 BK.6（带基点映射的零纤维）.** 固定 $f:A\to_*B$。对任意带基点类型 $Z$，有自然的带基点等价
 $$
-A\to B\to C_f\to\Sigma A\to\Sigma B\to\Sigma C_f\to\Sigma^2A\to\cdots
+(C_f\to_*Z)
+\simeq_*
+\mathsf{fib}_{f^\ast}\bigl(\operatorname{const}_{z_0}\bigr),
+\qquad
+f^\ast:(B\to_*Z)\longrightarrow_*(A\to_*Z).
 $$
-并且相邻两箭头的复合为零；在映射到任意 spectrum 或 EM 型后诱导长正合列。
 
-**证明架构.** 每一步由 cofiber 的 pushout 泛性质和 suspension-cofiber 等价构造。正合性由 mapping out of cofiber 把 nullhomotopy 转为 fiber 条件，再由 EM 型或谱的 loop-suspension 结构把相邻 fiber 识别为 loop。
+**证明（书内证明核）.** BK.2 的数据中，指定折叠点到 $z_0$ 的路径后，可以把折叠点的值归约为 $z_0$，留下 $g:B\to Z$ 及 $H:g\circ f\sim\operatorname{const}_{z_0}$。其中 $H(a_0)$ 与 $f$ 的基点路径确定 $g$ 的基点路径。反过来，指定 $g$ 的基点路径和带基点零同伦，等价于指定 $H$ 与一条等式，要求 $g$ 的基点路径为由 $H(a_0)$ 算出的那条路径。这一附加依赖和对固定 $H$ 可收缩。用函数外延性把带基点零同伦写成带基点映射类型中的等式，得到所列纤维。常值映射带常值同伦对应零纤维的基点。$\square$
+
+以 $i:B\to_*C_f$ 替代 $f$ 再用 BK.6，得到 $C_i$ 的映射类型等价于 $(A\to_*Z)$ 在常值映射的环路空间。再用 Y.9 的悬挂泛性质，经自然性将此余纤维识别为 $\Sigma A$。这说明为何 Puppe 序列的头四项为 $A\to B\to C_f\to\Sigma A$。
 
 ## BK.5 Reduced cohomology exactness
 
-**定义 BK.7（cofiber 上同调 connecting map）。** 对阿贝尔群 $G$ 和 cofiber sequence
+**定义 BK.7（cofiber 上同调的连接映射）。** 采用 Y.1 的 EM 型塔。对 $Z=K(G,n+1)$ 的 BK.6 带基点纤维序列使用 AP.6。通过 Y.1 的环路等价，把 $\pi_1(A\to_*K(G,n+1))$ 识别为 $\widetilde H^n(A;G)$。在此识别下，连接映射为
 $$
-A\to B\to C_f\to\Sigma A,
+\delta:\widetilde H^n(A;G)\longrightarrow\widetilde H^{n+1}(C_f;G).
 $$
-定义 connecting homomorphism
-$$
-\delta:\widetilde H^n(A;G)\to\widetilde H^{n+1}(C_f;G)
-$$
-为沿 suspension isomorphism 和 Puppe 边界映射的复合。
 
-**定理 BK.8（cofiber 长正合列，证明架构）。** 有长正合列
+**命题 BK.8（cofiber 上同调长正合列）。** 在 BK.7 的条件下有长正合列
 $$
 \cdots\to\widetilde H^n(C_f;G)\to\widetilde H^n(B;G)\to
 \widetilde H^n(A;G)\xrightarrow{\delta}
 \widetilde H^{n+1}(C_f;G)\to\cdots .
 $$
 
-**证明架构.** 将 cofiber sequence 映入 EM 型 $K(G,n)$。由 cofiber 泛性质，映射空间形成 fiber sequence；对 $\pi_0$ 和 loop space 应用附录 AP 的长正合列。悬挂同构见附录 Y。
+**证明（条件化推导）.** 对每个 $Z=K(G,n+1)$ 取 BK.6 的映射纤维序列，再用 AP.8。环路与带基点映射交换，此等价由函数外延性及基点相干给出，随后用 Y.1 将各个一阶同伦群识别为前一次数的上同调群。识别后的正合片段在相同次数与映射上相接。$\square$
 
 ## BK.6 Mayer-Vietoris
 
@@ -98,29 +98,16 @@ V&\to&X
 $$
 称其为 cover datum。这里 $X$ 是 $U$ 和 $V$ 沿 $A$ glue 得到的 homotopy pushout。
 
-**定理 BK.10（Mayer-Vietoris 长正合列，证明架构）。** 对阿贝尔群 $G$，有长正合列
+**命题 BK.10（Mayer–Vietoris 长正合列）。** 固定阿贝尔群 $G$ 和 Y.1 的 EM 型塔。对 BK.9 的 pushout 方块，有长正合列
 $$
 \cdots\to H^n(X;G)\to H^n(U;G)\oplus H^n(V;G)\to H^n(A;G)
 \xrightarrow{\delta} H^{n+1}(X;G)\to\cdots .
 $$
+第二张箭头取两个限制之差。
 
-**证明架构.** 由 pushout 的 mapping-out 泛性质，映射空间
-$$
-X\to K(G,n)
-$$
-是
-$$
-(U\to K(G,n))\times_{(A\to K(G,n))}(V\to K(G,n))
-$$
-的 pullback。把该 pullback fiber sequence 的 long exact homotopy sequence 下降到 $\pi_0$，并用 $H^n$ 的群结构识别差分映射。
+**证明（条件化推导）.** 令 $Z=K(G,n)$。命题 10.7 给出 $(X\to Z)$ 与两个限制映射的同伦拉回的等价。对 $u:U\to Z$、$v:V\to Z$，该拉回所需的相容路径 $u|_A=v|_A$ 等价于 $u|_A-v|_A=0$，因为逐点群律使减去 $v|_A$ 成为等价。因此拉回是限制之差在零点的纤维，各基点为常值零映射。应用 AP.8，再用 Y.1 和函数外延性把映射空间的一阶同伦群识别为低一次的上同调群，于是各阶片段拼接成所述序列。$\square$
 
-**边界 BK.11（局部系数）。** 若系数为 local system，则 Mayer-Vietoris 中 $G$ 必须沿 $X$ 的 fundamental groupoid 或 higher local system 变化。普通常系数版本不能直接替代局部系数版本。
-
-## BK.7 Excision
-
-**事实 BK.12（excision，外部输入 / 证明架构）。** 在 HoTT 中，excision 可由 Blakers-Massey、pushout 路径空间和 connectedness 条件表达。具体形式通常说某个 pushout 方块的 gap map 高连通。
-
-**连接.** 附录 AL、AU、AY 给出 Blakers-Massey、flattening 和 pushout path code；本附录的 Mayer-Vietoris 是 cohomological shadow。
+**边界 BK.11（局部系数）。** 上式中的群 $G$ 是常值系数。非平凡局部系数须使用附录 BM 的扭曲族与沿粘合路径的运输。
 
 ## BK.8 从 cofiber 到正合列的边界
 

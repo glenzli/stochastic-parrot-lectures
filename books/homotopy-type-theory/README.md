@@ -2,7 +2,7 @@
 
 作者：Dr. Stochastic Parrot
 状态：教材内容收口稿（第 0--17 章与附录 A--BO；证明身份和外部输入边界固定）
-最近资料核查：2026-07-15
+最近专题审校：2026-12-10，见[数学审查记录](MATH_REVIEW.md)
 主资料源：*Homotopy Type Theory: Univalent Foundations of Mathematics*；Egbert Rijke, *Introduction to Homotopy Type Theory*；cubical type theory、simplicial model、单值范畴论、合成同伦论和经典代数拓扑文献。
 
 这是一本中文 HoTT 教材。目标不是科普介绍，而是按严格教材方式，从依赖类型论的判断规则、恒等类型和路径代数开始，进入等价、函数外延性、单值性、高阶归纳类型、截断、同伦层级、合成同伦论、单值范畴论和当前研究边界。
@@ -12,6 +12,10 @@
 书籍状态见 [STATUS.md](STATUS.md)。资料源见 [SOURCES.md](SOURCES.md)，符号约定见 [NOTATION.md](NOTATION.md)，证明身份规则见 [B_proof_status_blueprints.md](B_proof_status_blueprints.md)，关键依赖边界见 [K_remaining_obligations.md](K_remaining_obligations.md)，出版审计见 [PUBLICATION_CLOSURE_AUDIT.md](PUBLICATION_CLOSURE_AUDIT.md)。
 
 本地验收入口为 [`validate.py`](validate.py)；它检查第 0-17 章导言、旧模板回归、Banach/Rezk 关键边界，并调用严格叙事审计、严格 OET 审计与 `git diff --check`。
+
+如果从“形式化数学”进入，可先读[第四部](#第四部单值范畴论与形式化数学)。第十五章的
+[布尔类型对照例](15_models_sources_and_boundaries.md#157-在-lean-中复查布尔自等价)
+附有可独立检查的 Lean 源文件。讲义按文本证明和外部输入的口径写作，机器检查覆盖该源文件明列的定理。
 
 ## 建议阅读顺序
 
@@ -28,6 +32,9 @@
 11. [第十章：圆、悬挂、Pushout 与同伦余极限](10_circle_suspension_pushouts.md)
 12. [第十一章：基本群、覆盖空间与圆的计算](11_fundamental_group_and_coverings.md)
 13. [第十二章：从环路到稳定现象](12_synthetic_homotopy_and_advanced_interfaces.md)
+
+### 第四部：单值范畴论与形式化数学
+
 14. [第十三章：预范畴、单值范畴与结构等同](13_univalent_categories.md)
 15. [第十四章：Yoneda、极限、伴随与 Rezk 完备化](14_yoneda_limits_adjunctions_rezk.md)
 16. [第十五章：模型语义、可靠性与相对一致性](15_models_sources_and_boundaries.md)
@@ -45,7 +52,7 @@
 - [附录 G：等价定义与同伦层级证明核](G_equivalence_definitions_hlevels.md)
 - [附录 H：布尔类型与 Universe 非集合性](H_bool_universe_not_set.md)
 - [附录 I：结构等同性原则证明核](I_structure_identity_principle.md)
-- [附录 J：一元代数签名的结构等同性](J_algebraic_signature_sip.md)
+- [附录 J：单载体代数签名的结构等同性](J_algebraic_signature_sip.md)
 - [附录 K：关键依赖与不可逆边界](K_remaining_obligations.md)
 - [附录 L：高阶归纳类型输入规则表](L_HIT_input_rules.md)
 - [附录 M：整数对象与 Successor 等价](M_integers_and_successor.md)

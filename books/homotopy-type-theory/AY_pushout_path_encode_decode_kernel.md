@@ -24,21 +24,14 @@ $$
    (\mathsf{inl}(b_0)=x)
    $$
    对每个 $x:P$ 给出；
-4. 两族路径
-   $$
-   \delta_{x,p}:
-   \mathsf{decode}_x
-   \bigl(\mathsf{transport}^{\mathsf{code}}(p,c_0)\bigr)=p
-   $$
-   其中 $p:\mathsf{inl}(b_0)=x$，以及
-   $$
-   \epsilon_{x,z}:
-   \mathsf{transport}^{\mathsf{code}}
-   (\mathsf{decode}_x(z),c_0)=z
-   $$
-   其中 $z:\mathsf{code}(x)$。
+4.  基点处的计算路径 $\mathsf{decode}_{\mathsf{inl}(b_0)}(c_0)=\mathsf{refl}_{\mathsf{inl}(b_0)}$，以及对每个 $x:P$ 和 $z:\mathsf{code}(x)$ 的路径
+    $$
+    \epsilon_{x,z}:
+    \mathsf{transport}^{\mathsf{code}}
+    (\mathsf{decode}_x(z),c_0)=z.
+    $$
 
-这一定义没有假设 code 由哪一种 HIT、zigzag 或 join 构造；具体构造必须另外给出上述四项，而不能用“取适当闭包”代替。
+具体构造仍须给出这些数据。例如要把某种 zigzag 当作 code，须另外定义它如何沿每条 glue 运输，解码后输运回原基码的结果也须逐项验证。
 
 **定义 AY.2（encode）.** 对一个 path-code 包，置
 $$
@@ -52,13 +45,7 @@ $$
 (\mathsf{inl}(b_0)=x)\simeq\mathsf{code}(x).
 $$
 
-**证明（书内证明）.** 取 $\mathsf{encode}_x$ 为正向函数、
-$\mathsf{decode}_x$ 为逆向函数。定义 AY.1 的 $\delta$ 正是
-$\mathsf{decode}_x\circ\mathsf{encode}_x\sim\mathsf{id}$，而
-$\epsilon$ 正是
-$\mathsf{encode}_x\circ\mathsf{decode}_x\sim\mathsf{id}$。
-因此 $\mathsf{decode}_x$ 是 $\mathsf{encode}_x$ 的准逆；由推论 G.7，
-$\mathsf{encode}_x$ 是等价。$\square$
+**证明（条件化书内证明）.** 取 $\mathsf{encode}_x$ 为正向函数、$\mathsf{decode}_x$ 为逆向函数。先证 $\mathsf{decode}_x(\mathsf{encode}_x(p))=p$，其中 $p:\mathsf{inl}(b_0)=x$。对终点 $x$ 与路径 $p$ 用固定起点的路径归纳。反身情形中 transport 计算为 $c_0$，故由 AY.1 的基点计算路径得到。另一个逆律由 $\epsilon_{x,z}$ 给出。应用 G.7，得到等价。$\square$
 
 ## AY.2 在 pushout 上形成 code 族
 
@@ -72,15 +59,15 @@ $$
 $$
 e_a:L(f(a))\simeq R(g(a)).
 $$
-单值性把 $e_a$ 变成宇宙路径 $\mathsf{ua}(e_a)$，pushout 的依赖消去据此给出 $\mathsf{code}$，满足
+单值性把 $e_a$ 变成宇宙路径 $\mathsf{ua}(e_a)$，以宇宙为值域的 pushout 递归据此给出 $\mathsf{code}$，满足
 $$
 \mathsf{code}(\mathsf{inl}(b))\equiv L(b),
 \qquad
 \mathsf{code}(\mathsf{inr}(c))\equiv R(c),
 $$
-而沿 $\mathsf{glue}_a$ 的 transport 命题地等于 $e_a$ 的底层函数。于是困难不在于写出 `encode`，而在于同时构造 $L$、$R$、所有 $e_a$、`decode` 及定义 AY.1 的两族相干路径。
+而沿 $\mathsf{glue}_a$ 的 transport 命题地等于 $e_a$ 的底层函数。于是困难不在于写出 `encode`，而在于同时构造 $L$、$R$、所有 $e_a$、`decode` 及定义 AY.1 的基点与输运相容性。
 
-宇宙层级也属于数据的一部分：若 $A,B,C$ 不在同一宇宙，以上族和 pushout 消去必须先作相应 universe lift。本附录不假设 impredicative universe 来消除这种提升。
+若 $A:\mathcal U_i,B:\mathcal U_j,C:\mathcal U_k$，则 $P:\mathcal U_{\max(i,j,k)}$ 由 L.19 的形成规则给出。固定 code 值所在的 $\mathcal U_\ell$，以 $\mathcal U_\ell:\mathcal U_{\ell+1}$ 为 L.20 递归的目标，单值性只作用于这一层的两个 code 值。
 
 ## AY.3 单次穿越不是完整 code
 

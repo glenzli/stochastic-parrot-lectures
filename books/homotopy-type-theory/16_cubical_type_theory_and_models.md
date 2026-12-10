@@ -6,7 +6,7 @@
 
 ## 16.1 Simplicial model
 
-**外部输入定理 16.1（一个单值宇宙的 simplicial set 模型）.** Kapulkin 与 Lumsdaine 给出 Voevodsky 构造的严格化表述：在经典集合论元理论中，以 Kan simplicial sets 构造 contextual category 模型，解释相应的 Martin-Löf 类型论，并使一个 universe 满足单值性。其相对一致性推论使用带两个不可达基数的 ZFC 作为元理论假设。
+**外部输入定理 16.1（一个单值宇宙的 simplicial set 模型）.** 在带两个不可达基数 $\beta<\alpha$ 的 ZFC 中，定理 15.5 给出 $\alpha$-小 simplicial sets 中的 contextual category 模型，解释 Kapulkin--Lumsdaine Definition 1.2.10 的对象理论。模型中的 $U_\beta$ 对该理论指定的构造封闭并满足单值性。相对一致性见推论 15.6。
 
 **来源与未重证边界。** 精确来源为 Kapulkin--Lumsdaine, *The Simplicial Model of Univalent Foundations (after Voevodsky)*, arXiv:1211.2851。论文构造模型并验证 univalence；本书不重证 weakly universal Kan fibration、coherence 或模型解释的可靠性。结论是条件性的相对一致性：若所用集合论元理论一致，则被解释的对象理论一致。它不把模型中的对象变成对象理论的项，也不推出 normalization、canonicity、HIT 规则或 judgmental computation。
 
@@ -27,6 +27,11 @@ $$
 
 **对象语言边界。** 第六章的 $\mathsf{ua}_i$ 是公理 6.8 所选逆，命题 6.9.1 只得到路径等式。CCHM 的 Glue 与归约规则说明另一对象语言中的计算内容；除非先给出两种语法的解释或保守性定理，不能据此把第六章的 $\beta_e$、$\eta_p$ 或 transport 等式升级为 judgmental equality。
 
+**例 16.3.1（Glue 的归约与 transport 路径）.** [Agda 2.9.0 手册的 Cubical 章节](https://agda.readthedocs.io/en/v2.9.0/language/cubical.html#glue-types) 给出一个具体例子。其示例用 Glue 定义 `ua e`，而
+$\mathsf{transport}(\mathsf{ua}(e),x)=e.1(x)$
+的证明 `uaβ e x` 应用 `transportRefl`。左边先按该实现的规则化到对 $e.1(x)$
+沿常值族的 transport，再用一条路径比较其结果。这里的两步分别有语法归约与路径证明的身份。
+
 **警告 16.4.** Cubical type theory 不是“HoTT Book 加上一个实现细节”。它改变了底层类型论的规则和计算行为。把 cubical 口径下的证明翻译到公理化 HoTT 需要逐项检查所用规则。
 
 ## 16.3 Canonicity 与 normalization
@@ -43,15 +48,17 @@ $$
 \cdot\vdash n\equiv\overline{k}:\mathbb N.
 $$
 
-这里“存在 $k$”是元语言量词，结论使用 judgmental equality。较弱的 homotopy canonicity 只要求对象语言中存在路径 $n=_{\mathbb N}\overline{k}$；两者不可互换。
+这里“存在 $k$”是元语言量词，结论使用 judgmental equality。对同一个闭项，
+homotopy canonicity 要求在元语言中找到 $k$，并在对象语言中找到闭项
+$p:n=_{\mathbb N}\overline{k}$。
 
 **外部输入定理 16.6（CCHM canonicity 的精确范围）.** Huber 对 CCHM cubical type theory 证明：若语境只含区间 name variables，且 $I\vdash n:\mathbb N$，则存在唯一 $k$ 使 $I\vdash n\equiv\overline{k}:\mathbb N$，并可有效计算该 $k$。
 
-**来源与边界。** 精确来源为 Simon Huber, *Canonicity for Cubical Type Theory*, Journal of Automated Reasoning 63 (2019), DOI `10.1007/s10817-018-9469-1`。该定理不是第二章的 J，也不自动覆盖任意 cubical 变体、resizing 或任意 HIT 扩展。
+**来源与边界。** Simon Huber, [*Canonicity for Cubical Type Theory*](https://arxiv.org/abs/1607.04156)，Corollary 4.21，归约到 numeral 用 Lemma 4.11；Journal of Automated Reasoning 63 (2019), DOI 10.1007/s10817-018-9469-1。适用语境只含区间名，适用规则由该文 §2 固定。
 
-**外部输入定理 16.6.1（Cartesian cubical normalization）.** Sterling 与 Angiuli 对 univalent Cartesian cubical type theory 证明 normalization，并推出 judgmental equality 的可判定性和类型构造子的单射性。
+**外部输入定理 16.6.1（Cartesian cubical normalization）.** Sterling 与 Angiuli 对含 $\Pi$、$\Sigma$、Path、Glue 和高阶归纳圆的 Cartesian cubical 语法证明 normalization，并推出此语法的 judgmental equality 可判定性和类型构造子的单射性。该语法通过 Glue 表达单值性，所列的归一化定理范围没有宇宙构造子。
 
-**来源与边界。** 精确来源为 *Normalization for Cubical Type Theory*, arXiv:2101.11479。它针对 Cartesian cubical syntax；不能仅凭同属“cubical”就迁移到 CCHM de Morgan calculus 或第 9 章的公理化 HIT 包。每个新增构造都需要重新验证 normalization/canonicity 保存性。附录 Z.4 记录这些元定理与对象语言的隔离原则。
+**来源与边界。** 见 Sterling--Angiuli, [*Normalization for Cubical Type Theory*](https://arxiv.org/abs/2101.11479v2)，§I.D、Theorems 42–43、Corollary 47。迁移到 CCHM 或增添 HIT 需要相应的 normalization 定理。附录 Z.4 记录这些元定理与对象语言的关系。
 
 ## 16.4 模型比较
 
@@ -61,7 +68,7 @@ $$
 
 **事实 16.8（weak/categorical univalence 的分离）.** 某些弱形式的单值性，例如 universe wild category 的 categorical univalence，并不推出函数外延性。Cavallo-Höfer 2026 给出模型分离结果；见附录 AO.1。
 
-**教材后果。** 第六章使用的仍是 universe univalence，不得用 categorical univalence 替代；附录 T 中单值性推出函数外延性的链条只适用于相应强口径，且本书非累积宇宙下只采用基底与 fibers 同属该单值 universe 的实例。
+**教材后果。** 附录 T 的推导使用第六章的 universe univalence、所引文献的具体 $\eta$ 规则，以及基底与 fibers 同属单值宇宙的假设。
 
 **事实 16.9（interval reversal）.** Cubical interval 是否带 reversal、connections、composition 和 Glue 结构会改变语法与模型。Cavallo-Sattler 2026 证明了若干 self-dual interval theories 中加入 reversal 的保守性，并给出 strict cubical type theory 模型；见附录 AO.3。
 
@@ -75,11 +82,17 @@ $$
 $$
 它不是 identity type，不能自动反向，也不能直接当作路径。
 
-**事实 16.12（directed univalence）.** 在相应的 simplicial HoTT 口径中，离散类型宇宙的 directed hom 可与函数类型等价：
+**事实 16.12（directed univalence）.** 在 Gratzer--Weinberger--Buchholtz 的 triangulated type theory 中，离散类型宇宙的 directed hom 与函数类型等价
 $$
 \mathsf{hom}_{\mathcal S}(A,B)\simeq(A\to B).
 $$
-这是一种 directed univalence，不是第六章的路径-等价单值性；研究接口见附录 AN，规则核见附录 AS。
+来源为 [*Directed univalence in simplicial homotopy type theory*](https://arxiv.org/abs/2407.09146v2)，Theorem 6.13。这里采用论文给出的空间宇宙及其协变纤维。研究接口见附录 AN，规则见附录 AS。
+
+**语义输入 16.12.0（simplicial 对象中的 directed univalence）.** 对一个 $\infty$-topos，
+Cavallo--Riehl--Sattler 在其 simplicial 对象范畴中构造小 left fibrations 的分类子。
+其 Theorem 6.2.5 对每个单纯形维数给出分类子上的箭头链与相应纤维间的函数链之间的等价，
+并证明该比较关于单纯形算子同伦自然。这是在指定模型中的语义定理。见
+[*Directed univalence for simplicial objects in an $\infty$-topos*](https://arxiv.org/abs/2607.02420v1) §§5–6。
 
 **事实 16.12.1（Rezk/Segal 高阶范畴接口）.** Synthetic $\infty$-category type theory 可把 Segal condition、Rezk completeness、functor Rezk object 和 dependent Yoneda 作为对象语言结构处理。附录 BB 给出本书使用的 Rezk/Segal 接口；附录 AX 给出 simplicial 语义接口。
 

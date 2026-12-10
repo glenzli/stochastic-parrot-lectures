@@ -6,15 +6,25 @@
 
 ## 10.1 圆的递归与映射空间
 
-**命题 10.1（圆到类型的映射数据）.** 对任意类型 $A$，从 $\mathbb S^1$ 到 $A$ 的函数由点 $a:A$ 和环路 $\ell:a=a$ 给出。
-
-**验证状态：HIT 递归原则。** 这是圆的非依赖递归原则。若要证明映射类型
+**命题 10.1（圆到类型的映射数据）.** 设 $X:\mathcal U_j$，采用第六章相应层级的函数外延性。取值映射
 $$
-(\mathbb S^1\to A)\simeq\sum_{a:A}(a=a)
+(f:\mathbb S^1_i\to X)\longmapsto (f(\mathsf{base}),\mathsf{ap}_f(\mathsf{loop}))
 $$
-还需要函数外延性和圆的依赖消去原则。完整证明需要逐项处理圆的依赖消去、transport 计算和整数后继相容性。
+给出
+$$
+(\mathbb S^1_i\to X)\simeq\sum_{x:X}(x=x).
+$$
 
-**例 10.2.** 取 $A\equiv\mathbb S^1$，点 $\mathsf{base}$ 与环路 $\mathsf{loop}$ 给出恒等映射的候选数据。
+**证明（书内证明）.** 圆递归子由数据 $(x,\ell)$ 给出函数 $r$。点计算 $r(\mathsf{base})\equiv x$ 和路径计算 $\mathsf{ap}_r(\mathsf{loop})=\ell$ 由 $\Sigma$-路径公式组成一条路径，给出第一个逆律。
+
+反过来，给定 $f$，令 $r$ 为对其取值数据作圆递归所得的函数。为构造同伦 $r\sim f$，在族 $P(y)\coloneqq(r(y)=f(y))$ 上作圆依赖消去。基点上的两端按点计算相同，取反身路径 $b$。对 $p:y=y'$，路径归纳给出
+$$
+\mathsf{transport}^{P}(p,h)
+=\mathsf{ap}_r(p)^{-1}\cdot h\cdot\mathsf{ap}_f(p).
+$$
+沿 $\mathsf{loop}$ 取 $h=b$，用递归的路径计算 $\mathsf{ap}_r(\mathsf{loop})=\mathsf{ap}_f(\mathsf{loop})$ 和逆律，右边等于 $b$。所以依赖消去给出所需同伦，再由函数外延性得到 $r=f$。取值和递归于是互为准逆，由附录 G.7 得等价。$\square$
+
+**例 10.2.** 取 $X\equiv\mathbb S^1_i$。点 $\mathsf{base}$ 与环路 $\mathsf{loop}$ 对应于圆的恒等映射，因为 $\mathsf{ap}_{\mathsf{id}}(\mathsf{loop})=\mathsf{loop}$。
 
 ## 10.2 悬挂
 
@@ -53,16 +63,23 @@ $$
 \mathsf{glue}:\prod_{a:A}\mathsf{inl}(f(a))=\mathsf{inr}(g(a)).
 $$
 
-**命题 10.7（Pushout 的递归泛性质）.** 要定义 $\mathsf{pushout}(f,g)\to X$，等价于给出 $u:B\to X$、$v:C\to X$ 和同伦
+**命题 10.7（Pushout 的映射泛性质）.** 采用第六章相应层级的函数外延性。对任意 $X:\mathcal U_\ell$，记 $P\coloneqq\mathsf{pushout}(f,g)$。限制到两个点族并对 glue 取路径像给出等价
 $$
-\prod_{a:A}u(f(a))=v(g(a)).
+(P\to X)\simeq
+\sum_{u:B\to X}\sum_{v:C\to X}\prod_{a:A}\bigl(u(f(a))=v(g(a))\bigr).
 $$
 
-**验证状态：HIT 递归原则。** 完整等价形式需要函数外延性和依赖消去原则。
+**证明（书内证明）.** 反向取规则 L.20 的递归子。给定 $(u,v,h)$，对其递归子取限制所得的前两项，逐点由两条点计算与 $u,v$ 一致。函数外延性给出这两条函数路径，它们的逐点路径都是反身路径。第三项沿这两条函数路径的 transport，在 $a$ 处由相应的逐点路径修正两端。这个计算由对两条函数路径作路径归纳得到，因此这里化为单位律。使用 glue 上的计算路径，再由函数外延性和 $\Sigma$-路径公式，得到限制后的数据与 $(u,v,h)$ 相等。
+
+给定 $F:P\to X$，令 $R$ 为对其限制数据作递归所得的函数。在族 $z\mapsto (R(z)=F(z))$ 上用规则 L.20 的依赖消去。左右点族都取反身路径。对每条 $p\coloneqq\mathsf{glue}(a)$，由命题 10.1 证明中的 transport 公式，相容条件化为
+$$
+\mathsf{ap}_R(p)^{-1}\cdot \mathsf{ap}_F(p)=\mathsf{refl}.
+$$
+这由 $\mathsf{ap}_R(p)=\mathsf{ap}_F(p)$ 的 glue 计算规则及逆律得到。所成同伦经函数外延性给出 $R=F$。两条逆律蕴涵所述等价。$\square$
 
 ## 10.4 同伦余极限
 
-**定义 10.8.** 在 HoTT 中，许多同伦余极限由 HIT 给出。Pushout 是基本二元同伦余极限；cofiber、wedge、smash product 可由 pushout 和悬挂组合构造。
+命题 10.7 把 pushout 刻画为 span 的同伦余极限。它把整个映射类型与余锥数据的类型比较，因此相容路径本身也进入泛性质。以下构造都用具体的 span 把这种粘合应用到带基点的例子。
 
 **例 10.9（Cofiber）.** 对 $f:A\to B$，其 cofiber 可定义为 pushout
 $$
@@ -85,9 +102,14 @@ $$
 
 **警告 10.11.** 许多传统拓扑语句在 HoTT 中需要重写为 HIT 的泛性质。例如“把子空间压成点”不是集合商直觉，而是 cofiber HIT 的递归和消去原则。
 
-**命题 10.12（HIT 构造的等价不变性）.** 若输入图中的类型和映射被等价替换，则由 HIT 定义的同伦余极限等价。
+**命题 10.12（Pushout 的等价不变性）.** 设 $B\xleftarrow{f}A\xrightarrow{g}C$ 与 $B'\xleftarrow{f'}A'\xrightarrow{g'}C'$ 是两个 span，并且对应顶点位于同一层宇宙。采用第六章相应层级的单值性与函数外延性。若给定等价 $\alpha:A\simeq A'$、$\beta:B\simeq B'$、$\gamma:C\simeq C'$ 和同伦
+$$
+\beta\circ f\sim f'\circ\alpha,\qquad
+\gamma\circ g\sim g'\circ\alpha,
+$$
+则 $\mathsf{pushout}(f,g)\simeq\mathsf{pushout}(f',g')$。
 
-**证明（pushout 证明核）。** 见附录 AI。对 pushout，使用两个 span 之间的等价和相干方块构造双向递归函数，再用 pushout 依赖消去证明复合与恒等同伦。cofiber、wedge 等基础同伦余极限由 pushout 表达，逐次应用 pushout 情形。更一般的同伦余极限函子性属于高阶 HIT 元理论。$\square$
+**证明（书内证明核）.** 见附录 AI.6。对应顶点的等价通过单值性化为宇宙路径；在三个顶点等价都取恒等的分支，函数外延性把两张相干方块给出的同伦化为图中两支箭头的路径。依次使用路径归纳后，结论化为一个 pushout 的恒等等价。$\square$
 
 ## 10.6 粘合数据如何成为泛性质
 
@@ -97,7 +119,7 @@ $$
 
 **练习 10.1.** 用 pushout 定义两个基点类型的 smash product。
 
-**练习 10.2.** 写出 $\mathsf{susp}(\mathbf 0)$ 的点构造和路径构造，并猜测其等价类型。
+**练习 10.2.** 写出 $\mathsf{susp}(\mathbf 0)$ 的点构造和路径构造，并证明它与二点类型等价。
 
 **练习 10.3.** 证明 pushout 到集合 $X$ 的函数由相容的一对函数给出。
 

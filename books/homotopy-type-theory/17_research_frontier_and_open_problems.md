@@ -30,9 +30,10 @@ $$
 $$
 其中右侧使用 fiber 可收缩意义下的等价。另一个可能的原则只把 universe path 与 wild category 中具有左右逆的函数比较；后者的逆律是函数路径，但不预先假设函数外延性。
 
-**定义 17.4（categorical univalence）.** 令
-$A\cong_{\mathrm w}B$
-表示由函数、逆函数和两条函数路径组成的 wild-category 同构数据。若规范映射
+**定义 17.4（categorical univalence）.** 对 $A,B:\mathcal U$，以附录 AO.2 的
+$A\cong_{\mathrm w}B$ 表示 wild-category 同构数据，包含函数 $f:A\to B$、
+左逆 $r:B\to A$、右逆 $s:B\to A$，以及函数路径 $rf=\mathsf{id}_A$ 和
+$fs=\mathsf{id}_B$。若规范映射
 $$
 (A=_{\mathcal U}B)\longrightarrow(A\cong_{\mathrm w}B)
 $$
@@ -42,13 +43,14 @@ $$
 
 **来源与边界.** Cavallo--Höfer, *Univalence without function extensionality*, arXiv:2605.00812v1，Definitions 1.1--1.4、Theorem 1.6/5.6；完整模型假设见附录 AO.1。本书只采用不蕴含结论，不把 polynomial model 的 extensive coproduct 或 strict $\eta$ 假设加入基础语言。
 
-与此相对，第六章定理 6.11 采用 HoTT Book Theorems 4.9.4--4.9.5：同一个 universe 的普通 univalence 推出相应的依赖函数外延性。两条结果合在一起给出严格区分：
+第六章定理 6.11 采用 HoTT Book Theorems 4.9.4–4.9.5。在该定理的
+$\eta$ 规则和宇宙条件下有
 $$
 \text{universe univalence}
 \Longrightarrow
 \text{function extensionality},
 $$
-而 categorical univalence 没有这个蕴含。研究边界因此由原则的精确右端类型决定，不能靠“都是单值性”消除。
+定理 17.5 的模型分离针对 $A\cong_{\mathrm w}B$ 这个右端类型。
 
 ## 17.3 半单纯形数据与无限相干
 
@@ -89,9 +91,14 @@ $$
 它与 $a=_Ab$ 是不同形成子。对可复合的
 $f:\mathsf{hom}_A(a,b)$、$g:\mathsf{hom}_A(b,c)$，Segal 条件要求合成及其二维填充的候选类型可收缩；可收缩性同时给出存在与所有高阶唯一性。Rezk 条件进一步要求对象 identity 与内部 categorical isomorphism 之间的规范映射为等价。
 
-**外部输入接口 17.7（synthetic $\infty$-categories）.** Riehl--Shulman 的三层 simplicial type theory 定义 Segal types、Rezk types 与 covariant families，并在该语言中证明 dependent Yoneda lemma；其 motivating semantics 使用 bisimplicial sets 的 Reedy 模型结构。
+**外部输入接口 17.7（synthetic $\infty$-categories）.** Riehl--Shulman 的三层 simplicial type theory 定义 Segal types、Rezk types 与 covariant families。具体地，若 $A$ 为 Segal type、$C:A\to\mathcal U$ 为 covariant family 且 $a:A$，则求值
+$$
+\left(\prod_{x:A}\mathsf{hom}_A(a,x)\to C(x)\right)\longrightarrow C(a),
+\qquad s\longmapsto s(a)(\mathsf{id}_a)
+$$
+是等价。该文的模型背景使用 bisimplicial sets 的 Reedy 模型结构。
 
-**来源与未重证边界.** Emily Riehl, Michael Shulman, *A type theory for synthetic $\infty$-categories*, Higher Structures 1 (2017), 147--224, DOI `10.21136/HS.2017.06`, arXiv:1705.07442v5。该来源加入 shapes、topes 和 extension types；本书不把这些判断解释为第十四章的一范畴 Rezk completion，也不从普通 identity type 推出 directed hom。
+**来源与未重证边界.** Emily Riehl, Michael Shulman, [*A type theory for synthetic $\infty$-categories*](https://arxiv.org/abs/1705.07442v5)，Theorem 9.1，依赖形式见 Theorem 9.5；Higher Structures 1 (2017), 147--224, DOI 10.21136/HS.2017.06。该结果使用 shapes、topes 和 extension types，以及 $C$ 的协变性。
 
 一个自然的比较问题是：给定该语言的模型，内部 Rezk type 如何对应外部 complete Segal space？回答需要从语法到 bisimplicial 语义的解释及适当的完备性或不变性结论，不能只比较两个定义的名称。
 
@@ -99,17 +106,17 @@ $f:\mathsf{hom}_A(a,b)$、$g:\mathsf{hom}_A(b,c)$，Segal 条件要求合成及�
 
 第十四章的 Rezk 完备化作用于一范畴对象；模型论中还可以对 HoTT 模型作 strict Rezk completion，使对象语言 identity terms 与 ambient cubical paths 更紧密地比较。二者有结构类比，但所在层次不同。
 
-**外部输入定理 17.8（闭布尔项的 homotopy canonicity）.** 在 Bocquet 所固定的 HoTT 语法中，每个闭项 $b:\mathbf 2$ 都满足
+**外部输入定理 17.8（闭布尔项的 homotopy canonicity）.** 令 $\mathcal S$ 为 Bocquet §4 所指定的 HoTT 的初始模型。对每个
+$b\in\mathcal S.\mathsf{Tm}(1,\mathbf 2)$，下列两个闭项集合的外部不交并有元素
 $$
-\mathsf{Id}_{\mathbf 2}(b,\mathsf{true})
-+
-\mathsf{Id}_{\mathbf 2}(b,\mathsf{false}).
+\mathcal S.\mathsf{Tm}\bigl(1,\mathsf{Id}_{\mathbf 2}(b,\mathsf{true})\bigr)
+\;\sqcup\;
+\mathcal S.\mathsf{Tm}\bigl(1,\mathsf{Id}_{\mathbf 2}(b,\mathsf{false})\bigr).
 $$
 
-**来源与边界.** Rafaël Bocquet, *Strict Rezk completions of models of HoTT and homotopy canonicity*, arXiv:2311.05849v2，Definitions 5.1--5.2、Theorems 5.18、6.1；模型的 global、algebraically cofibrant 与 components fibrant 假设见附录 AO.2。结论给出到规范布尔值的 identity term，不断言
-$b\equiv\mathsf{true}$ 或 $b\equiv\mathsf{false}$，也不覆盖任意扩展语法。
+**来源与边界.** Rafaël Bocquet, [*Strict Rezk completions of models of HoTT and homotopy canonicity*](https://arxiv.org/abs/2311.05849v2)，Definitions 5.1–5.2、Theorems 5.18、6.1。第 6.1 节的语法背景及模型选取见附录 AO.2。
 
-这个案例把三个层次分得很清楚：strict Rezk completion 是模型构造，gluing/sconing 给出元理论证明，最终结论是对象语言中的路径析取。若要升级为 judgmental canonicity，还需 normalization 或计算语义；若要覆盖新增 HIT、resizing 或 choice，又必须重新检查模型假设。
+证明在元理论中构造 strict Rezk completion 并作 gluing/sconing。结论为每个给定闭项在元语言中选出一个标准布尔值，同时给出一条对象语言中的路径。相应的 judgmental canonicity 会要求该布尔值与 $b$ 判断相等。
 
 ## 17.6 几何模态改变可表达的对象
 

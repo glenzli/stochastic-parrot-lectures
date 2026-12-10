@@ -71,16 +71,16 @@ $$
 
 Simplicial set 模型把类型解释为具有 Kan lifting 结构的纤维，把恒等类型解释为合适的路径对象。一个 universe 可以分类一类小 Kan fibration；其 universe path 不再是严格代码相等，因而有可能记录类型等价。
 
-**外部输入定理 15.5（单值 simplicial universe）.** 在带两个不可达基数的 ZFC 元理论中，Kapulkin--Lumsdaine 构造 contextual category 模型，解释论文所指定的 Martin--Löf 类型论，并使一个 universe 满足单值性。
+**外部输入定理 15.5（单值 simplicial universe）.** 在 ZFC 元理论中给定不可达基数 $\beta<\alpha$。Kapulkin--Lumsdaine 以 $\alpha$-小 simplicial sets 构造 contextual category 模型。它解释论文 Definition 1.2.10 的 $\Pi$、$\Sigma$、$\mathsf{Id}$、$W$、单位、空与和类型，以及一个对这些构造封闭的单值宇宙 $U_\beta$。
 
-**来源与未重证边界.** Kapulkin--Lumsdaine, *The Simplicial Model of Univalent Foundations (after Voevodsky)*, JEMS 23 (2021), DOI `10.4171/JEMS/1050`, arXiv:1211.2851v5。模型依赖 weakly universal Kan fibration 的构造、coherence 和 contextual-category 解释；本书不重证这些内容。该来源不同时证明本书全部 HIT、normalization、canonicity 或任意 universe hierarchy。
+**来源与未重证边界.** Kapulkin--Lumsdaine, [*The Simplicial Model of Univalent Foundations (after Voevodsky)*](https://arxiv.org/abs/1211.2851v5)，Theorems 3.4.2–3.4.3；JEMS 23 (2021), DOI 10.4171/JEMS/1050。模型依赖 weakly universal Kan fibration、coherence 和 contextual-category 解释。这里采用的范围固定为一个单值宇宙和论文 Appendix A.2 的构造子。
 
 **推论 15.6（条件性相对一致性）.** 设 $M$ 是上述元理论，$T$ 是该模型实际解释的对象理论。若 $M$ 一致，则 $T$ 一致：
 $$
 \mathsf{Con}(M)\Longrightarrow\mathsf{Con}(T).
 $$
 
-**证明（元语言）.** 若 $T$ 推出空类型的闭项，可靠性命题 15.3 会把它解释成模型中空对象的全局元素，与模型的集合论构造矛盾。因此 $T$ 的矛盾推导会给出 $M$ 中的矛盾。结论必须保留对 $M$ 一致性的条件。$\square$
+**证明（元语言）.** 若 $T$ 推出空类型的闭项，可靠性命题 15.3 会把它解释成模型中空对象的全局元素。这个解释会是一个从终 simplicial set 到空 simplicial set 的态射，在维数零就要求从单点集合到空集的函数。故 $T$ 的矛盾推导会给出 $M$ 中的矛盾。$\square$
 
 模型中的 simplicial map 或 homotopy 不是 $T$ 的语法项。要把外部构造反射回语法，还需要 reification、completeness 或 normalization 一类额外元定理。
 
@@ -108,15 +108,39 @@ T'\vdash J\quad\Longrightarrow\quad T\vdash J.
 $$
 保守性是语法可导性的反向结论，比“$T'$ 有一个也能解释 $T$ 的模型”更强。
 
-**命题 15.11（共同模型不足以证明保守性）.** 两个理论在同一数学范畴中都有可靠模型，不足以推出其中一个对另一个保守。
+**命题 15.11（共同模型不足以证明保守性）.** 即使扩张理论的一个模型在旧语言上的限制恰是旧理论的一个模型，扩张也可能证明新的旧语言等式。
 
-**证明.** 可靠性只把语法推导送到语义有效性。即使一个旧语言判断在共同模型中成立，也需要 completeness 才能反推出它在旧理论中可导；而共同模型假设没有提供 completeness。因此从这些前提无法构造定义 15.10 所需的反向蕴含。$\square$
+**证明.** 在有集合族模型的基础理论上加类型常量 $P:\mathcal U_0$ 和闭项常量 $c,d:P$，得到 $T$。再加入闭判断等式 $c\equiv d:P$ 得到 $T'$。令 $P$ 为单点集合、$c,d$ 为其唯一元素，可同时解释 $T$ 和 $T'$。在 $T$ 的另一个集合模型里取 $P=\{0,1\}$、$c=0$、$d=1$。由可靠性，旧语言判断 $c\equiv d:P$ 在 $T$ 中不可导，而在 $T'$ 中可导。$\square$
 
 比较 simplicial、cubical、two-level 或 directed 语法时，真正需要的因而是具体翻译、模型解释、初始性或保守性定理，而不是名称上的相似。第十六章将按这一标准阅读 canonicity、normalization 和若干 2026 年模型分离结果。
 
 ## 15.6 语义给出的解释与不给出的项
 
 集合族模型准确解释依赖数据，却因离散 universe identity 而不能验证单值性；simplicial 模型用高阶路径给出条件性相对一致性；cubical 语言进一步把区间、composition 和 Glue 放进语法，从而研究计算单值性。三者回答的是不同问题。一个模型可以证明规则有语义，一个可靠性定理可以传递推导，一个 normalization 定理可以分析闭项计算，而保守性还需要把扩展语言中的旧结论送回基础语法。保持这些箭头的方向，才能避免用外部几何直觉替代内部证明。
+
+## 15.7 在 Lean 中复查布尔自等价
+
+例 15.4 的论证也可以直接在 Lean 4 的对象语言中检验。Lean 将普通等式
+$p:\mathsf{Bool}=\mathsf{Bool}$ 放在证明无关的 `Prop` 中，因此 $p$ 与反身证明相等。
+沿 $p$ 的 `cast` 是恒等函数。布尔取反是自己的逆，而且在 `false` 上与恒等函数取值不同。因此没有这样的 $p$ 能使 `cast p` 等于布尔取反。两项结论都由
+[Lean 源文件](examples/LeanEqualityBoundary.lean) 给出。
+
+从仓库根目录运行下列命令即可复查定理类型和公理依赖。源文件只用 Lean 自带的 `Init`，
+末尾两次 `#print axioms` 对应取反的自逆性与它不可能来自 `cast` 的结论。
+
+```sh
+elan run leanprover/lean4:v4.35.0 lean books/homotopy-type-theory/examples/LeanEqualityBoundary.lean
+```
+
+比较两个系统中的对应陈述时，先定位各自的类型相等、等价和 transport。第六章的
+$\mathcal U_i$ 中，布尔取反等价经 $\mathsf{ua}_i$ 产生宇宙路径；上面的 Lean 陈述把类型相等放在证明无关的 `Prop`。复查源码时同时记录具体声明、工具版本和公理依赖。
+
+第十四章的 Rezk 完备化也可以按声明定位。在
+[UniMath 的 `d4de26f` 快照](https://unimath.github.io/doc/UniMath/d4de26f/UniMath.CategoryTheory.rezk_completion.html) 中，
+`Rezk_completion` 构造目标范畴，`Rezk_eta_fully_faithful` 和
+`Rezk_eta_essentially_surjective` 给出嵌入的两个性质，
+`pre_comp_rezk_eta_is_ess_surj` 则陈述预合成限制函子的本质满性。前两类声明检查构造，
+最后一个检查第十四章定理 14.11 泛性质中的一个分量。本书对该快照只做源码定位。
 
 ## 练习
 

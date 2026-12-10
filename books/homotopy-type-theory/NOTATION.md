@@ -19,8 +19,8 @@
 - $\sum_{x:A}B(x)$ 或 $\Sigma_{x:A}B(x)$：依赖对类型。
 - $A\to B$：非依赖函数类型，即 $\prod_{x:A}B$，其中 $B$ 不依赖于 $x$。
 - $A\times B$：非依赖积类型，即 $\sum_{x:A}B$，其中 $B$ 不依赖于 $x$。
-- $\mathbf 0$：空类型。
-- $\mathbf 1$：单位类型，其规范元素记为 $\star$。
+- $\mathbf 0_i$、$\mathbf 1_i$：分别在 $\mathcal U_i$ 中形成的空类型与单位类型，后者的规范元素为 $\star_i$。无下标时取第零层。
+- $\mathbf 2$：$\mathbf 1+\mathbf 1$，构造子为 $\mathsf{false}=\mathsf{inl}(\star)$ 与 $\mathsf{true}=\mathsf{inr}(\star)$。
 - $A+B$：和类型。
 - $\mathbb N$：自然数类型。
 - $\mathbb Z$：整数类型；第十一章默认指附录 M 的归纳整数 $\mathbb Z_{\mathsf{ind}}$。
@@ -39,7 +39,7 @@
 - 若 $f:A\to B$ 且 $p:x=y$，则 $\mathsf{ap}_f(p):f(x)=f(y)$。
 - 若 $P:A\to\mathcal U_j$、$f:\prod_{x:A}P(x)$ 且 $p:x=y$，则 $\mathsf{apd}_f(p):\mathsf{transport}^{P}(p,f(x))=f(y)$。
 - 若 $P:A\to\mathcal U_j$ 且 $p:x=y$，则 $\mathsf{transport}^P(p):P(x)\to P(y)$。
-- $\kappa_{p,u}:\mathsf{transport}^{\lambda\_.\,B}(p,u)=u$：常值族 transport 的逐点路径；函数级等式仍需函数外延性。
+- $\kappa_{p,u}:\mathsf{transport}^{\lambda\_.\,B}(p,u)=u$：常值族 transport 的逐点路径。例 2.9 直接用 J 得到函数类型中的路径。
 
 ## 等价与同伦层级
 

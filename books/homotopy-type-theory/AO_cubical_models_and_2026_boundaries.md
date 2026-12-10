@@ -6,11 +6,19 @@
 
 **定义 AO.1（wild category of a universe）.** 给定 universe $\mathcal U$，其 wild category 以类型为对象，以函数为态射，但不要求 Hom 为集合，也不截断高阶相干。
 
-**定义 AO.2（categorical univalence）.** 对 $A,B:\mathcal U$，记 $A\cong_{\mathrm w}B$ 为 wild category 中的同构：其底层是函数 $f:A\to B$，并有左右逆函数，逆律是函数类型中的路径。$\mathcal U$ 称为 categorically univalent，若 canonical map
+**定义 AO.2（categorical univalence）.** 对 $A,B:\mathcal U$，定义 wild category 中的同构类型为
+$$
+A\cong_{\mathrm w}B\coloneqq
+\sum_{f:A\to B}
+\left(\sum_{r:B\to A}(r\circ f=\mathsf{id}_A)\right)
+\times
+\left(\sum_{s:B\to A}(f\circ s=\mathsf{id}_B)\right).
+$$
+逆律的等号位于函数类型中。$\mathcal U$ 称为 categorically univalent，若由路径归纳构造的规范映射
 $$
 (A=_{\mathcal U}B)\longrightarrow(A\cong_{\mathrm w}B)
 $$
-对所有 $A,B$ 都是等价。这弱于把右端换成 homotopy equivalence $A\simeq B$ 的普通 universe univalence。
+对所有 $A,B$ 都是等价。反身分支取恒等函数及其两份恒等逆数据。
 
 **外部输入定理 AO.3（categorical univalence 不推出函数外延性）.** 存在 Martin-Löf type theory 模型，其 universe categorically univalent，但函数外延性失败。
 
@@ -31,13 +39,10 @@ $$
 $$
 作为 fibrant set 可收缩。该完备性给出 identity terms 与 ambient cubical paths 的等价，而不是对象语言中新添的 equality reflection。
 
-**外部输入定理 AO.6（homotopy canonicity 的 Rezk 路线）.** 在该文固定的 HoTT 语法中，初始模型 $\mathcal S$ 的任意闭布尔项 $b:\mathbf 2$ 满足
-$$
-\mathsf{Id}_{\mathbf 2}(b,\mathsf{true})
-+
-\mathsf{Id}_{\mathbf 2}(b,\mathsf{false}).
-$$
-证明在 cartesian cubical sets 的 topos 内构造 $\mathcal S$ 的 strict Rezk completion，再作 gluing/sconing。
+**外部输入定理 AO.6（homotopy canonicity 的 Rezk 路线）.** 在该文 §4 固定的
+HoTT 语法中，初始模型 $\mathcal S$ 的每个闭布尔项都有到一个标准布尔值的闭恒等项。
+定理 17.8 写出了元语言中两个闭项集合的和。证明在 cartesian cubical sets 的 topos 内构造
+$\mathcal S$ 的 strict Rezk completion，再作 gluing/sconing。
 
 **精确来源、采用与未采用假设.** Bocquet, *Strict Rezk completions of models of HoTT and homotopy canonicity*, arXiv:2311.05849v2（2025-10-08）。Definitions 5.1--5.2 给出 complete model 与 strict Rezk completion；Theorem 5.18 假设模型是 global、algebraically cofibrant 且 components fibrant；Remark 5.19 把初始语法置于该范围；Theorem 6.1 与 §6.2 给出上述 Boolean homotopy canonicity。本文只采用 Theorems 5.18、6.1 的元理论路线，不采用来源 §4 的 cumulative universe hierarchy、函数外延性、W-types 等作为本书基础规则，也不把 Theorem 5.18 扩大为“任意 HoTT 模型都有 strict Rezk completion”。它泛化一范畴的 Rezk completion，但不等同于本书第十四章的对象语言构造。
 

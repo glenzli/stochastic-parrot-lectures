@@ -21,10 +21,10 @@ $$
 
 ## U.1 预层范畴的对象与 Hom
 
-设 $\mathcal C$ 是预范畴。对象定义为附录 Q.1 的集合值预层：
+设 $\mathcal C_0:\mathcal U_i$，$\mathcal C(x,y):\mathcal U_j$。对象定义为附录 Q.1 的 $\mathsf{Set}_{\mathcal U_j}$ 值预层。附录 X.11 证明这里的对象类型满足
 $$
-\mathsf{PSh}(\mathcal C)_0\coloneqq
-\{P:\mathcal C^{op}\to\mathsf{Set}\}.
+\mathsf{PSh}(\mathcal C)_0\simeq
+\mathsf{Fun}(\mathcal C^{\mathsf{op}},\mathsf{Set}_{\mathcal U_j}).
 $$
 
 对预层 $P,Q$，定义 Hom：
@@ -33,7 +33,7 @@ $$
 \coloneqq
 \mathsf{Nat}(P,Q),
 $$
-其中 $\mathsf{Nat}(P,Q)$ 是定义 Q.3 的自然变换类型。
+其中 $\mathsf{Nat}(P,Q)$ 是定义 Q.3 的自然变换类型。对象类型的宇宙层级为 $\max(i,j+1)$，因为对象数据含有 $\mathcal C_0\to\mathcal U_j$。对固定的 $P,Q$，分量、自然性和态射索引只需层级 $i,j$ 的类型，故自然变换类型的层级为 $\max(i,j)$。
 
 **命题 U.1（自然变换 Hom 是集合）。** 对任意预层 $P,Q$，
 $$
@@ -187,11 +187,7 @@ $$
 $$
 (g\circ f)\circ h=g\circ(f\circ h),
 $$
-这是预范畴结合律的逆方向或正方向，取决于本书复合记号的括号约定。按 P.1 的约定，结合律给出
-$$
-g\circ(f\circ h)=(g\circ f)\circ h,
-$$
-必要时取路径逆。$\square$
+这正是 P.1 中结合律 $g\circ(f\circ h)=(g\circ f)\circ h$ 的逆路径。$\square$
 
 **定义 U.10（Yoneda 嵌入）。** 定义
 $$

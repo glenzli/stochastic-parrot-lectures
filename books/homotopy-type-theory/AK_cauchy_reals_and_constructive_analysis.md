@@ -32,34 +32,30 @@ $$
 $$
 组成。
 
-**定义 AK.4（近似相等）.** 两个 Cauchy 近似 $a,b$ 相等，若
+**定义 AK.4（近似相等）.** 两个 Cauchy 近似 $a,b$ 近似相等，若
 $$
-\prod_{\varepsilon,\delta>0}d_X(a(\varepsilon),b(\delta))<\varepsilon+\delta.
+\prod_{\varepsilon,\delta,\eta>0}d_X(a(\varepsilon),b(\delta))<\varepsilon+\delta+\eta.
 $$
 
 **命题 AK.5（近似相等是等价关系）.** 关系 AK.4 自反、对称、传递。
 
-**证明（证明核）.** 自反性是 Cauchy 条件。对称性由预度量对称性。传递性：若 $a\sim b$ 且 $b\sim c$，给定 $\varepsilon,\delta>0$，选择 $\gamma>0$ 使得 $\gamma+\gamma<\varepsilon+\delta$ 的剩余预算可容纳中间项；由
+**证明.** 自反性由 Cauchy 条件再合成 $d_X(a(\delta),a(\delta))<\eta$ 得到。
+对称性来自距离的对称。若 $a\sim b\sim c$，固定 $\varepsilon,\delta,\eta>0$，取 $\gamma=\eta/4$。两条近似相等分别给出
 $$
-d(a(\varepsilon/2),b(\gamma))<\varepsilon/2+\gamma
+d_X(a(\varepsilon),b(\gamma))<\varepsilon+2\gamma,\qquad
+d_X(b(\gamma),c(\delta))<2\gamma+\delta.
 $$
-和
-$$
-d(b(\gamma),c(\delta/2))<\gamma+\delta/2
-$$
-及三角不等式得
-$$
-d(a(\varepsilon/2),c(\delta/2))<\varepsilon/2+2\gamma+\delta/2<\varepsilon+\delta.
-$$
-再用 Cauchy 条件把 $a(\varepsilon)$ 与 $a(\varepsilon/2)$、$c(\delta/2)$ 与 $c(\delta)$ 连接。严格展开需固定有理数预算的具体选择；数学内容只用稠密性和有序域代数。$\square$
+三角不等式给出所需的 $\varepsilon+\delta+\eta$ 界。$\square$
+
+正余量保证了传递性。例如在 $\mathbb Q$ 中取 $a(\varepsilon)=\varepsilon$、$b(\varepsilon)=0$、$c(\varepsilon)=-\varepsilon$。三者都是 Cauchy 近似。去掉 $\eta$ 后，$a\sim b$ 和 $b\sim c$ 仍成立，但 $d(a(\varepsilon),c(\delta))=\varepsilon+\delta$。
 
 ## AK.3 HoTT Book 的 Cauchy 实数 HIT
 
-**输入 AK.6（Cauchy 实数高阶归纳-归纳规范）.** Cauchy 实数 $\mathbb R_C$ 与距离关系
+**外部输入 AK.6（Cauchy 实数高阶归纳-归纳规范）.** Cauchy 实数 $\mathbb R_C$ 与距离关系
 $$
 d(x,y)<\varepsilon
 $$
-可由高阶归纳-归纳类型给出，包含：
+采用 HoTT Book Definition 11.3.2 的高阶归纳-归纳规范。下列是本附录所用的构造和性质。
 
 1.  有理数嵌入 $\mathsf{rat}:\mathbb Q\to\mathbb R_C$；
 2.  对每个 Cauchy 近似 $a:\mathbb Q_{>0}\to\mathbb R_C$，极限点
@@ -68,17 +64,22 @@ $$
     $$
 3.  距离关系的构造子，确保 $\mathsf{rat}$ 保距、$\mathsf{lim}$ 确为极限；
 4.  路径构造子：若 $d(x,y)<\varepsilon$ 对所有 $\varepsilon>0$ 成立，则 $x=y$；
-5.  集合截断构造子：$\mathsf{isSet}(\mathbb R_C)$。
+5.  距离关系为命题，且所得实数类型是集合。
 
-**使用边界.** 这是高级 HIT/HIIT 输入。Brough 2026 给出该构造的严格路线；本书据此把 AK.6 视为外部输入，而不是从基础 HIT 清单附录 L 自动推出。
+**来源与形式化定位.** 构造见 HoTT Book §11.3.1 的 Definition 11.3.2，完备性见 Theorem 11.3.49。
+Jackson Brough 的 [2026 年 Cubical Agda 形式化](https://arxiv.org/abs/2604.24782v1)
+给出相应的 [独立源码](https://github.com/utahplt/hott-reals)，覆盖 Cauchy 完备性和阿基米德有序域结构。
 
 **命题 AK.7（实数是集合）.** $\mathbb R_C$ 是集合。
 
-**证明.** 由输入 AK.6 的集合截断构造子。$\square$
+**证明.** 直接采用外部输入 AK.6 第 5 项。$\square$
 
 **命题 AK.8（极限唯一性）.** 若 $x,y:\mathbb R_C$ 都是同一 Cauchy 近似 $a$ 的极限，则 $x=y$。
 
-**证明（证明核）.** 要用 AK.6 的分离路径构造子，只需证明对任意 $\varepsilon>0$ 有 $d(x,y)<\varepsilon$。由 $x$ 是 $a$ 的极限，取预算 $\varepsilon/2$ 得 $d(x,a(\varepsilon/2))<\varepsilon/2$；由 $y$ 是 $a$ 的极限得 $d(a(\varepsilon/2),y)<\varepsilon/2$。三角不等式给 $d(x,y)<\varepsilon$。$\square$
+**证明.** 极限 $x$ 满足对任意正有理数 $\delta,\theta$，有 $d(a(\delta),x)<\delta+\theta$。
+固定 $\varepsilon>0$，两份极限证明都取 $\delta=\theta=\varepsilon/4$，得
+$d(a(\varepsilon/4),x)<\varepsilon/2$ 与 $d(a(\varepsilon/4),y)<\varepsilon/2$。
+对称性与三角不等式给 $d(x,y)<\varepsilon$，再用 AK.6 的分离路径构造子。$\square$
 
 **定理 AK.9（Cauchy 完备性）.** 每个 $\mathbb R_C$ 中的 Cauchy 近似都有极限。
 
