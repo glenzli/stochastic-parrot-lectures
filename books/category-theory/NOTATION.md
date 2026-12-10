@@ -6,11 +6,11 @@
 
 - 固定 Grothendieck universes
   $$
-  \mathcal U\in\mathcal V\in\mathcal W.
+  \omega\in\mathcal U\in\mathcal V\in\mathcal W.
   $$
   若不特别说明，“集合”指 $\mathcal U$-小集合，即与 $\mathcal U$ 的某个元素双射的集合。
 - $\mathbf{Set}_{\mathcal U}$：以 $\mathcal U$ 中集合为对象的集合范畴。它在 $\mathcal V$ 层小、局部 $\mathcal U$-小，但不在 $\mathcal U$ 层小。
-- $\mathbf{Cat}_{\mathcal U}$：$\mathcal U$-小范畴和函子构成的范畴；它同样在 $\mathcal V$ 层小且局部 $\mathcal U$-小。
+- $\mathbf{Cat}_{\mathcal U}$ 以对象集和总态射集在 $\mathcal U$ 中的范畴编码为对象，以函子为态射。它在 $\mathcal V$ 层小且局部 $\mathcal U$-小，见命题 A.5。
 - 一个范畴称为 $\mathcal U$-小，若其对象集和总态射集都是 $\mathcal U$-小集合；称为局部 $\mathcal U$-小，若每个 Hom 是 $\mathcal U$-小集合。
 - 未另行声明的普通范畴默认在 $\mathcal V$ 层小且局部 $\mathcal U$-小。“小范畴”“小极限”“小余极限”中的“小”默认指 $\mathcal U$-小。
 - “本质 $\mathcal U$-小”表示等价于一个 $\mathcal U$-小范畴；它不表示给定对象集本身属于 $\mathcal U$。
@@ -140,11 +140,11 @@
   \operatorname{Fun}(\Delta^{\operatorname{op}},\mathbf{Set}_{\mathcal U}).
   $$
 - 标准 $n$-单纯形写作 $\Delta^n$。
-- 第 $i$ 个面写作 $d_i:\Delta^{n-1}\to\Delta^n$；第 $i$ 个退化写作 $s_i:\Delta^{n+1}\to\Delta^n$。
+- $\Delta$ 中的面映射记作 $\delta^i:[n-1]\to[n]$，退化映射记作 $\sigma^i:[n+1]\to[n]$。在单纯集 $X$ 上，它们分别诱导 $d_i:X_n\to X_{n-1}$ 和 $s_i:X_n\to X_{n+1}$。
 - 第 $i$ 个角（horn）写作 $\Lambda_i^n\subseteq\Delta^n$。
-- 单纯集的 join 写作 $X\star Y$。
+- 单纯集的 join 写作 $X\star Y$。$K^{\triangleleft}=\Delta^0\star K$ 的锥顶在左，$K^{\triangleright}=K\star\Delta^0$ 的锥顶在右。
 - slice quasi-category 写作 $C_{/p}$ 或 $C_{p/}$。
-- marked simplicial set 的常用标记写作 $C^\natural,C^\sharp,C^\flat$。
+- 标记单纯集 $C^\flat$ 标记退化边，$C^\sharp$ 标记全部边。对拟范畴 $C$，$C^\natural$ 标记等价边。对 Cartesian 纤维化 $p:X\to S$，$X^\natural_p$ 标记全部 $p$-Cartesian 边。
 - scaled nerve 写作 $N^{sc}(\mathcal B)$。
 - walking adjunction 的 $2$-范畴写作 $\operatorname{Adj}$。
 - quasi-category 指满足所有内角填充条件的单纯集。
@@ -159,7 +159,7 @@
 
 - 稳定 $\infty$-范畴中的映射谱写作 $\operatorname{Map}^{\operatorname{Sp}}_C(X,Y)$。
 - 谱的 smash product 写作 $E\wedge F$。
-- t-结构的截断函子写作 $\tau_{\ge n},\tau_{\le n}$；cohomology object 写作 $H^n(X)$。
+- t-结构沿悬挂编号，$C_{\ge n}=\Sigma^n C_{\ge0}$、$C_{\le n}=\Sigma^n C_{\le0}$。两个截断写作 $\tau_{\ge n},\tau_{\le n}$，第 $n$ 个上同调写作 $H^n(X)=\tau_{\le0}\tau_{\ge0}(\Sigma^n X)$。同调次数取相反号。
 - 滤过对象写作 $F_\bullet X$，associated graded 写作 $\operatorname{gr}_pX$。
 - $E_r$ 页谱序列写作 $E_r^{p,q}$。
 - 左、右、双模 $\infty$-范畴分别写作 $\operatorname{LMod}_A(C)$、$\operatorname{RMod}_A(C)$、${}_{A}\operatorname{BMod}_{B}(C)$。
@@ -262,7 +262,7 @@
 - 关系写作 $R:X\nrightarrow Y$，态射 $f$ 的图像关系写作 $\Gamma_f$，反向关系写作 $R^\circ$。
 - Regular 和 exact completions 写作 $\mathcal C_{\mathrm{reg}}$ 与 $\mathcal C_{\mathrm{ex}}$。
 - Cohesive 伴随串写作 $\Pi\dashv\operatorname{Disc}\dashv\Gamma\dashv\operatorname{Codisc}$。
-- Cohesive 模态写作 $\int,\flat,\sharp$；de Rham shape 写作 $X_{\mathrm{dR}}$。
+- Cohesive 模态写作 $\int,\flat,\sharp$。上下文 $\Gamma$ 中的模态写作 $\bigcirc_\Gamma$。de Rham 预栈记 $X_{\mathrm{dR}}$，测试环的经典约化商记 $R_{\mathrm{red}}$。
 - 层化空间的 exit-path $\infty$-category 写作 $\operatorname{Exit}(X)$。
 - Constructible sheaves 写作 $\operatorname{Shv}_{cbl}(X;\mathcal S)$。
 - $n$-重 Morita 范畴写作 $\operatorname{Alg}_n(C)$。
@@ -275,7 +275,7 @@
 - Galois 群写作 $\operatorname{Gal}(L/K)$。
 - 多项式函子用图 $I\xleftarrow{s}E\xrightarrow{p}B\xrightarrow{t}J$ 表示，并写作 $P=\Sigma_t\Pi_ps^*$。
 - Species 的解析函子写作 $\widehat F(X)=\sum_{n\ge0}F[n]\times_{\Sigma_n}X^n$。
-- W-type 通常写作 $W$，其结构映射写作 $\alpha:P(W)\to W$。
+- W-type 通常写作 $W$，其结构映射写作 $\alpha:P(W)\to W$。表示可达端函子初代数的初始链用 $X_\alpha$ 表示各阶段。
 - $\infty$-cosmos 写作 $\mathcal K$，其 homotopy 2-category 写作 $\mathcal K_2$，映射 quasi-category 写作 $\operatorname{map}_{\mathcal K}(A,B)$。
 - 态射正交写作 $f\perp g$；态射类正交写作 ${}^\perp\mathcal S$ 与 $\mathcal S^\perp$。
 - 正交因子化系统写作 $(\mathcal E,\mathcal M)$，弱因子化系统写作 $(\mathcal L,\mathcal R)$。

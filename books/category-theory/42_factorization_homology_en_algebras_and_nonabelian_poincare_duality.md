@@ -1,12 +1,10 @@
 # 第四十二章：因子化同调、$E_n$-代数与非阿贝尔 Poincare 对偶
 
-一个 $E_n$-代数描述在小 $n$-圆盘上可进行的局部运算；因子化同调通过对称幺半左 Kan 延拓，把这些局部数据沿任意 $n$-流形装配。Excision 把沿 collar-gluing 的几何分解送到相对张量积，因此 $S^1$ 上的因子化同调恢复 Hochschild homology，而 grouplike $E_n$-space 的情形给出非阿贝尔 Poincare 对偶。本章从 Disk$_n$-algebra 的普适定义推导这些例子和局部--整体公式。
-
-本章依赖 $\infty$-operad、presentable 对称幺半 $\infty$-范畴、Kan 延拓和 Morita theory。流形需带 framing 或相应 tangential structure；非阿贝尔对偶的 grouplike 与连通性假设会明确保留。
+给每个小圆盘赋一个代数值，怎样算出整个流形的值？圆周提供了最小的粘合例子。把圆周分成两个有两处交叠的开弧，两个交叠分量分别给出代数的左作用与右作用。下面用[第十八章](18_limits_adjunctions_in_infinity_categories.md)的高阶余极限写下构造，再用切割公式计算这个例子，得到 Hochschild 同调。
 
 ## 42.1 小圆盘范畴与 $E_n$-代数
 
-**定义 42.1.** $\operatorname{Disk}^{fr}_n$ 表示由有限个带标准 framing 的 $\mathbb R^n$ 的不交并组成的对称幺半 $\infty$-范畴，态射为保持 framing 的光滑开嵌入空间，幺半结构为不交并。下文简写为 $\operatorname{Disk}_n$；若改用其他 tangential structure，必须同时替换圆盘和流形范畴。
+**定义 42.1.** $\operatorname{Disk}^{fr}_n$ 是由有限个带标准 framing 的 $\mathbb R^n$ 的不交并组成的对称幺半 $\infty$-范畴，幺半结构为不交并。态射是光滑开嵌入，连同由其微分拉回的目标 framing 与源 framing 之间的指定相容同伦。下文简写为 $\operatorname{Disk}_n$；若改用其他切向结构，圆盘与流形范畴都采用该结构。
 
 **定义 42.2.** 设 $C^\otimes$ 为对称幺半 $\infty$-范畴。$C$ 中的 $E_n$-代数是对称幺半函子
 
@@ -18,33 +16,29 @@ $$
 
 **命题 42.3.** 若 $A$ 是 $E_n$-代数，则 $A$ 在单个圆盘 $\mathbb R^n$ 上的值决定其在 $\operatorname{Disk}_n$ 对象上的值。
 
-**证明.** $\operatorname{Disk}_n$ 的对象是有限不交并 $\bigsqcup_{i\in I}\mathbb R^n$。因为 $A$ 是对称幺半函子，
+**证明.** 对称幺半性给出
 
 $$
 A\left(\bigsqcup_{i\in I}\mathbb R^n\right)\simeq\bigotimes_{i\in I}A(\mathbb R^n).
 $$
 
-因此对象层面的值由 $A(\mathbb R^n)$ 和张量单位决定。运算空间中的嵌入给出 $E_n$-乘法及其高阶相干性。$\square$
+空并对应张量单位。若要确定函子在态射上的值，还需给出多圆盘嵌入诱导的乘法及其相干性。$\square$
 
 ## 42.2 因子化同调的 Kan 延拓定义
 
-**定义 42.4.** 记 $\operatorname{Mfld}^{fr}_n$ 为 framed $n$-维光滑流形与保持 framing 的开嵌入组成的对称幺半 $\infty$-范畴，幺半结构为不交并，并简写为 $\operatorname{Mfld}_n$。包含函子记作
+**定义 42.4.** 记 $\operatorname{Mfld}^{fr}_n$ 为 framed $n$-维光滑流形与 framed 开嵌入组成的对称幺半 $\infty$-范畴。这里的态射仍含定义 42.1 的 framing 相容同伦。幺半结构为不交并，简写为 $\operatorname{Mfld}_n$。包含函子记作
 
 $$
 i:\operatorname{Disk}_n\hookrightarrow\operatorname{Mfld}_n.
 $$
 
-**定义 42.5.** 设 $C^\otimes$ presentable，且张量积分别保持小余极限。$E_n$-代数 $A:\operatorname{Disk}_n\to C$ 的因子化同调是 $A$ 沿 $i$ 的对称幺半左 Kan 延拓：
+**定义 42.5.** 设 $C^\otimes$ 的底范畴可表现，且张量积分别保持小余极限。$E_n$-代数 $A:\operatorname{Disk}_n\to C$ 的因子化同调是 $A$ 沿 $i$ 的左 Kan 延拓，其在 $M$ 上的值为
 
 $$
-\int_M A=(\operatorname{Lan}_iA)(M).
+\int_M A\simeq\operatorname*{colim}_{(U\hookrightarrow M)\in\operatorname{Disk}_{n/M}}A(U).
 $$
 
-点态地，
-
-$$
-\int_MA\simeq \operatorname*{colim}_{(U\hookrightarrow M)\in\operatorname{Disk}_{n/M}}A(U).
-$$
+指标对象是嵌入 $M$ 的有限圆盘并。每一个圆盘并给出一个张量值，指标图中的嵌入则给出各值之间的结构映射。下面从公式取得这个延拓的对称幺半结构。
 
 **命题 42.6.** 对 $M=\mathbb R^n$，有自然等价
 
@@ -52,23 +46,24 @@ $$
 \int_{\mathbb R^n}A\simeq A(\mathbb R^n).
 $$
 
-**证明.** 在 overcategory $\operatorname{Disk}_{n/\mathbb R^n}$ 中，恒等嵌入 $\mathbb R^n\hookrightarrow\mathbb R^n$ 是终对象：任意圆盘并 $U\hookrightarrow\mathbb R^n$ 到它有唯一的 overcategory 态射，即该嵌入本身。终对象上的余极限等于该对象处的值，所以点态公式给出
-
-$$
-\int_{\mathbb R^n}A\simeq A(\mathbb R^n).
-$$
-
-$\square$
+**证明.** 在 $\operatorname{Disk}_{n/\mathbb R^n}$ 中，恒等嵌入是终对象。从任何 $U\hookrightarrow\mathbb R^n$ 到它的映射空间可缩，所以点态余极限等于 $A(\mathbb R^n)$。$\square$
 
 ## 42.3 不交并与张量结构
 
-**命题 42.7.** 因子化同调作为对称幺半左 Kan 延拓满足
+**命题 42.7.** 因子化同调把不交并送到张量积
 
 $$
 \int_{M\sqcup N}A\simeq\left(\int_MA\right)\otimes\left(\int_NA\right).
 $$
 
-**证明.** $\operatorname{Lan}_iA$ 是对称幺半函子，因为它按定义为对称幺半左 Kan 延拓。因此它把 $\operatorname{Mfld}_n$ 的幺半积，即不交并，送到 $C$ 中的张量积。代入 $M,N$ 即得公式。$\square$
+**证明.** 嵌入 $M\sqcup N$ 的每个连通圆盘落在唯一一侧。按这份分配把源分成圆盘并 $U_M,U_N$。切片中的态射及相容同伦也保持这份分配，因为 $M$ 与 $N$ 互为开闭补。拆分与取不交并互逆，给出
+
+$$
+\operatorname{Disk}_{n/(M\sqcup N)}
+\simeq \operatorname{Disk}_{n/M}\times\operatorname{Disk}_{n/N}.
+$$
+
+在这个指标积上，系数由 $A$ 的对称幺半性写成 $A(U_M)\otimes A(U_N)$。先按一侧取余极限，再按另一侧取。张量分别保持这两次余极限，给出所求等价。有限不交并的任意括号和置换都按目标分量拆分同一圆盘并，故这些比较继承 $A$ 的幺半相干性。$\square$
 
 **例子 42.8.** 若 $M=\varnothing$，则
 
@@ -76,17 +71,17 @@ $$
 \int_{\varnothing}A\simeq\mathbb 1_C.
 $$
 
-这是因为对称幺半函子保持幺半单位。
+空圆盘并是唯一能嵌入空流形的圆盘并，公式 42.5 因而取到 $A$ 的幺半单位值。
 
 ## 42.4 Excision
 
-**定义 42.9.** 设 $M$ 由沿柱状开集 $N\times\mathbb R$ 的 collar-gluing 分解
+**定义 42.9.** 柱形粘合（collar-gluing）把 $M$ 写为
 
 $$
 M=M_-\cup_{N\times\mathbb R}M_+.
 $$
 
-这种分解称为因子化同调的 excision 分解。
+这里 $N$ 是横截的 $(n-1)$ 维流形，交集有指定的乘积坐标，两边的框架结构在交集相容。可用连续映射 $M\to[-1,1]$ 表示这份数据，要求它在开区间上的原像是沿 $N$ 的乘积柱形，$M_-$ 和 $M_+$ 分别是 $[-1,1)$ 和 $(-1,1]$ 的原像。
 
 **外部输入定理 42.10（因子化同调 excision）.** 对 $E_n$-代数 $A$，上述分解诱导自然等价
 
@@ -96,33 +91,32 @@ $$
 \left(\int_{M_+}A\right).
 $$
 
-**命题 42.11.** Excision 蕴含因子化同调由圆盘值和流形分解递归控制。
+**命题 42.11.** 若一个流形由已知值的局部块经过有限次柱形粘合得到，且各粘合处的代数值和两侧作用已知，则可逐步算出其因子化同调。
 
-**证明.** 因子化同调在圆盘上由命题 42.6 计算，在不交并上由命题 42.7 计算。若一个流形可由圆盘、柱状边界和有限次 collar-gluing 得到，则每次 gluing 都由定理 42.10 把整体值表达为两个较小部分在公共边界值上的相对张量积。因此递归地由局部圆盘值和 gluing 数据确定。$\square$
+**证明.** 每次应用定理 42.10，用公共柱形值上的相对张量积代替这两块。起始块若为有限圆盘并，其值由命题 42.6 和 42.7 给出。$\square$
 
-## 42.5 圆周与 Hochschild homology
+## 42.5 把两个开弧拼成圆周
 
-**外部输入定理 42.12.** 设 $C$ 是 presentable 对称幺半稳定 $\infty$-范畴，张量积分别保持小余极限；若 $A\in\operatorname{Alg}_{E_1}(C)$，则
-
-$$
-\int_{S^1}A\simeq HH(A).
-$$
-
-更一般地，圆周因子化同调是 $A$ 作为 $A$-$A$ 双模的 trace。
-
-**命题 42.13.** 若 $A$ 是合适的 $E_1$-代数，则 $HH(A)$ 带有由 $S^1$ 的旋转诱导的圆作用。
-
-**证明.** 定理 42.12 把 $HH(A)$ 识别为 $\int_{S^1}A$。圆周的自同胚，特别是旋转，作用在 overcategory $\operatorname{Disk}_{1/S^1}$ 上，从而作用在点态余极限
+**外部输入定理 42.12.** 设 $C$ 满足定义 42.5 的可表现性和张量条件。对 $A\in\operatorname{Alg}_{E_1}(C)$，带平移不变框架的圆周满足
 
 $$
-\operatorname*{colim}_{\operatorname{Disk}_{1/S^1}}A(U).
+\int_{S^1}A\simeq A\otimes_{A^e}A\simeq HH(A),
+\qquad A^e=A\otimes A^{op}.
 $$
 
-这些作用随旋转参数连续相干，给出 $S^1$-作用。$\square$
+取两个开弧覆盖 $S^1$，让交集有两个区间分量，并用它们作柱形粘合。两侧开弧各给一个 $A$。沿柱形参数看，两个交叠分量的方向相反，故交叠的结合代数是 $A\otimes A^{op}$。两侧的作用是 $A$ 的左右乘法，所以 excision 给出上式中的相对张量积。$HH(A)$ 可用循环 bar 对象 $[m]\mapsto A^{\otimes(m+1)}$ 的几何实现计算。这个模型来自 $A$ 的双模 bar 分辨，其中外侧的两个自由因子在作相对张量后与另一份 $A$ 合并。见 [Ayala–Francis，*Factorization homology of topological manifolds*，Theorem 3.19](https://arxiv.org/pdf/1206.5522#page=19)。
+
+**命题 42.13.** 在定理 42.12 的条件下，$HH(A)$ 带有由圆周旋转诱导的圆作用。
+
+**证明.** 旋转保持圆周的框架，随参数给出 $\operatorname{Disk}_{1/S^1}$ 及其点态余极限上的相干作用。沿 42.12 的等价将此作用运输到 $HH(A)$。$\square$
+
+**例子 42.A（圆周上的共轭类）.** 取离散群 $G$，分别把它看成空间范畴和普通集合范畴中笛卡尔积下的结合代数。在空间中，循环 bar 对象的实现是一个作用群胚的分类空间。这个群胚以 $G$ 的元素为对象，以带标签的共轭 $x\xrightarrow{h}h^{-1}xh$ 为态射。具体地，循环 bar 的 $m$-单纯形 $(g_0,\ldots,g_m)$ 对应到从 $x=g_1\cdots g_mg_0$ 出发、依次标为 $g_1,\ldots,g_m$ 的态射串。第一个面把起点改为 $g_1^{-1}xg_1$，中间面乘相邻标签，最后一个面去掉最后的标签并保持 $x$。插入单位对应退化，且可由起点和标签恢复 $g_0$，因此这在单纯集上给出同构。
+
+每个共轭轨道对应一个连通分支。在 $x$ 的分支内，取对象 $x$ 的单对象子群胚，得到以中心化子 $C_G(x)=\{h\mid hx=xh\}$ 为自同构群的等价。特别地，$G=S_3$ 的代表可取恒等元、一个换位和一个三循环，中心化子分别是 $S_3,C_2,C_3$。故空间值因子化同调是 $BS_3\sqcup BC_2\sqcup BC_3$。改用集合值时，几何实现取普通余极限，按边识别顶点，只留下三个共轭类。
 
 ## 42.6 非阿贝尔 Poincare 对偶
 
-**定义 42.14.** $E_n$-空间 $A$ 称为 grouplike，若 $\pi_0(A)$ 在诱导的 $E_n$-乘法下为群。
+**定义 42.14.** 对 $n\ge1$，$E_n$-空间 $A$ 称为 grouplike，若 $\pi_0(A)$ 在诱导的 $E_n$-乘法下为群。
 
 **外部输入定理 42.15（非阿贝尔 Poincare 对偶）.** 若 $A$ 是 grouplike $E_n$-space，且 $M$ 是 framed $n$-manifold（允许非紧，但采用 compact support），则
 
@@ -130,47 +124,39 @@ $$
 \int_MA\simeq \operatorname{Map}_c(M,B^nA),
 $$
 
-其中 $B^nA$ 为 $n$-重 delooping，右侧为带紧支撑条件的映射空间。
+其中 $B^nA$ 为带基点的 $n$ 重 delooping，右侧按支撑紧集取同伦余极限，要求映射在该紧集外取基点。框架使一般切向结构下的截面空间写成这里的映射空间。见 [Ayala–Francis，Corollary 4.6](https://arxiv.org/pdf/1206.5522#page=27)。
 
 **命题 42.16.** 当 $M=\mathbb R^n$ 时，非阿贝尔 Poincare 对偶与命题 42.6 相容。
 
-**证明.** 命题 42.6 给出 $\int_{\mathbb R^n}A\simeq A$。另一方面，紧支撑映射 $\mathbb R^n\to B^nA$ 等价于基点映射 $S^n\to B^nA$，即
+**证明.** 命题 42.6 给出 $\int_{\mathbb R^n}A\simeq A$。按定义 42.14 取 $n\ge1$。闭球在紧支撑条件中共尾。要求映射在闭球外取基点，等价于从球盘把边界压到一点所得的球面作基点映射。扩大半径时，两个商球面之间的坍缩映射度数为一，所以相应的基点映射空间之间是等价。于是紧支撑映射空间为
 
 $$
 \Omega^nB^nA\simeq A,
 $$
 
-其中最后等价由 $A$ grouplike 且可 $n$-重 delooping 得到。$\square$
+其中最后等价由 $A$ grouplike 且可 $n$ 重 delooping 得到。$\square$
 
 ## 42.7 因子化代数与局部常值性
 
-**定义 42.17.** 流形 $M$ 上的 prefactorization algebra 是把 $M$ 中有限个两两不交开集到一个开集的包含
+**定义 42.17.** 流形 $M$ 上的预因子化代数为每个开集 $V$ 指定值 $F(V)$，并为有限个两两不交的开子集 $U_1,\ldots,U_k\subseteq V$ 给出相容于置换、单位和复合的结构映射
 
 $$
-U_1,\dots,U_k\subset V
+F(U_1)\otimes\cdots\otimes F(U_k)\longrightarrow F(V).
 $$
 
-送到结构映射
+**定义 42.18.** 若上述数据的一元部分对 Weiss 覆盖满足余层下降，则称为因子化代数。非空开集的 Weiss 覆盖要求每个有限点集都包含于某一个覆盖元中，下降使用非空有限交及其一元包含形成的余极限。若每个圆盘间的包含诱导等价，则称局部常值。若不交并上的结构映射 $F(U_1)\otimes\cdots\otimes F(U_k)\to F(\bigsqcup_iU_i)$ 是等价，则称满足乘法性。
 
-$$
-F(U_1)\otimes\cdots\otimes F(U_k)\to F(V)
-$$
+**外部输入定理 42.19.** 给 $\mathbb R^n$ 配标准框架，目标范畴满足定义 42.5 的可表现性和张量条件。采用有单位、满足乘法性的因子化代数模型时，$\mathbb R^n$ 上的局部常值因子化代数由 $E_n$-代数分类。比较把圆盘值送到代数对象，把多圆盘嵌入诱导的结构映射送到 $E_n$-运算。见 [Ginot，Theorem 9](https://arxiv.org/abs/1307.5213) 及 [Karlsson–Scheimbauer–Walde，Corollary 5.3.6](https://arxiv.org/abs/2403.19472)。
 
-并满足对称性、单位和复合相干性的资料。
+**命题 42.20.** 设 $M$ 是连通的带框架流形。对定理 42.19 所述比较给出的因子化代数，因子化同调识别为其在 $M$ 上的余全局截面。
 
-**定义 42.18.** Prefactorization algebra 称为 factorization algebra，若它还满足 Weiss cover 的 cosheaf 型 descent。
+**证明.** 带框架的 $M$ 上，$A$ 确定局部圆盘数据。比较定理用这些数据的同伦延拓计算余全局截面，这个延拓在 $M$ 上的点态余极限即定义 42.5。见 [Ginot，Theorem 8 及 Example 19](https://arxiv.org/abs/1307.5213)。$\square$
 
-**外部输入定理 42.19.** $\mathbb R^n$ 上局部常值 factorization algebras 与 $E_n$-代数等价。
-
-**命题 42.20.** 因子化同调可视为局部常值因子化代数在 $M$ 上的余全局截面。
-
-**证明.** $E_n$-代数 $A$ 经定理 42.19 对应到局部常值 factorization algebra。余全局截面按 Weiss cover 和圆盘覆盖取同伦余极限。因子化同调的点态公式正是对所有嵌入 $U\hookrightarrow M$ 的圆盘开集取余极限，因此二者由同一个局部到整体泛性质刻画。$\square$
-
-## 42.8 把局部代数沿流形积分
-
-因子化同调以 $E_n$-代数为局部系数，把流形分解转化为相对张量积。圆盘计算、对称幺半性和 excision 是它的三个基本公理。圆周上的情形恢复 Hochschild homology；grouplike $E_n$-空间的情形给出非阿贝尔 Poincare 对偶；因子化代数则给出同一结构的 cosheaf 表述。
+圆周计算中的两个作用会在[第四十八章](48_higher_morita_traces_and_en_koszul_duality.md)重现，那里把这次粘合写成 Morita trace。Weiss 下降的指标图及不交乘法在《Operad Theory：从代数运算到 infinity-operad》中有进一步说明。[第二十章因子化代数与几何应用](https://github.com/glenzli/stochastic-parrot-lectures/blob/main/books/operad-theory/20_factorization_algebras_fukaya_categories_and_geometry.md)
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第四十二章)
 
 **练习 42.1.** 定义 $\operatorname{Disk}_n$。
 
@@ -188,7 +174,7 @@ $$
 
 **练习 42.8.** 说明 excision 如何递归计算流形上的因子化同调。
 
-**练习 42.9.** 陈述 $\int_{S^1}A$ 与 Hochschild homology 的关系。
+**练习 42.9.** 陈述 $\int_{S^1}A$ 与 Hochschild homology 的关系。依例 42.A 计算离散群 $C_2$ 的空间值与集合值因子化同调。
 
 **练习 42.10.** 说明 $HH(A)$ 的圆作用来源。
 
@@ -198,4 +184,4 @@ $$
 
 **练习 42.13.** 验证非阿贝尔 Poincare 对偶在 $\mathbb R^n$ 上与局部计算相容。
 
-**练习 42.14.** 定义 factorization algebra，并说明其与 $E_n$-代数的关系。
+**练习 42.14.** 分别说明因子化代数的不交乘法、Weiss 下降和乘法性。陈述 $\mathbb R^n$ 上局部常值因子化代数与 $E_n$-代数的比较所用的假设。

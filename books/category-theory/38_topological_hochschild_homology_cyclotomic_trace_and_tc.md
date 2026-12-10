@@ -1,14 +1,6 @@
 # 第三十八章：Topological Hochschild homology、cyclotomic trace 与 $TC$
 
-Algebraic $K$-theory 对环和稳定范畴高度敏感，往往难以直接计算。Topological Hochschild homology $THH$ 把 Hochschild trace 提升为带圆作用的谱，cyclotomic Frobenius 又把不同固定点信息组织成 $TC$；cyclotomic trace
-
-$$
-K\to TC
-$$
-
-把 $K$-理论问题转化为圆作用、Tate construction 与 Frobenius 结构的谱论问题。本章从小稳定幂等完备 $\infty$-范畴的 trace 出发，解释 $S^1$-action 的来源，区分 $TC^-$、$TP$ 与 $TC$，并说明 localizing invariance 和纤维序列在计算中的位置。
-
-本章使用稳定 $\infty$-范畴、Morita theory、谱、circle actions、localizing invariants 与非交换 motives。Cyclotomic spectra 的模型和 Nikolaus--Scholze 公式作为外部输入；固定点、homotopy fixed points 与 Tate construction 不会用同一符号混写，并明确区分 localizing invariant $THH$ 与一般不保持滤过余极限的 $TC$。
+第三十章的 $THH$ 把 Verdier 局部化送到谱的纤维序列。要进一步和 $K$-理论比较，需要用到 $THH$ 的圆作用，以及每个素数的 cyclotomic Frobenius。本章由这些数据写出 $TC$，并说明相对比较与有限系数各自需要什么条件。
 
 ## 38.1 $THH$ 作为谱值 trace
 
@@ -17,10 +9,10 @@ $$
 **例子 38.2.** 对 $E_1$-ring spectrum $R$，$THH(R)$ 可由 cyclic bar construction 计算：
 
 $$
-[n]\mapsto R^{\otimes(n+1)}.
+[n]\mapsto R^{\wedge(n+1)}.
 $$
 
-其几何实现给出 $THH(R)$。
+这里张量是在球谱上取的 smash product。面映射使用乘法，其中最后一个面把末项与首项相乘，退化映射插入单位。其几何实现给出 $THH(R)$。
 
 **命题 38.3.** $THH$ 对 Morita equivalence 不变。
 
@@ -38,6 +30,8 @@ $$
 THH(A)\to THH(B)\to THH(C).
 $$
 
+该纤维序列也可在 cyclotomic spectra 中读取：定理 38.7 给出正合函子上的自然提升，忘到谱是正合且保守的，故可在底层谱上检验该方块是余纤维方块。[Blumberg–Gepner–Tabuada，§10.1](https://arxiv.org/abs/1001.2282) [Nikolaus–Scholze，推论 II.1.6](https://arxiv.org/abs/1707.01799)
+
 ## 38.2 圆作用与 cyclotomic structure
 
 **定义 38.5.** 设 $\mathbb T=S^1$。带圆作用的谱是函子
@@ -54,7 +48,7 @@ $$
 \varphi_p:X\to X^{tC_p}
 $$
 
-满足相干条件。这里 $X^{tC_p}$ 是 Tate construction。
+这里有限群 Tate 构造 $X^{tC_p}$ 是范数 $X_{hC_p}\to X^{hC_p}$ 的余纤维。它带有剩余 $\mathbb T/C_p$ 作用。沿 $\mathbb T\xrightarrow{\sim}\mathbb T/C_p$ 拉回这个作用，其中箭头是 $[z]\mapsto z^p$ 的逆，再要求 $\varphi_p$ 为 $\mathbb T$-等变映射。[Nikolaus–Scholze，定义 II.1.1](https://arxiv.org/abs/1707.01799)
 
 **外部输入定理 38.7.** 对每个小稳定幂等完备 $\infty$-范畴 $C$，$THH(C)$ 自然提升为 cyclotomic spectrum；该提升对 exact functors 自然。
 
@@ -70,16 +64,28 @@ $$
 TC^-(X)=X^{h\mathbb T},\qquad TP(X)=X^{t\mathbb T}.
 $$
 
-若 $X$ 是 bounded-below cyclotomic spectrum，则 Nikolaus--Scholze 公式在 $p$-完成后给出
+对 cyclotomic spectrum $X$，$TC(X)$ 是从带标准 cyclotomic 结构的球谱到 $X$ 的映射谱。其整系数公式为
+
+$$
+TC(X)\simeq\operatorname{fib}\left(
+X^{h\mathbb T}
+\xrightarrow{(\varphi_p^{h\mathbb T}-\operatorname{can}_p)_p}
+\prod_{p\text{ prime}}(X^{tC_p})^{h(\mathbb T/C_p)}
+\right).
+$$
+
+第一条映射由 $\varphi_p$ 取同伦不动点得到。第二条 $\operatorname{can}_p$ 先用 $X^{h\mathbb T}\simeq (X^{hC_p})^{h(\mathbb T/C_p)}$，再施以 $X^{hC_p}\to X^{tC_p}$。这是对所有素数同时施加 Frobenius 相容条件。[Nikolaus–Scholze，命题 II.1.9](https://arxiv.org/abs/1707.01799)
+
+若 $X$ 的底层谱下有界，则 Tate-orbit 识别在 $p$-完成后将该素数所在的靶项识别为 $TP(X)^\wedge_p$，并得到
 
 $$
 TC(X)^\wedge_p\simeq\operatorname{fib}\left(
-TC^-(X)^\wedge_p\xrightarrow{\operatorname{can}-\varphi_p}
+TC^-(X)^\wedge_p\xrightarrow{\varphi_p^{h\mathbb T}-\operatorname{can}_p}
 TP(X)^\wedge_p
 \right)
 $$
 
-其中 $\operatorname{can}$ 是 homotopy fixed points 到 Tate construction 的典范映射，$\varphi_p$ 由 cyclotomic Frobenius 及 Tate-orbit 识别诱导。无 bounded-below 假设时应使用 cyclotomic spectra 范畴中的原始 equalizer 定义，不能直接套用这一简式。
+这里的两条映射使用上面的同伦不动点和比较映射。若还比较经典 genuine cyclotomic 谱与 Nikolaus–Scholze 的模型，也须保留底层谱下有界的假设。[Nikolaus–Scholze，定理 II.3.8 与备注 II.4.3](https://arxiv.org/abs/1707.01799)
 
 **定义 38.10.** 对小稳定 $\infty$-范畴 $C$，定义
 
@@ -93,13 +99,13 @@ $$
 
 ## 38.4 Cyclotomic trace
 
-**外部输入定理 38.12（cyclotomic trace）.** 存在自然变换
+**外部输入定理 38.12（cyclotomic trace）.** 记 $K$ 为连通代数 $K$-理论。存在自然变换
 
 $$
 \operatorname{tr}_{cycl}:K(C)\to TC(C)
 $$
 
-从 algebraic $K$-theory 到 topological cyclic homology，称为 cyclotomic trace。它对 exact functors 自然，并与 Morita equivalence 相容。
+从代数 $K$-理论到 topological cyclic homology，称为 cyclotomic trace。它对正合函子自然，并与 Morita 等价相容。该 trace 也有非连通 $K$-理论的扩张。[Blumberg–Gepner–Tabuada，§10](https://arxiv.org/abs/1001.2282)
 
 **定义 38.13.** Dennis trace 是自然变换
 
@@ -107,7 +113,7 @@ $$
 K(C)\to THH(C),
 $$
 
-cyclotomic trace 则利用 $THH$ 的 cyclotomic 结构构造。二者相容，但一般不存在自然映射 $THH(C)\to TC(C)$ 使 Dennis trace 按字面因子化为 cyclotomic trace；“refinement”指额外结构，而不是该方向上的函子分解。
+它是 cyclotomic trace 与典范映射 $TC(C)\to THH(C)^{h\mathbb T}\to THH(C)$ 的复合。第一步忘掉 Frobenius 相容性，第二步忘掉圆作用。
 
 **命题 38.14.** 若 $C\simeq D$ Morita equivalent，则 cyclotomic trace 的方块
 
@@ -125,25 +131,27 @@ $$
 
 ## 38.5 Dundas-Goodwillie-McCarthy 定理
 
-**外部输入定理 38.15（Dundas-Goodwillie-McCarthy）.** 对合适的 connective ring spectra 映射 $A\to B$，若其在 $\pi_0$ 上为带 nilpotent kernel 的满射，则相对 $K$-理论与相对 $TC$ 在 $p$-完成后等价：
+**外部输入定理 38.15（Dundas-Goodwillie-McCarthy）.** 设 $A\to B$ 是 connective $E_1$-环谱的映射，且 $\pi_0(A)\to\pi_0(B)$ 是满射，其核理想的某个幂为零。相对 cyclotomic trace 给出整系数等价
 
 $$
-\operatorname{fib}(K(A)\to K(B))^\wedge_p
+\operatorname{fib}(K(A)\to K(B))
 \simeq
-\operatorname{fib}(TC(A)\to TC(B))^\wedge_p.
+\operatorname{fib}(TC(A)\to TC(B)).
 $$
+
+因此对每个素数 $p$，两个相对谱的 $p$-完成也等价。例如第二十七章的 $k[\epsilon]/(\epsilon^2)\to k$ 的核平方为零，满足此比较的假设。[Dundas–Goodwillie–McCarthy，*The Local Structure of Algebraic K-Theory*](https://link.springer.com/book/10.1007/978-1-4471-4393-2) [Clausen–Mathew–Morrow，定理 1.2 及其注脚](https://arxiv.org/abs/1803.10897)
 
 **命题 38.16.** 在定理 38.15 的假设下，若能计算 $TC(A)\to TC(B)$ 的纤维，则可计算相对 $K$-理论的 $p$-完成。
 
-**证明.** 定理直接给出两个纤维谱的 $p$-完成等价。谱等价保留所有同伦群，因此右侧的计算给出左侧相对 $K$-群的 $p$-完成。$\square$
+**证明.** 先取相对谱的纤维，再作谱的 $p$-完成。右侧的计算给出 $\pi_j(K(A,B)^\wedge_p)$；若由 $\lim_r K(A,B)/p^r$ 计算这个谱，逐次同伦群须用 Milnor 短正合列，可能有 $\lim^1$ 项。$\square$
 
 ## 38.6 Trace methods 的范畴论意义
 
-**命题 38.17.** Trace methods 先以 localizing invariant $THH$ 提取 Morita 不变量，再以 cyclotomic fixed-point constructions 形成 $TC$；第二步通常不保持滤过余极限。
+**命题 38.17.** $TC$ 把定义 30.1 的精确序列送为谱的纤维序列。对于一般小稳定范畴，它可能不保持滤过余极限。
 
-**证明.** $THH$ 由定理 38.4 是 localizing invariant。$TC$ 由 cyclotomic $THH$ 取 homotopy fixed points、Tate construction 与 Frobenius 的 equalizer/fiber 得到；这些极限型构造一般不保持滤过余极限，所以 $TC$ 一般不是 Blumberg--Gepner--Tabuada 意义下的 localizing invariant。Cyclotomic trace $K\to TC$ 仍然是自然的 Morita 不变量变换，但这不把 $TC$ 变成 localizing invariant。$\square$
+**证明.** 由定理 38.4，精确序列在 cyclotomic spectra 中给出纤维序列。从固定对象出发的映射谱保持极限，因此 $TC$ 保持该纤维序列。普通 $TC$ 不保持所有滤过余极限，因而缺少定义 30.10 的另一条公理。$\square$ [Blumberg–Gepner–Tabuada，定理 1.12 后的说明](https://arxiv.org/abs/1001.2282)
 
-**注 38.18.** 非交换 motives 直接控制的是满足相应可加性或局部化公理的不变量，例如非连通 $K$-理论与 $THH$。$TC$ 仍是稳定范畴的 Morita 不变量，但因上述余极限问题，不能不加限定地称为 localizing motive 上的函子。
+**注 38.18.** 在底层谱的负次同伦群全为零的 cyclotomic spectra 中，有限系数函子 $X\mapsto TC(X)/p$ 保持小余极限。特别地，它在 connective $E_1$-环谱上保持滤过余极限。这里 $/p$ 指乘以 $p$ 的余纤维。用 $TC(-)^\wedge_p$ 时还要取 $r$ 上的逆极限，因而不能直接套用这条有限系数结论。[Clausen–Mathew–Morrow，定理 2.7 与推论 2.15](https://arxiv.org/abs/1803.10897)
 
 ## 38.7 相对 trace 与形式后果
 
@@ -206,11 +214,13 @@ $$
 
 以及对应的 $TC$ 方块。稳定范畴中，两个可比较态射的源和靶均为等价时，其纤维也等价。因此相对 $K$ 与相对 $TC$ 均被识别。$\square$
 
-## 38.8 从 Hochschild trace 到 cyclotomic trace
+## 38.8 用局部化传递比较
 
-$THH$ 是谱值 Hochschild trace，天然带圆作用并提升为 cyclotomic spectrum。$TC$ 从 cyclotomic structure 中提取算术信息。Cyclotomic trace $K\to TC$ 把难计算的代数 $K$-理论连接到更可计算的固定点与 Tate 构造。Dundas-Goodwillie-McCarthy 定理说明在 nilpotent 相对情形中，这种近似是 $p$-完成等价。
+若精确序列 $A\to B\to C$ 满足 $THH(A)\simeq0$，则命题 38.21 识别 $THH(B)\to THH(C)$。这是一个 cyclotomic 谱映射，而忘却函子反映等价，故 $TC(B)\to TC(C)$ 也是等价。这个应用只用一次有限的纤维构造，因此不需要把 $TC$ 与滤过余极限交换。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第三十八章)
 
 **练习 38.1.** 定义 $THH(C)$ 的 trace 口径。
 
@@ -220,11 +230,11 @@ $THH$ 是谱值 Hochschild trace，天然带圆作用并提升为 cyclotomic spe
 
 **练习 38.4.** 说明 $THH$ 为什么有圆作用。
 
-**练习 38.5.** 定义 cyclotomic spectrum。
+**练习 38.5.** 写出 cyclotomic Frobenius 的方向与剩余作用，并说明 $X^{tC_p}$ 是哪条映射的余纤维。
 
 **练习 38.6.** 陈述 $THH$ 的 cyclotomic refinement。
 
-**练习 38.7.** 写出 Nikolaus-Scholze 形式的 $TC$ 公式。
+**练习 38.7.** 写出整系数的 $TC$ 纤维公式。说明底层谱下有界时，在 $p$-完成后它如何用 $TC^-$ 和 $TP$ 写出。
 
 **练习 38.8.** 证明 cyclotomic 等价诱导 $TC$ 等价。
 

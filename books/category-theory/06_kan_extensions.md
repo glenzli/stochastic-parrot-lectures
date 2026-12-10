@@ -1,8 +1,8 @@
 # 第六章：Kan 延拓
 
-给定只在子范畴或索引范畴上定义的函子，怎样以最普适的方式把它延拓到更大范畴？左、右 Kan 延拓分别把这个问题化为预复合函子的左、右伴随，并在逐点处由逗号范畴上的余极限或极限计算。这个构造同时包含普通延拓、伴随、密度公式和逐点余极限，因此是前几章第一次真正汇流。本章先给出全局泛性质，再证明点态公式与逐次延拓定律。
+沿 $K:\mathcal C\to\mathcal D$ 延拓 $F:\mathcal C\to\mathcal E$ 时，可以先问 $F$ 的哪些值能够通过箭头 $Kc\to d$ 用于定义新对象 $d$ 处的值。这些箭头及其相容关系组成逗号范畴。若相应的余极限存在，就能用它计算左 Kan 延拓。右 Kan 延拓把箭头方向反过来。本章先写出全局泛性质，最后用第五章的预层重建计算一个完整的例子。
 
-大小条件直接决定这些公式是否有定义：$\mathcal C$ 固定为 $\mathcal U$-小，$\mathcal D,\mathcal E$ 在 $\mathcal V$ 层小且局部 $\mathcal U$-小，所以 $K/d$ 与 $d/K$ 是 $\mathcal U$-小。若源范畴只在 $\mathcal V$ 层小，Kan 泛性质的自然变换集合和双射也相应在 $\mathbf{Set}_{\mathcal V}$ 中读取。
+设 $\mathcal C$ 为 $\mathcal U$-小，$\mathcal D,\mathcal E$ 在 $\mathcal V$ 层小且局部 $\mathcal U$-小。于是 $K/d$ 与 $d/K$ 为 $\mathcal U$-小。Kan 泛性质把以 $\mathcal D$ 和以 $\mathcal C$ 为源的自然变换集作比较。两边的双射在 $\mathbf{Set}_{\mathcal V}$ 中读取，其中以 $\mathcal C$ 为源的一侧已经是 $\mathcal U$-小的。若放宽 $\mathcal C$ 的小性，须另核查逗号范畴的大小与相应极限或余极限的存在。
 
 ## 6.1 逗号范畴
 
@@ -86,137 +86,29 @@ $$
 1. 固定 $F$ 后，任意两个左 Kan 延拓之间存在唯一与结构映射
    $\eta$ 相容的自然同构；任意两个右 Kan 延拓之间存在唯一与
    $\varepsilon$ 相容的自然同构。
-2. 若为每个 $F:\mathcal C\to\mathcal E$ 选择一个左、右 Kan 延拓，则
-   各自的泛性质唯一决定它们在自然变换上的作用，使
-   $\operatorname{Lan}_K$ 成为预复合函子
+2. 为每个 $F:\mathcal C\to\mathcal E$ 选定左 Kan 延拓后，泛性质唯一决定它在自然变换上的作用，使 $\operatorname{Lan}_K$ 成为预复合函子
 
 $$
 K^*:\operatorname{Fun}(\mathcal D,\mathcal E)\to\operatorname{Fun}(\mathcal C,\mathcal E)
 $$
 
-   的左伴随，并使 $\operatorname{Ran}_K$ 成为 $K^*$ 的右伴随。
+   的左伴随。对偶地，选定右 Kan 延拓给出 $K^*$ 的右伴随 $\operatorname{Ran}_K$。
 
-**证明.** 先证左延拓唯一性。设 $(L,\eta)$ 与 $(L',\eta')$ 都是
-$F$ 的左 Kan 延拓。把 $H=L'$ 代入 $(L,\eta)$ 的泛性质，存在唯一
-$\alpha:L\Rightarrow L'$ 满足
+**证明.** 左延拓的结构映射 $\eta:F\Rightarrow K^*L$ 正是从 $F$ 到 $K^*$ 的泛箭头。若 $(L',\eta')$ 是另一选择，则代入 $\eta'$ 给出唯一 $\alpha:L\Rightarrow L'$，满足 $(\alpha K)\eta=\eta'$。交换两者得到 $\beta:L'\Rightarrow L$，满足 $(\beta K)\eta'=\eta$。两个复合各自与相应的恒等变换满足同一个泛分解条件，故由唯一性互为逆。
 
-$$
-(\alpha K)\eta=\eta'.
-$$
-
-交换二者得到唯一 $\beta:L'\Rightarrow L$ 满足
-$(\beta K)\eta'=\eta$。于是
+为每个 $F$ 选定左延拓后，由命题 4.6，这族泛箭头给出 $\operatorname{Lan}_K\dashv K^*$。特别地，对 $\sigma:F\Rightarrow F'$，$\operatorname{Lan}_K(\sigma)$ 是唯一满足下式的自然变换。
 
 $$
-((\beta\alpha)K)\eta
-=(\beta K)(\alpha K)\eta
-=(\beta K)\eta'
-=\eta.
+\bigl(\operatorname{Lan}_K(\sigma)K\bigr)\eta_F=\eta_{F'}\sigma.
 $$
 
-$\operatorname{id}_L$ 也满足同一等式，故唯一性给出
-$\beta\alpha=\operatorname{id}_L$；交换二者得
-$\alpha\beta=\operatorname{id}_{L'}$。所以 $\alpha$ 是唯一相容自然同构。
-
-对右延拓，若 $(R,\varepsilon)$ 与 $(R',\varepsilon')$ 都表示同一右
-Kan 泛性质，则存在唯一 $\alpha:R\Rightarrow R'$ 满足
+把两个函子范畴同时取反，右延拓的结构映射 $\varepsilon:K^*R\Rightarrow F$ 也给出泛箭头，于是得到固定 $F$ 时的右延拓唯一性与选定右延拓后的伴随 $K^*\dashv\operatorname{Ran}_K$。对同一个 $\sigma$，翻回后的条件为
 
 $$
-\varepsilon'\circ(\alpha K)=\varepsilon.
+\varepsilon_{F'}\bigl(\operatorname{Ran}_K(\sigma)K\bigr)=\sigma\varepsilon_F.
 $$
 
-同理存在唯一 $\beta:R'\Rightarrow R$ 满足
-$\varepsilon(\beta K)=\varepsilon'$。于是
-
-$$
-\varepsilon((\beta\alpha)K)
-=\varepsilon(\beta K)(\alpha K)
-=\varepsilon'(\alpha K)
-=\varepsilon.
-$$
-
-右 Kan 泛性质的单射性给出
-$\beta\alpha=\operatorname{id}_R$。交换二者，
-
-$$
-\varepsilon'((\alpha\beta)K)
-=\varepsilon(\beta K)
-=\varepsilon',
-$$
-
-故 $\alpha\beta=\operatorname{id}_{R'}$。这也证明了相容态射的唯一性。
-
-现在选择每个 $F$ 的左延拓 $(L_F,\eta_F)$。对自然变换
-$\sigma:F\Rightarrow F'$，定义
-
-$$
-\operatorname{Lan}_K(\sigma):L_F\Rightarrow L_{F'}
-$$
-
-为唯一满足
-
-$$
-\bigl(\operatorname{Lan}_K(\sigma)K\bigr)\eta_F
-=\eta_{F'}\sigma
-$$
-
-的自然变换。$\sigma=\operatorname{id}_F$ 时恒等变换满足该式，故由唯一性
-$\operatorname{Lan}_K(\operatorname{id}_F)=\operatorname{id}_{L_F}$。
-若 $F\xRightarrow{\sigma}F'\xRightarrow{\tau}F''$，则
-$\operatorname{Lan}_K(\tau)\operatorname{Lan}_K(\sigma)$ 与
-$\operatorname{Lan}_K(\tau\sigma)$ 预合 $\eta_F$ 后都等于
-$\eta_{F''}\tau\sigma$，故二者相等。因此 $\operatorname{Lan}_K$ 是函子。
-
-定义 6.2 的双射已经对 $H$ 自然。它也对 $F$ 自然：若
-$\theta:L_{F'}\Rightarrow H$，则
-
-$$
-\begin{aligned}
-\Lambda_H(\theta\operatorname{Lan}_K(\sigma))
-&=(\theta K)(\operatorname{Lan}_K(\sigma)K)\eta_F\\
-&=(\theta K)\eta_{F'}\sigma
-=\Lambda_H(\theta)\sigma.
-\end{aligned}
-$$
-
-故这些双射正是伴随
-$\operatorname{Lan}_K\dashv K^*$ 的 Hom 双射。
-
-对选择的右延拓 $(R_F,\varepsilon_F)$，定义
-$\operatorname{Ran}_K(\sigma):R_F\Rightarrow R_{F'}$ 为唯一满足
-
-$$
-\varepsilon_{F'}\bigl(\operatorname{Ran}_K(\sigma)K\bigr)
-=\sigma\varepsilon_F
-$$
-
-的自然变换。具体地，$\operatorname{id}_{R_F}$ 满足
-$\sigma=\operatorname{id}_F$ 时的定义式，故
-$\operatorname{Ran}_K(\operatorname{id}_F)=\operatorname{id}_{R_F}$。若
-$F\xRightarrow{\sigma}F'\xRightarrow{\tau}F''$，则
-
-$$
-\begin{aligned}
-\varepsilon_{F''}
-\bigl((\operatorname{Ran}_K(\tau)\operatorname{Ran}_K(\sigma))K\bigr)
-&=\tau\varepsilon_{F'}
-  (\operatorname{Ran}_K(\sigma)K)\\
-&=\tau\sigma\varepsilon_F,
-\end{aligned}
-$$
-
-所以唯一性给出
-$\operatorname{Ran}_K(\tau)\operatorname{Ran}_K(\sigma)
-=\operatorname{Ran}_K(\tau\sigma)$。因此 $\operatorname{Ran}_K$ 是函子。此外，
-
-$$
-\mathrm{P}_H(\operatorname{Ran}_K(\sigma)\theta)
-=\varepsilon_{F'}(\operatorname{Ran}_K(\sigma)K)(\theta K)
-=\sigma\varepsilon_F(\theta K)
-=\sigma\mathrm{P}_H(\theta)
-$$
-
-给出对 $F$ 的自然性。因此 $K^*\dashv\operatorname{Ran}_K$。$\square$
+这两条作用公式将 $\sigma$ 与结构映射的复合转置到延拓函子之间。$\square$
 
 ## 6.3 点态公式
 
@@ -365,196 +257,58 @@ $$
 
 给出。要求 $\mathcal E$ 有所有形状 $d/K$ 的极限只是一个常用充分条件。
 
-**证明.** 定义 $R:\mathcal D\to\mathcal E$ 如下。对 $d\in\mathcal D$，令
+**证明.** 在反范畴中，给定 $\beta:d\to Kc$ 等价于给定 $K^{\operatorname{op}}c\to d$。箭头倒向说明 $K^{\operatorname{op}}/d$ 就是 $(d/K)^{\operatorname{op}}$，其遗忘投影对应 $\rho_d$。因此对 $K^{\operatorname{op}},F^{\operatorname{op}}$ 应用定理 6.5，便把其中的点态余极限转回 $d/K$ 上的极限，得到 $R=\operatorname{Ran}_K F$。左延拓的结构箭头也反转为余单位 $RK\Rightarrow F$，而左延拓的泛双射翻回后为 $\operatorname{Nat}(H,R)\cong\operatorname{Nat}(HK,F)$。
+
+为实际计算，记 $R(d)$ 的投影为 $p_{d,c,\beta}:R(d)\to F(c)$，其中 $\beta:d\to Kc$。对 $v:d\to d'$，预复合 $v$ 给出 $d'/K\to d/K$。因此 $R(v):R(d)\to R(d')$ 由下式唯一决定。
 
 $$
-R(d)=\lim_{(c,\beta:d\to Kc)\in d/K}F(c),
+p_{d',c,\beta'}\circ R(v)=p_{d,c,\beta'v}
+\qquad(\beta':d'\to Kc).
 $$
 
-并记极限投影为
+余单位在 $c$ 处是 $p_{Kc,c,\operatorname{id}_{Kc}}$。给定 $\alpha:HK\Rightarrow F$，对应的 $\bar\alpha:H\Rightarrow R$ 由投影公式
 
 $$
-p_{(c,\beta)}:R(d)\to F(c).
+p_{d,c,\beta}\circ\bar\alpha_d=\alpha_c\circ H(\beta)
 $$
 
-若 $v:d\to d'$ 是 $\mathcal D$ 中态射，则预复合给出函子
-
-$$
-v^*:d'/K\to d/K,\qquad
-(c,\beta:d'\to Kc)\mapsto(c,\beta v:d\to Kc).
-$$
-
-于是族
-
-$$
-p_{(c,\beta v)}:R(d)\to F(c)
-$$
-
-是到图形 $F\rho_{d'}:d'/K\to\mathcal E$ 的锥。由 $R(d')$ 的极限泛性质，存在唯一态射
-
-$$
-R(v):R(d)\to R(d')
-$$
-
-满足
-
-$$
-p_{(c,\beta)}R(v)=p_{(c,\beta v)}
-$$
-
-对所有 $(c,\beta)\in d'/K$ 成立。当 $v=\operatorname{id}_d$ 时，
-$R(v)$ 与 $\operatorname{id}_{R(d)}$ 在所有极限投影下相同，故相等。若
-$d\xrightarrow{v}d'\xrightarrow{w}d''$，则
-$R(w)R(v)$ 与 $R(wv)$ 经任意
-$p_{(c,\gamma:d''\to Kc)}$ 后都等于
-$p_{(c,\gamma wv)}$，故也相等。所以 $R$ 是函子。
-
-对每个 $c\in\mathcal C$，令
-
-$$
-\varepsilon_c:R(Kc)\to F(c)
-$$
-
-为对象 $(c,\operatorname{id}_{Kc})\in Kc/K$ 对应的投影。若 $u:c\to c'$，则在 $Kc/K$ 中有态射
-
-$$
-(c,\operatorname{id}_{Kc})\to(c',K u).
-$$
-
-极限锥相容性给出
-
-$$
-p_{(c',Ku)}=F(u)p_{(c,\operatorname{id})}.
-$$
-
-另一方面，由 $R(Ku)$ 的定义，
-
-$$
-p_{(c',\operatorname{id})}R(Ku)=p_{(c',Ku)}.
-$$
-
-因此
-
-$$
-\varepsilon_{c'}R(Ku)=F(u)\varepsilon_c,
-$$
-
-故 $\varepsilon:RK\Rightarrow F$ 是自然变换。
-
-现在设 $H:\mathcal D\to\mathcal E$，并给定自然变换 $\alpha:HK\Rightarrow F$。对每个 $d$ 和每个 $(c,\beta:d\to Kc)\in d/K$，取复合
-
-$$
-H(d)\xrightarrow{H(\beta)}H(Kc)\xrightarrow{\alpha_c}F(c).
-$$
-
-这些态射形成从 $H(d)$ 到图形 $d/K\to\mathcal E$ 的锥：若
-
-$$
-u:(c,\beta)\to(c',\beta')
-$$
-
-即 $K(u)\beta=\beta'$，则
-
-$$
-F(u)\alpha_cH(\beta)
-=\alpha_{c'}H(Ku)H(\beta)
-=\alpha_{c'}H(\beta'),
-$$
-
-其中第一步用 $\alpha$ 的自然性。由 $R(d)$ 的极限泛性质，存在唯一态射
-
-$$
-\bar\alpha_d:H(d)\to R(d)
-$$
-
-使
-
-$$
-p_{(c,\beta)}\bar\alpha_d=\alpha_cH(\beta).
-$$
-
-若 $v:d\to d'$，则对任意 $(c,\beta:d'\to Kc)$，
-
-$$
-p_{(c,\beta)}R(v)\bar\alpha_d
-=p_{(c,\beta v)}\bar\alpha_d
-=\alpha_cH(\beta v)
-=p_{(c,\beta)}\bar\alpha_{d'}H(v).
-$$
-
-由极限投影共同检测，$R(v)\bar\alpha_d=\bar\alpha_{d'}H(v)$。故 $\bar\alpha:H\Rightarrow R$ 自然。
-
-把 $\bar\alpha$ 与 $\varepsilon$ 复合得到
-
-$$
-HK\xrightarrow{\bar\alpha K}RK\xrightarrow{\varepsilon}F.
-$$
-
-在 $c$ 处分量为
-
-$$
-p_{(c,\operatorname{id})}\bar\alpha_{Kc}
-=\alpha_c,
-$$
-
-故恢复 $\alpha$。反过来，从 $\theta:H\Rightarrow R$ 出发得到
-$\varepsilon(\theta K):HK\Rightarrow F$；再按上述构造恢复的自然变换
-$\bar\alpha$ 满足
-
-$$
-p_{(c,\beta)}\bar\alpha_d
-=\varepsilon_c\theta_{Kc}H(\beta)
-=p_{(c,\operatorname{id})}\theta_{Kc}H(\beta)
-=p_{(c,\beta)}\theta_d.
-$$
-
-最后一步依次使用 $\theta$ 对 $\beta:d\to Kc$ 的自然性
-$\theta_{Kc}H(\beta)=R(\beta)\theta_d$，以及 $R(\beta)$ 的定义式
-$p_{(c,\operatorname{id})}R(\beta)=p_{(c,\beta)}$。极限投影联合检测态射，
-故 $\bar\alpha_d=\theta_d$。两种构造互逆。若
-$\gamma:H'\Rightarrow H$，则预复合 $\bar\alpha\gamma$ 对应于
-$\alpha(\gamma K)$，所以该双射对 $H$ 自然。于是
-
-$$
-\operatorname{Nat}(H,R)\cong\operatorname{Nat}(HK,F)
-$$
-
-自然成立，$R$ 满足右 Kan 延拓泛性质。$\square$
+唯一确定。右端构成锥，因为若 $K(u)\beta=\beta'$，则 $F(u)\alpha_c H(\beta)=\alpha_{c'}H(\beta')$。$R(v)$ 的投影公式又保证这些 $\bar\alpha_d$ 自然。取 $\beta=\operatorname{id}_{Kc}$ 可从 $\bar\alpha$ 恢复 $\alpha_c$。反过来，对任意 $\theta:H\Rightarrow R$，从余单位和 $\theta K$ 得到的 $\alpha$ 满足
+$\alpha_c H(\beta)=p_{Kc,c,\operatorname{id}_{Kc}}R(\beta)\theta_d=p_{d,c,\beta}\theta_d$，所以恢复 $\theta_d$。$\square$
 
 ## 6.4 特殊情形
 
-**例子 6.7.** 若 $K:\mathcal C\to *$ 是到终范畴的唯一函子，则 $\operatorname{Lan}_K F(*)$ 是 $\operatorname{colim}_{\mathcal C}F$，而 $\operatorname{Ran}_K F(*)$ 是 $\lim_{\mathcal C}F$。所以极限和余极限是 Kan 延拓的特例。
+**例子 6.7.** 若 $K:\mathcal C\to *$ 是到终范畴的唯一函子，给出 $H:*\to\mathcal E$ 等价于给出对象 $X\in\mathcal E$，而 $HK$ 为常值于 $X$ 的函子。定义 6.2 的双射此时给出余锥泛性质，所以左 Kan 延拓存在当且仅当 $\operatorname{colim}_{\mathcal C}F$ 存在，且其在 $*$ 上的值是该余极限。右 Kan 延拓同理给出 $\lim_{\mathcal C}F$。
 
-**命题 6.8.** 若 $K:\mathcal C\to\mathcal D$ 完全忠实，且 $\operatorname{Lan}_K F$ 存在，则单位
+**命题 6.8.** 若 $K:\mathcal C\to\mathcal D$ 完全忠实，且 $\operatorname{Lan}_K F$ 由定理 6.5 的点态公式给出，则单位
 
 $$
 F\to(\operatorname{Lan}_K F)K
 $$
 
-在点态公式给出的条件下是同构。
+是自然同构。
 
 **证明.** 对 $c\in\mathcal C$，逗号范畴 $K/Kc$ 有终对象 $(c,\operatorname{id}_{Kc})$。事实上，若 $(c',\alpha:Kc'\to Kc)$ 是对象，由 $K$ 完全忠实，存在唯一 $u:c'\to c$ 使 $K(u)=\alpha$，这正是到 $(c,\operatorname{id}_{Kc})$ 的唯一态射。因此余极限
 
 $$
 (\operatorname{Lan}_K F)(Kc)
-\cong\operatorname{colim}_{K/Kc}F
+\cong\operatorname{colim}_{K/Kc}F\pi_{Kc}
 $$
 
 由终对象处的值给出，故同构于 $F(c)$。在该同构下，单位分量 $F(c)\to(\operatorname{Lan}_K F)(Kc)$ 正是终对象对应的余极限结构映射，因此是同构。$\square$
 
-**命题 6.9.** 若 $K:\mathcal C\to\mathcal D$ 完全忠实，且 $\operatorname{Ran}_K F$ 存在，则余单位
+**命题 6.9.** 若 $K:\mathcal C\to\mathcal D$ 完全忠实，且 $\operatorname{Ran}_K F$ 由定理 6.6 的点态公式给出，则余单位
 
 $$
 (\operatorname{Ran}_K F)K\to F
 $$
 
-在点态公式给出的条件下是同构。
+是自然同构。
 
 **证明.** 对 $c\in\mathcal C$，逗号范畴 $Kc/K$ 有始对象 $(c,\operatorname{id}_{Kc})$。事实上，若 $(c',\beta:Kc\to Kc')$ 是对象，由 $K$ 完全忠实，存在唯一 $u:c\to c'$ 使 $K(u)=\beta$，这正是从 $(c,\operatorname{id}_{Kc})$ 到 $(c',\beta)$ 的唯一态射。因此极限
 
 $$
 (\operatorname{Ran}_K F)(Kc)
-\cong\lim_{Kc/K}F
+\cong\lim_{Kc/K}F\rho_{Kc}
 $$
 
 由始对象处的值给出，故同构于 $F(c)$。在该同构下，余单位分量正是始对象对应的极限投影，因此是同构。$\square$
@@ -572,9 +326,9 @@ $$
 $$
 H((\operatorname{Lan}_K F)(d))
 \cong
-H\left(\operatorname{colim}_{K/d}F\right)
+H\left(\operatorname{colim}_{K/d}F\pi_d\right)
 \cong
-\operatorname{colim}_{K/d}HF.
+\operatorname{colim}_{K/d}HF\pi_d.
 $$
 
 右边正是 $\operatorname{Lan}_K(HF)$ 的点态公式。对 $d$ 的自然性来自定理 6.5 中由余极限唯一性定义的函子结构；$H$ 保持这些余极限使相同结构映射在 $H$ 后仍满足同一泛性质。$\square$
@@ -585,7 +339,7 @@ $$
 V_d:\mathcal I_d\to K/d.
 $$
 
-若所需余极限存在，则
+若各缩小后的图形具有余极限，则点态左 Kan 延拓存在，且
 
 $$
 (\operatorname{Lan}_K F)(d)
@@ -595,17 +349,11 @@ $$
 
 其中 $\pi:K/d\to\mathcal C$ 是遗忘函子。右 Kan 延拓有始函子的对偶版本。
 
-**证明.** 由定理 6.5，
+**证明.** 由定理 3.16，缩小后的图形的余极限也给出 $K/d$ 上图形的余极限。代入定理 6.5 的点态公式得到
 
 $$
 (\operatorname{Lan}_K F)(d)
-\cong \operatorname{colim}_{K/d}F\pi.
-$$
-
-再由定理 3.16 的共尾性，
-
-$$
-\operatorname{colim}_{K/d}F\pi
+\cong \operatorname{colim}_{K/d}F\pi
 \cong
 \operatorname{colim}_{\mathcal I_d}F\pi V_d.
 $$
@@ -614,13 +362,13 @@ $$
 
 ## 6.6 例子与存在性边界
 
-**命题 6.12.** 若 $K:\mathcal C\to\mathcal D$ 有右伴随 $R:\mathcal D\to\mathcal C$，且 $\operatorname{Lan}_K F$ 按点态公式存在，则有自然同构
+**命题 6.12.** 若 $K:\mathcal C\to\mathcal D$ 有右伴随 $R:\mathcal D\to\mathcal C$，则点态左 Kan 延拓存在，且有自然同构
 
 $$
 (\operatorname{Lan}_K F)(d)\cong F(Rd).
 $$
 
-对偶地，若 $K$ 有左伴随 $L:\mathcal D\to\mathcal C$，且 $\operatorname{Ran}_K F$ 按点态公式存在，则
+对偶地，若 $K$ 有左伴随 $L:\mathcal D\to\mathcal C$，则点态右 Kan 延拓存在，且
 
 $$
 (\operatorname{Ran}_K F)(d)\cong F(Ld).
@@ -632,15 +380,15 @@ $$
 (Rd,\varepsilon_d:KRd\to d)
 $$
 
-是 $K/d$ 的终对象。若 $(c,\alpha:Kc\to d)$ 是 $K/d$ 的对象，则伴随给出唯一 $\bar\alpha:c\to Rd$，满足 $\varepsilon_dK(\bar\alpha)=\alpha$，这正是到 $(Rd,\varepsilon_d)$ 的唯一态射。故
+是 $K/d$ 的终对象。若 $(c,\alpha:Kc\to d)$ 是 $K/d$ 的对象，则伴随给出唯一 $\bar\alpha:c\to Rd$，满足 $\varepsilon_dK(\bar\alpha)=\alpha$，这正是到 $(Rd,\varepsilon_d)$ 的唯一态射。因而所需的余极限存在，由定理 6.5 和例子 3.18 得
 
 $$
-(\operatorname{Lan}_K F)(d)\cong\operatorname{colim}_{K/d}F\cong F(Rd).
+(\operatorname{Lan}_K F)(d)\cong\operatorname{colim}_{K/d}F\pi_d\cong F(Rd).
 $$
 
-右 Kan 延拓情形对偶：若 $L\dashv K$，则 $(Ld,\eta_d:d\to KLd)$ 是 $d/K$ 的始对象，极限由始对象处的值给出。$\square$
+对态射 $v:d\to d'$，逗号范畴之间后复合 $v$ 把 $(Rd,\varepsilon_d)$ 送到 $(Rd,v\varepsilon_d)$。从该对象到 $(Rd',\varepsilon_{d'})$ 的唯一态射由 $R(v)$ 给出，这是余单位的自然性。因此点态左 Kan 延拓在 $v$ 上的态射正对应 $F(R(v))$。右 Kan 延拓情形对偶：若 $L\dashv K$，则 $(Ld,\eta_d:d\to KLd)$ 是 $d/K$ 的始对象，极限由始对象处的值给出。$\square$
 
-**例子 6.13（离散子范畴延拓）.** 设 $i:\{0,1\}\hookrightarrow [1]$ 包含两个对象到箭头范畴 $0\to1$，并给出 $F(0)=A,F(1)=B$。在有二元余积的范畴 $\mathcal E$ 中，点态公式给
+**例子 6.13（离散子范畴延拓）.** 设 $i:\{0,1\}\hookrightarrow [1]$ 将二对象离散范畴包含到箭头范畴 $0\to1$，并给出 $F(0)=A,F(1)=B$。这是一个非全的包含。在有二元余积的范畴 $\mathcal E$ 中，点态公式给
 
 $$
 (\operatorname{Lan}_iF)(0)\cong A,\qquad
@@ -653,7 +401,7 @@ $$
 A\to A\sqcup B.
 $$
 
-**例子 6.14（存在性边界）.** 令 $K:\varnothing\to *$ 为唯一函子，令 $F:\varnothing\to\mathcal E$ 为空图形。若 $\operatorname{Lan}_K F$ 存在，则其在 $*$ 处应为
+**例子 6.14（存在性边界）.** 令 $K:\varnothing\to *$ 为唯一函子，令 $F:\varnothing\to\mathcal E$ 为空图形。由例子 6.7，若 $\operatorname{Lan}_K F$ 存在，则其在 $*$ 处须为
 
 $$
 \operatorname{colim}_{\varnothing}F,
@@ -661,11 +409,31 @@ $$
 
 即 $\mathcal E$ 的始对象。因此当 $\mathcal E$ 没有始对象时，该左 Kan 延拓不存在。点态公式不是纯形式记号；它要求目标范畴有相应余极限。
 
-## 6.7 沿函子的普适延拓
+## 6.7 从预层密度到 Kan 延拓
 
-Kan 延拓是沿函子改变定义域的泛构造。它统一了极限、余极限、伴随和稠密嵌入。点态公式说明左 Kan 延拓由逗号范畴上的余极限给出，右 Kan 延拓由逗号范畴上的极限给出。完全忠实函子上的 Kan 延拓在原范畴上恢复原函子；保余极限函子与共尾缩小可直接作用于点态公式。
+**例子 6.15（沿 Yoneda 嵌入恢复预层）.** 设 $\mathcal C$ 小，$y:\mathcal C\to\widehat{\mathcal C}$ 是 Yoneda 嵌入。取 $K=F=y$，目标为 $\widehat{\mathcal C}$。在一个预层 $P$ 上，逗号范畴 $y/P$ 的对象是 $(c,\alpha:yc\to P)$。沿 Yoneda 双射把 $\alpha$ 换成 $x=\alpha_c(\operatorname{id}_c)$。一个箭头 $f:(c,\alpha)\to(c',\alpha')$ 要求 $\alpha'\circ y(f)=\alpha$，换成元素后正是 $P(f)(x')=x$。这把 $y/P$ 识别为第五章的元素范畴。
+
+点态公式 6.5 因而取 $(c,x)\mapsto yc$ 的余极限，而将余锥送到 $P$ 的箭头恰是定理 5.3 的密度同构。若 $\sigma:P\to Q$，逗号范畴上的函子用 $\sigma$ 后复合，即把 $(c,x)$ 送到 $(c,\sigma_c(x))$。这是定理 5.3 中用于验证自然性的同一个函子，所以
+
+$$
+\operatorname{Lan}_y y\cong\operatorname{id}_{\widehat{\mathcal C}}.
+$$
+
+此同构与延拓的单位相容。在 $P=yc$ 时，单位来自 $(c,\operatorname{id}_{yc})$ 的结构映射，随后沿密度同构回到 $yc$，所得复合是 $\operatorname{id}_{yc}$。
+
+对 $\mathcal C=[1]$ 和例子 2.16 的 $P$，$y/P$ 的两条非恒等箭头分别对应第二章算出的两次限制。点态公式复用[第五章](05_representables_density_generators.md)已算出的 $(y1\sqcup_{y0}y1)\sqcup y0$。两份 $y1$ 通过共用的 $y0$ 取推出，来自 $b$ 的另一份 $y0$ 独立加入余积。
+
+现在沿同一个 $y$ 延拓集合值函子 $F:[1]\to\mathbf{Set}_{\mathcal U}$。取 $F(0)=\{p,q\}$、$F(1)=\{r,t\}$，令 $F(s)$ 把 $p,q$ 都送到 $r$。逗号范畴 $y/P$ 仍是从 $(0,a)$ 指向 $(1,u),(1,v)$ 的两条箭头，外加孤立对象 $(0,b)$。集合范畴有小余极限，故定理 6.5 给出 $L=\operatorname{Lan}_y F$，且
+
+$$
+L(P)\cong\bigl(F(1)_u\sqcup_{F(0)_a}F(1)_v\bigr)\sqcup F(0)_b,
+$$
+
+其中下标标明副本。推出的两条腿都把 $p,q$ 送到各自副本中的 $r$，所以两条关系都只要求识别 $r_u$ 与 $r_v$。记这个共同的等价类为 $[r]$。另外两个元素 $t_u,t_v$ 各自保留，孤立项再加入 $p_b,q_b$，故 $L(P)$ 有五个元素。对 $P\to Q$ 计算 $L$ 在箭头上的作用时，先用这个映射重标逗号范畴中的对象，再在 $L(Q)$ 中找相应的余极限类。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第六章)
 
 **练习 6.1.** 验证 $K/d$ 的复合和恒等态射确实给出范畴。
 
@@ -673,9 +441,9 @@ Kan 延拓是沿函子改变定义域的泛构造。它统一了极限、余极�
 
 **练习 6.3.** 证明若 $K=\operatorname{id}_{\mathcal C}$，则 $\operatorname{Lan}_K F\cong F$ 且 $\operatorname{Ran}_K F\cong F$。
 
-**练习 6.4.** 完成定理 6.5 的自然性检查。
+**练习 6.4.** 沿用第 6.7 节的集合值延拓 $L$ 和预层 $P$。取练习 5.3 的 $Q$，即 $Q(s)$ 把 $u$ 送到 $a$、$v$ 送到 $b$。令 $\sigma:P\to Q$ 在 $0$ 处为恒等，在 $1$ 处把 $u,v$ 都送到 $u$。验证 $\sigma$ 自然，计算 $L(Q)$，并逐项写出 $L(\sigma):L(P)\to L(Q)$ 的值。
 
-**练习 6.5.** 用 Kan 延拓语言重述预层密度定理。
+**练习 6.5.** 令 $P$ 为例子 2.16 的预层，$\sigma:P\to P$ 固定 $a,b$ 并交换 $u,v$。写出 $\sigma$ 诱导的函子 $y/P\to y/P$ 在对象与非恒等态射上的作用。在例子 6.15 的同构下，计算 $(\operatorname{Lan}_y y)(\sigma)$ 在 $0$、$1$ 处的分量。
 
 **练习 6.6.** 检查定理 6.6 中 $R(v)$ 的定义确实给出函子 $R:\mathcal D\to\mathcal E$。
 

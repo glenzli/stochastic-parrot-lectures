@@ -1,6 +1,6 @@
 # 第三章：极限与余极限
 
-积、拉回、逆极限和解空间看似来自不同领域，实质上都在寻找某个图形的泛锥；余积、推出和商对象则是对偶的泛余锥。把它们统一为极限与余极限后，不但可以一次证明唯一性和函子性，还能把“所有有限极限”的存在性压缩为终对象、二元积和等化子的存在。本章以第二章的可表性观点定义锥，随后推导逐点极限、有限生成准则和对偶结论。
+给出 $A\to C\leftarrow B$，到 $A$ 和 $B$ 的一对映射要在 $C$ 中相容，才对应到拉回的映射。任意图形都可以提出同样的问题，再由极限表示相容的映射族。把所有箭头反转便得到余极限。我们会用积收集一族映射，用等化子施加相容等式，再把这两步应用于预层。
 
 索引范畴 $\mathcal J$ 默认 $\mathcal U$-小，目标范畴 $\mathcal C$ 默认局部 $\mathcal U$-小，所以锥态射与所有 Hom 集仍属于 $\mathbf{Set}_{\mathcal U}$。若把图形扩大到 $\mathcal V$ 层，相应的完备性假设也必须同步加强。
 
@@ -92,6 +92,8 @@ $$
 
 连同包含映射。
 
+给定 $A\xrightarrow{f}C\xleftarrow{g}B$，该图形的极限称为拉回（pullback），记作 $A\times_C B$。其投影 $p_A,p_B$ 满足 $fp_A=gp_B$，并且每对满足 $fu=gv$ 的态射 $u:X\to A$、$v:X\to B$ 都通过该拉回唯一分解。投影到 $C$ 的一腿由这条等式决定。
+
 ## 3.3 有限极限的构造
 
 **定理 3.8.** 若范畴 $\mathcal C$ 有终对象、所有二元积和所有等化子，则 $\mathcal C$ 有所有有限极限。
@@ -161,11 +163,13 @@ $$
 
 **定义 3.10.** 余极限是余锥 $(\operatorname{colim}D,\iota_j)$，使得对任意余锥 $(X,\mu_j)$，存在唯一态射 $u:\operatorname{colim}D\to X$ 满足 $u\iota_j=\mu_j$。
 
-**定义 3.11.** 余积、余等化子分别是积、等化子的对偶概念。若范畴有始对象、所有二元余积和所有余等化子，则有所有有限余极限。
+余积、余等化子分别是积、等化子的对偶概念。图形 $A\xleftarrow{f}C\xrightarrow{g}B$ 的余极限称为推出（pushout），记作 $A\sqcup_C B$。从 $A\sqcup_C B$ 到 $X$ 的态射对应满足 $uf=vg$ 的一对态射 $u:A\to X$、$v:B\to X$。
+
+**推论 3.11.** 若范畴有始对象、所有二元余积和所有余等化子，则有所有有限余极限。
 
 **证明.** 对定理 3.8 取反范畴。$\square$
 
-## 3.5 函子范畴中的逐点极限
+## 3.5 函子范畴中的逐点极限和余极限
 
 **命题 3.12.** 设 $\mathcal A,\mathcal J$ 为 $\mathcal U$-小范畴，
 $\mathcal C$ 局部 $\mathcal U$-小且有所有形状 $\mathcal J$ 的极限。对每个图形
@@ -179,6 +183,8 @@ $$
 $$
 (\lim_{\mathcal J}D)(A)\cong\lim_{\mathcal J}(D(-)(A)).
 $$
+
+对偶地，若 $\mathcal C$ 有形状 $\mathcal J$ 的所有余极限，则函子范畴有该形状的余极限，也逐点计算。
 
 **证明.** 对每个 $A\in\mathcal A$，令
 
@@ -252,7 +258,9 @@ $$
 D(j)(u)\lambda_{j,A}=\lambda_{j,B}M(u),
 $$
 
-其中用到 $\lambda_j$ 的自然性。故 $\lambda_A$ 组成自然变换 $\lambda:M\Rightarrow L$。按 $\lambda_A$ 的定义有 $\pi_j\lambda=\lambda_j$；唯一性也逐对象由 $L(A)$ 的极限唯一性给出。所以 $L$ 是函子范畴中的极限。$\square$
+其中用到 $\lambda_j$ 的自然性。故 $\lambda_A$ 组成自然变换 $\lambda:M\Rightarrow L$，满足 $\pi_j\lambda=\lambda_j$。唯一性逐对象由 $L(A)$ 的极限给出。用 $\operatorname{Fun}(\mathcal A,\mathcal C)^{\operatorname{op}}\cong\operatorname{Fun}(\mathcal A^{\operatorname{op}},\mathcal C^{\operatorname{op}})$ 并把 $\mathcal J$ 取反，便得到余极限的版本。$\square$
+
+用[例子 2.16](02_universal_properties_and_yoneda.md) 的预层 $P$ 计算一次逐点等化子。交换 $P(1)$ 中的 $u,v$，并固定 $P(0)$ 中的 $a,b$，便有自然变换 $\sigma:P\Rightarrow P$，因为 $P(s)$ 把 $u,v$ 都送到 $a$。$\sigma$ 与 $\operatorname{id}_P$ 的等化子在 $0$ 处仍为 $\{a,b\}$，在 $1$ 处为空集，限制是唯一的空函数。逐点计算先找各个集合中的固定点，限制映射则由原预层的限制继承。
 
 ## 3.6 表示性刻画与保存极限
 
@@ -301,7 +309,7 @@ $$
 
 是 $FD$ 的极限锥，则称 $F$ 保持该极限。若任意锥只要其 $F$-像是极限锥便自身是极限锥，则称 $F$ 反映该极限。余极限的保持与反映对偶定义。
 
-命题 3.13 说明反变 Hom 函子 $\mathcal C(X,-)$ 保持一切存在的极限；协变 Hom 函子 $\mathcal C(-,X)$ 把余极限送为 $\mathbf{Set}$ 中的极限。
+命题 3.13 说明协变 Hom 函子 $\mathcal C(X,-)$ 保持一切存在的小极限。反变 Hom 函子 $\mathcal C(-,X)$ 把 $\mathcal C$ 中的小余极限送为 $\mathbf{Set}_{\mathcal U}$ 中的极限。
 
 ## 3.7 共尾函子
 
@@ -311,7 +319,9 @@ $$
 (i,\alpha:j\to U i).
 $$
 
-对偶地，$U$ 称为始函子（initial functor），若对每个 $j$，逗号范畴 $U/j$ 非空且连通。
+从 $(i,\alpha)$ 到 $(i',\alpha')$ 的态射是满足 $U(u)\alpha=\alpha'$ 的 $u:i\to i'$。恒等与复合沿用 $\mathcal I$ 的恒等与复合。连通意味着任意两个对象之间存在一条有限折线，其中每一步都可沿任一方向通过一条态射。
+
+对偶地，$U$ 称为始函子（initial functor），若对每个 $j$，逗号范畴 $U/j$ 非空且连通。它的对象是 $(i,\beta:Ui\to j)$，态射 $u:i\to i'$ 满足 $\beta' U(u)=\beta$。
 
 **定理 3.16（共尾性）.** 若 $U:\mathcal I\to\mathcal J$ 是共尾函子，且 $D:\mathcal J\to\mathcal C$，则预复合给出对每个 $X\in\mathcal C$ 自然的双射
 
@@ -319,7 +329,7 @@ $$
 \operatorname{Cocone}(D,X)\cong \operatorname{Cocone}(DU,X).
 $$
 
-因此，只要相应余极限存在，就有典范同构
+因此，若下式的一侧存在，另一侧也存在，并有典范同构
 
 $$
 \operatorname{colim}_{i\in\mathcal I}D(Ui)\cong
@@ -333,7 +343,7 @@ $$
 \lim_{i\in\mathcal I}D(Ui)
 $$
 
-在相应极限存在时成立。
+其中任一侧的存在性均推出另一侧的存在性。
 
 **证明.** 从 $D$ 到 $X$ 的余锥 $\lambda_j:D(j)\to X$ 限制为 $DU$ 的余锥 $\lambda_{Ui}:D(Ui)\to X$。
 
@@ -381,6 +391,8 @@ $$
 
 **命题 3.17.** 若 $U:\mathcal I\to\mathcal J$ 有左伴随 $L:\mathcal J\to\mathcal I$，则 $U$ 是共尾函子。若 $U$ 有右伴随，则 $U$ 是始函子。
 
+下面用到第四章的伴随单位与 Hom 双射。只计算带始、终对象的指标时，可以先看例子 3.18。
+
 **证明.** 设 $L\dashv U$，单位为 $\eta_j:j\to U L j$。对每个 $j$，对象
 
 $$
@@ -389,7 +401,7 @@ $$
 
 是 $j/U$ 的始对象。事实上，对任意 $(i,\alpha:j\to Ui)$，伴随双射给出唯一态射 $\bar\alpha:L j\to i$，满足 $U(\bar\alpha)\eta_j=\alpha$；这正是 $j/U$ 中从 $(L j,\eta_j)$ 到 $(i,\alpha)$ 的唯一态射。因此 $j/U$ 非空且连通，$U$ 共尾。右伴随情形对偶，得到 $U/j$ 中的终对象。$\square$
 
-**例子 3.18.** 若 $\mathcal J$ 有终对象 $t$，则选择 $t$ 的函子 $* \to \mathcal J$ 是共尾函子；因此任意 $D:\mathcal J\to\mathcal C$ 的余极限若存在，则为 $D(t)$。对偶地，若 $\mathcal J$ 有始对象 $s$，则 $\lim_{\mathcal J}D\cong D(s)$。
+**例子 3.18.** 若 $\mathcal J$ 有终对象 $t$，则选择 $t$ 的函子 $* \to \mathcal J$ 是共尾函子，因为每个 $j\in\mathcal J$ 都有唯一态射 $j\to t$。限制到 $*$ 的图形已有余极限 $D(t)$，所以定理 3.16 保证 $D$ 的余极限存在，且同构于 $D(t)$。对偶地，若 $\mathcal J$ 有始对象 $s$，则 $D(s)$ 给出 $D$ 的极限。
 
 ## 3.8 例子、反例与创造极限
 
@@ -403,7 +415,7 @@ $$
 
 确实，$qf=qg$。若 $h:B\to X$ 满足 $hf=hg$，则 $h$ 对生成关系取相同值，因此对其生成的等价关系取相同值。于是存在唯一函数 $\bar h:B/{\sim}\to X$ 使 $\bar hq=h$。这正是余等化子的泛性质。
 
-**定义 3.20.** 函子 $F:\mathcal C\to\mathcal D$ 称为创造某类极限（creates limits），若对任意图形 $D:\mathcal J\to\mathcal C$，只要 $F D$ 在 $\mathcal D$ 中有极限锥，且该极限锥的顶点和投影可提升为 $\mathcal C$ 中的锥，则这个提升锥自动是 $\mathcal C$ 中的极限锥，并且这种提升唯一。余极限的创造对偶定义。
+**定义 3.20.** 对该类每个图形 $D:\mathcal J\to\mathcal C$，若任给 $F D$ 在 $\mathcal D$ 中的极限锥，都存在唯一映到该锥的 $\mathcal C$ 中的锥，且这个提升锥是 $D$ 的极限锥，则称 $F:\mathcal C\to\mathcal D$ 严格创造该类极限（strictly creates limits）。也可使用弱一些的创造口径：只要求指定的极限锥同构于某个提升锥的像，且 $F$ 反映该类极限。余极限的创造对偶定义。
 
 **例子 3.21（代数范畴中的逐底层极限）.** 忘却函子
 
@@ -425,7 +437,7 @@ e=(e_j)_j,\qquad
 (x_j)_j^{-1}=(x_j^{-1})_j.
 $$
 
-因为 $D(\alpha)$ 是群同态，相容族在这些运算下仍相容。投影 $L\to D(j)$ 是群同态。若 $G$ 是任意群且给出到 $D$ 的相容群同态族，则其底层函数唯一分解经集合极限；逐坐标公式说明该分解仍是群同态。因此 $L$ 是 $\mathbf{Grp}$ 中的极限。
+因为 $D(\alpha)$ 是群同态，相容族在这些运算下仍相容。投影 $L\to D(j)$ 是群同态。投影共同区分相容族，所以要求它们为群同态便唯一确定了所有运算。若 $G$ 是任意群且给出到 $D$ 的相容群同态族，则其底层函数唯一分解经该集合极限。逐坐标公式说明该分解仍是群同态。因此提升唯一且给出 $\mathbf{Grp}$ 中的极限。
 
 **例子 3.22（假设不能删）.** 设 $\mathbf{Set}_{\ne\varnothing}$ 为非空集合和函数组成的范畴。它有终对象和二元积：单点集仍终，两个非空集合的笛卡尔积仍非空。但是它没有所有等化子。取两函数
 
@@ -442,11 +454,11 @@ $$
 
 即 $0=1$，矛盾。因此定理 3.8 中“等化子”假设不能由终对象和二元积推出。
 
-## 3.9 泛锥与有限生成准则
-
-极限是锥范畴的终对象，余极限是余锥范畴的始对象。积、等化子、终对象足以构造所有有限极限；对偶地，余积、余等化子、始对象足以构造所有有限余极限。函子范畴中的极限在目标范畴有相应极限时逐点计算。表示性把极限转化为 Hom 集的极限，共尾函子允许在不改变余极限的情况下缩小指标范畴；始函子给出极限的对偶缩小原则。
+极限或余极限的表示性公式会直接进入第四章。以积为例，从 $X$ 到 $A\times B$ 的态射等价于从 $(X,X)$ 到 $(A,B)$ 的态射，这便给出了积函子与对角函子的伴随。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第三章)
 
 **练习 3.1.** 写出拉回 $A\times_C B$ 作为极限的图形和泛性质。
 
@@ -477,6 +489,6 @@ $$
 
 **练习 3.11.** 证明例子 3.19 中的等价关系确实是满足 $qf=qg$ 的最小等价关系。
 
-**练习 3.12.** 证明忘却函子 $\mathbf{Ring}\to\mathbf{Set}$ 创造小极限，其中环取含幺环且同态保持单位。
+**练习 3.12.** 证明忘却函子 $\mathbf{Ring}\to\mathbf{Set}$ 创造小极限。这里的含幺环允许零环，同态保持单位。
 
 **练习 3.13.** 证明 $\mathbf{Set}_{\ne\varnothing}$ 有所有有限积，但没有所有有限极限。

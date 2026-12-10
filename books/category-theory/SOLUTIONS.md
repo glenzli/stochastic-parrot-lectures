@@ -4,20 +4,27 @@
 
 ## 序章
 
-**答案 0.1.** 若不指定 universe，“小范畴”的对象集合可在任意大集合中变化；所有小范畴的对象类不再是同一层级中的集合。固定 $\mathcal U\in\mathcal V$ 后，$\mathcal U$-小范畴组成 $\mathcal V$-层级中的范畴 $\mathbf{Cat}_{\mathcal U}$。
+[返回章末练习](00_preface_and_scope.md#练习)
 
-**答案 0.2.** 例：集合 $A,B$ 的积 $A\times B$。输入为二元组 $(A,B)$，输出为集合 $P$ 和投影 $P\to A,P\to B$。候选自然双射为
+**答案 0.1.** 每个集合都可以作为离散范畴的对象集。若这些离散范畴能收进一个集合，它们的对象集也会组成一个包含所有集合的集合，与集合论的分离公理矛盾。固定 $\mathcal U\in\mathcal V$ 后，可用 $\mathcal U$ 中的范畴编码构造 $\mathcal V$-小范畴 $\mathbf{Cat}_{\mathcal U}$，见命题 A.5。
+
+**答案 0.2.** 取两个集合 $A,B$ 为输入，取集合 $P$ 及投影 $p_A:P\to A$、$p_B:P\to B$ 为输出。候选泛性质为对每个测试集合 $X$，有双射
 $$
-\mathbf{Set}(X,P)\cong \mathbf{Set}(X,A)\times\mathbf{Set}(X,B).
+\mathbf{Set}_{\mathcal U}(X,P)\longrightarrow
+\mathbf{Set}_{\mathcal U}(X,A)\times\mathbf{Set}_{\mathcal U}(X,B),
+\qquad f\longmapsto(p_Af,p_Bf).
 $$
+给定 $X'\to X$，两侧都沿这个映射预复合，所以自然性发生在反变变量 $X$ 上。
 
-**答案 0.3.** 同构要求存在严格可逆函子，等价只要求完全忠实且本质满。例：一个含两个同构对象和一条唯一同构的群胚等价于终范畴，但对象数不同，所以不严格同构。
+**答案 0.3.** 范畴同构要求两向函子的复合严格等于恒等函子。范畴等价要求这两个复合分别与恒等函子自然同构。取范畴 $\mathcal D$ 有对象 $a,b$，任意有序对象对之间恰有一条态射，复合由唯一性确定。唯一函子 $\mathcal D\to *$ 完全忠实且本质满，因而是等价。范畴同构会给出对象集的双射，两个对象与一个对象之间没有这样的双射。
 
-**答案 0.4.** 终对象的定义只保证对每个 $X$，Hom 集 $\mathcal C(X,1)$ 是单点集。若 $1$ 与 $1'$ 都终，则存在唯一态射 $1\to1'$ 与 $1'\to1$，且复合必为恒等，所以二者唯一同构。除非范畴的数据本身把 $1$ 与 $1'$ 定义为同一对象，否则不能说严格相等。
+**答案 0.4.** 若 $1$ 与 $1'$ 都终，则有唯一态射 $1\to1'$ 与 $1'\to1$。两个复合都是相应终对象的自态射，因唯一性而等于其恒等态射。在上一题的 $\mathcal D$ 中，$a$ 与 $b$ 都是终对象。
 
-**答案 0.5.** 范畴等价的拟逆构造需要为目标范畴中每个对象选择一个同构于它的像对象。不同选择给出可能不同的拟逆函子，但完全忠实性和本质满性保证这些拟逆之间唯一到自然同构相容，因此等价结论不依赖具体选择。
+**答案 0.5.** 设 $F:\mathcal C\to\mathcal D$ 完全忠实且本质满。构造拟逆时，对每个 $D\in\mathcal D$ 选取 $G(D)$ 和同构 $\varepsilon_D:F(GD)\cong D$。若另一套选择给出 $G'$ 与 $\varepsilon'$, 完全忠实性给出唯一同构 $\theta_D:GD\to G'D$，满足 $\varepsilon'_D F(\theta_D)=\varepsilon_D$。由 $\varepsilon,\varepsilon'$ 的自然性，两条待比较的自然性复合在 $F$ 下相等，忠实性遂给出 $\theta$ 的自然性。
 
 ## 第一章
+
+[返回章末练习](01_categories_functors_natural_transformations.md#练习)
 
 **答案 1.1.** 若采用含幺环和保持单位的环同态，恒等函数保持加法、乘法和单位；两个保持单位的环同态复合仍保持这些结构。函数复合的结合律和单位律给出范畴公理。
 
@@ -53,6 +60,8 @@ $$
 
 ## 第二章
 
+[返回章末练习](02_universal_properties_and_yoneda.md#练习)
+
 **答案 2.1.** 在 $\mathcal C^{\operatorname{op}}$ 中，始对象变为终对象。由终对象唯一性，始对象在唯一同构意义下唯一。
 
 **答案 2.2.** 在 $\mathbf{Set}_{\mathcal U}$ 中，$A\times B$ 带投影 $p_A,p_B$，对任意 $X$ 有自然双射
@@ -61,13 +70,13 @@ $$
 $$
 它表示函子 $X\mapsto\mathbf{Set}(X,A)\times\mathbf{Set}(X,B)$。
 
-**答案 2.3.** 单对象范畴 $\mathcal C_M$ 上的预层是函子 $\mathcal C_M^{op}\to\mathbf{Set}$，等价于带右 $M$-作用的集合。
+**答案 2.3.** 记单对象范畴的态射幺半群为 $M$，写 $mn=m\circ n$。预层 $P$ 在该对象的值是集合 $X$。定义 $x\cdot m=P(m)(x)$，则 $(x\cdot m)\cdot n=P(n)P(m)(x)=P(mn)(x)$，且 $x\cdot1=x$，所以得到右 $M$-作用。反过来用右作用定义 $P(m)$，这两个等式正是反变函子的公理。自然变换的唯一分量恰是保持右作用的函数。
 
 **答案 2.4.** 对 $a\in F(A)$ 定义 $\alpha^a_X(f:A\to X)=F(f)(a)$。自然性由 $F(gf)=F(g)F(f)$。任意自然变换由 $\alpha_A(\operatorname{id}_A)$ 唯一决定。
 
 **答案 2.5.** 若 $y(f):yA\to yB$ 是同构，则其逆为某个 $y(g)$，因为 $y$ 完全忠实。于是 $y(gf)=\operatorname{id}_{yA}$ 且 $y(fg)=\operatorname{id}_{yB}$；忠实性给出 $gf=\operatorname{id}_A$、$fg=\operatorname{id}_B$。
 
-**答案 2.6.** 若 $\mathcal C(A,-)\cong F\cong\mathcal C(B,-)$，则特别有自然同构 $\mathcal C(A,-)\cong\mathcal C(B,-)$。协变 Yoneda 给出唯一同构 $B\to A$，等价地 $A\cong B$；方向取决于采用 $\mathcal C(A,-)$ 的协变 Yoneda 约定。
+**答案 2.6.** 设给定表示 $\theta_A:\mathcal C(A,-)\cong F$ 和 $\theta_B:\mathcal C(B,-)\cong F$。记泛元素为 $u_A=\theta_A(\operatorname{id}_A)$、$u_B=\theta_B(\operatorname{id}_B)$。由 $u_A$ 的泛性，有唯一 $f:A\to B$ 使 $F(f)u_A=u_B$。同理有唯一 $g:B\to A$ 使 $F(g)u_B=u_A$。于是 $gf$ 与 $\operatorname{id}_A$ 都把 $u_A$ 送到 $u_A$，由唯一性相等。同理 $fg=\operatorname{id}_B$。这是与给定表示相容的唯一同构。
 
 **答案 2.7.** 恒等函子由单点集 $1$ 表示，因为
 $$
@@ -103,6 +112,8 @@ $f^{**}\iota_V=\iota_Wf$，故给出
 $\operatorname{id}\Rightarrow(-)^{**}$；在有限维情形它逐分量可逆。
 
 ## 第三章
+
+[返回章末练习](03_limits_and_colimits.md#练习)
 
 **答案 3.1.** 图形为 $A\xrightarrow{f}C\xleftarrow{g}B$。拉回 $P$ 带 $p_A:P\to A,p_B:P\to B$，满足 $fp_A=gp_B$；任意 $X$ 上相容二元组唯一分解经 $P$。
 
@@ -142,15 +153,13 @@ b\equiv b'\quad\Longleftrightarrow\quad r(b)=r(b')
 $$
 是包含 $R$ 的等价关系，故 $\sim$ 包含于 $\equiv$，于是 $r$ 唯一分解经 $q$。
 
-**答案 3.12.** 给环值图形 $D:\mathcal J\to\mathbf{Ring}$。先在 Set 中取底层极限 $L$，即相容族集合。逐坐标定义加法、乘法、$0$ 和 $1$：
-$$
-(x_j)+(y_j)=(x_j+y_j),\qquad (x_j)(y_j)=(x_jy_j),\qquad 0=(0_j),\qquad 1=(1_j).
-$$
-因为结构映射是保持单位的环同态，相容族对这些运算封闭。投影是环同态。任意环到图形的相容锥在底层集合上唯一分解，经逐坐标运算检查该分解保持加法、乘法和单位，故忘却函子创造小极限。
+**答案 3.12.** 对小图形 $D:\mathcal J\to\mathbf{Ring}$，将所给底层集合极限沿其典范同构识别为相容族集合 $L$。逐坐标定义加法、取负、乘法、$0$ 和 $1$。结构映射保持这些运算，所以相容族对它们封闭，环公理逐坐标成立。投影保持上述运算，且投影联合区分元素，故这些运算是唯一能使投影成为环同态的选择。任意环锥的底层函数经 $L$ 唯一分解。其复合每个投影都保持环运算，所以分解函数也保持环运算，得到提升的极限锥。空图形的极限是单元素零环，此处采用允许 $1=0$ 的含幺环约定。
 
-**答案 3.13.** 非空集合范畴有终对象 $1$，有限积由通常笛卡尔积给出，空积为 $1$，有限个非空集合的积仍非空。但例子 3.22 中两函数 $\{*\}\rightrightarrows\{0,1\}$ 的等化子在 Set 中为空集，不属于该范畴，因此没有所有等化子。有限极限若全存在则等化子存在，所以它没有所有有限极限。
+**答案 3.13.** 非空集合范畴有终对象 $1$，有限积由通常的笛卡尔积给出，空积为 $1$。考虑把 $*$ 分别送到 $0$ 和 $1$ 的两函数 $\{*\}\rightrightarrows\{0,1\}$。任一非空集合 $E$ 到 $\{*\}$ 的函数与这两函数复合后分别取常值 $0,1$，故连等化这两条态射的锥都不存在。
 
 ## 第四章
+
+[返回章末练习](04_adjoint_functors.md#练习)
 
 **答案 4.1.** 给集合映射 $S\to U(A)$，由自由阿贝尔群泛性质唯一延拓为群同态 $\mathbb Z[S]\to A$。自然双射为
 $$
@@ -169,7 +178,7 @@ $$
 $$
 为单点集，所以 $G1$ 终。
 
-**答案 4.4.** 若 $F$ 完全忠实，则 $\mathcal C(X,Y)\to\mathcal D(FX,FY)$ 是双射，单位是 $\operatorname{id}_{FX}$ 的转置，因而为同构。反过来若 $\eta$ 是同构，则任意 $f:FX\to FY$ 唯一转置为 $\eta_Y^{-1}G(f)\eta_X:X\to Y$，故 $F$ 完全忠实。
+**答案 4.4.** 对任意 $X,Y\in\mathcal C$，将 $F$ 的 Hom 映射 $\mathcal C(X,Y)\to\mathcal D(FX,FY)$ 与伴随双射复合。定理 4.4 的转置公式和 $\eta$ 的自然性给出 $f\mapsto GF(f)\eta_X=\eta_Yf$。因此 $F$ 完全忠实当且仅当 $\mathcal C(X,\eta_Y)$ 对所有 $X,Y$ 都为双射。固定 $Y$，由 Yoneda 引理，后者等价于 $\eta_Y$ 为同构。反向也可直接把 $h:FX\to FY$ 送到 $\eta_Y^{-1}G(h)\eta_X$，这是 Hom 映射的逆。
 
 **答案 4.5.** 对图形 $D$ 的极限 $L$ 和任意 $X$：
 $$
@@ -179,15 +188,7 @@ $$
 $$
 由表示性，$G L$ 是 $GD$ 的极限。
 
-**答案 4.6.** 若 $G$ 完全忠实，则在伴随双射下
-$$
-\mathcal D(FGY,Y)\to\mathcal C(GY,GY)
-$$
-中 $\varepsilon_Y$ 对应 $\operatorname{id}_{GY}$，且由全忠实性推出 $\varepsilon_Y$ 为同构。反过来若 $\varepsilon$ 同构，则任意 $h:GX\to GY$ 的逆像为
-$$
-\varepsilon_YF(h)\varepsilon_X^{-1}:X\to Y,
-$$
-从而 $G$ 在 Hom 集上为双射。
+**答案 4.6.** 固定 $X,Y\in\mathcal D$。将 $G$ 的 Hom 映射 $f\mapsto G(f)$ 与逆伴随双射复合，得到 $\mathcal D(X,Y)\to\mathcal D(FGX,Y)$。由定理 4.4 和余单位自然性，它把 $f$ 送到 $\varepsilon_YFG(f)=f\varepsilon_X$。因此 $G$ 完全忠实当且仅当沿每个 $\varepsilon_X$ 预复合对所有 $Y$ 都给出双射，协变 Yoneda 判定这恰好等价于每个 $\varepsilon_X$ 可逆。
 
 **答案 4.7.** 若环境余极限 $C$ 已在 $\mathcal A$ 中，则对任意 $A\in\mathcal A$，
 $$
@@ -197,11 +198,7 @@ $$
 $$
 所以 $C$ 满足 $\mathcal A$ 中余极限的表示性。
 
-**答案 4.8.** 由伴随和全忠实性，
-$$
-\mathcal A(LIA,B)\cong\mathcal C(IA,IB)\cong\mathcal A(A,B)
-$$
-对 $B$ 自然。Yoneda 引理给出 $LIA\cong A$，这就是余单位为同构。
+**答案 4.8.** 设 $k(x)=2$、$k(y)=3$。逆转置是 $\varepsilon_M\circ F(k)$，逐字母应用 $k$ 后在 $M$ 中求和。空字送到 $0$，字 $[y,x,y]$ 送到 $3+2+3=8$。$FUM$ 中的字 $[2,3]$ 与 $[5]$ 不同，余单位都将它们送到 $5$，故余单位分量 $\varepsilon_M$ 不是同构。由命题 4.9，$U$ 非完全忠实。
 
 **答案 4.9.** $G_{\operatorname{ab}}=G/[G,G]$。任意群同态 $G\to A$ 到阿贝尔群 $A$ 都杀死交换子子群 $[G,G]$，故唯一分解为群同态 $G_{\operatorname{ab}}\to A$。这给出
 $$
@@ -242,11 +239,13 @@ $$
 
 ## 第五章
 
+[返回章末练习](05_representables_density_generators.md#练习)
+
 **答案 5.1.** 投影函子 $\int_{\mathcal C}P\to\mathcal C$ 送 $(C,x)$ 到 $C$，送态射 $f:(C,x)\to(D,y)$ 到 $f:C\to D$。
 
 **答案 5.2.** $yA(C)=\mathcal C(C,A)$，故元素范畴对象为 $(C,u:C\to A)$，态射为使三角形交换的 $C\to D$；这正是 slice 范畴 $\mathcal C/A$。
 
-**答案 5.3.** 若 $(C,x,f)$ 与 $(D,y,g)$ 在 $P(A)$ 中有同一像 $a$，则 $f:(A,a)\to(C,x)$ 与 $g:(A,a)\to(D,y)$ 在元素范畴中把二者同时连到 $(A,a,\operatorname{id})$，故在余极限商中相等。
+**答案 5.3.** 非恒等箭头恰为 $(0,a)\to(1,u)$ 与 $(0,b)\to(1,v)$。两支分别以 $(1,u)$ 与 $(1,v)$ 为终对象，所以密度图的余极限为 $y(1)\amalg y(1)$。两个副本在对象 $1$ 处产生 $u,v$，在对象 $0$ 处产生 $a,b$。逐副本限制给出 $u\mapsto a$ 与 $v\mapsto b$。
 
 **答案 5.4.** 若 $f,g:X\rightrightarrows Y$ 不同，取 $x\in X$ 使 $f(x)\ne g(x)$。单点集 $1\to X$ 选出 $x$，于是 $f\circ x\ne g\circ x$。
 
@@ -263,19 +262,17 @@ $$
 
 ## 第六章
 
+[返回章末练习](06_kan_extensions.md#练习)
+
 **答案 6.1.** 若 $u:(c,\alpha)\to(c',\alpha')$、$v:(c',\alpha')\to(c'',\alpha'')$，则 $\alpha''K(vu)=\alpha'K(u)=\alpha$。恒等态射满足 $\alpha K(\operatorname{id})=\alpha$。
 
 **答案 6.2.** $\operatorname{Lan}_iF(c)$ 由所有 $a\in\mathcal A$ 及箭头 $a\to c$ 上的 $F(a)$ 的余极限给出，是把 $F$ 从子范畴按所有进入 $c$ 的方式自由延拓。
 
 **答案 6.3.** 对 $K=\operatorname{id}$，逗号范畴 $\operatorname{id}/c$ 有终对象 $(c,\operatorname{id})$，故左 Kan 延拓点态为 $F(c)$；右 Kan 延拓同理。
 
-**答案 6.4.** 对 $\beta:F\to HK$ 构造 $\bar\beta_d:Ld\to Hd$。若 $v:d\to d'$，两条 $Ld\to Hd'$ 在每个 $F(c)\to Ld$ 上都为 $H(v\alpha)\beta_c$，故相等。
+**答案 6.4.** $\sigma$ 在 $0$ 处恒等，在 $1$ 处把 $u,v$ 都送到 $u$。$Q(s)\sigma_1$ 和 $\sigma_0P(s)$ 都把 $u,v$ 送到 $a$，故 $\sigma$ 自然。$y/Q$ 的两个分支分别为 $(0,a)\to(1,u)$、$(0,b)\to(1,v)$。逐支在终对象求值，得 $L(Q)=\{r_u,t_u,r_v,t_v\}$。在 $L(P)=\{[r],t_u,t_v,p_b,q_b\}$ 上，$L(\sigma)$ 把 $[r]$ 送到 $r_u$，把 $t_u,t_v$ 都送到 $t_u$，把 $p_b,q_b$ 都送到 $r_v$。最后两个元素先送到 $(0,b)$ 的副本，再经 $F(s)$ 在该分支与 $r_v$ 识别。
 
-**答案 6.5.** 预层密度可写为
-$$
-P\cong \operatorname{Lan}_{y_P} y
-$$
-沿元素范畴投影到 $\mathcal C$ 后由 Yoneda 嵌入作左 Kan 延拓；点态公式就是 co-Yoneda 公式。
+**答案 6.5.** $y/P\to y/P$ 把每个 $y(c)\to P$ 与 $\sigma$ 后复合。因此它固定 $(0,a),(0,b)$，交换 $(1,u),(1,v)$，也交换从 $(0,a)$ 出发的两条非恒等箭头。点态余极限中的类 $[c,z,h]$ 被送到 $[c,\sigma_c(z),h]$。在例子 6.15 的密度同构下，这在 $0$ 处固定 $a,b$，在 $1$ 处交换 $u,v$。
 
 **答案 6.6.** 对恒等 $v=\operatorname{id}_d$，$R(v)$ 与 $\operatorname{id}_{R(d)}$ 在所有投影下都等于同一投影。对 $d\xrightarrow{v}d'\xrightarrow{w}d''$，$R(w)R(v)$ 与 $R(wv)$ 在任意投影 $p_{(c,\beta:d''\to Kc)}$ 下都等于 $p_{(c,\beta wv)}$，故相等。
 
@@ -296,11 +293,7 @@ $$
 \operatorname{Ran}_KF(*)\cong\lim_{\mathcal C}F.
 $$
 
-**答案 6.10.** 对任意 $X$，限制给出
-$$
-\operatorname{Cocone}(F\pi,X)\to\operatorname{Cocone}(F\pi V,X).
-$$
-因 $V$ 共尾，第三章定理 3.16 的构造把右侧余锥唯一扩张为 $K/d$ 上余锥，且扩张和限制互逆。因此两个余锥函子自然同构，表示对象即同构。
+**答案 6.10.** 给定缩小图形的余锥 $\mu_i:F\pi V(i)\to X$。对 $b\in K/d$，选取 $\beta:b\to V(i)$，令 $\lambda_b=\mu_iF(\pi(\beta))$。若 $u:i\to i'$ 给出 $V(u)\beta=\beta'$，余锥等式 $\mu_{i'}F(\pi V(u))=\mu_i$ 说明这两个选择给出同一个 $\lambda_b$。共尾性保证 $b/V$ 非空且以有限折线连通，故该式与选择无关。若 $v:b'\to b$，可在 $b'$ 处使用 $\beta v$，得到 $\lambda_{b'}=\lambda_bF(\pi(v))$。限制到 $V(i)$ 时使用 $\beta=\operatorname{id}_{V(i)}$ 可恢复 $\mu_i$。若原来已有 $K/d$ 上的余锥，沿 $\beta$ 的相容式保证限制后再扩张恢复原余锥。两个操作与后复合 $X\to X'$ 相容，给出自然的余锥双射。
 
 **答案 6.11.** 若 $K\dashv R$，余单位 $\varepsilon_d:KRd\to d$ 给出 $K/d$ 中对象。任意 $(c,\alpha:Kc\to d)$ 的伴随转置为唯一 $\bar\alpha:c\to Rd$，满足 $\varepsilon_dK\bar\alpha=\alpha$，这正是 $(c,\alpha)\to(Rd,\varepsilon_d)$ 的唯一态射。
 
@@ -318,21 +311,19 @@ $$
 
 ## 第七章
 
+[返回章末练习](07_monads_and_algebras.md#练习)
+
 **答案 7.1.** 单位把字 $w$ 看成长为一的“字的字”，乘法拼接；左右单位说明拼接单层括号不改变字，结合律说明去括号顺序不影响最终字。
 
-**答案 7.2.** 单子 $T(S)=U\mathbb Z[S]$。$T$-代数 $T(A)\to A$ 等价于给集合 $A$ 一个阿贝尔群结构，使自由阿贝尔群上的线性组合在 $A$ 中求值；代数同态正是群同态。
+**答案 7.2.** 令 $T(A)=U\mathbb Z[A]$，其中 $[x]\in T(A)$ 表示生成元，乘法 $\mu$ 展开整数线性组合。给定代数 $a:T(A)\to A$，单位律给出 $a([x])=x$。将乘法律用于 $T^2(A)$ 中的外层组合，得到
+$$
+a\left(\sum_i n_i[a(w_i)]\right)=a\left(\sum_i n_iw_i\right)\qquad(w_i\in T(A),\ n_i\in\mathbb Z).
+$$
+定义 $0_A=a(0)$、$x+y=a([x]+[y])$、$-x=a(-[x])$。取两个内层组合 $w,w'$，上式给出 $a(w)+a(w')=a(w+w')$，取系数 $-1$ 给出 $-a(w)=a(-w)$。由于 $a$ 满射，$T(A)$ 的加法公理遂在 $A$ 上成立。于是 $a$ 是由恒等赋值 $x\mapsto x$ 延拓出的线性求值。反过来，任一阿贝尔群上的线性求值满足单项单位律及上面的展开等式，所以给出代数。代数同态保持零、和与逆，反过来群同态保持所有整系数求值，故两种构造在对象及态射上互逆。
 
 **答案 7.3.** $\eta_X(x)=\{x\}$。乘法 $\mu_X:\mathcal P\mathcal P(X)\to\mathcal P(X)$ 为并集：$\mathcal A\mapsto\bigcup_{A\in\mathcal A}A$。
 
-**答案 7.4.** 设 $f:X\to TY,g:Y\to TZ,h:Z\to TW$。两种复合分别化为
-$$
-\mu_W\mu_{TW}T^2h\,Tg\,f
-$$
-和
-$$
-\mu_WT\mu_WT^2h\,Tg\,f,
-$$
-由 $\mu\circ\mu T=\mu\circ T\mu$ 相等。
+**答案 7.4.** 先复合 $f,g$，在 $x$ 处将 $[a,b],[],[a,b]$ 拼成 $[a,b,a,b]$。再用 $h$ 替换并拼接，得到 $[c,d,c,c,d,c]$。先复合 $g,h$，在 $u$ 处将 $[c]$ 与 $[d,c]$ 拼成 $[c,d,c]$，在 $v$ 处得到空列表。最后沿 $f(x)$ 拼接 $[c,d,c],[],[c,d,c]$，得到同一列表。
 
 **答案 7.5.** 余单子为 $(G,\epsilon,\delta)$，其中 $\epsilon:G\to\operatorname{id}$、$\delta:G\to G^2$，满足对偶单位律和结合律。余代数为 $a:A\to G A$，满足 $\epsilon_Aa=\operatorname{id}$ 与 $\delta_Aa=G(a)a$。
 
@@ -391,9 +382,15 @@ $$
 
 ## 第八章
 
+[返回章末练习](08_monoidal_categories.md#练习)
+
 **答案 8.1.** $(\mathbf{Set},\sqcup,\varnothing)$ 是幺半范畴，结合和单位由集合余积同构给出。它不是笛卡尔幺半结构，因为单位应为终对象而非始对象。
 
-**答案 8.2.** 单对象范畴的幺半结构等价于该 Hom 幺半群上再给一个与复合相容的幺半运算；可视为严格幺半范畴的一对象情形，即两个幺半结构满足交换律型相容。
+**答案 8.2.** 设唯一对象为 $*$，态射复合写作 $ab$，恒等写作 $1$。由张量的函子性，
+$$
+(a\otimes1)(1\otimes b)=a\otimes b=(1\otimes b)(a\otimes1).
+$$
+右单位约束自然性给出 $a\otimes1=\rho^{-1}a\rho$，左单位约束给出 $1\otimes b=\lambda^{-1}b\lambda$。两个共轭映射均为双射，所以任意两条态射都可分别写成这两个形式，从上式得知它们交换。既然复合交换，两个共轭都是恒等，故 $a\otimes b=ab$。反过来，给定交换幺半群，用其乘法同时定义单对象范畴的复合与张量。交换律保证张量保持复合，结合律和单位律允许所有约束取恒等。
 
 **答案 8.3.** 若 $A$ 有乘法 $m$ 和单位 $u$，则 $FA$ 的乘法为
 $$
@@ -403,7 +400,17 @@ $$
 
 **答案 8.4.** 余代数对象为 $C$ 加态射 $\Delta:C\to C\otimes C$ 与 $\epsilon:C\to\mathbb1$，满足对偶的余结合律和余单位律。
 
-**答案 8.5.** 辫子满足两个六边形，表达 $\beta_{X,Y\otimes Z}$ 与 $\beta_{X,Y},\beta_{X,Z}$ 的相容，以及 $\beta_{X\otimes Y,Z}$ 与 $\beta_{X,Z},\beta_{Y,Z}$ 的相容。对称还要求 $\beta_{Y,X}\beta_{X,Y}=\operatorname{id}$。
+**答案 8.5.** 第一条六边形起于 $X\otimes(Y\otimes Z)$，终止于 $(Y\otimes Z)\otimes X$。它要求
+$$
+\beta_{X,Y\otimes Z}
+=\alpha_{Y,Z,X}^{-1}(\operatorname{id}_Y\otimes\beta_{X,Z})\alpha_{Y,X,Z}(\beta_{X,Y}\otimes\operatorname{id}_Z)\alpha_{X,Y,Z}^{-1}.
+$$
+第二条起于 $(X\otimes Y)\otimes Z$，终止于 $Z\otimes(X\otimes Y)$。它要求
+$$
+\beta_{X\otimes Y,Z}
+=\alpha_{Z,X,Y}(\beta_{X,Z}\otimes\operatorname{id}_Y)\alpha_{X,Z,Y}^{-1}(\operatorname{id}_X\otimes\beta_{Y,Z})\alpha_{X,Y,Z}.
+$$
+对称性另要求 $\beta_{Y,X}\beta_{X,Y}=\operatorname{id}_{X\otimes Y}$。
 
 **答案 8.6.** 函子复合给出严格幺半范畴。余代数对象是自函子 $G$ 加自然变换
 $$
@@ -433,6 +440,8 @@ $$
 
 ## 第九章
 
+[返回章末练习](09_closed_categories_and_day_convolution.md#练习)
+
 **答案 9.1.** 评价映射 $\operatorname{ev}:Z^X\times X\to Z$ 为 $(f,x)\mapsto f(x)$。给 $g:Y\times X\to Z$，其 curry 化为 $\bar g(y)(x)=g(y,x)$，直接代入得 $\operatorname{ev}(\bar g(y),x)=g(y,x)$。
 
 **答案 9.2.** 闭幺半范畴给出伴随
@@ -459,10 +468,7 @@ $$
 $$
 两次 co-Yoneda 给出同构。
 
-**答案 9.5.** coend 公式为
-$$
-\coprod_{f:c\to c'}H(c',c)\rightrightarrows\coprod_cH(c,c)\to\int^cH(c,c).
-$$
+**答案 9.5.** $\Pi_0=\varnothing$ 且 $\Pi_1=*$，因此 coend 的逐度公式只保留来自奇度的第一因子。于是 $(\Pi\star P)_0\cong P_1$、$(\Pi\star P)_1\cong P_0$。取 $P=\Pi$ 得 $\Pi\star\Pi\cong y0$。卷积的单位是 $y0$，其偶度有一个元素，而 $\Pi$ 的偶度为空。
 
 **答案 9.6.** 对态射 $h:Z\to Z'$，比较
 $$
@@ -504,6 +510,8 @@ $$
 
 ## 第十章
 
+[返回章末练习](10_enriched_categories.md#练习)
+
 **答案 10.1.** $\mathbf{Ab}$-富范畴的复合是阿贝尔群同态
 $$
 \mathcal A(B,C)\otimes\mathcal A(A,B)\to\mathcal A(A,C),
@@ -530,17 +538,15 @@ $$
 $$
 以及单位函子 $1\to\mathcal K(A,A)$。Hom 范畴的对象就是严格 2-范畴中的 $1$-态射，Hom 范畴的态射就是 $2$-态射。富范畴的结合律和单位律是严格相等，因此给出严格 2-范畴；反过来，严格 2-范畴的 Hom 范畴和水平复合正给出一个 $\mathbf{Cat}$-富范畴。
 
-**答案 10.4.** 取 $\mathcal V=\mathbf{Set}$、权重常值单点集，则
-$$
-\mathcal A(A,\{1,D\})\cong\operatorname{Nat}(1,\mathcal A(A,D-))
-$$
-即从 $A$ 到 $D$ 的锥集合，故恢复普通极限。
+**答案 10.4.** 对常值单点权重，一条自然变换从每个单点中选出一条 $A\to D(j)$，自然性恰是锥的相容式。因此定义 10.11 的右边是以 $A$ 为顶点的锥集合。对 $\mathcal J=*$ 和二元集权重，右边变成 $\mathbf{Set}(\{0,1\},\mathcal A(A,B))\cong\mathcal A(A,B)^2$。这个双射对 $A$ 自然，二元积的泛性质以 $B\times B$ 表示它，故 $\{W,D\}\cong B\times B$。
 
-**答案 10.5.** 若 $\mathcal V$ 闭且有所需 end，富自然变换对象通常写作
+**答案 10.5.** 新作用仍把度数加 $1$，而作用两次 $t$ 后度数和标签都恢复，因此满足 $t^2=e$。结合律和单位律于是成立。度数为 $d$ 的富自然分量须满足 $f(mn)=f(m)\cdot n$，特别是 $f(t)=f(e)\cdot t$。反过来取 $f(e)\in R_d$，用 $f(m)=f(e)\cdot m$ 定义即可。允许的像对为
 $$
-\operatorname{Nat}_{\mathcal V}(F,G)=\int_A [F A,G A].
+\begin{array}{c|c}
+0&(r_0,s_1),\ (s_0,r_1)\\
+1&(r_1,s_0),\ (s_1,r_0).
+\end{array}
 $$
-这个 end 是等化子，强制对每个 $u:A\to B$ 的自然性方块相容：从 $FA$ 到 $GB$ 的两条路径分别经 $Fu$ 后再取 $G B$，或先到 $GA$ 再经 $Gu$。因此它不是逐点内部 Hom 的简单积，而是把所有对象处的内部 Hom 按自然性条件截出的子对象。
 
 **答案 10.6.** 若 $\mathcal A$ 是预加性范畴，$F:\mathcal A^{\operatorname{op}}\to\mathbf{Ab}$ 是加性函子，则
 $$
@@ -552,12 +558,7 @@ $$
 
 **答案 10.8.** 若富范畴只有一个对象 $*$，唯一 Hom 对象 $M=\mathcal A(*,*)$ 带复合 $M\otimes M\to M$ 和单位 $\mathbb1\to M$。富范畴公理正是结合律和单位律。反向由任意代数对象 $M$ 构造一对象富范畴。
 
-**答案 10.9.** 对 $A,B\in\mathcal A$，定理 10.10 应用于富预层 $\mathcal A(-,B)$ 给出
-$$
-\operatorname{Fun}_{\mathcal V}(\mathcal A^{\operatorname{op}},\mathcal V)(\mathcal A(-,A),\mathcal A(-,B))
-\cong \mathcal A(A,B).
-$$
-这说明 Yoneda 嵌入在 Hom 对象上给出同构，故富满忠实。
+**答案 10.9.** 对 $A,B$，富 Yoneda 把从 $yA$ 到 $yB$ 的 Hom 对象同构到 $\mathcal A(A,B)$，方法是取 $A$ 处分量后沿 $j_A:\mathbb1\to\mathcal A(A,A)$ 评价。定义 10.9 的 Yoneda Hom 态射由富复合给出，该分量沿 $j_A$ 评价是 $\mathcal A(A,B)\otimes\mathbb1\xrightarrow{\operatorname{id}\otimes j_A}\mathcal A(A,B)\otimes\mathcal A(A,A)\to \mathcal A(A,B)$，即右单位约束。因此上面的富 Yoneda 同构与 Yoneda 的 Hom 态射复合为恒等，故 Hom 态射是同构。
 
 **答案 10.10.** 在 $([0,\infty],\ge,+,0)$ 中，复合态射
 $$
@@ -581,19 +582,20 @@ $$
 
 ## 第十一章
 
-**答案 11.1.** end 的等化子中，源积按态射 $f:C\to C'$ 的一份取 $H(C',C)$。第一箭头使用 $H$ 在第一变量的反变性：
+[返回章末练习](11_ends_and_coends.md#练习)
+
+**答案 11.1.** 在 coend 的余等化子中，源余积按态射 $f:C\to C'$ 取一份 $H(C',C)$。第一箭头使用第一变量的反变性，
 $$
 H(C',C)\xrightarrow{H(f,C)}H(C,C),
 $$
-并落入目标积的 $C$ 分量。第二箭头使用 $H$ 在第二变量的协变性：
+并落入目标余积的 $C$ 分量。第二箭头使用第二变量的协变性，
 $$
 H(C',C)\xrightarrow{H(C',f)}H(C',C'),
 $$
-并落入 $C'$ 分量。等化子条件正要求 end 的一族分量 $\omega_C:E\to H(C,C)$ 对每个 $f$ 满足
+并落入 $C'$ 分量。余等化条件要求分量 $q_C:H(C,C)\to E$ 对每个 $f$ 满足
 $$
-H(f,C)\omega_{C'}=H(C',f)\omega_C,
+q_C H(f,C)=q_{C'}H(C',f).
 $$
-即 dinaturality。
 
 **答案 11.2.** 若 $\mathcal C$ 离散，除恒等态射外没有态射。end 等化子中的所有条件都来自恒等态射，而恒等态射给出的两条映射相同，所以没有额外限制：
 $$
@@ -621,11 +623,11 @@ $$
 
 **答案 11.4.** co-Yoneda 中 $[C,x,f]$ 映到 $P(f)(x)$。逆把 $a$ 送到 $[A,a,\operatorname{id}]$。关系 $(C,P(u)y,f)\sim(D,y,uf)$ 下二者同映到 $P(f)P(u)y=P(uf)y$，故良定义。
 
-**答案 11.5.** 取 $P$，co-Yoneda 给
+**答案 11.5.** 对任意测试对象 $A\in\mathcal C$，元素范畴上的逐点余极限由三元组 $(C,x,v:A\to C)$ 构成，其中 $x\in P(C)$。若 $u:C\to D$、$z\in P(D)$，关系生成元为
 $$
-P\cong\int^C P(C)\times yC.
+(C,P(u)z,v)\sim(D,z,uv).
 $$
-右边是按元素 $x\in P(C)$ 对可表 $yC$ 作的余商，即元素范畴上的可表预层余极限。
+因为 $u$ 正是从 $(C,P(u)z)$ 到 $(D,z)$ 的元素范畴态射，这给出了余极限的全部生成关系。在定理 11.7 的 coend 上，命题 11.8 给出相同的代表和关系。故两边逐点识别，且沿 $A'\to A$ 的限制都由与 $v$ 的预复合给出。co-Yoneda 定理再用 $[C,x,v]\mapsto P(v)(x)$ 把这个预层同构到 $P$。
 
 **答案 11.6.** 给一个集合 $E$ 上的余 dinatural 族 $q_C:H(C,C)\to E$，等价于给出从余积 $\coprod_C H(C,C)$ 到 $E$ 的映射，且对每个 $f:C\to C'$ 与 $x\in H(C',C)$ 有
 $$
@@ -641,7 +643,15 @@ coend 为
 $$
 \coprod_{C\in\mathcal C}\{0,1\}.
 $$
-当对象集无限时，二者都是无限集合，因此不属于 $\mathbf{FinSet}$。
+说明它们在 $\mathbf{FinSet}$ 中也不存在。令 $I=\operatorname{Ob}(\mathcal C)$。若有限集 $E$ 实现 end，测试对象 $1$ 给出
+$$
+\mathbf{FinSet}(1,E)\cong \prod_{i\in I}\mathbf{FinSet}(1,\{0,1\}),
+$$
+左侧有限，右侧有 $2^{|I|}$ 个元素。若有限集 $Q$ 实现 coend，测试对象 $2=\{0,1\}$ 给出
+$$
+\mathbf{FinSet}(Q,2)\cong \prod_{i\in I}\mathbf{FinSet}(\{0,1\},2),
+$$
+左侧有限，右侧有 $4^{|I|}$ 个元素。两者均矛盾。
 
 **答案 11.8.** 由命题 11.6，
 $$
@@ -674,6 +684,8 @@ $$
 
 ## 第十二章
 
+[返回章末练习](12_presentable_and_accessible_categories.md#练习)
+
 **答案 12.1.** 要证有限集合 $A$ 为 $\omega$-紧，即证明
 $$
 \mathbf{Set}(A,\operatorname{colim}_jX_j)\to
@@ -696,11 +708,7 @@ $$
 $$
 这正是从所有元素 $x$ 兼容地给出 $Q$ 中像的集合。因此该余极限满足表示 $P$ 的泛性质。
 
-**答案 12.4.** 局部有限可表现范畴是余完备范畴 $\mathcal C$，并且存在一小族有限可表现对象，使每个对象都是这些对象的滤过余极限。这里“有限可表现”指 $\mathcal C(A,-)$ 保持滤过余极限。群范畴 $\mathbf{Grp}$ 的有限表现群由有限生成元和有限关系给出，例如
-$$
-\langle x\mid x^n=1\rangle.
-$$
-任意群可写成其有限生成子群和有限关系近似的滤过余极限，因此 $\mathbf{Grp}$ 是局部有限可表现范畴的典型例子。
+**答案 12.4.** 设 $G=\operatorname{colim}_j G_j$ 为滤过余极限。可在底层集合余极限上定义乘法：先把两个代表移到公共阶段，再取积。逆元和单位同样从代表诱导。若改变代表或公共阶段，有限次等式可移到同一个更后阶段，故运算良定义且满足群公理。任一相容的群同态族在集合余极限上诱导的函数保持这些运算，所以这就是群的余极限。现在 $\mathbf{Grp}(C_n,G)$ 对应满足 $g^n=1$ 的 $g\in G$。把 $g$ 取代表 $g_j$，关系 $g_j^n=1$ 在某个后继阶段成立，因此每个同态来自某个阶段。若两个同态在 $G$ 中相等，则它们在生成元上的像已在某个公共阶段相等，故两个同态代表在那里相等。于是 Hom 的比较映射为双射。
 
 **答案 12.5.** 生成族 $\mathcal G$ 的作用是检测态射：若 $f,g:X\rightrightarrows Y$ 在所有 $\mathcal C(G,-)$ 上相同，则 $f=g$。强生成还可检测同构。紧生成则包含两个额外条件：$\mathcal G$ 中对象紧，即 $\mathcal C(G,-)$ 保持相应滤过余极限；并且每个对象可由这些紧对象通过滤过余极限生成。因此“生成”是检测性质，“紧生成”同时控制构造方式和 Hom 与滤过余极限的交换。
 
@@ -724,11 +732,7 @@ $$
 
 **答案 12.8.** 强生成子不仅检测平行态射是否相等，还检测态射是否为同构：$f$ 是同构当且仅当所有 $\mathcal C(G,f)$ 都是双射。这把大范畴中的同构问题化为小生成对象上的集合映射问题。
 
-**答案 12.9.** 外部输入定理 12.16 的假设不是单纯“保持小余极限”，还要求可达性。证明右伴随时，对每个 $d\in\mathcal D$ 需要表示函子
-$$
-c\mapsto\mathcal D(Fc,d).
-$$
-可达性保证该函子由一小部分紧对象上的数据控制，从而满足解集条件并可由某个对象表示。若 $F$ 只保持小余极限但不可达，这个 Hom 函子可能需要真正大的数据来控制，表示对象候选不受集合大小约束；因此伴随函子定理不能推出右伴随存在。
+**答案 12.9.** 保持所有小余极限的函子保持小的 $\omega$-滤过余极限，因而满足定义 12.11。由外部输入定理 12.16，局部可表现范畴之间的函子有右伴随，当且仅当它保持所有小余极限。它有左伴随，当且仅当它保持所有小极限且可达。
 
 **答案 12.10.** 有限个有限子集 $T_1,\dots,T_n\subset S$ 被有限并集 $T_1\cup\cdots\cup T_n$ 支配。空有限族由空集支配。由于偏序范畴中平行箭头至多一条，等化平行箭头条件自动成立。因此 $\operatorname{Fin}(S)$ 滤过。
 
@@ -741,6 +745,8 @@ $$
 **答案 12.12.** 可数无限集合 $A$ 在 $\mathbf{Set}$ 中不是 $\omega$-紧，因为它不是有限集合；但 $|A|<\omega_1$，由例子 12.5 它是 $\omega_1$-紧对象。
 
 ## 第十三章
+
+[返回章末练习](13_exact_abelian_grothendieck_categories.md#练习)
 
 **答案 13.1.** 零态射 $X\to Y$ 是复合 $X\to0\to Y$。由于 $0$ 终，$X\to0$ 唯一；由于 $0$ 始，$0\to Y$ 唯一，故复合唯一。
 
@@ -756,13 +762,9 @@ $$
 
 **答案 13.3.** biproduct 带 $i_A,i_B,p_A,p_B$，满足 $p_Ai_A=1$、$p_Bi_B=1$、$i_Ap_A+i_Bp_B=1$。这些等式给出积和余积泛性质。
 
-**答案 13.4.** 有限生成自由 $R$-模的直和仍有限生成自由，零模也是有限生成自由，Hom 集有阿贝尔群结构，故该范畴是加性的。它通常不是阿贝尔的原因是核和余核不封闭在有限生成自由模中。例如取 $R=k[\epsilon]/(\epsilon^2)$，考虑有限生成自由 $R$-模中的自同态
-$$
-R\xrightarrow{\epsilon}R.
-$$
-其核为理想 $(\epsilon)$。这是非零有限生成 $R$-模，但不是自由 $R$-模：在 $(\epsilon)$ 上乘以 $\epsilon$ 恒为零，而非零自由 $R$-模总含有不被 $\epsilon$ 零化的元素。故该态射在有限生成自由 $R$-模范畴中没有核。阿贝尔范畴要求所有态射有核、余核并满足 coimage-image 条件，因此这里通常失败。
+**答案 13.4.** 取 $R=k[\epsilon]/(\epsilon^2)$，考虑有限生成自由左 $R$-模及线性映射组成的范畴。它含零模及有限直和，且 Hom 为阿贝尔群、复合双线性，所以是加性范畴。若乘以 $\epsilon$ 的自同态 $R\to R$ 在其中有核 $i:P\to R$，用自由模 $R$ 测试核的泛性质，再按 $1$ 的像识别 $\operatorname{Hom}_R(R,-)$，得到 $i$ 将 $P$ 双射到 $(\epsilon)$。因此 $P\cong(\epsilon)$。但 $(\epsilon)\ne0$ 且被 $\epsilon$ 消去，任意非零自由模都有被 $\epsilon$ 乘后仍非零的基元。矛盾，所以这个加性范畴不是阿贝尔范畴。
 
-**答案 13.5.** AB3 指存在任意小余积。AB4 指小余积正合，也就是说一族短正合列逐项取余积后仍短正合。AB5 指滤过余极限正合：滤过图形的短正合列取余极限后仍正合。Grothendieck 范畴通常定义为 AB5 的阿贝尔范畴且有生成元；生成元保证对象和态射可由一小部分 Hom 数据检测，AB5 保证 sheaf、模和同调构造中的滤过极限行为良好。
+**答案 13.5.** 令一族短正合列按小集合 $I$ 索引。对每个有限子集 $J\subseteq I$，取这些列的有限直和。有限直和同时为有限积和有限余积，逐分量计算核与余核，故仍短正合。$\operatorname{Fin}(I)$ 按包含为滤过偏序集。有限直和的相容出射映射族等价于对每个加项分别给出一条出射映射，故每一项的滤过余极限就是 $I$ 上的全余积。由 AB5，取该滤过余极限保短正合，所以得到 AB4。
 
 **答案 13.6.** 在 $\mathbf{Ab}$ 中，
 $$
@@ -777,9 +779,9 @@ $$
 
 **答案 13.9.** 若 $f,g:M\rightrightarrows N$ 不同，取 $m\in M$ 使 $f(m)\ne g(m)$。态射 $R\to M$ 由 $1\mapsto m$ 决定，于是 $f$ 与 $g$ 预复合该态射后不同。因此 $R$ 检测平行态射。
 
-**答案 13.10.** 设 $\mathcal A$ 为 Grothendieck 范畴且 $G$ 为生成元。Gabriel-Popescu 定理把 $\mathcal A$ 表示为某个模范畴 $\operatorname{Mod}_R$ 的正合反射局部化，其中 $R=\operatorname{End}(G)$ 的合适对偶环。模范畴提供“自由生成”的代数模型；局部化函子把由生成元表示后应当消失或应当被识别的对象商掉。因局部化正合，$\mathcal A$ 的阿贝尔和滤过余极限结构可从模范畴中控制。
+**答案 13.10.** 令 $R=\operatorname{End}_{\mathcal A}(G)$，乘法为复合。$\mathcal A(G,X)$ 以预复合 $h\cdot r=h\circ r$ 成为右 $R$-模。Gabriel–Popescu 定理给出完全忠实的右伴随 $\mathcal A(G,-):\mathcal A\to\mathbf{Mod}\text{-}R$，其左伴随正合，从而将 $\mathcal A$ 实现为右 $R$-模范畴的正合反射局部化。也可把右 $R$-模写成左 $R^{\operatorname{op}}$-模。
 
-**答案 13.11.** 若 $e:E\to X$ 等化 $f,g:X\rightrightarrows Y$，且 $eu=ev$，则由等化子的泛性质，对态射 $eu$ 有唯一提升到 $E$；$u$ 和 $v$ 都是这样的提升，所以 $u=v$。余等化子为满态射是对偶论证。
+**答案 13.11.** $N$ 是与恒等置换等价的偶置换群 $A_3$，商映射为符号同态 $S_3\to C_2$。两种奇偶性各有三个置换，所以核偶有 $3^2+3^2=18$ 个元素。一个群同态若等化核偶两条投影，它在每个陪集上取同一个值，因而唯一经由 $S_3/A_3$ 分解。这正是余等化子的泛性质。
 
 **答案 13.12.** 群同态 $f:A\to B$ 单射当且仅当 $\ker f=0$。它满射当且仅当 $B/\operatorname{im}f=0$，而后者正是 $\operatorname{coker}f=0$。这验证了命题 13.18 在 $\mathbf{Ab}$ 中的具体形式。
 
@@ -792,19 +794,26 @@ F(\operatorname{im}f)
 =\operatorname{im}(Ff).
 $$
 
-**答案 13.14.** 若有限阿贝尔群范畴有可数余积 $\coprod_{n\in\mathbb N}\mathbb Z/2$，则包含到 $\mathbf{Ab}$ 后应满足同一余积泛性质，因而同构于可数直和 $\bigoplus_{\mathbb N}\mathbb Z/2$。该群无限，不属于有限阿贝尔群范畴，矛盾。
+**答案 13.14.** 若有限阿贝尔群中的可数余积 $P=\coprod_{n\in\mathbb N}\mathbb Z/2$ 存在，测试对象 $\mathbb Z/2$ 也属于该范畴，故
+$$
+\operatorname{Hom}(P,\mathbb Z/2)
+\cong \prod_{n\in\mathbb N}\operatorname{Hom}(\mathbb Z/2,\mathbb Z/2).
+$$
+左边有限，右边是无穷个二元集合的积，矛盾。
 
 ## 第十四章
 
-**答案 14.1.** 覆盖 $\{U_i\subset U\}$ 生成的筛由所有开嵌入 $V\subset U$ 组成，其中 $V$ 的映射局部因子化经过某个 $U_i$；等价地 $V\subset\bigcup_iU_i$。
+[返回章末练习](14_sites_sheaves_and_topoi.md#练习)
 
-**答案 14.2.** 设 $X$ 连通，取常值预层 $F(U)=A$。若 $U=U_1\sqcup U_2$ 是两个非空开集的并，预层限制映射都是恒等。一个匹配族可在 $U_1$ 上取 $a_1$，在 $U_2$ 上取 $a_2$。由于交为空，相容条件没有强迫 $a_1=a_2$。但全局截面 $F(U)=A$ 只能限制为同一个元素，所以当 $a_1\ne a_2$ 时该匹配族不能由全局截面粘合。这说明常值预层通常不是 sheaf。
+**答案 14.1.** 生成筛由那些存在 $i$ 使 $V\subseteq U_i$ 的开子集 $V\subseteq U$ 组成。因为生成操作对箭头取预复合，$V\hookrightarrow U$ 必须整体经某个 $U_i\hookrightarrow U$ 分解。
+
+**答案 14.2.** 在 $X$ 上覆盖 $x$ 的开集只能是 $X$，所以每个覆盖筛都含 $\operatorname{id}_X$，从而是最大筛。在 $\{y\}$ 上，只有最大筛能够覆盖 $y$。对最大筛，匹配族由该开集上的截面确定。空开集则可用空筛计算，其匹配族只有一个。因此 $P_A^+$ 在 $\varnothing,\{y\},X$ 上依次取值 $*,A,A$，非空开集间的限制为恒等。再做一次 plus 时，各开集仍可用同一个筛计算，故单位 $P_A^+\to P_A^{++}$ 逐开集为双射。
 
 **答案 14.3.** subcanonical 意味每个 $yU$ 是 sheaf，因此 Yoneda 嵌入 $\mathcal C\to\widehat{\mathcal C}$ 的像落入 $\operatorname{Sh}(\mathcal C,J)$。
 
-**答案 14.4.** 预层有限极限逐点计算。由命题 14.15，sheaf 的预层有限极限仍是 sheaf，因此 sheaf 范畴中的有限极限由预层有限极限创建。定理 14.9 的作用是保证 sheaf 子范畴还是左正合反射子范畴，从而 sheaf 化与有限极限相容。
+**答案 14.4.** 按命题 3.12 将层图形的预层极限逐点构造。任意筛 $S$ 上，$\operatorname{Nat}(S,-)$ 作为 Hom 函子保持极限，评价 $F\mapsto F(U)$ 也保持极限。因此各层的粘合双射取极限后仍是双射，所得预层仍是层。包含全忠实，于是同一锥满足层范畴的极限泛性质。这就是命题 14.15 的论证。定理 14.9 的作用在另一条函子上，它说明把任意预层送成层的左伴随 $a$ 也保持有限极限。
 
-**答案 14.5.** 定义 14.10 从外部给出 Grothendieck topos：它等价于某个小站点上的 sheaf 范畴。Giraud 定理则给出内在判别：一个范畴只要有有限极限、小余极限、余极限与拉回相容、等价关系有效并有小生成族等，就来自某个站点的 sheaf 范畴。两种描述等价，但逻辑方向不同：站点表示便于构造对象，Giraud 公理便于识别一个已给范畴是否为 topos。
+**答案 14.5.** 有限极限和小余积都在预层范畴中逐点计算。集合的余积分支是单射、不同分支相交为空，并且沿函数拉回时逐分支取原像，因此预层余积也不交且拉回稳定。内部等价关系在每个对象处是等价关系，限制函数保持这些关系，因而诱导商集上的限制函数。逐点取商，其核偶由第三章的逐点极限公式计算，恰为原等价关系。集合等价类的商沿任意函数拉回仍为相应关系的商，故预层商拉回稳定。由命题 5.8，满态射逐点满，每个分量是自己的核偶的余等化子。由于余等化子也逐点计算，原满态射就是其核偶的余等化子。最后由命题 5.6，所有 $yC$ 给出小生成族。
 
 **答案 14.6.** 对覆盖筛 $S$，预层 $F$ 的 separated 条件要求
 $$
@@ -848,6 +857,8 @@ $$
 **答案 14.13.** 若 $f^*,g^*$ 都保持有限极限，则复合 $f^*g^*$ 也保持有限极限，因为有限极限先被 $g^*$ 送为有限极限，再被 $f^*$ 保持。复合 inverse image 仍是左伴随，右伴随为对应 direct image 的反向复合。
 
 ## 第十五章
+
+[返回章末练习](15_two_categories_and_bicategories.md#练习)
 
 **答案 15.1.** 若 $\alpha:F\Rightarrow G$、$\beta:H\Rightarrow K$，横向复合在对象 $A$ 上为
 $$
@@ -896,9 +907,19 @@ $$
 $$
 具体方向取决于双模复合的书写约定。它来自张量积的泛性质和平衡关系。
 
-**答案 15.9.** 只给出 $F(g)F(f)\cong F(gf)$ 还不足以保证三重复合的两种比较一致。四个可复合 $1$-态射会产生五边形中的两条典范比较路径；相干五边形要求它们相等，从而使伪函子的复合不依赖括号移动路径。
+**答案 15.9.** 设 $f:A\to B$、$g:B\to C$、$h:C\to D$，复合按从右到左读。伪函子的复合约束 $m_{g,f}:Fg\,Ff\Rightarrow F(gf)$ 必须满足
+
+$$
+F(a_{h,g,f})\,m_{hg,f}\,(m_{h,g}Ff)
+=
+m_{h,gf}\,(Fh\,m_{g,f})\,a_{Fh,Fg,Ff}.
+$$
+
+两边都从 $(Fh\,Fg)Ff$ 到 $F(h(gf))$。左边先在目标中合并 $Fh,Fg$，最后应用源结合子的像；右边先使用目标结合子，再合并 $Fg,Ff$。双范畴本身的五边形条件比较四条可复合 $1$-态射的两条重新加括号路径。
 
 ## 第十六章
+
+[返回章末练习](16_model_categories_and_homotopy_categories.md#练习)
 
 **答案 16.1.** 模型范畴公理要求弱等价类满足 $2$-out-of-$3$：对可复合态射
 $$
@@ -938,6 +959,8 @@ $$
 
 ## 第十七章
 
+[返回章末练习](17_simplicial_sets_and_quasicategories.md#练习)
+
 **答案 17.1.** 保序映射 $[1]\to[2]$ 有六个：$(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)$。非退化边对应 $(0,1),(0,2),(1,2)$，其余为退化边。
 
 **答案 17.2.** $\delta^i$ 是漏掉 $i$ 的严格递增函数，故保序；$\sigma^i$ 只把 $i,i+1$ 合并，其余保持顺序，故保序。
@@ -956,7 +979,7 @@ $$
 
 **答案 17.7.** 若 $N(\mathcal C)$ 是 Kan 复形，则由命题 17.18，其同伦范畴中每条边都是同构。但 $hN(\mathcal C)\cong\mathcal C$，所以 $\mathcal C$ 中每个态射都可逆。若 $\mathcal C$ 有非可逆态射，矛盾。
 
-**答案 17.8.** Kan-Quillen 模型结构的 fibrant objects 是 Kan 复形，用来建模 spaces；Joyal 模型结构的 fibrant objects 是 quasi-categories，用来建模 $\infty$-categories。
+**答案 17.8.** Kan–Quillen 模型的纤维对象是 Kan 复形，弱等价由几何实现的弱同伦等价检测；它呈示空间的 $\infty$-范畴。Joyal 模型的纤维对象是 quasi-categories，弱等价是范畴等价；它呈示 $\infty$-范畴的范畴。例如 $N([1])=\Delta^1\to\Delta^0$ 是 Kan–Quillen 弱等价，因为实现后两个空间都可缩；在 Joyal 模型中，取同伦范畴得到 $[1]\to *$，其中 $1\to0$ 在源中不存在，故函子不全忠实。这个映射不是范畴等价。
 
 **答案 17.9.** $\infty$-群胚应只有可逆态射及高阶可逆同伦。命题 17.18 说明 Kan 复形作为 quasi-category 时，所有 $1$-态射在同伦范畴中可逆，符合 $\infty$-群胚直觉。
 
@@ -976,9 +999,11 @@ $$
 
 ## 第十八章
 
+[返回章末练习](18_limits_adjunctions_in_infinity_categories.md#练习)
+
 **答案 18.1.** $hC$ 只记录 $\pi_0\operatorname{Map}_C(x,y)$，不记录映射空间的高阶同伦群、路径之间的路径或相干复合。
 
-**答案 18.2.** $hN(\mathcal C)\cong\mathcal C$。普通范畴 nerve 的复合严格唯一，1-单纯形的同伦关系不再额外识别不同态射。
+**答案 18.2.** $N(\mathcal C)$ 的顶点与边就是 $\mathcal C$ 的对象与态射。若 $2$-单纯形的顶点为 $x,x,y$ 且 $01=\operatorname{id}_x$，其长边等于短边的复合 $12\circ\operatorname{id}_x=12$，因此生成同伦关系没有把两条不同态射识别起来。对可复合的边 $f,g$，内角由唯一的函子 $[2]\to\mathcal C$ 填充，长边为 $g\circ f$。单位由退化边给出。故 $hN(\mathcal C)\cong\mathcal C$，并且这个同构对普通函子自然。
 
 **答案 18.3.** 对象 $t$ 终，当且仅当对所有 $x$，映射空间 $\operatorname{Map}_C(x,t)$ 可缩。
 
@@ -1002,9 +1027,9 @@ $$
 
 **答案 18.10.** 始对象对偶地满足对所有 $x$，$\operatorname{Map}_{N(\mathcal C)}(s,x)$ 可缩。该映射空间等价于离散集合 $\mathcal C(s,x)$，故可缩当且仅当 $\mathcal C(s,x)$ 为单点，即 $s$ 是 ordinary initial object。
 
-**答案 18.11.** $0$-单纯形是映射 $\Delta^1\to C$，其第 $0$ 个顶点为 $x$、第 $1$ 个顶点为 $y$，即一条边 $x\to y$。$1$-单纯形是映射 $\Delta^2\to C$，其第 $0$ 个顶点为 $x$，而由顶点 $1,2$ 张成的边退化为 $y$ 的恒等边；它可理解为两条边 $x\to y$ 之间的一条右同伦。
+**答案 18.11.** $0$-单纯形是边 $x\to y$。$1$-单纯形是顶点依次为 $x,x,y$ 的三角形，$01$ 边退化为 $\operatorname{id}_x$，$02$ 与 $12$ 两边是待比较的 $x\to y$，给出一条右同伦。
 
-**答案 18.12.** 左映射空间的 $n$-单纯形是函子 $[n+1]\to\mathcal A$，其中由 $0,\dots,n$ 张成的子范畴常值为 $x$，末顶点为 $y$。该函子唯一由边 $n\to n+1$ 的像 $f:x\to y$ 决定；反过来每个 $f$ 给出唯一这样的单纯形。面和退化不改变 $f$，所以得到离散单纯集 $\mathcal A(x,y)$。
+**答案 18.12.** 左映射空间的 $n$-单纯形是函子 $[n+1]\to\mathcal A$，首顶点为 $x$，由 $1,\dots,n+1$ 张成的面常值为 $y$。该函子唯一由边 $0\to1$ 的像 $f:x\to y$ 决定，且每个 $f$ 都给出这样的单纯形。面和退化保留 $f$，因此所得单纯集离散，点集为 $\mathcal A(x,y)$。
 
 **答案 18.13.** 普通范畴情形下，correspondence 是双函子
 $$
@@ -1020,7 +1045,7 @@ $$
 
 **答案 18.15.** coCartesian 边把源纤维中的对象沿基底箭头 $0\to1$ 推到目标纤维，所以给出 $C=M_0\to M_1=D$。Cartesian 边以目标纤维对象为终点，并把它沿 $0\to1$ 拉回到源纤维，所以给出 $D=M_1\to M_0=C$。
 
-**答案 18.16.** 对 $x$，coCartesian 边 $x\to Fx$ 和以 $Fx$ 为终点的 Cartesian 边 $GFx\to Fx$ 覆盖同一基底箭头。Cartesian 泛性质要求 $x\to Fx$ 唯一分解为纤维内箭头 $x\to GFx$ 后接 $GFx\to Fx$；这个纤维内箭头就是单位 $\eta_x$。
+**答案 18.16.** coCartesian 边 $x\to Fx$ 和以 $Fx$ 为终点的 Cartesian 边 $GFx\to Fx$ 覆盖同一基底箭头。Cartesian 泛性质使分解及相容同伦的选择空间可缩，其中的纤维内箭头 $x\to GFx$ 给出单位 $\eta_x$。
 
 **答案 18.17.** 第一条三角恒等式 $(\varepsilon f)\circ(f\eta)=\operatorname{id}_f$ 作用在左伴随 $f$ 上；第二条 $(g\varepsilon)\circ(\eta g)=\operatorname{id}_g$ 作用在右伴随 $g$ 上。
 
@@ -1054,13 +1079,15 @@ $$
 
 ## 第十九章
 
+[返回章末练习](19_cartesian_fibrations_and_straightening.md#练习)
+
 **答案 19.1.** 普通 fibration 中，覆盖 $\alpha:b\to p(e)$ 的箭头 $\tilde\alpha:e'\to e$ Cartesian，若任意 $g:x\to e$ 及分解 $p(g)=\alpha\beta$ 唯一提升为 $x\to e'$。
 
 **答案 19.2.** coCartesian lift 沿边 $\alpha:s\to t$ 把纤维 $X_s$ 中对象向前推到 $X_t$，因此给出协变传输。
 
 **答案 19.3.** 对伪函子 $F:B^{op}\to\mathbf{Cat}$，Grothendieck construction 对象为 $(b,x\in F(b))$；态射 $(b,x)\to(c,y)$ 为 $\alpha:b\to c$ 和 $x\to F(\alpha)(y)$。
 
-**答案 19.4.** 第六章公式用普通逗号范畴 $K/d$ 上的余极限；定义 19.9 用 $\infty$-categorical slice $C\times_DD_{/d}$ 上的同伦余极限。
+**答案 19.4.** 第六章在普通逗号范畴 $K/d$ 上取余极限。定理 19.10 在高阶切片 $C\times_DD_{/d}$ 上取余极限，图形由该切片向 $C$ 的投影和待延拓函子复合给出。
 
 **答案 19.5.** HTT 的 horn 定义用 marked/inner fibration lifting 表达 Cartesian 边的泛性质；映射空间定义是其等价的同伦不变表述。
 
@@ -1084,7 +1111,7 @@ $$
 $$
 分解时，唯一候选为纤维 $0$ 中的态射 $(0,a)\to(0,u b)$，即 $\phi:a\to u(b)$。复合公式给回原态射，唯一性由 $\phi$ 被原跨纤维态射唯一决定。
 
-**答案 19.12.** Cartesian lift 的泛性质只给出可缩的选择空间，而不是指定一个严格唯一对象。两个选择都是同一泛性质的解，因此由唯一到同伦唯一的原则给出等价。
+**答案 19.12.** 设 $e:x\to y$、$e':x'\to y$ 都是覆盖同一条 $\alpha:s\to t$ 的 Cartesian 提升。对 $e$ 应用定义 19.1，以 $e'$ 为待分解的边，并在基中取因子 $\operatorname{id}_s$，得到纤维中的态射 $u:x'\to x$ 及相容三角形 $eu\simeq e'$；这份相容分解的空间可缩。交换 $e,e'$ 得到 $v:x\to x'$，使 $e'v\simeq e$。于是 $uv$ 与 $\operatorname{id}_x$ 都是在同一底边上对 $e$ 经自身的分解，因而同伦；同理 $vu\simeq\operatorname{id}_{x'}$。故两个源对象在 $X_s$ 中等价。
 
 **答案 19.13.** 设 $e:x\to y$ 覆盖 $\alpha$、$f:y\to z$ 覆盖 $\beta$ 且二者 Cartesian。任意箭头 $w\to z$ 若基底分解经过 $\beta\alpha$，先由 $f$ 的 Cartesian 性唯一分解到 $y$，再由 $e$ 的 Cartesian 性唯一分解到 $x$。两次唯一性合成给出 $fe$ 的 Cartesian 性。
 
@@ -1093,7 +1120,7 @@ $$
 u_{02}(x)=u_{01}(u_{12}(x)).
 $$
 
-**答案 19.15.** 当 $S=[1]$ 且限制函子为 $u:\mathcal B\to\mathcal A$ 时，Cartesian section 由 $a\in\mathcal A$、$b\in\mathcal B$ 和等价 $a\simeq u(b)$ 组成；在普通严格模型中就是选择 $b$ 并令 $a=u(b)$。
+**答案 19.15.** 当 $S=[1]$ 且限制函子为 $u:\mathcal B\to\mathcal A$ 时，Cartesian section 由 $a\in\mathcal A$、$b\in\mathcal B$ 和等价 $a\to u(b)$ 组成。在普通模型中此箭头是同构。给定 $b$，可用 $a=u(b)$ 与恒等箭头作为一个标准选择。
 
 **答案 19.16.** Descent data 要求在各局部对象上选择数据，并在交叠和高重交叠上给出相容等价。把这些局部范畴组织为覆盖单纯形上的 Cartesian fibration 后，Cartesian sections 正是这种同伦相干的相容选择；定理 19.H 把它识别为相应图形的极限。
 
@@ -1109,17 +1136,19 @@ $$
 
 ## 第二十章
 
+[返回章末练习](20_stable_infinity_categories_and_spectra.md#练习)
+
 **答案 20.1.** 若 $0$ 是零对象，$X\to0$ 与 $0\to Y$ 唯一，故复合 $X\to0\to Y$ 给出唯一零态射。
 
 **答案 20.2.** 链映射 $f:A\to B$ 的映射锥为 $\operatorname{Cone}(f)^n=B^n\oplus A^{n+1}$，微分 $d(b,a)=(d_Bb+f(a),-d_Aa)$。在导出 $\infty$-范畴中它表示余纤维。
 
-**答案 20.3.** 三角范畴只记录同伦范畴和 distinguished triangles，不记录映射谱或高阶相干，因此不能唯一恢复稳定 $\infty$-范畴。
+**答案 20.3.** 上同调次数 $-1,0$ 上的两项复形 $\mathbb Z/4\xrightarrow{2}\mathbb Z/4$ 是 $f$ 的锥。其 $H^{-1}=\ker(2)=\{0,2\}\cong\mathbb Z/2$，$H^0=\operatorname{coker}(2)\cong\mathbb Z/2$。其余上同调为零。由 $\operatorname{fib}(f)\simeq\operatorname{cofib}(f)[-1]$，心中的核是 $H^0(\operatorname{fib}(f))=H^{-1}(\operatorname{cofib}(f))$，余核是 $H^0(\operatorname{cofib}(f))$。
 
 **答案 20.4.** sequential spectrum 为 pointed spaces 序列 $E_n$ 和结构映射 $\Sigma E_n\to E_{n+1}$；$\Omega$-谱要求伴随映射 $E_n\to\Omega E_{n+1}$ 为弱等价。
 
 **答案 20.5.** heart 为阿贝尔范畴需要稳定性提供纤维/余纤维和正合三角，t-结构提供截断和正负正交，从而定义核、余核并证明阿贝尔公理。
 
-**答案 20.6.** $\Sigma X$ 由推出方块 $X\to0\leftarrow0$ 定义。稳定性使该推出方块同时为拉回，因此 $X$ 表示 $0\to\Sigma X$ 的纤维，即 $\Omega\Sigma X\simeq X$。
+**答案 20.6.** $\Sigma X$ 是 $0\leftarrow X\to0$ 的推出。稳定性使该推出方块同时为拉回，因此 $X$ 是 $0\to\Sigma X\leftarrow0$ 的拉回，即 $\Omega\Sigma X\simeq X$。
 
 **答案 20.7.** $\Sigma X=\operatorname{cofib}(X\to0)$。正合函子保持零对象和余纤维，故
 $$
@@ -1132,9 +1161,9 @@ $$
 $$
 $\Omega$-谱条件要求每个 $\tilde\sigma_n$ 都是等价。
 
-**答案 20.9.** 球面满足 $\Sigma S^n\simeq S^{n+1}$，结构映射取该标准识别。它与悬挂坐标选择相容，并把 sequential spectrum 的第 $n$ 项自然推进到第 $n+1$ 项。
+**答案 20.9.** 结构映射取 $\Sigma S^n\simeq S^{n+1}$ 的标准识别。$n=0$ 时，$S^0$ 有两个连通分支，而 $\pi_0(\Omega S^1)=\pi_1(S^1)\cong\mathbb Z$。伴随映射 $S^0\to\Omega S^1$ 因此无法在连通分支上给出双射，球面预谱需经谱化才能得到 $\Omega$-谱。
 
-**答案 20.10.** 三角范畴只记录 $\pi_0$ 层面的 Hom 群和 distinguished triangles；映射谱还记录所有 $\pi_n$，即所有悬挂度数上的态射群及其高阶同伦相干。因此不同稳定 $\infty$-范畴可能有相同三角同伦范畴但不同映射谱。
+**答案 20.10.** 对每个整数 $n$，带悬挂的 $hC$ 给出 $\pi_n\operatorname{Map}^{\operatorname{Sp}}_C(X,Y)\cong hC(\Sigma^nX,Y)$。谱富化还给出承载这些群的谱，以及谱之间相干的复合，包括它们的高阶同伦结构。
 
 **答案 20.11.** 正合函子与悬挂相容，所以给出
 $$
@@ -1156,11 +1185,7 @@ $$
 \operatorname{gr}_1X=\operatorname{cofib}(F_0X\to X).
 $$
 
-**答案 20.16.** 在 exact couple 中 $d=jk$。于是
-$$
-d^2=jkjk=j(kj)k.
-$$
-正合性给出 $\operatorname{im}(j)=\ker(k)$，因此 $kj=0$，故 $d^2=0$。
+**答案 20.16.** 正合偶在 $E$ 处正合，故 $kj=0$。对 $d=jk:E\to E$，按这个次序复合得到 $d^2=(jk)(jk)=j(kj)k=0$。因此 $\operatorname{im}d\subseteq\ker d$，可以在心中形成商 $\ker d/\operatorname{im}d$。
 
 **答案 20.17.** 若滤过有限，例如 $F_pX=0$ 对 $p<a$ 且 $F_pX=X$ 对 $p>b$，则 $\operatorname{gr}_pX=0$ 除有限多个 $p$ 外皆为零。固定总次数 $n=p+q$ 时，只有这些有限个 $p$ 可能贡献 $E_1^{p,q}$。
 
@@ -1197,23 +1222,24 @@ $$
 
 **答案 20.25.** Exhaustive filtration 意味滤过的所有层合起来恢复原对象，即 $\operatorname{colim}_pF_pX\to X$ 是等价。它排除“滤过只覆盖了对象一部分”的情况。
 
-**答案 20.26.** Separated 要求无限向下交集为零，避免同一元素在所有滤过层中不可分辨。Complete 要求对象等于由滤过商得到的极限，保证可从所有有限阶段恢复整体。
+**答案 20.26.** 分离性要求 $\lim_{p\to-\infty}F_pX\simeq0$。完备性要求 $X\to\lim_{p\to-\infty}\operatorname{cofib}(F_pX\to X)$ 为等价。若相关极限存在，在稳定范畴中对滤过的逐层纤维序列取极限仍给出纤维序列，所以这里两条件等价。
 
-**答案 20.27.** t-结构 left complete，若每个对象 $X$ 都满足
+**答案 20.27.** 左完备要求比较函子
 $$
-X\simeq\lim_n\tau_{\le n}X.
+C\longrightarrow\lim_{n\ge0} C_{\le n},\qquad X\longmapsto(\tau_{\le n}X)_{n\ge0}
 $$
-也就是说，对象由其 Postnikov tower 的向下截断极限恢复。
+为等价，过渡函子是 $\tau_{\le n}:C_{\le n+1}\to C_{\le n}$。于是每个对象由截断塔的极限恢复，且每个相容的截断塔都由某个对象的截断实现。
 
 **答案 20.28.** 有限滤过只有有限多个 graded pieces，因此不存在无限下降链、无限上升链或 $\lim^1$ 型完成障碍。谱序列在每个总次数经过有限步即稳定。
 
-**答案 20.29.** Postnikov tower 的相邻层通常由 cohomology object 控制：
+**答案 20.29.** 按定义 20.H 的上同调次数与截断约定，Postnikov 塔相邻层满足
 $$
 \operatorname{fib}(\tau_{\le n}X\to\tau_{\le n-1}X)
+\simeq \Sigma^n H^{-n}(X).
 $$
-等价于 $H^n(X)$ 的相应平移。因此 graded pieces 是 cohomology objects 的移位。
+该纤维在截断次数 $n$ 的一层，向下悬挂 $n$ 次后得到 heart 中的 $H^{-n}(X)$。
 
-**答案 20.30.** 固定总次数后，只有有限多个 $p$ 上的 $E_1^{p,n-p}$ 非零。微分若要进入或离开这些项，只能连接有限集合中的位置；当页数足够大时已无可能的源或靶，因此不存在无限微分链。
+**答案 20.30.** 固定总次数 $n$。进入与离开该次数的微分连接总次数 $n-1,n,n+1$ 的项。这三个次数上的初始页各自只在有限多个滤过位置非零，后续页的非零位置仍在这些集合中。由于 $d_r$ 的滤过位移为 $-r$，当 $r$ 超过这些位置间的最大距离后，微分已无可能的非零源靶对，因此第 $n$ 个总次数上的各项稳定。
 
 **答案 20.31.** 在稳定 $\infty$-范畴中，态射 $f:X\to Y$ 产生纤维-余纤维序列
 $$
@@ -1234,15 +1260,17 @@ F\Sigma X\simeq F\operatorname{cofib}(X\to0)\simeq\operatorname{cofib}(FX\to0)=\
 $$
 由于在稳定范畴中 $\Omega$ 是 $\Sigma$ 的逆等价，对 $X=\Sigma\Omega X$ 应用上式得 $\Sigma F\Omega X\simeq FX$，再取 $\Omega$ 得 $F\Omega X\simeq\Omega FX$。
 
-**答案 20.33.** 三角范畴上的 exact functor 只给出 Hom 集层面和 distinguished triangles 的相容性。映射谱还包含所有悬挂次数上的态射、路径之间的高阶同伦和复合相干；这些信息在同伦范畴中被压缩到 $\pi_0$，所以不能由 exact triangle functor 自动恢复。
+**答案 20.33.** 三角函子保持悬挂，因而诱导各次 $hC(\Sigma^nX,Y)$ 上的同态，并保持三角。要得到谱富化的函子，还需要这些同态由映射谱之间的映射诱导，以及相应的高阶复合相容性。
 
 ## 第二十一章
+
+[返回章末练习](21_higher_topos_theory.md#练习)
 
 **答案 21.1.** 集合值 sheaf 的下降是等化子条件；space 值 sheaf 的下降是同伦极限条件，包含高阶相容同伦。
 
 **答案 21.2.** 平凡站点 $*$ 上的 $\infty$-sheaf 范畴就是 $\operatorname{Fun}(*,\mathcal S)\simeq\mathcal S$。
 
-**答案 21.3.** Čech nerve 前三层为 $\coprod_iU_i$、$\coprod_{i,j}U_i\times_UU_j$、$\coprod_{i,j,k}U_i\times_UU_j\times_UU_k$。
+**答案 21.3.** 纤维为 $\{a,b\}$ 与 $\{c\}$。第 $n$ 层是 $\{a,b\}^{n+1}\sqcup\{(c,\ldots,c)\}$，所以前三层分别有 $3,5,9$ 个元素。删去 $c$ 后，只剩 $\{a,b\}^{n+1}$。这是任意两个对象间都有唯一态射的群胚的 nerve，实现是一个可缩分量。增广将它送到 $0$，遗漏了目标的分量 $1$。
 
 **答案 21.4.** left exact localization 是保持有限极限的反射 $L:\mathcal P\to\mathcal X$。sheaf 化应保持有限极限，因为 sheaf topos 的有限极限应与局部粘合相容。
 
@@ -1252,7 +1280,7 @@ $$
 
 **答案 21.7.** space $X$ 为 $0$-截断意味着对任意基点，其高阶同伦群消失，且路径空间离散；于是 $X$ 等价于离散 space $\pi_0X$。离散 spaces 正是集合。
 
-**答案 21.8.** 覆盖 $U_0\to U$ 的 Čech nerve 满足 $U_n=U_0\times_U\cdots\times_UU_0$。每个 matching map 由相应投影和重复交叉给出，并由覆盖的拉回稳定性仍为覆盖，因此 Čech nerve 是超覆盖。
+**答案 21.8.** 覆盖 $U_0\to U$ 的 Čech nerve 满足 $U_n=U_0^{\times_U(n+1)}$，是其第零层的相对余骨架。第零层的匹配映射是给定覆盖，各正维匹配映射都是同构或等价，故它满足超覆盖条件。
 
 **答案 21.9.** Čech descent 只检查由单个覆盖族反复取交叉得到的单纯对象。Hyperdescent 还允许每一维用新的覆盖去覆盖 matching object，因此检查高维粘合数据及其相容同伦，比 Čech descent 更强。
 
@@ -1270,7 +1298,7 @@ $$
 
 **答案 21.14.** Postnikov tower 把对象逐层截断为 $0$-型、$1$-型、$2$-型等近似。它把高阶 sheaf 的信息拆成可逐级理解的同伦层，并为 hypercompletion 和同伦 sheaf cohomology 提供基础。
 
-**答案 21.15.** Hyperdescent 是对所有 hypercovers 的下降条件。Hypercompletion 是把 $\infty$-topos 局部化到满足这种更强下降或由 Postnikov tower 可恢复的对象。标准条件下，hypercomplete sheaves 正是满足 hyperdescent 的 sheaves。
+**答案 21.15.** 超下降要求沿每个超覆盖的截面比较映射为等价。超完备化把 $\infty$-topos 反射到对所有无穷连通态射局部的对象。在小站点呈示下，超完备的层恰是满足超下降的层，见第二十一章的超覆盖判据。对象是否由其 Postnikov 塔的极限恢复是另一项收敛性质。
 
 **答案 21.16.** 几何态射 $f:\mathcal X\to\mathcal Y$ 给出
 $$
@@ -1314,21 +1342,21 @@ $$
 
 ## 第二十二章
 
-**答案 22.1.** 普通代数对象用乘法和单位加严格交换图定义；定义 22.9 中的 $\infty$-operad 代数是 operad 映射，所有结合律、单位律和交换律由高阶单纯形相干编码。
+[返回章末练习](22_higher_algebra_and_infinity_operads.md#练习)
 
-**答案 22.2.** $E_\infty$-代数的交换律不是普通等式 $ab=ba$。它首先给出乘法 $A\otimes A\to A$ 与交换后乘法
+**答案 22.1.** 普通幺半范畴中的结合代数对象有乘法、单位及其交换图。定义 22.9 用保持 inert 边的函子赋予 $\mathcal O$ 指定的各阶运算及其相干复合。取 $\mathcal O=E_1$，且目标是普通幺半范畴的 nerve，得到命题 22.Y 的普通结合代数对象。
+
+**答案 22.2.** 令 $\mu$ 为所选二元运算。$E_\infty$ 的二元运算空间可缩，连接所选运算及其换位的路径给出 $\mu$ 与
 $$
-A\otimes A\xrightarrow{\tau}A\otimes A\to A
+A\otimes A\xrightarrow{\tau}A\otimes A\xrightarrow{\mu}A
 $$
-之间的同伦；其次，对三个、四个及更多输入，还给出这些同伦之间的更高同伦。$E_\infty$-operad 的相应运算空间可缩，表示所有交换和重排的选择在同伦意义下唯一且彼此相容。因此 $E_\infty$-代数是“同伦相干交换”的代数，而不是严格交换代数。
+之间的同伦，其他次数的运算空间控制与复合的高阶相容性。若目标来自普通范畴的 nerve，相关映射空间离散，故 $\mu=\mu\tau$。
 
 **答案 22.3.** $\mathbf{Fin}_*$ 对象为有限带基点集合 $\langle n\rangle=\{*,1,\dots,n\}$。inert morphism 是每个非基点的原像恰有一个非基点的映射。
 
 **答案 22.4.** 环谱是谱的幺半 $\infty$-范畴中的 $E_1$-代数：乘法 $A\wedge A\to A$ 和单位 $\mathbb S\to A$ 满足同伦相干结合律。
 
-**答案 22.5.** 张量积分别保持余极限有三处关键用途。第一，自由代数通常由树形或单纯形表达式的几何实现构造，表达式中需要把张量与余极限交换。
-第二，证明 $\operatorname{Alg}_{\mathcal O}(C)$ 或模范畴 presentable 时，要把底层范畴的可达余极限提升到代数对象。
-第三，相对张量积 $M\otimes_A N$ 由 bar 构造的几何实现给出；若张量不保持这些余极限，bar 构造不能稳定地表达平衡泛性质。
+**答案 22.5.** 自由代数构造用这一条件把张量与汇集各项运算的余极限交换。遗忘函子保存筛状余极限时，用到张量分别保持余极限，以及筛状指标的对角函子共尾，所以全部输入可以用同一指标取余极限。计算相对张量及其结合等价时，该条件允许先实现两侧 bar 构造的一项，再与其他因子张量。
 
 **答案 22.6.** 非基点中不被送到 $*$ 的集合为 $T=\{1,3\}$。令 $\rho:\langle3\rangle\to\langle2\rangle$ 把 $1\mapsto1,3\mapsto2,2\mapsto*,*\mapsto*$；这是 inert。令 $\alpha:\langle2\rangle\to\langle2\rangle$ 把 $1\mapsto1,2\mapsto1,*\mapsto*$；这是 active，且 $f=\alpha\rho$。
 
@@ -1356,13 +1384,13 @@ $$
 $$
 面映射分别使用右作用、乘法和左作用；退化映射插入单位。
 
-**答案 22.12.** 普通平衡张量积把 $(ma)\otimes n$ 与 $m\otimes(an)$ 识别。Bar 构造用一整个单纯对象系统地加入这些识别及其高阶相干，因此其几何实现给出同伦意义下的平衡张量积。
+**答案 22.12.** 省略单点因子后，$1$ 层是 $A\times A$，$0$ 层是 $A$，两个面映射分别把 $(m,a)$ 送到 $ma$ 和 $m$。集合中取几何实现就是取这两个面映射的余等化子。每个高层元素在余极限中等于其任一顶点的像，顶点之间由这些边生成等价关系。取 $m=1,a=s$ 得 $1\sim s$，所以 $M\otimes_A N$ 是单点。
 
 **答案 22.13.** 若 $M$ 是 $(A,B)$-双模，$N$ 是 $(B,C)$-双模，则复合应消去中间代数 $B$ 的左右作用。相对张量积 $M\otimes_BN$ 正是把 $mb\otimes n$ 与 $m\otimes bn$ 以同伦相干方式识别，因此得到 $(A,C)$-双模。
 
 **答案 22.14.** 普通代数中 $Z(A)=\{a\in A\mid ax=xa\ \forall x\in A\}$。它也可看作 $A$ 作为 $(A,A)$-双模的双模自同态。定义 22.I 正是把这个 endomorphism 描述提升到 $\infty$-范畴。
 
-**答案 22.15.** 圆周可由区间端点粘合得到；沿圆周积分一个 $E_1$-代数时，局部乘法数据按循环顺序粘合，形成 cyclic bar construction。其几何实现就是 Hochschild homology $HH(A)$。
+**答案 22.15.** 定理 42.12 把圆周上的值算成 $A\otimes_{A\otimes A^{op}}A$。同一个导出 trace 可由循环 bar 的几何实现计算，其 $n$ 层为 $A^{\otimes(n+1)}$，面映射相乘相邻因子，包括末因子与首因子的循环相乘，退化插入单位。圆周切开后，两处交叠分别给出左、右作用，正是相对张量中 $A\otimes A^{op}$ 两个因子的来源。
 
 **答案 22.16.** 在 Morita $\infty$-范畴中，$M:{}_A\to{}_B$ 和 $N:{}_B\to{}_A$ 的复合分别是 $M\otimes_BN$ 与 $N\otimes_AM$。若它们等价于单位双模 $A$ 和 $B$，就正是说 $M$ 与 $N$ 互为逆 1-态射。
 
@@ -1431,6 +1459,8 @@ $$
 幺半函子的相干性把 $A$ 的结合律和单位律传递给 $FA$。
 
 ## 第二十三章
+
+[返回章末练习](23_presentable_infinity_categories_and_localizations.md#练习)
 
 **答案 23.1.** 由 $\infty$-Yoneda，
 $$
@@ -1516,6 +1546,8 @@ $$
 
 ## 第二十四章
 
+[返回章末练习](24_profunctors_cauchy_completion_and_correspondences.md#练习)
+
 **答案 24.1.** 对 $F:\mathcal C\to\mathcal D$，
 $$
 F_*(c,d)=\mathcal D(Fc,d),\qquad
@@ -1542,7 +1574,7 @@ $$
 $$
 把一对态射 $d\to Fc$ 与 $Fc\to d'$ 送到它们在 $\mathcal D$ 中的复合。
 
-**答案 24.5.** 幂等 $e:X\to X$ 分裂，若存在 $r:X\to Y$ 与 $s:Y\to X$，使 $sr=e$ 且 $rs=\operatorname{id}_Y$。
+**答案 24.5.** 取 $d=\{0,2\}$，令 $j:d\hookrightarrow c$ 为包含，$p:c\to d$ 为把 $e$ 的值域取为 $d$ 所得的映射。于是 $jp=e$ 且 $pj=\operatorname{id}_d$。给定 $f$ 满足 $fe=f$，取 $f\circ j:d\to Y$。反向把 $g:d\to Y$ 送到 $g\circ p$，它满足 $(gp)e=gp$。两式互逆，并与沿 $Y\to Y'$ 的后复合相容。
 
 **答案 24.6.** 若 $u:(X,e)\to(Y,f)$、$v:(Y,f)\to(Z,g)$，则
 $$
@@ -1581,6 +1613,8 @@ $$
 
 ## 第二十五章
 
+[返回章末练习](25_enriched_profunctors_equipments_and_base_change.md#练习)
+
 **答案 25.1.** $\mathcal V$-profunctor $M:\mathcal A\nrightarrow\mathcal B$ 是富函子
 $$
 M:\mathcal A^{op}\otimes\mathcal B\to\mathcal V.
@@ -1611,11 +1645,7 @@ $$
 
 **答案 25.8.** Beck-Chevalley 条件说“先沿一个方向推/求和再拉回”与“先拉回再推/求和”得到同构。它是 base change 合理性的抽象表达。
 
-**答案 25.9.** 若 $X'\cong Y'\times_YX$，则对 $E\to X$，
-$$
-Y'\times_YE\cong X'\times_XE.
-$$
-两边分别对应先推后拉和先拉后推，因此给出 Beck-Chevalley 同构。
+**答案 25.9.** 在 $p:E\to X$ 上，先拉回后求和给出 $X'\times_XE$，先求和后拉回给出 $Y'\times_YE$。沿单位 $e\mapsto(p(e),e)$、拉回识别 $g'^*f^*\cong f'^*g^*$、余单位这条路径，得到 $((y',x),e)\mapsto(y',e)$。源满足 $x=p(e)$，靶满足 $g(y')=fp(e)$，所以补回 $p(e)$ 给出自然逆映射。
 
 **答案 25.10.** 对伪函子 $\mathcal F:B^{op}\to\mathbf{Cat}$，Grothendieck construction 的对象是 $(b,x)$，其中 $x\in\mathcal F(b)$；态射 $(b,x)\to(c,y)$ 是 $\alpha:b\to c$ 与 $x\to\alpha^*y$。
 
@@ -1633,15 +1663,23 @@ A R'\xrightarrow{\eta}R L A R'\xrightarrow{R\alpha R'}R B L'R'\xrightarrow{R B\v
 $$
 这里 $\eta$ 是 $L\dashv R$ 的单位，$\varepsilon'$ 是 $L'\dashv R'$ 的余单位。
 
-**答案 25.16.** 在 $(a,b)$ 处，$F_*$ 给出 $\mathcal B(Fa,b)$。目标 profunctor 经 co-Yoneda 化简为 $\mathcal B'(Gu(a),v(b))$。若 $vF=Gu$，分量就是
+**答案 25.16.** 在 $(a,b)$ 处，由两次 co-Yoneda 把 $v^*G_*u_*$ 化为 $\mathcal B'(Gu(a),v(b))$。因此二重胞腔的分量是
 $$
-\mathcal B(Fa,b)\to\mathcal B'(vF(a),v(b))=\mathcal B'(Gu(a),v(b)),
+\mathcal B(Fa,b)\longrightarrow\mathcal B'(Gu(a),v(b)),\qquad s\longmapsto v(s)\circ\alpha_a.
 $$
-即把态射送到其在 $v$ 下的像。
+对严格交换方块，$\alpha_a$ 为恒等。要取双侧 mate，先在右边接 $u^*$，再用 $u_*u^*\to\operatorname{id}_{\mathcal A'}$。在 $(a',b)$ 处，它是
+$$
+\int^{a\in\mathcal A}\mathcal A'(a',u(a))\times\mathcal B(Fa,b)
+\longrightarrow \mathcal B'(Ga',v(b)),\qquad
+[r,s]\longmapsto v(s)\circ\alpha_a\circ G(r).
+$$
+$G(r)$ 从 $Ga'$ 到 $Gu(a)$，中间的 $\alpha_a$ 把它接到 $vF(a)$，末段通向 $v(b)$。$\alpha$ 的自然性保证这个公式尊重 coend 中的平衡关系。取 $\mathcal A=\mathcal B=\mathcal B'=\mathbf1$，$\mathcal A'=\{a_0,a_1\}$ 离散，并令 $u(*)=a_0$。二重胞腔的唯一分量是单点到单点。双侧 mate 在 $(a_1,*)$ 处却是空集到单点，因为 $\mathcal A'(a_1,a_0)=\varnothing$。
 
 **答案 25.17.** Beck-Chevalley 比较表达沿方块两条路径得到的重索引/推前相同。若两个相邻方块的比较都是同构，则外矩形的两条路径可分解为这两个比较的复合，因此外矩形比较也是同构。故 exact squares 应对粘合封闭。
 
 ## 第二十六章
+
+[返回章末练习](26_compact_generation_brown_representability_and_bousfield_localization.md#练习)
 
 **答案 26.1.** 对有滤过余极限的 $\infty$-范畴 $C$，对象 $K$ compact，若 $\operatorname{Map}_C(K,-)$ 保持滤过余极限。稳定情形可等价地用映射谱函子表述。
 
@@ -1659,17 +1697,17 @@ $$
 
 **答案 26.6.** 三角范畴中的 Verdier quotient 只控制同伦范畴和三角；稳定 $\infty$-范畴商保留映射空间/映射谱，并在传到同伦范畴后给出三角 Verdier quotient。
 
-**答案 26.7.** 一个形式是：若 $C$ compactly generated stable，且 $H:C^{op}\to\mathcal S$ cohomological 并把小余积送到小积，则 $H$ 由某个对象表示。
+**答案 26.7.** 按定理 26.10，若 $C$ 是紧生成的稳定可表现 $\infty$-范畴，$H:C^{op}\to\mathbf{Sp}$ 将余纤维序列送到纤维序列，并将小余积送到小积，则存在 $X\in C$，使 $H\simeq\operatorname{Map}^{\operatorname{Sp}}_C(-,X)$。
 
 **答案 26.8.** 保持小余积的正合函子在稳定 presentable 范畴中保持所有小余极限，因为小余极限由小余积和有限余极限生成。由 presentable 伴随函子定理，它有右伴随。
 
 **答案 26.9.** $X$ 是 $L$-acyclic，若 $LX\simeq0$。$Y$ 是 $L$-local，若单位 $Y\to LY$ 是等价。
 
-**答案 26.10.** 若每个 $X_i$ acyclic，则
+**答案 26.10.** 记 $q:C\to C_L$ 为到局部范畴的左伴随。若每个 $X_i$ 都无环，则
 $$
-L(\coprod_iX_i)\simeq\coprod_iLX_i\simeq0,
+q(\coprod_iX_i)\simeq\coprod_i^{C_L}q(X_i)\simeq0.
 $$
-因为 $L$ 保持小余积。
+这里 $q$ 保持小余积，右边的余积在局部范畴中计算。故原范畴中的 $\coprod_iX_i$ 也无环。
 
 **答案 26.11.** 令 $A_X=\operatorname{fib}(X\to LX)$。稳定范畴中纤维序列也是余纤维序列，因此有 $A_X\to X\to LX$。应用 $L$ 后 $LX\to L^2X$ 为等价，所以 $LA_X=0$。
 
@@ -1688,7 +1726,7 @@ E\otimes\operatorname{colim}_iX_i
 $$
 因此 smashing localization 保持所有小余极限，特别保持小余积。
 
-**答案 26.14.** Verdier quotient 后 compact objects 的像未必已经幂等完备；某些 retract 只在商中出现。为了得到全部 compact objects，需要对小商 $C^\omega/L^\omega$ 作 Karoubi 完备化。
+**答案 26.14.** $R$ 的两条轴在原点相交，所以完美复形的虚秩作为局部常值函数，在两条轴上取同一个值。反演 $s=x+y$ 后，$e=x/s$ 满足 $e^2=e$，在 $y=0$ 的分支取 $1$，在 $x=0$ 的分支取 $0$。投射模 $eR[1/s]$ 因而是 $qR$ 的紧直和因子，虚秩对是 $(1,0)$。原来任何完美对象的局部化仍有相同的两支虚秩，所以这个因子在小商中无代表。定理 26.20 的幂等完备化补入 $e$ 的分裂。
 
 **答案 26.15.** 若 $\operatorname{cofib}(f)$ 是 $L$-acyclic，则对余纤维序列
 $$
@@ -1710,6 +1748,8 @@ $$
 
 ## 第二十七章
 
+[返回章末练习](27_dg_categories_enhancements_and_derived_morita_theory.md#练习)
+
 **答案 27.1.** Small dg category 是 $\operatorname{Ch}(k)$-富范畴：有对象集、Hom 复形 $\mathcal A(x,y)$、链映射形式的复合
 $$
 \mathcal A(y,z)\otimes\mathcal A(x,y)\to\mathcal A(x,z)
@@ -1727,23 +1767,17 @@ $$
 h_a=\mathcal A(-,a).
 $$
 
-**答案 27.6.** 富自然变换 $h_a\to M$ 由单位 $k\to\mathcal A(a,a)$ 上的像决定，即由 $M(a)$ 的元素决定；反向由右模作用
+**答案 27.6.** 给定测试复形 $Q$，从 $Q$ 到 $\underline{\operatorname{Hom}}_{\operatorname{Mod}_{\mathcal A}}(h_a,M)$ 的链映射对应于富自然的族 $Q\otimes h_a(b)\to M(b)$。在 $b=a$ 处沿单位 $k\to\mathcal A(a,a)$ 限制，得到 $Q\to M(a)$。反向通过右模作用
 $$
-M(a)\otimes\mathcal A(x,a)\to M(x)
+Q\otimes\mathcal A(b,a)\longrightarrow M(a)\otimes\mathcal A(b,a)\longrightarrow M(b)
 $$
-给出。两构造互逆并与微分相容。
+恢复这族态射。单位律和富自然性给出互逆，故得到链复形同构 $\underline{\operatorname{Hom}}(h_a,M)\cong M(a)$。
 
-**答案 27.7.** 对滤过图形 $M_i$，
+**答案 27.7.** 在导出范畴中，dg Yoneda 给出
 $$
-\operatorname{Map}(h_a,\operatorname{colim}_iM_i)
-\simeq
-(\operatorname{colim}_iM_i)(a)
-\simeq
-\operatorname{colim}_iM_i(a)
-\simeq
-\operatorname{colim}_i\operatorname{Map}(h_a,M_i).
+\operatorname{Map}_{D(\mathcal A)}(h_a,M)\simeq\operatorname{Map}_{D(k)}(k,M(a)).
 $$
-所以 $h_a$ compact。
+模的导出余极限逐点计算，且 $k$ 在 $D(k)$ 中紧。对滤过图形应用这两点，得到 $\operatorname{Map}_{D(\mathcal A)}(h_a,-)$ 保持滤过余极限，故 $h_a$ 紧。
 
 **答案 27.8.** Perfect modules 是 $D(\mathcal A)$ 中由可表模 $h_a$ 生成的最小稳定、幂等完备全子范畴。等价地，它们是有限锥、悬挂、有限直和和 retract 后得到的紧型对象。
 
@@ -1757,7 +1791,7 @@ F^*:D(\mathcal B)\to D(\mathcal A)
 $$
 是稳定 $\infty$-范畴等价。
 
-**答案 27.12.** Quasi-equivalence 在可表模之间诱导 quasi-isomorphism，并且 $H^0$ 本质满保证 $\mathcal B$ 的可表模由 $F$ 的像生成。导出模范畴由可表模紧生成，因此 $F^*$ 在紧生成子上是等价，进而在整个导出模范畴上是等价。
+**答案 27.12.** 设 $F$ 为准等价。导出延拓 $F_!$ 把 $h_a$ 送到 $h_{Fa}$，而 $F^*$ 按对象限制。单位在 $h_a$ 上由 $F$ 对 Hom 复形的准同构给出，因此为等价。$F_!$ 与 $F^*$ 都保持余极限，且可表模生成整个导出模范畴，故单位处处为等价。$H^0(F)$ 本质满意味着在所有 $Fa$ 处检测等价就足以在 $\mathcal B$ 的全部对象处检测等价，故 $F^*$ 保守。由三角恒等式，余单位经 $F^*$ 后为等价，所以余单位也是等价。
 
 **答案 27.13.** $\mathcal A$-$\mathcal B$ dg bimodule 是 dg 函子
 $$
@@ -1765,30 +1799,33 @@ M:\mathcal A^{op}\otimes\mathcal B\to\operatorname{Ch}(k).
 $$
 它也可看成从 $\mathcal A$ 到 $\mathcal B$ 的链复形值 profunctor。
 
-**答案 27.14.** 恒等 bimodule 为 $\mathcal A(-,-)$。对右模 $M$，
+**答案 27.14.** 恒等双模为 $\mathcal A(-,-)$。对右模 $M$，在对象 $a$ 处以左模 $\mathcal A(a,-)$ 计算
 $$
-M\otimes_{\mathcal A}^{\mathbb L}\mathcal A(-,a)\simeq M(a),
+M\otimes_{\mathcal A}^{\mathbb L}\mathcal A(a,-)\simeq M(a).
 $$
-这是富 co-Yoneda 公式的导出版；左单位同理。
+这是富 co-Yoneda 公式的导出版。左模版本使用右可表模 $\mathcal A(-,a)$。
 
 **答案 27.15.** 等价 $D(\mathcal A)^\omega\simeq\operatorname{Perf}(\mathcal A)$ 说明大导出模范畴的紧对象完全由可表模经有限稳定操作和 retract 生成。因此 Morita 理论可用小的 perfect 子范畴控制整个 $D(\mathcal A)$。
 
-**答案 27.16.** 把普通代数 $A$ 看成单对象 dg category，则 enveloping 代数为 $A^{op}\otimes A$，恒等 bimodule 是 $A$。因此
+**答案 27.16.** 把 $k$-代数 $A$ 看成单对象 dg 范畴，恒等双模是 $A$。一般交换基环 $k$ 上用导出包络代数，得
 $$
-HH(A)\simeq A\otimes^{\mathbb L}_{A^{op}\otimes A}A.
+HH(A/k)\simeq A\otimes^{\mathbb L}_{A^{op}\otimes_k^{\mathbb L}A}A.
 $$
+若 $A$ 在 $k$ 上平坦，包络代数可直接用 $A^{op}\otimes_k A$。
 
-**答案 27.17.** 在 dg Yoneda 中取 $M=h_b$：
+**答案 27.17.** 在 dg Yoneda 中取 $M=h_b$，得到链复形同构
 $$
-\underline{\operatorname{Hom}}_{\operatorname{Mod}_{\mathcal A}}(h_a,h_b)\simeq h_b(a)=\mathcal A(a,b).
+\underline{\operatorname{Hom}}_{\operatorname{Mod}_{\mathcal A}}(h_a,h_b)\cong h_b(a)=\mathcal A(a,b).
 $$
-该 quasi-isomorphism 对 $a,b$ 自然，并与复合相容，因此 Yoneda 嵌入在 Hom 复形上全忠实。
+这个同构对 $a,b$ 自然，并与复合相容，故 dg Yoneda 嵌入在 Hom 复形上全忠实。
 
 **答案 27.18.** 单对象 dg category 的唯一 Hom 复形 $A=\mathcal A(*,*)$ 带有复合乘法 $A\otimes A\to A$ 和单位 $k\to A$，满足 dg algebra 公理。反过来，dg algebra $A$ 定义一个单对象 dg category，Hom 复形为 $A$，复合为乘法。
 
 **答案 27.19.** 若 Hom 复形集中在 $0$ 次，dg 函子在 Hom 上的链映射就是 $0$ 次 $k$-模同态，并且相容于复合和单位。因此它正是普通 $k$-线性范畴之间的 $k$-线性函子。
 
 ## 第二十八章
+
+[返回章末练习](28_six_functor_formalism_base_change_and_projection_formula.md#练习)
 
 **答案 28.1.** 稳定系数系统是在有有限拉回的基 $\mathcal B$ 上的反变函子
 $$
@@ -1819,15 +1856,11 @@ $$
 g^*f_*\to f'_*g'^*.
 $$
 
-**答案 28.6.** 非常基变换可取为右伴随比较
+**答案 28.6.** $g^*f_!$ 的右伴随是 $f^!g_*$，$f'_!g'^*$ 的右伴随是 $g'_*f'^!$。对给定的非常比较取右 mate 得
 $$
-g'^*f^!\to f'^!g^*
+g'_*f'^!\longrightarrow f^!g_*.
 $$
-的左伴随转置。即在映射空间等价
-$$
-\operatorname{Map}(g^*f_!A,B)\simeq\operatorname{Map}(A,f^!g_*B)
-$$
-与相应方块相干下，得到 $g^*f_!A\to f'_!g'^*A$。
+方向反转是因为对任意测试对象 $A,B$，比较先诱导从 $\operatorname{Map}(f'_!g'^*A,B)$ 到 $\operatorname{Map}(g^*f_!A,B)$ 的预复合，再沿两组伴随转置。
 
 **答案 28.7.** 投影公式是自然等价
 $$
@@ -1850,14 +1883,15 @@ $$
 $$
 最后一项等于 $(gf)_!A\otimes C$。
 
-**答案 28.10.** 若 $f$ proper，则 $f_!\simeq f_*$；拉回 $f'$ 仍 proper 时 $f'_!\simeq f'_*$。非常基变换
+**答案 28.10.** 当 $f,f'$ 都 proper 时，用 $f_!\simeq f_*$ 与 $f'_!\simeq f'_*$ 替换两个推前。若这些识别把非常比较
 $$
-g^*f_!\simeq f'_!g'^*
+g^*f_!\longrightarrow f'_!g'^*
 $$
-因此识别为普通基变换
+送到普通比较
 $$
-g^*f_*\simeq f'_*g'^*.
+g^*f_*\longrightarrow f'_*g'^*,
 $$
+则前者可逆蕴含后者可逆。
 
 **答案 28.11.** 对 $j:U\hookrightarrow X$ 和闭补 $i:Z\hookrightarrow X$，recollement 给出
 $$
@@ -1892,11 +1926,11 @@ $$
 \mathbb D_X(K)\simeq K^\vee\otimes_X\omega_X.
 $$
 
-**答案 28.15.** Equipment 中 Beck-Chevalley 条件比较“沿方块两条路径先拉后推或先推后拉”的结果。六操作中的
+**答案 28.15.** 普通右推前的比较 $g^*f_*\to f'_*g'^*$ 是拉回复合方块的右 mate。对每个 $B\in\mathcal D(Y')$，应用 $\operatorname{Map}_{Y'}(B,-)$ 并用 $f'^*\dashv f'_*$，得到测试映射
 $$
-g^*f_*\simeq f'_*g'^*,\qquad g^*f_!\simeq f'_!g'^*
+\operatorname{Map}_{Y'}(B,g^*f_*A)\longrightarrow\operatorname{Map}_{X'}(f'^*B,g'^*A).
 $$
-就是这一比较在稳定 presentable $\infty$-范畴值 sheaf 理论中的版本。
+它送 $u$ 到先取 $f'^*u$、再沿复合相干与 $g'^*\varepsilon_A$ 的复合。该映射对所有 $B$ 都是等价时，普通右推前的比较在 $A$ 可逆。非常推前的比较 $g^*f_!\to f'_!g'^*$ 由相应六操作理论给出。
 
 **答案 28.16.** 对恒等态射，$\operatorname{id}^*$、$\operatorname{id}_!$ 都是恒等函子。投影公式变为
 $$
@@ -1922,11 +1956,13 @@ $$
 
 ## 第二十九章
 
+[返回章末练习](29_relative_categories_simplicial_localization_and_model_comparisons.md#练习)
+
 **答案 29.1.** Relative category 是一对 $(\mathcal C,W)$，其中 $\mathcal C$ 是普通范畴，$W$ 是含所有对象和恒等态射的宽子范畴；$W$ 中态射称为 weak equivalences。
 
 **答案 29.2.** $\infty$-categorical localization 是函子 $N\mathcal C\to\mathcal C[W^{-1}]$，把 $W$ 送为等价，并满足：对任意 $\infty$-范畴 $D$，从 $\mathcal C[W^{-1}]$ 到 $D$ 的函子等价于从 $N\mathcal C$ 到 $D$ 且把 $W$ 送为等价的函子。
 
-**答案 29.3.** 若 $L$ 与 $L'$ 都满足泛性质，则由 $L$ 的泛性质得 $L\to L'$，由 $L'$ 的泛性质得 $L'\to L$。两个复合预合成到 $N\mathcal C$ 后等于恒等；由全忠实性，复合等价于恒等，所以 $L\simeq L'$。
+**答案 29.3.** 记局部化函子为 $\ell:N\mathcal C\to L$、$\ell':N\mathcal C\to L'$。泛性质给出 $u:L\to L'$、$v:L'\to L$ 及 $u\ell\simeq\ell'$、$v\ell'\simeq\ell$。于是 $vu\ell\simeq\ell$，$uv\ell'\simeq\ell'$。沿 $\ell,\ell'$ 预合成均全忠实，故 $vu\simeq\operatorname{id}_L$、$uv\simeq\operatorname{id}_{L'}$。
 
 **答案 29.4.** $W$ saturated，若 $f\in W$ 当且仅当 $f$ 在 ordinary localization $\mathcal C[W^{-1}]_{\operatorname{ord}}$ 中成为同构。等价地，$W$ 已包含所有被局部化强制为等价的态射。
 
@@ -1949,7 +1985,7 @@ N_{\operatorname{hc}}:\mathbf{sCat}\to\mathbf{sSet}
 $$
 把 simplicial category 转为 quasi-category；当 Hom 为 Kan 复形时，它保留同伦相干复合信息。
 
-**答案 29.11.** 若 Hom 单纯集离散，则同伦相干 $n$-单纯形没有非平凡高维选择，只是普通可复合箭头串。因此 coherent nerve 与普通 nerve 一致。
+**答案 29.11.** 设 $\pi_0\mathcal A$ 是将每个离散 Hom 单纯集视为集合所得的普通范畴。到 $\mathcal A$ 的单纯富函子由源的 $\pi_0$ 范畴到 $\pi_0\mathcal A$ 的普通函子唯一确定。在 $\mathfrak C[\Delta^n]$ 中，若 $i\le j$，映射单纯集是包含端点 $i,j$ 的子集偏序的 nerve。偏序有最小元 $\{i,j\}$，故其连通分支集为单点；$i>j$ 时映射单纯集为空。于是 $\pi_0\mathfrak C[\Delta^n]=[n]$。同伦相干 nerve 的 $n$-单纯形就是普通函子 $[n]\to\pi_0\mathcal A$，而面和退化都由预复合给出。
 
 **答案 29.12.** Simplicial space $X:\Delta^{op}\to\mathcal S$ 满足 Segal 条件，若对 $n\ge2$，
 $$
@@ -1986,9 +2022,11 @@ $$
 
 ## 第三十章
 
+[返回章末练习](30_dg_quotients_localizing_invariants_and_noncommutative_motives.md#练习)
+
 **答案 30.1.** Exact sequence 是正合函子列 $A\to B\to C$，其中 $A\to B$ 全忠实，复合 $A\to C$ 为零，并且 $\operatorname{Kar}(B/A)\to C$ 是等价。
 
-**答案 30.2.** 对稳定全子范畴 $A\subseteq B$，商函子 $B\to B/A$ 按定义把 $A$ 送为零。再作幂等完备化得到 $A\to B\to\operatorname{Kar}(B/A)$，第三个条件成为恒等，因此是 exact sequence。
+**答案 30.2.** 对小幂等完备稳定范畴 $B$ 中的幂等完备稳定全子范畴 $A$，商函子 $B\to B/A$ 送 $A$ 为零。再作幂等完备化，所得序列 $A\to B\to\operatorname{Kar}(B/A)$ 满足定义 30.1 的三个条件。
 
 **答案 30.3.** Flasque 稳定范畴是存在正合自函子 $T:C\to C$，使 $\operatorname{id}_C\oplus T\simeq T$ 的稳定范畴。
 
@@ -1998,9 +2036,9 @@ $$
 $$
 作为 $E(C)$ 的自映射等式。稳定范畴的 Hom 是加性群，消去 $E(T)$ 得 $\operatorname{id}_{E(C)}=0$，故 $E(C)\simeq0$。
 
-**答案 30.5.** dg quotient $\mathcal B/\mathcal A$ 是 dg 函子 $q:\mathcal B\to\mathcal B/\mathcal A$，使 $\mathcal A$ 中对象变为零，并且任意把 $\mathcal A$ 送为零的 dg 函子唯一地经它因子化，唯一性在导出映射空间中理解。
+**答案 30.5.** 商的泛性质在小 $k$-线性 dg 范畴关于拟等价的局部化中表述。沿 $q:\mathcal B\to\mathcal B/\mathcal A$ 预复合，将从商到 $\mathcal D$ 的导出映射空间等价识别为从 $\mathcal B$ 到 $\mathcal D$ 的映射空间中符合下列条件的分支：$\mathcal A$ 中每个对象的像都可缩，也就是其恒等态射在 $H^0(\mathcal D)$ 中为零。
 
-**答案 30.6.** Drinfeld quotient 对每个 $a\in\mathcal A$ 添加次数 $-1$ 的 $\varepsilon_a$，满足 $d\varepsilon_a=\operatorname{id}_a$。所以 $\operatorname{id}_a$ 在 Hom 复形中是边界，$H^0$ 中为零；对象 $a$ 因而成为零对象。
+**答案 30.6.** 在外部输入定理 30.6 的同伦平坦模型中，对每个 $a\in\mathcal A$ 添加次数 $-1$ 的 $\varepsilon_a$，规定 $d\varepsilon_a=\operatorname{id}_a$。因此 $a$ 的恒等态射在 $H^0$ 中为零，且从 $a$ 出发或止于 $a$ 的态射复形可用与 $\varepsilon_a$ 的复合收缩。
 
 **答案 30.7.** Additive invariant 是保持滤过余极限且把 split-exact sequences 送为直和分解的函子
 $$
@@ -2026,14 +2064,15 @@ $$
 
 **答案 30.13.** 任意 localizing invariant $E$ 因子化为 $\overline E\circ U_{\operatorname{loc}}$。若 $U_{\operatorname{loc}}(A)\simeq U_{\operatorname{loc}}(B)$，应用 $\overline E$ 得 $E(A)\simeq E(B)$。
 
-**答案 30.14.** Hochschild chains 可写为恒等 bimodule 的导出 trace：
+**答案 30.14.** 对交换基环 $k$ 上的代数 $A$，包络代数为 $A^e=A^{op}\otimes_k^{\mathbb L}A$。以对角 $A$-双模作导出 trace，得到
 $$
-HH(\mathcal A)=\mathcal A\otimes^{\mathbb L}_{\mathcal A^{op}\otimes\mathcal A}\mathcal A.
+HH_k(A)\simeq A\otimes_{A^e}^{\mathbb L}A .
 $$
+对小 $k$-线性 dg 范畴，将包络代数换成插入导出张量的包络 dg 范畴，并以对角双模计算。
 
-**答案 30.15.** $M_n(R)$ 与 $R$ Morita 等价，因此 $\operatorname{Perf}(M_n(R))\simeq\operatorname{Perf}(R)$。Morita 不变的 $K$ 和 $HH$ 给出
+**答案 30.15.** 矩阵行与列双模给出 $k$-线性的 Morita 等价，所以完美模范畴等价。非连通 $K$-理论与相对于 $k$ 的 Hochschild 同调分别给出
 $$
-K(M_n(R))\simeq K(R),\qquad HH(M_n(R))\simeq HH(R).
+K(M_n(R))\simeq K(R),\qquad HH_k(M_n(R))\simeq HH_k(R).
 $$
 
 **答案 30.16.** Localizing invariant 把 exact sequence $A\to B\to C$ 送为纤维序列
@@ -2055,7 +2094,9 @@ $$
 
 ## 第三十一章
 
-**答案 31.1.** $D^b_c(X,\Lambda)$ 是 $D^b(X,\Lambda)$ 中 cohomology sheaves 沿给定有限层化的每个 stratum 局部常值且 stalk 有有限生成同调的对象组成的全子范畴。
+[返回章末练习](31_perverse_sheaves_recollement_and_t_structures.md#练习)
+
+**答案 31.1.** 固定章内的有限复层化。$D^b_c(X,\Lambda)$ 是 $D^b(X,\Lambda)$ 的全子范畴，要求每个上同调层在各 stratum 上局部常值，且各茎有限维。
 
 **答案 31.2.** 对有限层化按 strata 数归纳。取开 stratum $j:U\hookrightarrow X$ 和闭补 $i:Z\hookrightarrow X$。若所有 stratum restrictions 为零，则 $j^*K=0$ 且 $i^*K=0$。由 recollement 序列 $j_!j^*K\to K\to i_*i^*K$ 得 $K=0$。
 
@@ -2087,13 +2128,9 @@ $$
 
 **答案 31.7.** $K$ perverse 当且仅当 $j^*K$ perverse，$i^*K\in{}^pD^{\le0}(Z)$，且 $i^!K\in{}^pD^{\ge0}(Z)$。
 
-**答案 31.8.** 中间延拓为
-$$
-j_{!*}P=\operatorname{im}({}^pj_!P\to{}^pj_*P)
-$$
-在 perverse heart 中的 image。
+**答案 31.8.** 在反常 heart 中取像，$j_{!*}P=\operatorname{im}({}^pH^0j_!P\to{}^pH^0Rj_*P)$。穿孔球同伦等价于 $S^{2d-1}$，所以闭点处的 $i^*Rj_*\Lambda_U[d]$ 只在 $-d$ 和 $d-1$ 次有上同调，各为 $\Lambda$。当 $d\ge2$，$d-1>0$，闭层要求的支撑条件失败，故 $Rj_*\Lambda_U[d]$ 不在反常 heart 中。
 
-**答案 31.9.** 若 $0\ne Q\subseteq j_{!*}P$，则 $j^*Q\subseteq P$。因 $P$ simple，$j^*Q$ 为 $0$ 或 $P$。第一种使 $Q$ 闭支撑，矛盾；第二种使 quotient 闭支撑，也矛盾，故 $Q=j_{!*}P$。
+**答案 31.9.** 设 $Q\subseteq j_{!*}P$ 非零。由中间延拓的刻画，$Q$ 无法支撑在闭补上，因而 $j^*Q\ne0$。$j^*$ 正合，且 $P$ 单纯，所以 $j^*Q\cong P$。于是商 $j_{!*}P/Q$ 支撑在闭补上，再由中间延拓的刻画得此商为零。
 
 **答案 31.10.** Verdier 对偶交换 perverse t-结构两半：
 $$
@@ -2112,7 +2149,7 @@ $$
 $$
 即 $j_{!*}(\mathbb D_UP)$。
 
-**答案 31.12.** Nearby cycles 描述一般纤维靠近特殊纤维的极限信息；vanishing cycles 描述退化中真正消失或新产生的奇异信息。适当平移后它们保持 perverse sheaves，并通过标准三角连接 $i^*$、$\psi_f$ 和 $\phi_f$。
+**答案 31.12.** 在本章的复代数或复解析语境中，$R\psi_f$ 用穿孔基圆盘的普遍覆盖取得靠近特殊纤维的极限，并带甲板变换给出的 monodromy。$R\phi_f(K)$ 是专化态射 $i^*K\to R\psi_f(j^*K)$ 的余纤维，度量这条态射偏离等价的部分。按未移位的定义，$R\psi_f[-1]$ 与 $R\phi_f[-1]$ 才是反常 t-exact 的。
 
 **答案 31.13.** 对 $H\in\operatorname{Perv}(Z)$，recollement 给出 $j^*i_*H=0$ 且 $i^*i_*H=i^!i_*H=H$，所以粘合条件说明 $i_*H$ perverse。若 $K\in\operatorname{Perv}(X)$ 且 $j^*K=0$，则三角
 $$
@@ -2121,6 +2158,8 @@ $$
 给出 $K\simeq i_*i^*K$。再由 $i^!K\simeq i^*K$ 和粘合条件可知 $i^*K\in\operatorname{Perv}(Z)$。因此闭支撑 perverse sheaves 正是 $i_*\operatorname{Perv}(Z)$。
 
 ## 第三十二章
+
+[返回章末练习](32_chromatic_homotopy_bousfield_lattices_and_telescope_conjecture.md#练习)
 
 **答案 32.1.** 谱 $E$ 的 Bousfield class 是
 $$
@@ -2140,10 +2179,11 @@ $$
 $$
 左边为零当且仅当每个 $E_i\wedge X$ 为零。因此楔和的 acyclics 是各 acyclics 的交，对应 Bousfield classes 的 join。
 
-**答案 32.4.** 固定素数 $p$，
+**答案 32.4.** 固定素数 $p$，对 $n\ge 1$ 有
 $$
 K(n)_*\cong\mathbb F_p[v_n^{\pm1}],\qquad |v_n|=2(p^n-1).
 $$
+高度 $0$ 取 $K(0)=H\mathbb Q$，其系数只在零次为 $\mathbb Q$。
 
 **答案 32.5.** 有限 $p$-local 谱 $F$ 的 chromatic type 为 $n$，若 $K(m)_*F=0$ 对 $m<n$，且 $K(n)_*F\ne0$。
 
@@ -2151,13 +2191,13 @@ $$
 
 **答案 32.7.** $v_n$-self map 是 $\Sigma^dF\to F$，在 $K(n)_*$ 上为同构并在其他高度上呈幂零行为。其 telescope 是迭代该自映射的余极限。
 
-**答案 32.8.** Telescope conjecture 断言有限局部化 $L_n^f$ 与由 telescope 谱 $T(0),\dots,T(n)$ 给出的 Bousfield localization 一致，等价形式依具体记号而定。
+**答案 32.8.** 固定素数 $p$ 和高度 $n$。在单高度表述中，telescope conjecture 断言对每个 $p$-局部谱 $X$，自然比较 $L_{T(n)}X\to L_{K(n)}X$ 都是等价。在累计高度表述中，比较 $L_n^fX\to L_nX$，其中 $L_n^f$ 对 $\bigvee_{i=0}^nT(i)$ 局部化，$L_n=L_{E(n)}$ 对 $\bigvee_{i=0}^n K(i)$ 局部化。高度 $0$、$1$ 的比较成立。每个素数的每个高度 $n\ge 2$ 都有反例，见外部输入定理 32.13。
 
-**答案 32.9.** 若猜想成立，则 $L_n^f$ 的 acyclics 由
+**答案 32.9.** 由有限局部化的描述，$L_n^f$ 的 acyclic 谱由下式检测
 $$
 (T(0)\vee\cdots\vee T(n))\wedge X\simeq0
 $$
-检测，也就是由每个 $T(i)\wedge X$ 是否为零检测。
+即各 $T(i)\wedge X$ 都为零。若累计高度的比较为等价，这也给出 $L_n$ 的零对象检测。在任意高度，$L_n$ 的 acyclic 谱由各 $K(i)\wedge X$ 是否为零检测。
 
 **答案 32.10.** Chromatic fracture square 形如
 $$
@@ -2169,15 +2209,15 @@ L_{n-1}X\to L_{n-1}L_{K(n)}X.
 $$
 它是同伦拉回方块。
 
-**答案 32.11.** 若 $L_{n-1}X=0$ 且 $L_{K(n)}X=0$，则右下角也为零，拉回为 $0\times_00=0$。所以 $L_nX=0$。反向由投影到两个角得到。
+**答案 32.11.** 若 $L_{n-1}X\simeq0$ 且 $L_{K(n)}X\simeq0$，右下角也为零，断裂方块给出 $L_nX\simeq0\times_00\simeq0$。反向对 $L_nX\simeq0$ 分别应用 $L_{n-1}$ 与 $L_{K(n)}$。两者都把 $X\to L_nX$ 送到等价，因为 $E(n)$ 的无环条件包含这两种局部化的无环条件。于是 $L_{n-1}X\simeq0$ 且 $L_{K(n)}X\simeq0$。
 
 **答案 32.12.** Chromatic localization 是以 $E=K(n)$、$E(n)$、$T(n)$ 或其楔和定义的 $E$-acyclics 为核的 Bousfield localization。
 
 **答案 32.13.** 若 smashing localization 的 acyclics 由 compact objects 生成，则 Neeman-Thomason 型定理描述 quotient 的 compact objects：
 $$
-(\mathbf{Sp}/A)^\omega\simeq\operatorname{Kar}(\mathbf{Sp}^\omega/A^\omega).
+(\mathbf{Sp}_{(p)}/A)^\omega\simeq\operatorname{Kar}(\mathbf{Sp}_{(p)}^\omega/A^\omega).
 $$
-因此有限谱的厚子范畴控制大范畴局部化后的紧对象。
+对 $A=\ker L_n$，这里 $A^\omega$ 可识别为 $A\cap\mathbf{Sp}_{(p)}^\omega$。这个有限部分生成的局部化子范畴就是 $\ker L_n^f$。所以 $\ker L_n$ 由紧对象生成，当且仅当 $L_n^f\to L_n$ 为等价。两种局部化在有限谱上的无环对象相同，高度 $n\ge2$ 的差异来自它们对更大范畴的零检测。
 
 **答案 32.14.** $f:X\to Y$ 是 $E$-equivalence，若
 $$
@@ -2189,7 +2229,9 @@ $$
 
 ## 第三十三章
 
-**答案 33.1.** 对光滑 $X$，$D_X$ 是由 $\mathcal O_X$ 与切向量场 $\mathcal T_X$ 生成的 filtered sheaf of rings，满足 $\xi f-f\xi=\xi(f)$。
+[返回章末练习](33_d_modules_riemann_hilbert_and_de_rham_functors.md#练习)
+
+**答案 33.1.** 对光滑 $X$，$D_X$ 是由 $\mathcal O_X$ 的乘法和 $\mathcal T_X$ 的求导在 $\mathcal{E}nd_{\mathbb C}(\mathcal O_X)$ 中生成的环层，按微分阶数过滤。与 connection 有关的两条关系为 $\xi f-f\xi=\xi(f)$ 与 $\xi\eta-\eta\xi=[\xi,\eta]$。
 
 **答案 33.2.** 左 $D_X$-module 给出切向量场对 $M$ 的作用，满足 Leibniz 公式，因此等价于 connection；$D_X$ 的 Lie bracket 关系对应曲率为零，即 flatness。反向由 flat connection 延拓出 $D_X$-作用。
 
@@ -2199,28 +2241,26 @@ $$
 
 **答案 33.5.** 点空间上 $D_X=\mathbb C$，所以 regular holonomic $D_X$-modules 就是有限维复向量空间。
 
-**答案 33.6.** 对左 $D_X$-module $M$，
+**答案 33.6.** 对左 $D_X$-模 $M$，归一化的解析 de Rham 复形为
 $$
 \operatorname{DR}_X(M)=
-[M\to\Omega_X^1\otimes M\to\cdots\to\Omega_X^{\dim X}\otimes M][\dim X].
+[M^{an}\to\Omega_{X^{an}}^1\otimes M^{an}\to\cdots\to
+\Omega_{X^{an}}^{\dim X}\otimes M^{an}][\dim X],
 $$
+各张量在 $\mathcal O_{X^{an}}$ 上取。若 $X$ 是复流形，则直接用解析数据。
 
 **答案 33.7.** 平凡 connection 给出通常解析 de Rham complex。Poincaré lemma 说明它 quasi-isomorphic 于 $\mathbb C_X$，所以按本章约定
 $$
 \operatorname{DR}_X(\mathcal O_X)\simeq\mathbb C_X[\dim X].
 $$
 
-**答案 33.8.** Riemann-Hilbert correspondence 给出
-$$
-D^b_{\operatorname{rh}}(D_X)\simeq D^b_c(X,\mathbb C),
-$$
-并在 heart 层把 regular holonomic $D_X$-modules 对应到 perverse sheaves。
+**答案 33.8.** 对光滑复代数簇，$\operatorname{DR}$ 协变地把有界正则 holonomic $D$-模复形等价到解析化空间上相对于代数层化可构造的有界复形。$\operatorname{Sol}$ 给出反等价。用章节的平移归一化后，两者在标准 heart 与反常 heart 间分别给出等价与反等价。联络 $d-dx$ 的解析水平截面由 $e^x$ 生成，故其解析 de Rham 复形同样为 $\mathbb C[1]$。但在无穷远 $t=1/x$，联络形式为 $dt/t^2$。亚纯换基的对数微分至多有一阶极点，所以不能消去二阶极点。该代数联络不满足定理的正则性假设。
 
 **答案 33.9.** de Rham 或 solution functor 的平移约定使 regular holonomic $D_X$-module 的标准 heart 被送入 perverse t-结构 heart；因此 heart 层得到 regular holonomic modules 与 $\operatorname{Perv}(X)$ 的等价。
 
-**答案 33.10.** Proper $f$ 下 sheaf 侧 $f_!=f_*$。Riemann-Hilbert 等价与六操作相容，所以 $D$-module 的 proper direct image 对应 sheaf 的 direct image。
+**答案 33.10.** 令 $g=f^{an}$。在本章的正则 holonomic 口径和 $\operatorname{DR}$ 归一化下，$f_+$ 对应 $Rg_*$，$f_{D,!}$ 对应 $Rg_!$，$f_D^!$ 对应 $g^!$，$f_D^*$ 对应 $g^{-1}$。若 $f$ 适当，则 $Rg_!\simeq Rg_*$，相应地 $f_{D,!}\simeq f_+$。
 
-**答案 33.11.** Kashiwara equivalence 说闭嵌入 $i:Z\hookrightarrow X$ 下，$D_Z$-modules 等价于支撑在 $Z$ 上的 $D_X$-modules。
+**答案 33.11.** 光滑复代数簇的闭嵌入 $i:Z\hookrightarrow X$ 沿 $i_+$ 诱导正合等价，从底层准凝聚的 $D_Z$-模到支撑在 $Z$ 的底层准凝聚 $D_X$-模，并限制到相干模。对复流形使用相干版本。在有界正则 holonomic 范畴中，目标是各上同调模均支撑在 $Z$ 的全子范畴。
 
 **答案 33.12.** Recollement 中闭部分由支撑在闭子空间的对象给出。Kashiwara equivalence 正是 $D$-module 理论中把闭部分识别为 $Z$ 上 $D_Z$-modules 的定理。
 
@@ -2241,11 +2281,13 @@ $$
 \simeq
 \operatorname{Map}(A,\widetilde G B).
 $$
-所以 $\widetilde F\dashv\widetilde G$。Riemann-Hilbert 下六操作相容性的形式部分正是这种伴随和函子结构的等价运输。
+所以 $\widetilde F\dashv\widetilde G$。定理 33.12 先给出实际几何函子之间的比较，再由这种等价运输比较两对伴随。
 
 ## 第三十四章
 
-**答案 34.1.** 常用模型包括 simplicial commutative rings、特征 $0$ 下的非正 commutative dg algebras、connective $E_\infty$-rings。
+[返回章末练习](34_derived_algebraic_geometry_cotangent_complexes_and_spectral_stacks.md#练习)
+
+**答案 34.1.** 三种常用模型是单纯交换环、特征零基域上的非正上同调交换 dg 代数，以及连通 $E_\infty$ 环。前两种在特征零基域上可比较为等价的派生交换代数模型。连通 $E_\infty$ 环给出谱口径，在特征零基域上也可用交换 dg 代数比较。
 
 **答案 34.2.** Derived affine scheme 是 $\operatorname{Spec}A$，其中 $A$ 是 connective $E_\infty$-ring；$\operatorname{dAff}=(\operatorname{CAlg}^{cn})^{op}$。
 
@@ -2265,13 +2307,13 @@ $$
 \operatorname{QCoh}(\operatorname{Spec}A)=\operatorname{Mod}_A.
 $$
 
-**答案 34.7.** 对 derived stack $X$，
+**答案 34.7.** 按定义，
 $$
-\operatorname{QCoh}(X)=\lim_{\operatorname{Spec}A\to X}\operatorname{Mod}_A.
+\operatorname{QCoh}(X)=\lim_{(\operatorname{Spec}A\to X)\in(\operatorname{dAff}_{/X})^{op}}\operatorname{Mod}_A.
 $$
-极限沿所有仿射测试对象到 $X$ 的图形取。
+沿 $\operatorname{Spec}B\to\operatorname{Spec}A$ 的过渡函子为拉回 $-\otimes_AB$。
 
-**答案 34.8.** 若 $X=\operatorname{Spec}A$，overcategory 有终对象 $\operatorname{Spec}A\to X$，所以极限等于该终对象处的值 $\operatorname{Mod}_A$。
+**答案 34.8.** 若 $X=\operatorname{Spec}A$，恒等态射是 $\operatorname{dAff}_{/X}$ 的终对象，因而是极限指标 $(\operatorname{dAff}_{/X})^{op}$ 的初对象。故极限为 $\operatorname{Mod}_A$。
 
 **答案 34.9.** Cotangent complex $L_A$ 表示导子：
 $$
@@ -2279,26 +2321,23 @@ $$
 $$
 相对版本 $L_{B/A}$ 表示 $A$-线性导子。
 
-**答案 34.10.** 对 $A\to B\to C$，导子限制给纤维序列
+**答案 34.10.** 一个 $B$-线性导子对应一个 $A$-线性导子以及它限制到 $B$ 后与零导子的指定同伦。因此在零导子处有纤维序列
 $$
 \operatorname{Der}_B(C,M)\to\operatorname{Der}_A(C,M)\to\operatorname{Der}_A(B,M).
 $$
-用 cotangent complex 表示并对所有 $M$ 应用 Yoneda，得到
+用余切复形表示各项，对最后一项使用标量延拓伴随，再应用余纤维的泛性质和 Yoneda，得到
 $$
 C\otimes_BL_{B/A}\to L_{C/A}\to L_{C/B}.
 $$
+对 $k\to k[x]\to k$，有 $L_{k[x]/k}\simeq k[x]\,dx$ 和 $L_{k/k}=0$。传递三角是 $k\,dx\to0\to L_{k/k[x]}$，故 $L_{k/k[x]}\simeq k[1]$。
 
-**答案 34.11.** Formal moduli problem 是 $F:\operatorname{Art}_k\to\mathcal S$，满足 $F(k)=*$，并把小拉回方块送为拉回方块。
+**答案 34.11.** 测试代数是特征零域 $k$ 上带增广的连通 $E_\infty$-$k$ 代数，其 $\pi_0$ 为剩余域 $k$ 的局部 Artin 环，各同伦群的直和为有限维。形式模问题是 $F:\operatorname{Art}_k\to\mathcal S$，满足 $F(k)\simeq *$，并把 $A'\times_A B$ 的同伦拉回送到空间的同伦拉回，条件是两条到 $A$ 的箭头在 $\pi_0$ 上都满。
 
-**答案 34.12.** Lurie-Pridham 定理说，在特征 $0$ 下，formal moduli problems 的 $\infty$-范畴等价于 dg Lie algebras 的合适 $\infty$-范畴。
+**答案 34.12.** 在特征零域 $k$ 上，定义 34.16 的形式模问题组成的 $\infty$-范畴等价于在拟同构处局部化的 dg Lie $k$-代数范畴，允许无界复形。对应的 dg Lie 代数的底层复形是 $T_F[-1]$。
 
-**答案 34.13.** 点 $x:\operatorname{Spec}k\to X$ 的一阶变形由
-$$
-\operatorname{Map}_k(x^*L_X,M)
-$$
-控制。因此切复形是 $x^*L_X$ 的线性对偶，记作 $T_xX$。
+**答案 34.13.** 对 $k$ 上的导出栈，沿 $k\oplus M\to k$ 提升 $x$ 的空间为 $X(k\oplus M)\to X(k)$ 在 $x$ 处的纤维，由 $\operatorname{Map}_k(x^*L_{X/k},M)$ 给出。若 $x^*L_{X/k}$ 完美，其对偶 $T_xX$ 满足 $\operatorname{Map}_k(x^*L_{X/k},M)\simeq\Omega^\infty(T_xX\otimes_k M)$。
 
-**答案 34.14.** $\operatorname{QCoh}$ 适合准凝聚复形和张量几何；$\operatorname{IndCoh}$ 更适合奇异空间、Grothendieck duality、! pullback 和分布型对象。光滑情形二者接近，奇异情形差别关键。
+**答案 34.14.** $\operatorname{QCoh}$ 记录准凝聚复形的张量及逐仿射拉回。对章节中的有限型导出概形，$\operatorname{IndCoh}$ 是有界相干复形范畴的 Ind 完成，保留这些复形为紧对象，适合表达 ! 拉回和奇异支撑。光滑时相干复形皆完美，该完成与 $\operatorname{QCoh}$ 等价。
 
 **答案 34.15.** 对任意测试对象 $\operatorname{Spec}T$，
 $$
@@ -2318,13 +2357,11 @@ $$
 $$
 若 $L_{B/A}=0$，所有映射空间可缩。反过来，若右侧对所有 $M$ 可缩，则 $L_{B/A}$ 和零对象表示同一函子；由 Yoneda，$L_{B/A}\simeq0$。
 
-**答案 34.17.** 态射 $f:X\to Y$ 把 $Y$ 上一阶变形拉回为 $X$ 上一阶变形。由 cotangent complex 的表示性，这给出
-$$
-x^*f^*L_Y\simeq y^*L_Y\to x^*L_X.
-$$
-对 $k$-module 取线性对偶，得到切复形映射 $T_xX\to T_yY$。
+**答案 34.17.** 设 $f:X\to Y$ 是 $k$ 上的态射，$y=f(x)$。把 $x$ 在平方零扩张上的提升与 $f$ 复合，给出 $y$ 的提升。由相对余切复形的表示性，这对应 $y^*L_{Y/k}\to x^*L_{X/k}$。两者完美时，在 $k$ 上取对偶给出切复形映射 $T_xX\to T_yY$。
 
 ## 第三十五章
+
+[返回章末练习](35_barr_beck_lurie_monadicity_and_descent.md#练习)
 
 **答案 35.1.** Monad 是函子 $T:C\to C$ 连同单位 $\eta:\operatorname{id}\to T$ 和乘法 $\mu:T^2\to T$，满足结合律和单位律的同伦相干形式。
 
@@ -2334,9 +2371,9 @@ $$
 
 **答案 35.4.** Split augmented simplicial object 是带额外退化或 contracting homotopy 的增广单纯对象，使其同伦相干地收缩到增广目标。
 
-**答案 35.5.** 额外退化给出单纯对象到常值增广目标的同伦收缩。几何实现是 colimit，保持该收缩，因此 $|X_\bullet|\simeq X_{-1}$。
+**答案 35.5.** 由外部输入定理 35.7，分裂增广的目标 $X_{-1}$ 实现底层单纯对象的余极限，且任意函子保持该余极限。因此 $|X_\bullet|\simeq X_{-1}$。
 
-**答案 35.6.** Barr-Beck-Lurie 定理说：若 $G$ 保守并保持 $G$-split simplicial objects 的几何实现，则 $D\to\operatorname{Alg}_{GF}(C)$ 是等价。
+**答案 35.6.** 对 $F:C\rightleftarrows D:G$，比较函子 $D\to\operatorname{Alg}_{GF}(C)$ 为等价，当且仅当右伴随 $G$ 保守，且 $D$ 有全部 $G$-分裂单纯对象的几何实现，并且 $G$ 保持这些实现。
 
 **答案 35.7.** 若 $D\simeq\operatorname{Alg}_T(C)$，遗忘函子反映等价，因为 algebra morphism 是等价当且仅当其底层 $C$ 中态射是等价。
 
@@ -2346,13 +2383,9 @@ $$
 
 **答案 35.10.** Cech nerve $U_\bullet$ 是 $U\times_X\cdots\times_XU$ 组成的增广单纯对象。Descent data 是 $U_\bullet$ 上对象及其所有高阶 cocycle 相容。
 
-**答案 35.11.** 若 $f^*$ comonadic，则 $\mathcal D(X)$ 等价于 comonad $f^*f_*$ 的 coalgebras。该 coalgebra 范畴由 Cech cobar construction 的 totalization 给出，即 Cech descent data。
+**答案 35.11.** 取 $p_1,p_2:U\times_XU\to U$ 为两个投影。命题 35.14 的 Beck–Chevalley 条件在这里给出 $f^*f_*\simeq p_{2,*}p_1^*$，所以 $M\to f^*f_*M$ 的伴随是 $p_2^*M\to p_1^*M$。对整个增广图形都有相应的右伴随 Beck–Chevalley 等价时，$f^*$ 的余单子性提供保守性与分裂全化条件，因而 $\mathcal D(X)\simeq\operatorname{Tot}\mathcal D(U_\bullet)$。
 
-**答案 35.12.** 对 faithfully flat $A\to B$，数据是 $B$-模 $M$，同构
-$$
-B\otimes_A M\simeq M\otimes_A B
-$$
-在 $B\otimes_AB$ 上，且在 $B\otimes_AB\otimes_AB$ 上满足 cocycle condition。
+**答案 35.12.** $k\times k$ 上的模由一对向量空间 $(M_0,M_1)$ 给出。二重张量的 $(i,j)$ 分量要求同构 $g_{ij}:M_i\to M_j$，三重张量要求 $g_{j\ell}g_{ij}=g_{i\ell}$。所以 $g_{ii}=\operatorname{id}$、$g_{10}=g_{01}^{-1}$，由此可取 $M_0$ 为下降后的模。态射须满足 $v_1g_{01}=g'_{01}v_0$，因而 $v_0$ 可任取且唯一决定 $v_1=g'_{01}v_0g_{01}^{-1}$。这给出对态射的恢复。
 
 **答案 35.13.** Comparison functor 把 $Y\in D$ 送为 $GY$，其 $GF$-代数结构由 $GFGY\xrightarrow{G\varepsilon_Y}GY$ 给出。遗忘函子只忘掉这个结构，保留底层对象 $GY$，所以 $U\circ K\simeq G$。
 
@@ -2361,6 +2394,8 @@ $$
 **答案 35.15.** 恒等覆盖的 Cech nerve 是常值单纯对象 $X_\bullet=X$。应用系数系统后得到常值 cosimplicial 对象 $\mathcal D(X)$。常值 cosimplicial 对象的 totalization 是其常值项，所以 descent 等价为恒等。
 
 ## 第三十六章
+
+[返回章末练习](36_tannaka_duality_affine_group_schemes_and_higher_reconstruction.md#练习)
 
 **答案 36.1.** Neutral Tannakian category 是刚性 $k$-线性阿贝尔对称幺半范畴 $\mathcal C$，配 faithful exact $k$-线性对称幺半 fiber functor $\omega:\mathcal C\to\operatorname{Vect}_k^{fd}$。
 
@@ -2376,40 +2411,46 @@ $$
 $$
 作为对称幺半范畴。
 
-**答案 36.4.** Matrix coefficient coalgebra 为
+**答案 36.4.** 在 $\operatorname{Vect}_k$ 中取
 $$
-\mathcal O(G)=\int^{X\in\mathcal C}\omega(X)^\vee\otimes\omega(X).
+H_\omega=\int^{X\in\mathcal C}\omega(X)^\vee\otimes_k\omega(X).
 $$
+对于 $f:X\to Y$，关系是 $[\lambda,\omega(f)x]_Y=[\lambda\circ\omega(f),x]_X$。余乘法将 $[\lambda,x]_X$ 送到 $\sum_i[\lambda,x_i]_X\otimes[x_i^\vee,x]_X$，余单位为 $\lambda(x)$，其中 $(x_i)$ 与 $(x_i^\vee)$ 是对偶基。若 $\mathcal C$ 是 $G$ 的有限维表示，矩阵系数给出 $H_\omega\cong k[G]$。
 
-**答案 36.5.** 刚性提供对偶、评价和余评价，使张量自同构在 $X$ 和 $X^\vee$ 上相互决定；矩阵系数因而能控制整个群函子。
+**答案 36.5.** 设 $u$ 是纤维函子的张量自然变换，满足 $u_{\mathbb 1}=1$。对评价态射的自然性给出 $\operatorname{ev}(u_{X^\vee}\otimes u_X)=\operatorname{ev}$，对余评价则给出 $(u_X\otimes u_{X^\vee})\operatorname{coev}=\operatorname{coev}$。两式借助三角恒等式分别给出 $u_{X^\vee}$ 的转置是 $u_X$ 的左逆和右逆。
+
+对 $\mathbb G_m$，写余作用 $\rho(v)=\sum_n v_n\otimes t^n$。余结合与余单位给出 $\rho(v_n)=v_n\otimes t^n$、$v=\sum_n v_n$。设 $u$ 对权 $n$ 的一维表示乘以 $r_n\in R^\times$。对每个权 $n$ 的向量考虑从该一维表示发出的映射，自然性迫使 $u$ 在整个权 $n$ 部分乘以 $r_n$。张量律要求 $r_{m+n}=r_mr_n$ 且 $r_0=1$，故 $r_n=r_1^n$。任意 $r_1\in R^\times$ 都定义这样的张量自同构，复合对应乘法，故自同构群为 $R^\times$。
 
 **答案 36.6.** 自然映射为
 $$
-X(A)\to\operatorname{Fun}^{L,\otimes}(\operatorname{QCoh}(X),\operatorname{Mod}_A),
+X(A)\longrightarrow
+\operatorname{Fun}^{L,\otimes}(\operatorname{QCoh}(X),\operatorname{Mod}_A)^\simeq,\qquad x\longmapsto x^*.
 $$
-把点 $x:\operatorname{Spec}A\to X$ 送到 pullback $x^*$。
+右侧是保小余极限的对称幺半函子组成的最大子群胚，保留张量自然等价和更高同伦。定理 36.10 用保持连通及伪相干对象的函子给出自然映射的本质像。
 
-**答案 36.7.** 保小余极限的对称幺半函子 $\operatorname{Mod}_R\to\operatorname{Mod}_A$ 由 $R$ 的像决定，等价于 $E_\infty$-ring map $R\to A$。对应函子为 $-\otimes_RA$。
-
-**答案 36.8.** 若 $\operatorname{QCoh}(X)\simeq\operatorname{Tot}\operatorname{QCoh}(U_\bullet)$，则从 $\operatorname{QCoh}(X)$ 到 $\operatorname{Mod}_A$ 的张量函子等价于 $U_\bullet$ 上相容的张量函子，即点的 descent data。
-
-**答案 36.9.** Classifying stack $BG$ 把 $A$ 送到 $\operatorname{Spec}A$ 上 $G$-torsors 的空间。
-
-**答案 36.10.** 在适当假设下，
+**答案 36.7.** 保小余极限的强对称幺半函子 $\operatorname{Mod}_R\to\operatorname{Mod}_A$ 识别两个单位，并在它们的自同态谱上诱导 $E_\infty$-环映射 $R\to A$。反过来，每个这样的环映射给出 $-\otimes_R A$。谱模范畴的对称幺半泛性质表明这两个构造在映射空间层面互逆，即
 $$
-\operatorname{QCoh}(BG)\simeq\operatorname{Rep}(G)
+\operatorname{Map}_{\operatorname{CAlg}}(R,A)\simeq
+\operatorname{Fun}^{L,\otimes}(\operatorname{Mod}_R,\operatorname{Mod}_A)^\simeq.
 $$
-作为对称幺半 presentable $\infty$-范畴；经典有限维部分恢复有限维表示。
 
-**答案 36.11.** Fiber functor 对应基点 $*\to BG$。其张量自同构群是 loop group $\Omega_*BG\simeq G$，所以带 fiber functor 的 $\operatorname{QCoh}(BG)$ 恢复 $G$。
+**答案 36.8.** 设 $A\to B$ 忠实平坦，写 $B^n=B^{\otimes_A(n+1)}$。$\operatorname{Mod}_A\simeq\lim_{[n]\in\Delta}\operatorname{Mod}_{B^n}$ 给出目标模范畴的下降。于是从固定源 $\operatorname{QCoh}(X)$ 出发的保余极限张量函子可以按底变后的目标 $\operatorname{Mod}_{B^n}$ 粘合。使用 Tannaka 比较时，还要核对所采用的张量函子子空间满足相应的下降条件。点的一侧由 $X$ 的栈条件提供同一覆盖上的粘合。
 
-**答案 36.12.** 对每个 $A$，张量等价 $\Phi:\operatorname{QCoh}(X)\simeq\operatorname{QCoh}(Y)$ 给出预合成等价
+**答案 36.9.** $BG(A)$ 是 $\operatorname{Spec}A$ 上 fpqc 局部平凡的右 $G$-torsors 的群胚，在相应谱设定中取空间。平凡右 torsor 给出基点。
+
+**答案 36.10.** 平坦仿射群概形 $G$ 的基点 $\operatorname{Spec}k\to BG$ 是 fpqc 覆盖，其 Čech 神经第 $n$ 层为 $G^n$。对准凝聚复形作全化得到带相干 $k[G]$ 余作用的 $k$-模复形，记作 $\operatorname{Rep}(G)$。经典有限维表示是标准 heart 中的可对偶对象。
+
+当 $k=\mathbb F_2$、$G=C_2$ 时，该相干作用范畴是 $D(k[C_2])$。令 $\epsilon=g-1$，则 $k[C_2]=k[\epsilon]/(\epsilon^2)$。用自由模 $k[C_2]$ 与各级乘 $\epsilon$ 的微分取得平凡模 $k$ 的自由分解，因为乘 $\epsilon$ 的核与像都是 $(\epsilon)$。应用 $\operatorname{Hom}_{k[C_2]}(-,k)$ 后所有微分为零，故 $\operatorname{Ext}^n(k,k)\cong k$ 对每个 $n\ge0$ 成立。若 $k$ 紧，则它是有界有限投射复形的收缩子，充分高次的 Ext 应消失。因此平凡表示不紧。它是张量单位，因而可对偶。
+
+**答案 36.11.** 对经典仿射群概形，沿基点忘掉余作用的函子保守且 $t$-正合，并检测复形集中于零次。于是和基点拉回相容的张量等价识别标准 heart，再限制到其中的可对偶对象得到有限维表示范畴及其纤维函子。对它应用 36.3 的经典 Tannaka 重构，即得 $G\simeq\operatorname{Aut}^{\otimes}(\omega)$. 若谱分类栈还满足 36.10，则可直接利用该等价在平凡 torsor 处取环路空间，见命题 36.19。
+
+**答案 36.12.** 令 $\Phi:\operatorname{QCoh}(X)\simeq\operatorname{QCoh}(Y)$ 及其逆都保持连通和伪相干对象。对每个连通环谱 $A$，预合成 $\Phi$ 给出等价
 $$
-\operatorname{Fun}^{L,\otimes}_{good}(\operatorname{QCoh}(Y),\operatorname{Mod}_A)
+\operatorname{Fun}^{L,\otimes}_{cn,pc}(\operatorname{QCoh}(Y),\operatorname{Mod}_A)^\simeq
 \simeq
-\operatorname{Fun}^{L,\otimes}_{good}(\operatorname{QCoh}(X),\operatorname{Mod}_A).
+\operatorname{Fun}^{L,\otimes}_{cn,pc}(\operatorname{QCoh}(X),\operatorname{Mod}_A)^\simeq.
 $$
-由高阶 Tannaka，这等价于 $Y(A)\simeq X(A)$。对所有 $A$ 自然，故 functor of points 等价，$X\simeq Y$。
+在定理 36.10 的几何假设下，两侧分别为 $Y(A)$ 与 $X(A)$。所得等价随 $A$ 自然，故 Yoneda 给出 $X\simeq Y$。
 
 **答案 36.13.** 对点 $x:\operatorname{Spec}A\to X$，复合
 $$
@@ -2418,6 +2459,8 @@ $$
 是 $f\circ x$ 对应的 pullback。高阶 Tannaka 说明这些张量函子恢复所有 $A$-点，因此 $f^*$ 决定 $f$。
 
 ## 第三十七章
+
+[返回章末练习](37_tensor_triangular_geometry_balmer_spectra_and_support.md#练习)
 
 **答案 37.1.** tt-category 是本质小幂等完备三角范畴，配有精确对称幺半结构 $\otimes$，且张量对每个变量保持三角。
 
@@ -2439,7 +2482,7 @@ $$
 
 **答案 37.7.** Thomason subset 是 quasi-compact open subsets 的补的并。Spectral/noetherian 情形中它与常见 specialization-closed 条件相容。
 
-**答案 37.8.** Balmer 分类定理说 rigid tt-category 中 radical thick tensor ideals 与 $\operatorname{Spc}(T)$ 的 Thomason subsets 对应，$I$ 送到 $\bigcup_{x\in I}\operatorname{supp}(x)$。
+**答案 37.8.** Balmer 分类定理将 tt-范畴中的根厚张量理想与 $\operatorname{Spc}(T)$ 的 Thomason 子集对应。正向将 $I$ 送到 $\bigcup_{x\in I}\operatorname{supp}(x)$，反向取所有支撑包含在给定 Thomason 子集中的对象。
 
 **答案 37.9.** 对交换环 $R$，
 $$
@@ -2447,7 +2490,7 @@ $$
 $$
 Perfect complex 的支撑对应局部化后非零的素理想集合。
 
-**答案 37.10.** 若 $P$ perfect 且所有 $P_\mathfrak p=0$，则每个 cohomology module 的所有局部化为零。Noetherian 情形中这推出 cohomology modules 为零，故 $P=0$。
+**答案 37.10.** 若所有 $P_\mathfrak p\simeq0$，则由局部化的正合性，每个上同调模在所有素理想处的局部化为零。若其中某个模含有非零元，该元在包含其零化理想的素理想处仍非零，矛盾。因此每个上同调模为零，故 $P\simeq0$。
 
 **答案 37.11.** 有限 $p$-local spectra 的 thick tensor ideals 由 chromatic type 分类；Balmer primes 与高度层相联系，反映 Morava $K(n)$ 的检测层级。
 
@@ -2462,9 +2505,11 @@ $$
 =\operatorname{supp}(x).
 $$
 
-**答案 37.15.** 对 prime $\mathfrak q\subset T'$，原像 $F^{-1}(\mathfrak q)$ 对三角、直和项和张量封闭，且不含单位。若 $x\otimes y$ 落入原像，则 $F(x)\otimes F(y)\in\mathfrak q$，由 prime 性得 $F(x)\in\mathfrak q$ 或 $F(y)\in\mathfrak q$。所以原像是 prime。支撑基开集满足逆像公式 $\operatorname{supp}(x)\mapsto\operatorname{supp}(F(x))$，故得到连续映射。
+**答案 37.15.** 设 $\mathfrak q\in\operatorname{Spc}(T')$。原像 $F^{-1}(\mathfrak q)$ 对三角、直和项和任意张量因子封闭。这里 $F(\mathbb1)\simeq\mathbb1'$ 保证原像排除单位，因而是真理想。积落入原像时，张量相容性与 $\mathfrak q$ 的素性迫使至少一个因子落入原像。对基本开集 $U_T(x)=\operatorname{supp}_T(x)^c$，其逆像为 $U_{T'}(F(x))$，故所得映射连续。零函子把单位送到零对象，使素零理想的原像成为整个范畴，失败发生在真理想条件。
 
 ## 第三十八章
+
+[返回章末练习](38_topological_hochschild_homology_cyclotomic_trace_and_tc.md#练习)
 
 **答案 38.1.** $THH(C)$ 是小稳定幂等完备 $\infty$-范畴 $C$ 的谱值 Hochschild trace，即 Morita $(\infty,2)$-范畴中恒等 bimodule 的 trace。
 
@@ -2474,14 +2519,18 @@ $$
 
 **答案 38.4.** Cyclic bar construction 有循环对称性；这些循环算子组合成 $S^1$-作用。因此 $THH$ 自然是带圆作用的谱。
 
-**答案 38.5.** Cyclotomic spectrum 是带 $\mathbb T$-作用的谱 $X$，并配有 Frobenius 映射 $X\to X^{tC_p}$，满足相干条件。
+**答案 38.5.** 对每个素数 $p$，Frobenius 的方向为 $\varphi_p:X\to X^{tC_p}$。靶是有限群范数 $\operatorname{Nm}:X_{hC_p}\to X^{hC_p}$ 的余纤维，带有剩余的 $\mathbb T/C_p$ 作用。沿 $[z]\mapsto z^p$ 的逆 $\mathbb T\xrightarrow{\sim}\mathbb T/C_p$ 拉回靶的作用，$\varphi_p$ 对这样识别后的圆作用等变。
 
 **答案 38.6.** $THH(C)$ 不仅有圆作用，还自然带 Frobenius/Tate 型 cyclotomic 结构，因此提升为 cyclotomic spectrum。
 
-**答案 38.7.** $p$-complete 约定下，
+**答案 38.7.** 整系数公式为
 $$
-TC(X;p)=\operatorname{fib}(X^{h\mathbb T}\xrightarrow{\operatorname{can}-\varphi}X^{t\mathbb T}).
+TC(X)\simeq\operatorname{fib}\left(
+X^{h\mathbb T}\xrightarrow{(\varphi_p^{h\mathbb T}-\operatorname{can}_p)_p}
+\prod_{p\text{ prime}}(X^{tC_p})^{h(\mathbb T/C_p)}
+\right).
 $$
+$\operatorname{can}_p$ 由 $X^{h\mathbb T}\simeq (X^{hC_p})^{h(\mathbb T/C_p)}$ 和 $X^{hC_p}\to X^{tC_p}$ 诱导。若底层谱下有界，则 $TC(X)^\wedge_p$ 是 $TC^-(X)^\wedge_p\to TP(X)^\wedge_p$ 上这两个比较映射之差的纤维。
 
 **答案 38.8.** $TC$ 是 cyclotomic spectra 上的函子；若 $X\simeq Y$ 为 cyclotomic 等价，则应用 $TC$ 得 $TC(X)\simeq TC(Y)$。
 
@@ -2490,11 +2539,15 @@ $$
 \operatorname{tr}_{cycl}:K(C)\to TC(C).
 $$
 
-**答案 38.10.** Dennis trace 是 $K(C)\to THH(C)$。Cyclotomic trace 可看作 Dennis trace 与 $THH$ 的 cyclotomic refinement 结合后到 $TC$ 的提升。
+**答案 38.10.** Dennis trace $K(C)\to THH(C)$ 是 cyclotomic trace $K(C)\to TC(C)$ 后接 $TC(C)\to THH(C)^{h\mathbb T}\to THH(C)$ 的复合。
 
-**答案 38.11.** Dundas-Goodwillie-McCarthy 定理说，在 nilpotent 相对情形中，相对 $K$-理论与相对 $TC$ 的 $p$-完成等价。
+**答案 38.11.** 对连通 $E_1$-环谱的映射 $A\to B$，若 $\pi_0A\to\pi_0B$ 满射且核幂零，则 cyclotomic trace 在相对连通 $K$-理论与相对 $TC$ 之间给出整系数等价
+$$
+\operatorname{fib}(K(A)\to K(B))\simeq\operatorname{fib}(TC(A)\to TC(B)).
+$$
+在每个素数处取完成后仍为等价。
 
-**答案 38.12.** Trace methods 先把 $K$-理论映到 Morita/localizing invariant $THH$，再利用圆作用、Tate construction 和 Frobenius 形成 $TC$；这把 $K$-计算转化为更稳定的谱论固定点计算。
+**答案 38.12.** Cyclotomic trace 把 $K$-理论与 cyclotomic $THH$ 构造的 $TC$ 联系起来。圆作用、Tate 构造和 Frobenius 提供求 $TC$ 的方法。满足定理 38.15 的条件时，可用相对 $TC$ 计算相对连通 $K$-理论。
 
 **答案 38.13.** 对 exact functor $C\to D$，
 $$
@@ -2520,11 +2573,13 @@ $$
 
 ## 第三十九章
 
+[返回章末练习](39_goodwillie_calculus_excisive_functors_and_derivatives.md#练习)
+
 **答案 39.1.** Reduced functor 是满足 $F(0)\simeq0$ 的函子。
 
 **答案 39.2.** $1$-excisive functor 把 homotopy pushout squares 送到 homotopy pullback squares。
 
-**答案 39.3.** 正合函子保持有限余极限，所以把 pushout square 送到 pushout square。稳定目标中 pushout square 等价于 pullback square，因此它 $1$-excisive。
+**答案 39.3.** $1$-excisive 要把推出方块送到拉回方块。$F$ 保持推出，而在稳定目标中推出方块也是拉回方块，所以条件成立。
 
 **答案 39.4.** $F$ 为 $n$-excisive，若它把 strongly homotopy cocartesian $(n+1)$-cubes 送到 homotopy cartesian $(n+1)$-cubes。
 
@@ -2542,24 +2597,29 @@ $$
 \operatorname{cr}_2F(X,Y)=\operatorname{fib}(F(X\vee Y)\to F(X)\times F(Y)).
 $$
 
-**答案 39.9.** 若 $F$ reduced 且 $1$-excisive，则 $X\vee Y$ 的 pushout square 被送到 pullback：
+**答案 39.9.** 在带基点空间中，考虑楔和的两个投影给出的方块
 $$
-F(X\vee Y)\simeq F(X)\times_{F(0)}F(Y)\simeq F(X)\times F(Y).
+\begin{array}{ccc}
+X\vee Y &\longrightarrow& X\\
+\downarrow && \downarrow\\
+Y &\longrightarrow& 0 .
+\end{array}
 $$
-因此二重 cross-effect 为零。
+上方箭头将 $Y$ 压到基点，左侧箭头将 $X$ 压到基点。两条投影的同伦推出为 $0$，因为对任意测试空间，两类映射限制到 $X\vee Y$ 后的同伦拉回是两个基点映射空间上各自的恒等映射与基点映射的拉回，因而可缩。将方块交给 $1$-excisive 的 $F$，并用 $F(0)\simeq 0$，得到比较 $F(X\vee Y)\to F(X)\times F(Y)$ 为等价。二重 cross-effect 是这个比较的纤维，故为零。
 
 **答案 39.10.** $\operatorname{cr}_nF$ 由所有子集楔和形成的立方图全纤维定义。置换变量置换该立方图，因此给出自然 $\Sigma_n$-作用。
 
-**答案 39.11.** 对 spaces 到 spectra 的合适 reduced finitary functor，
+**答案 39.11.** 对从带基点空间到谱的约化、保持滤过余极限的函子，
 $$
-D_nF(X)\simeq(\partial_nF\wedge X^{\wedge n})_{h\Sigma_n}.
+D_nF(X)\simeq\bigl(\partial_nF\wedge(\Sigma^\infty X)^{\wedge n}\bigr)_{h\Sigma_n}.
 $$
+若目标为带基点空间，就在右侧再取 $\Omega^\infty$。对称群同时作用于导数和各 smash 因子。
 
-**答案 39.12.** Goodwillie chain rule 说
+**答案 39.12.** 设 $G:\mathcal B\to\mathcal C$、$F:\mathcal C\to\mathcal D$ 均约化，外层 $F$ 保持滤过余极限，三类范畴均取带基点空间或谱。链式法则为
 $$
-\partial_*(F\circ G)\simeq\partial_*F\circ\partial_*G
+\partial_*(F\circ G)\simeq B(\partial_*F,\partial_*\operatorname{id}_{\mathcal C},\partial_*G).
 $$
-其中右侧为 symmetric sequences 的 composition product。
+相对 bar 使用外层导数的右模结构与内层导数的左模结构。中间范畴为谱时，恒等函子的导数 operad 是复合积的单位，右侧简化为普通复合积 $\partial_*F\circ\partial_*G$。
 
 **答案 39.13.** Tower 在 $X$ 处收敛，若
 $$
@@ -2569,7 +2629,9 @@ $$
 
 ## 第四十章
 
-**答案 40.1.** $\operatorname{Sm}_S$ 是 $S$ 上光滑有限型概形范畴；
+[返回章末练习](40_motivic_homotopy_a1_localization_and_six_operations.md#练习)
+
+**答案 40.1.** 取拟紧拟分离基概形 $S$，$\operatorname{Sm}_S$ 是 $S$ 上光滑有限表现概形的范畴，空间值预层范畴为
 $$
 \mathcal P(\operatorname{Sm}_S)=\operatorname{Fun}(\operatorname{Sm}_S^{op},\mathcal S).
 $$
@@ -2587,23 +2649,16 @@ $$
 
 **答案 40.6.** 局部对象对 $X\times\mathbb A^1\to X$ 取映射空间为等价。由 Yoneda，这等价于 $F(X)\simeq F(X\times\mathbb A^1)$。
 
-**答案 40.7.** Tate sphere 为
-$$
-T=\mathbb A^1/(\mathbb A^1\setminus0)\simeq S^1\wedge\mathbb G_m.
-$$
+**答案 40.7.** 在带基点的 motivic spaces 中，$T=\operatorname{cofib}((\mathbb A^1_S\setminus0)_+\to(\mathbb A^1_S)_+)$，其中 $(-)_+$ 是另加基点。仿射直线在 $\mathbb A^1$-局部化后可缩，余纤维是 $\mathbb G_m$ 的非约化悬挂。压去经单位点连接两个顶点的路径，得到 $T\simeq S^1\wedge(\mathbb G_m,1)$。
 
 **答案 40.8.** Stable motivic homotopy category 是
 $$
 \mathbf{SH}(S)=\operatorname{Sp}_T(\mathbf H_*(S)).
 $$
 
-**答案 40.9.** 外部输入是：复点 functor 与 Nisnevich descent、$\mathbb A^1$-局部化和 $T$-稳定化相容。给定该相容性后，由局部化泛性质先得到 motivic spaces 到 spaces 的函子，再由稳定化泛性质得到 $\mathbf{SH}(\mathbb C)\to\mathbf{Sp}$。
+**答案 40.9.** 将 $X\mapsto X(\mathbb C)$ 的同伦型沿 Yoneda 作余极限延拓。复点上的 Nisnevich 覆盖局部有截面，故这一步尊重下降。$\mathbb A^1$ 投影实现为带可缩因子的投影，故函子经过 motivic 局部化。复点保持有限积，所以带基点的实现保持 smash product，并将 $T$ 送到 $S^2$。加上谱的悬挂谱函子后，该图像可逆，稳定化的泛性质给出 $\mathbf{SH}(\mathbb C)\to\mathbf{Sp}$。
 
-**答案 40.10.** Motivic 六操作为
-$$
-f^*,f_*,f_!,f^!,-\otimes-,\underline{\operatorname{Hom}},
-$$
-满足基变换、投影公式、proper compatibility、purity 和 localization。
+**答案 40.10.** 在 Noetherian 有限维基概形的口径下，任意态射 $f$ 有 $f^*\dashv f_*$，分离有限型的 $f$ 另有 $f_!\dashv f^!$。连同张量积与内部 Hom，这六项操作满足开闭局部化、$f_!$ 的拉回基变换及投影公式。适当 $f$ 有 $f_!\simeq f_*$，故得到适当直像的基变换。光滑且分离有限型的 $f$ 有 $f^!\simeq\Sigma^{T_f}f^*$。
 
 **答案 40.11.** 对开闭分解 $j:U\hookrightarrow X$、$i:Z\hookrightarrow X$，
 $$
@@ -2611,11 +2666,14 @@ j_!j^*E\to E\to i_*i^*E
 $$
 是 motivic localization triangle。
 
-**答案 40.12.** Homotopy purity 说闭嵌入 $i:Z\hookrightarrow X$ 的商
+**答案 40.12.** 对有限 Krull 维的 Noetherian 基底 $S$，若 $Z\hookrightarrow X$ 是光滑 $S$-概形之间的闭嵌入，则向法丛的形变给出 $X/(X\setminus Z)\simeq\operatorname{Th}(N_{Z/X})$。
+
+令 $U=\mathbb A^1_S\setminus0$。两个开集 $U\times_S\mathbb A^1_S$、$\mathbb A^1_S\times_SU$ 覆盖 $\mathbb A^2_S\setminus0$，交集为 $U\times_SU$。开集并在 Nisnevich 层中是沿交集的推出。因为带基点的 smash product 分别保持余极限，两个方向先后压去 $U$ 的余纤维是
 $$
-X/(X\setminus Z)
+\mathbb A^2_S/(\mathbb A^2_S\setminus0)\simeq
+\bigl(\mathbb A^1_S/U\bigr)\wedge\bigl(\mathbb A^1_S/U\bigr)=T\wedge T.
 $$
-等价于法丛 $N_{Z/X}$ 的 Thom space。
+复 Betti 实现把 $T$ 送到 $S^2$，故把这个商送到 $S^4$。
 
 **答案 40.13.** 零向量丛总空间为 $X$，补为空，所以
 $$
@@ -2630,17 +2688,15 @@ $$
 
 ## 第四十一章
 
+[返回章末练习](41_categorical_logic_dependent_type_theory_and_univalence.md#练习)
+
 **答案 41.1.** $\operatorname{Sub}_{\mathcal C}(X)$ 是所有单态 $U\hookrightarrow X$ 的同构类，按因子化排序。
 
 **答案 41.2.** 态射 $f:X\to Y$ 把子对象 $V\hookrightarrow Y$ 拉回为 $f^*V\hookrightarrow X$。恒等态射的拉回为恒等，复合态射的拉回由 pullback 粘合性质等于迭代拉回，所以得到反变函子。
 
 **答案 41.3.** Regular category 是有有限极限、每个态射有 image factorization，且 regular epimorphisms 在 pullback 下稳定的范畴。
 
-**答案 41.4.** 对 $U\hookrightarrow X$，令 $\exists_f(U)$ 为 $U\to X\xrightarrow fY$ 的 image。则
-$$
-\exists_f(U)\le V\Longleftrightarrow U\le f^*V,
-$$
-故 $\exists_f\dashv f^*$。
+**答案 41.4.** 对投影 $\pi$，每个 $x$ 的截面纤维记作 $S_x$。此例 $S_0=\{a,b\}$、$S_1=\{b\}$，故 $\exists_\pi(S)=\{0,1\}$，因为两纤维均非空。$\forall_\pi(S)=\{0\}$，因为只有在 $0$ 上取到了整个原纤维。依赖和 $\Sigma_\pi(S)$ 保留纤维里的具体见证，所以在 $0,1$ 上的纤维分别有 $2,1$ 个元素。
 
 **答案 41.5.** Cartesian closed category 是有有限积且每个 $-\times A$ 有右伴随 $(-)^A$ 的范畴。
 
@@ -2660,15 +2716,17 @@ $$
 
 **答案 41.11.** 类型 $A$ 在上下文 $\Gamma$ 中给出投影 $\Gamma.A\to\Gamma$；项就是选择每个上下文元素上的一个元素，即 section $\Gamma\to\Gamma.A$。
 
-**答案 41.12.** 在 groupoid 语义中，$x$ 与 $y$ 的恒等证据是从 $x$ 到 $y$ 的可逆箭头；路径对象为箭头对象，恒等箭头给出对角线因子化。
+**答案 41.12.** 在类型的群胚语义中，$x$ 与 $y$ 的恒等证据是从 $x$ 到 $y$ 的可逆箭头。路径对象是箭头群胚，映到端点对；箭头群胚里的态射是两条竖边可逆的交换方块。恒等箭头给出群胚到箭头群胚的嵌入，其与端点映射的复合是对角态射。
 
-**答案 41.13.** Univalent universe 是 fibration $p:\mathcal U_\bullet\to\mathcal U$，使恒等类型 $\operatorname{Id}_{\mathcal U}(A,B)$ 与等价类型 $\operatorname{Equiv}(A,B)$ 等价。
+**答案 41.13.** 单价宇宙是一个分类指定小类型的纤维化。对同一语境中的任意两个类型，沿宇宙中路径作运输所得的典范映射 $\operatorname{idtoequiv}:\operatorname{Id}_{\mathcal U}(A,B)\to\operatorname{Equiv}(A,B)$ 必须给出等价。
 
-**答案 41.14.** 几何态射逆像 $f^*$ 保持有限极限且作为左伴随保持小余极限；几何逻辑只用有限合取、任意析取和存在量词，因此解释被 $f^*$ 保持。
+**答案 41.14.** 几何态射的逆像 $f^*$ 保持有限极限和小余极限，因此保持解释原子等式与合取的拉回和有限交。它保持单态射，也保持正则满态射，因为后者是其核偶的余等化子。因此它保留像分解。存在量词由沿投影取像给出，析取由子对象的不交并到原对象的像给出。对式子的构造归纳便得几何解释与 $f^*$ 相容，相继式的包含关系也随之保持。
 
 ## 第四十二章
 
-**答案 42.1.** $\operatorname{Disk}_n$ 是由有限个 $\mathbb R^n$ 不交并组成、态射为空间化嵌入、幺半结构为不交并的对称幺半 $\infty$-范畴。
+[返回章末练习](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md#练习)
+
+**答案 42.1.** $\operatorname{Disk}_n$ 以有限个标准 framed $\mathbb R^n$ 的不交并为对象。态射为光滑开嵌入和 framing 的相容同伦，张量为不交并。
 
 **答案 42.2.** $E_n$-代数是对称幺半函子 $A:\operatorname{Disk}_n\to C$。
 
@@ -2685,10 +2743,7 @@ $$
 
 **答案 42.5.** $\operatorname{id}_{\mathbb R^n}$ 是 $\operatorname{Disk}_{n/\mathbb R^n}$ 的终对象，所以余极限等于 $A(\mathbb R^n)$。
 
-**答案 42.6.** 因子化同调是对称幺半左 Kan 延拓，故保持不交并对应的幺半积：
-$$
-\int_{M\sqcup N}A\simeq\int_MA\otimes\int_NA.
-$$
+**答案 42.6.** 每个嵌入 $M\sqcup N$ 的连通圆盘落在唯一一侧，切片中的态射与相容同伦也按两侧分解。于是 $\operatorname{Disk}_{n/(M\sqcup N)}\simeq\operatorname{Disk}_{n/M}\times\operatorname{Disk}_{n/N}$。对应的系数值为 $A(U_M)\otimes A(U_N)$。用张量分别保持余极限，先取一边再取另一边，得到 $\int_{M\sqcup N}A\simeq\int_MA\otimes\int_NA$。
 
 **答案 42.7.** 若 $M=M_-\cup_{N\times\mathbb R}M_+$，则
 $$
@@ -2697,12 +2752,9 @@ $$
 \left(\int_{M_+}A\right).
 $$
 
-**答案 42.8.** 圆盘值给出局部输入；不交并给出张量；每次 collar-gluing 用 excision 化为相对张量积，所以可递归计算。
+**答案 42.8.** 先把每个已知圆盘块换成其系数值，不交并换成张量。对给定的有限柱形分解，每次需要知道重叠柱形上的结合代数及两侧的作用。用对应的相对张量积代替一对块，按分解顺序重复，即得整个流形的因子化同调。
 
-**答案 42.9.** 对 $E_1$-代数 $A$，
-$$
-\int_{S^1}A\simeq HH(A).
-$$
+**答案 42.9.** 对满足定义 42.5 系数条件的 $E_1$-代数，$\int_{S^1}A\simeq A\otimes_{A\otimes A^{op}}A\simeq HH(A)$。$C_2$ 的共轭作用平凡，所以共轭作用群胚有两个对象，每个对象的自同构群都是 $C_2$，对象之间无箭头。空间值同调为 $BC_2\sqcup BC_2$，集合值同调为两个共轭类组成的两点集。
 
 **答案 42.10.** $S^1$ 的旋转作用在 $\operatorname{Disk}_{1/S^1}$ 上，因此作用在余极限 $\int_{S^1}A$ 上；经 $\int_{S^1}A\simeq HH(A)$ 得到 $HH(A)$ 的圆作用。
 
@@ -2715,9 +2767,11 @@ $$
 
 **答案 42.13.** 当 $M=\mathbb R^n$，右侧为 $\operatorname{Map}_*(S^n,B^nA)\simeq\Omega^nB^nA\simeq A$，与 $\int_{\mathbb R^n}A\simeq A$ 一致。
 
-**答案 42.14.** Factorization algebra 是带有不交开集到大开集的多重乘法并满足 Weiss cosheaf descent 的 prefactorization algebra；$\mathbb R^n$ 上局部常值者与 $E_n$-代数等价。
+**答案 42.14.** 不交乘法是从 $\bigotimes_i F(U_i)$ 到含有各 $U_i$ 的开集 $V$ 的 $F(V)$ 的结构映射。Weiss 覆盖要求每个有限点集都落在某个覆盖元内，下降要求相应有限交的一元包含图所给的余极限恢复 $F(V)$。乘法性要求在 $V=\bigsqcup_iU_i$ 时该结构映射是等价。定理 42.19 取带标准框架的 $\mathbb R^n$，目标范畴可表现且张量分别保持小余极限，使用有单位、满足乘法性且局部常值的因子化代数模型。圆盘的值及圆盘嵌入诱导的相干运算给出 $E_n$-代数。
 
 ## 第四十三章
+
+[返回章末练习](43_condensed_sets_solid_modules_and_analytic_categories.md#练习)
 
 **答案 43.1.** $\operatorname{ProFin}$ 的覆盖族是有限族 $\{S_i\to S\}$，使 $\coprod_iS_i\to S$ 为满射。
 
@@ -2735,10 +2789,9 @@ $$
 
 **答案 43.8.** 它有足够 colimits、生成元，且 filtered colimits exact；因此可进行通常的 Abelian 和 derived 同调代数。
 
-**答案 43.9.** Solidification 是反射性对称幺半局部化
-$$
-(-)^{\mathrm{solid}}:\operatorname{Cond}(\mathbf{Ab})\to\operatorname{Solid}.
-$$
+**答案 43.9.** Solidification 是 $\operatorname{Solid}\hookrightarrow\operatorname{Cond}(\mathbf{Ab})$ 的左伴随。Solid 对象是对各 $\mathbb Z[S]\to\mathbb Z[S]^{\mathrm{solid}}$ 局部的对象，其中 $\mathbb Z[S]^{\mathrm{solid}}$ 是 $S$ 的有限截断所得自由对象的逆极限。
+
+对收敛列，写 $S_m=\{0,1,1/2,\ldots,1/m\}$，把下一层新增的点送到 $0$。在第 $m$ 层的自由阿贝尔群用 $[0]$ 与 $e_n=[1/n]-[0]$（$1\le n\le m$）作基。过渡保持 $[0]$ 与前 $m$ 个 $e_n$，并把 $e_{m+1}$ 送到零。层的极限可逐对象计算，相容元正是一个总质量及任意一列孤立点质量，故 $\mathbb Z[S]^{\mathrm{solid}}(\ast)\cong \mathbb Z\times\prod_{n\ge1}\mathbb Z$。
 
 **答案 43.10.** Solid tensor product 定义为
 $$
@@ -2749,11 +2802,18 @@ $$
 
 **答案 43.12.** 对 solid commutative algebra $A$，solid $A$-module 是 $\operatorname{Solid}$ 中的 $A$-module。
 
-**答案 43.13.** Solidification 是左伴随；导出后仍为左伴随，因此保持小余极限。
+**答案 43.13.** 定理 43.16 给出稳定反射伴随 $L_{\mathrm{solid}}\dashv i$。对 solid 对象 $M$ 有
+$$
+\operatorname{Map}(L_{\mathrm{solid}}(\operatorname{colim}_j C_j),M)\simeq
+\lim_j\operatorname{Map}(L_{\mathrm{solid}}C_j,M),
+$$
+先用反射伴随，再用余极限的泛性质，最后逐项用伴随。这就是 $\operatorname{colim}_j L_{\mathrm{solid}}C_j$ 的泛性质。
 
-**答案 43.14.** 拓扑对象通过 $S\mapsto\operatorname{Map}_{cts}(S,T)$ 变为 sheaf，连续运算变为逐点运算；于是问题进入 condensed sheaves 与 modules 的范畴论框架。
+**答案 43.14.** 两个凝聚对象在 $*$ 上的值都是 $S$ 的底层集合，所给映射在这一值上为恒等。$\operatorname{id}_S$ 是 $\underline S(S)$ 的元素。它若有原像，原像作为集合函数必为恒等，从 $S$ 到 $S_{\mathrm d}$，但离散值域的开集 $\{0\}$ 的原像在 $S$ 中不开。因此在 $S$ 上非满，点值遗漏了序列 $1/n\to0$ 对连续映射施加的条件。
 
 ## 第四十四章
+
+[返回章末练习](44_syntactic_categories_classifying_toposes_and_tripos.md#练习)
 
 **答案 44.1.** 有限极限语法范畴的对象为上下文中的公式 $\{\vec x\mid\varphi\}$，态射为可证唯一存在的函数式关系，并按理论可证等价取商。
 
@@ -2763,7 +2823,7 @@ $$
 
 **答案 44.4.** Coherent category 是 regular category，并且每个子对象格有有限并且 pullback 保持这些有限并。
 
-**答案 44.5.** 同一对象上公式 $\varphi,\psi$ 的解释为子对象 $U,V$；析取解释为 $U\vee V$。
+**答案 44.5.** 析取由子对象的并解释，故 $P\vee Q=\{a,b,c\}$。它缺少 $d$，所以这两个子对象不覆盖 $X$。沿 $\{b,d\}\hookrightarrow X$ 拉回后，两个子对象都成为 $\{b\}$。先并再拉回也得到 $\{b\}$，验证了本例中重索引与析取相容。
 
 **答案 44.6.** 分类 topos $\mathcal E_T$ 满足
 $$
@@ -2771,25 +2831,27 @@ $$
 $$
 自然于 Grothendieck topos $\mathcal F$。
 
-**答案 44.7.** 若两个 topos 都表示 $\operatorname{Mod}_T(-)$，则它们表示同一 2-函子；由 2-Yoneda，在等价意义下唯一。
+**答案 44.7.** 若 $\mathcal E,\mathcal E'$ 都分类同一理论，记比较等价为 $\Phi_\mathcal F:\operatorname{Geom}(\mathcal F,\mathcal E)\simeq\operatorname{Geom}(\mathcal F,\mathcal E')$，拟逆为 $\Psi_\mathcal F$。令 $f=\Phi_\mathcal E(\operatorname{id}_\mathcal E)$、$g=\Psi_{\mathcal E'}(\operatorname{id}_{\mathcal E'})$。沿 $g$ 的自然性给 $\Phi_{\mathcal E'}(g)\cong fg$，拟逆条件把左边识别为 $\operatorname{id}_{\mathcal E'}$。沿 $f$ 用 $\Psi$ 给出 $gf\cong\operatorname{id}_{\mathcal E}$，故两 topos 等价。
 
 **答案 44.8.** 泛模型是分类 topos 中对应恒等几何态射的 $T$-模型。
 
 **答案 44.9.** $\mathcal F$ 中模型 $M$ 对应几何态射 $f:\mathcal F\to\mathcal E_T$，且 $M\simeq f^*U_T$。
 
-**答案 44.10.** Tripos 是 $P:\mathcal C^{op}\to\mathbf{Heyt}$，带纤维 Heyting 结构、量词伴随、Beck-Chevalley 和 generic predicate 等结构。
+**答案 44.10.** 本书取有限极限范畴 $\mathcal C$ 上的 $P:\mathcal C^{op}\to\mathbf{Heyt}$。沿 $f$ 的重索引有量词伴随 $\exists_f\dashv f^*\dashv\forall_f$，且量词满足拉回的 Beck–Chevalley 条件。对每个 $X$ 有弱幂对象 $P_X$ 和谓词 $\varepsilon_X\in P(X\times P_X)$，每个 $\varphi\in P(X\times A)$ 都是沿某个 $\operatorname{id}_X\times\chi$ 的拉回，见定义 44.13。
 
-**答案 44.11.** Generic predicate 是 $\Omega$ 上谓词 $\top_\Omega$，使任意谓词由某个 classifying map 拉回得到。
+**答案 44.11.** 泛谓词是某个 $\Omega$ 上的元素 $\mathsf{tr}\in P(\Omega)$。对每个 $\varphi\in P(X)$，存在 $f:X\to\Omega$ 使 $f^*(\mathsf{tr})=\varphi$。在子对象 tripos 中，$\mathsf{tr}$ 由真值箭头 $1\hookrightarrow\Omega$ 表示。
 
-**答案 44.12.** 对 topos $\mathcal E$，取 $P(X)=\operatorname{Sub}(X)$；子对象分类子给 generic predicate，内部 Heyting 结构和量词给 tripos 结构。
+**答案 44.12.** 对初等 topos $\mathcal E$，取 $P(X)=\operatorname{Sub}_{\mathcal E}(X)$。若 $\Omega$ 为子对象分类子，弱幂对象取 $\Omega^X$，其成员谓词由评价映射拉回真值单态得到。$\exists_f$ 由像给出，$\forall_f$ 由切片上的 $\Pi_f$ 限制到子对象得到，两者满足拉回的 Beck–Chevalley，见命题 44.15。
 
 **答案 44.13.** Tripos-to-topos 把 tripos 生成 elementary topos；对象可由 partial equivalence relations 表示，态射由功能性关系表示。
 
-**答案 44.14.** 来自 topos 的 tripos 已编码子对象、逻辑和分类子；PER 在 topos 中有有效商，因此 tripos-to-topos 恢复原 topos。
+**答案 44.14.** 给定 $X$ 上的部分等价关系 $R$，先取支撑子对象 $\{x\in X\mid R(x,x)\}$。对称性与传递性保证 $R$ 只关联支撑中的元素，限制后成为等价关系。在 topos 中取该关系的有效商。功能性关系正诱导这些商之间的态射，每个原范畴对象也可由其相等关系表示，因而恢复原 topos。
 
 **答案 44.15.** 任一模型 $M$ 由某几何态射 $f:\mathcal F\to\mathcal E_T$ 满足 $M\simeq f^*U_T$ 得到。几何态射的逆像 $f^*$ 保持有限极限和余极限，因此保持几何公式的解释。故泛模型中成立的几何 sequent 拉回后在 $M$ 中成立。
 
 ## 第四十五章
+
+[返回章末练习](45_exact_completions_relations_allegories_and_regular_logic.md#练习)
 
 **答案 45.1.** 关系 $R:X\nrightarrow Y$ 是子对象 $R\hookrightarrow X\times Y$。
 
@@ -2811,13 +2873,13 @@ $$
 
 **答案 45.7.** Exact category 是 regular category，其中每个内部等价关系都是某个态射的 kernel pair。
 
-**答案 45.8.** Exact completion 是 exact category $\mathcal C_{\mathrm{ex}}$ 与 regular functor $\mathcal C\to\mathcal C_{\mathrm{ex}}$，泛地把 regular functor 延拓到 exact functor。
+**答案 45.8.** 若 $\mathcal C$ 正则，$\mathrm{ex/reg}$ 的单位 $j:\mathcal C\to\mathcal C_{\mathrm{ex/reg}}$ 是正则函子，预合成诱导 $\operatorname{Ex}(\mathcal C_{\mathrm{ex/reg}},\mathcal E)\simeq\operatorname{Reg}(\mathcal C,\mathcal E)$。将 $\mathcal C$ 视为有限极限范畴时，$\mathrm{ex/lex}$ 的单位 $i:\mathcal C\to\mathcal C_{\mathrm{ex/lex}}$ 保持有限极限，预合成诱导 $\operatorname{Ex}(\mathcal C_{\mathrm{ex/lex}},\mathcal E)\simeq\operatorname{Lex}(\mathcal C,\mathcal E)$。两式中 $\mathcal E$ 为 Barr 正合范畴，$\operatorname{Ex}$ 的函子为正合范畴间的正则函子。
 
-**答案 45.9.** 若 $\mathcal C$ 已 exact，则它自身满足 exact completion 的泛性质；由表示对象唯一性，$\mathcal C_{\mathrm{ex}}\simeq\mathcal C$。
+**答案 45.9.** 对 Barr 正合的 $\mathcal C$，$\operatorname{Ex}(\mathcal C,\mathcal E)=\operatorname{Reg}(\mathcal C,\mathcal E)$。因此 $\operatorname{id}_{\mathcal C}$ 已满足 $\mathrm{ex/reg}$ 的泛性质，由表示对象的唯一性有 $\mathcal C_{\mathrm{ex/reg}}\simeq\mathcal C$。
 
 **答案 45.10.** 内部等价关系 $R\rightrightarrows X$ effective，若它是某个 $q:X\to Q$ 的 kernel pair。
 
-**答案 45.11.** Exact category 中每个等价关系为 kernel pair；regular epi 和 kernel pair 在 pullback 下稳定，因此商稳定。
+**答案 45.11.** 设内部等价关系 $R$ 是 $q:X\to Q$ 的核偶。将 $q$ 分解为正则满态射 $e$ 后接单态射 $m$，则 $e$ 的核偶仍是 $R$。正则满态射是其核偶的余等化子，因为 $e$ 所余等化的任意一对定义箭头都经 $R$ 分解。拉回 $e$ 仍为正则满，且核偶是相应拉回的关系，所以拉回后的箭头仍给出关系商。
 
 **答案 45.12.** Allegory 是 locally posetal 2-category，带关系反向 involution 和 meet/关系演算公理。
 
@@ -2831,13 +2893,17 @@ $$
 $$
 右单位同理。范畴上，对角线给出的等式关系经 pullback 后不改变原关系，沿投影取 image 仍回到 $R$。
 
-**答案 45.16.** $(T\circ S)\circ R$ 与 $T\circ(S\circ R)$ 都解释
+**答案 45.16.** 省略自由变量 $x,w$，两种括号给出
 $$
-\exists y\,\exists z\,(R(x,y)\wedge S(y,z)\wedge T(z,w)).
+\exists y\bigl(R(x,y)\wedge\exists z(S(y,z)\wedge T(z,w))\bigr),
+\qquad
+\exists z\bigl((\exists y(R(x,y)\wedge S(y,z)))\wedge T(z,w)\bigr).
 $$
-Regular category 中有限积、pullback、有限交和 image 运算满足 regular 逻辑的替换与存在量词规则，因此两侧给出同一子对象。
+变量 $z$ 不在 $R$ 中自由出现，$y$ 不在 $T$ 中自由出现。用 Frobenius 公式把与量词无关的合取并入量词，再用投影的存在量词复合，两式都等价于 $\exists(y,z)(R(x,y)\wedge S(y,z)\wedge T(z,w))$。
 
 ## 第四十六章
+
+[返回章末练习](46_cohesive_toposes_modalities_and_differential_cohesion.md#练习)
 
 **答案 46.1.** 典型伴随串为
 $$
@@ -2846,7 +2912,7 @@ $$
 
 **答案 46.2.** $\Pi$ 取 shape，$\operatorname{Disc}$ 给离散对象，$\Gamma$ 取全局截面，$\operatorname{Codisc}$ 给余离散对象。
 
-**答案 46.3.** 对伴随 $L\dashv R$，$L$ 全忠实当且仅当单位 $\operatorname{id}\to RL$ 为等价；这是伴随的标准判别。
+**答案 46.3.** 对 $L\dashv R$ 的源中任意 $S,T$，把 $\operatorname{Map}(S,T)\to\operatorname{Map}(LS,LT)$ 经伴随改写为沿单位 $\eta_T:T\to RLT$ 后复合的映射。若单位是等价，这条映射对所有 $S$ 为等价，故 $L$ 全忠实。反向若 $L$ 全忠实，则这些映射对每个 $S$ 为等价，由 Yoneda 判别 $\eta_T$ 为等价。
 
 **答案 46.4.** $\int=\operatorname{Disc}\Pi$，$\flat=\operatorname{Disc}\Gamma$，$\sharp=\operatorname{Codisc}\Gamma$。
 
@@ -2854,25 +2920,23 @@ $$
 $$
 \flat\flat=\operatorname{Disc}\Gamma\operatorname{Disc}\Gamma\simeq\operatorname{Disc}\Gamma=\flat.
 $$
+这个等价来自 $\operatorname{Disc}\dashv\Gamma$，对应余单子的余乘法可逆，故 $\flat$ 是幂等余单子。
 
 **答案 46.6.** Left exact modality 是保持有限极限的反射性局部化，等价于 left exact 幂等 monad。
 
 **答案 46.7.** Pullback 是有限极限；left exact localization 按定义保持有限极限，故保持 pullback。
 
-**答案 46.8.** 恒等类型由对角线和 pullback/path object 结构解释；left exact modality 保持有限极限，因此与恒等类型构造相容。
+**答案 46.8.** 对类型 $A\to\Gamma$ 的两个截面 $x,y$，恒等类型由 $(x,y)$ 与相对对角线形成的拉回 $\Gamma\times_{A\times_\Gamma A}A$ 给出。左正合性使 $L$ 把它送到 $L\Gamma$ 上 $Lx,Ly$ 的同类拉回。若仍在 $\Gamma$ 上解释，沿 $\Gamma\to L\Gamma$ 再取拉回。
 
-**答案 46.9.** Modal type theory 是依赖类型论加模态算子 $\bigcirc$ 和单位 $A\to\bigcirc A$，满足反射、幂等和替换相容规则。
+**答案 46.9.** 类型上的模态带有单位、幂等性和替换相容。在本章的语义中，对 $A\to\Gamma$ 取 $\bigcirc_\Gamma A=\Gamma\times_{L\Gamma}LA$。若沿 $\Delta\to\Gamma$ 替换，递次形成拉回得到 $\Delta\times_{L\Gamma}LA$，它也由先替换 $A$ 再应用模态得到。第二次应用同一模态时，$L(\bigcirc_\Gamma A)\simeq LA$，所以结果等价于一次。
 
-**答案 46.10.** Differential cohesive $\infty$-topos 是 cohesive $\infty$-topos，另带 infinitesimal/de Rham 模态以编码无穷小结构。
+**答案 46.10.** 在第零层取 $S$，在第一层取 $S^2$。$d_0$ 删去前一个坐标，$d_1$ 删去后一个坐标，$s_0$ 是对角映射。右伴随 $\operatorname{Codisc}$ 的余单位 $\Gamma\operatorname{Codisc}(S)\to S$ 是第零层的恒等，因此 $\operatorname{Codisc}$ 全忠实。
 
-**答案 46.11.** $X_{\mathrm{dR}}$ 是把无穷小加厚方向局部化后的 de Rham shape。
+**答案 46.11.** 对空间值预栈 $X$，令 $X_{\mathrm{dR}}(R)=X(jR_{\mathrm{red}})$，其中 $R_{\mathrm{red}}=\pi_0R/\sqrt0$，$j$ 把普通约化环视为离散谱环。预栈的协变性沿 $R\to jR_{\mathrm{red}}$ 给出单位。
 
-**答案 46.12.** 若 $X$ 已对无穷小加厚局部，即是该局部化的局部对象，则局部化单位 $X\to X_{\mathrm{dR}}$ 为等价。
+**答案 46.12.** 局部对象的条件是在每个测试环 $R$ 上，$X(R)\to X(jR_{\mathrm{red}})$ 是等价。这个映射已是单位在 $R$ 处的分量，逐点检验即得 $X\simeq X_{\mathrm{dR}}$。
 
-**答案 46.13.** 在合适群对象假设下，
-$$
-H^n(X;A)=\pi_0\operatorname{Map}_{\mathcal H}(X,B^nA).
-$$
+**答案 46.13.** 给定系数对象 $A$ 的指定 $n$ 重 delooping $B^nA$，其上同调集合为 $H^n(X;A)=\pi_0\operatorname{Map}_{\mathcal H}(X,B^nA)$。例如空间中的离散阿贝尔群 $A$ 取 $B^nA=K(A,n)$。
 
 **答案 46.14.** 由 $\Pi\dashv\operatorname{Disc}$，
 $$
@@ -2890,86 +2954,86 @@ $$
 
 ## 第四十七章
 
-**答案 47.1.** 层化空间是拓扑空间 $X$ 配连续映射 $X\to P$ 到偏序集的 Alexandrov 拓扑，纤维为 strata。
+[返回章末练习](47_stratified_homotopy_exit_path_categories_and_constructible_sheaves.md#练习)
 
-**答案 47.2.** Conically stratified space 是每点邻域同胚于 $\mathbb R^k\times C(L)$ 且层化由链接 $L$ 的层化诱导的层化空间。
+**答案 47.1.** 层化空间是拓扑空间 $X$ 配一个连续映射 $X\to P$。在偏序集 $P$ 上取开集为上闭集的 Alexandrov 拓扑，各纤维 $X_p$ 为 strata。
+
+**答案 47.2.** 在每个 $x\in X_p$ 附近要求有层化开邻域 $V\times C(L)$，其中 $V$ 是沿本层的局部因子，锥顶处标为 $p$，其余层由 $P_{>p}$ 层化的链接 $L$ 给出。开锥的锥顶邻域包含某个 $\{*\}\cup (L\times(0,\epsilon))$，离开锥顶用乘积拓扑。
 
 **答案 47.3.** Exit path 是路径 $\gamma$，使层标号随时间只能沿偏序增大。
 
-**答案 47.4.** $\operatorname{Exit}(X)$ 的对象为点，$n$-单纯形为保持 exit 条件的 $\Delta^n\to X$。
+**答案 47.4.** 给每个拓扑单纯形上的点赋层标 $p_i$，其中 $p_0\le\cdots\le p_n$，$i$ 是最大非零重心坐标下标。$\operatorname{Exit}(X)$ 的 $n$-单纯形是保持该层标的连续映射 $|\Delta^n|\to X$，面与退化由标准仿射映射诱导。其顶点是 $X$ 的点。跨层的 $1$-单纯形从任意正参数起都已在较高层。
 
 **答案 47.5.** 单层时 exit 条件自动满足，exit simplicial set 等于 singular complex，即 fundamental $\infty$-groupoid。
 
-**答案 47.6.** 若闭层 $Z$ 小于开层 $U$，路径可从 $Z$ 到 $U$；反向要求 $U\le Z$，不满足。
+**答案 47.6.** 若闭层 $Z$ 小于开层 $U$，单调条件允许路径先在 $Z$ 再进入 $U$。能否连接给定两点还取决于空间。路径从 $U$ 进入 $Z$ 会使层指标下降，违反 exit 条件。
 
 **答案 47.7.** Constructible sheaf 是在每个 stratum 上限制为 locally constant 的 sheaf。
 
-**答案 47.8.** 对好的 conically stratified space，
+**答案 47.8.** 若 $X$ 锥形层化且各层局部弱可缩，取可表现系数 $C$ 并要求各层超限制联合保守，例如 $C=\mathcal S$。此时
 $$
-\operatorname{Shv}_{cbl}(X;\mathcal S)\simeq\operatorname{Fun}(\operatorname{Exit}(X),\mathcal S).
+\operatorname{Cons}^{\mathrm{hyp}}_P(X;C)\simeq\operatorname{Fun}(\operatorname{Exit}(X),C).
 $$
+左侧是超可构造超层。在相应的层范畴均超完备时，可以直接使用通常的可构造层。
 
-**答案 47.9.** 单层时 $\operatorname{Exit}(X)\simeq\Pi_\infty(X)$，constructible 即 locally constant，故恢复局部系统分类。
+**答案 47.9.** 单层时 $\operatorname{Exit}(X)\simeq\Pi_\infty(X)$，超可构造条件化为局部常值超层，故分类由 $\operatorname{Fun}(\Pi_\infty(X),\mathcal S)$ 给出。满足 47.11 的超完备条件时，左侧也可直接取通常的局部常值层。
 
-**答案 47.10.** 限制到 $\operatorname{Exit}(U)$ 和 $\operatorname{Exit}(Z)$ 给两部分数据；从 $Z$ 进入 $U$ 的 exit morphisms 给跨层传输映射。
+**答案 47.10.** 开闭分解的数据是 $(F_U,F_Z,F_Z\to i^*j_*F_U)$。对于穿孔圆盘，$i^*j_*F_U$ 是小穿孔圆盘上的导出截面。该圆盘收缩到圆周，截面为 $\operatorname{id}_M$ 与 $T$ 的同伦等化子，在稳定范畴中等于 $\operatorname{fib}(T-\operatorname{id}_M)$。若闭点茎为 $N$，闭点余茎为粘合态射 $N\to\operatorname{fib}(T-\operatorname{id}_M)$ 的纤维。
 
-**答案 47.11.** Perverse sheaf 是 constructible derived sheaf 中满足支撑和余支撑条件、落入 perverse heart 的对象。
+**答案 47.11.** 在第 31 章的复代数或复解析层化和域系数口径中，反常层是在相应的有界可构造导出范畴里同时满足按复维数规定的支撑和余支撑条件的对象，即反常 heart 的对象。
 
-**答案 47.12.** Exit-path 范畴编码局部系统和跨层 monodromy；perverse 条件是在这些数据上增加同调维数限制。
+**答案 47.12.** 记 $F_Z=i^*F$，则闭层的支撑条件是 $H^a(F_Z)=0$ 对所有 $a>-\dim_{\mathbb C}Z$ 成立。在稳定系数下，$i^!F$ 为 $F_Z\to i^*j_*F_U$ 的纤维，余支撑条件是该纤维的 $H^a$ 对所有 $a<-\dim_{\mathbb C}Z$ 为零。还须让 $F_U$ 满足开层的反常条件。
 
-**答案 47.13.** 层化因子化同调使用层化 $\operatorname{Disk}$-范畴和各层代数系数，并满足层化 excision。
+**答案 47.13.** 选定锥形光滑层化空间的一类带切向结构的基本模型 $\mathcal B$，在张量积逐变量保持小余极限的可表现对称幺半目标中，沿 $\operatorname{Disk}(\mathcal B)$ 到 $\mathcal B$-流形的包含对代数作左 Kan 延拓，得到满足层化领圈张量切除的同调。
 
-**答案 47.14.** 单层时层化 $\operatorname{Disk}$-范畴就是普通 $\operatorname{Disk}_n$，左 Kan 延拓定义相同，因此恢复普通因子化同调。
+**答案 47.14.** 只保留光滑 $n$ 维基本模型，并取第 42 章同样的 framing，局部模型和嵌入组成普通的 $\operatorname{Disk}_n$。沿该包含的左 Kan 延拓就是普通 framed 因子化同调。
 
 **答案 47.15.** 若 exit-simplex 的像落在单个 stratum $X_p$，层标号恒为 $p$，exit 条件自动满足；反过来 $X_p$ 的任意 singular simplex 作为 $X$ 中 simplex 也满足 exit 条件。因此二者 simplices 相同，得到 $X_p$ 的 singular complex。
 
 ## 第四十八章
 
-**答案 48.1.** $\operatorname{Alg}_n(C)$ 的对象为 $E_n$-代数，1-态射为 $E_{n-1}$-双模，更高态射递归由更低阶双模和同伦给出。
+[返回章末练习](48_higher_morita_traces_and_en_koszul_duality.md#练习)
 
-**答案 48.2.** $n=1$ 时对象为结合代数，1-态射为双模，复合为相对张量积，即普通 Morita bicategory。
+**答案 48.1.** 对象为 $E_n$-代数，1-态射是在适当双模中带相容 $E_{n-1}$ 结构的对象，较高层用迭代双模定义。定理 48.2 的模型还保留第 $n+1$ 层的双模映射，本章的 $\operatorname{Alg}_n(C)$ 在这一层取等价。
 
-**答案 48.3.** Proper 指底层对象有限或可对偶；smooth 指 $A$ 作为 $A^{op}\otimes A$-module 为 perfect。
+**答案 48.2.** 若双模从 $A$ 到 $B$、从 $B$ 到 $D$，其复合是 $M\otimes_BN$。在普通幺半范畴上，保留任意双模同态作为 2-态射即普通 Morita 双范畴。第 $2$ 层只取双模同构时，得到定义 48.1 的 $n=1$ 情形。
 
-**答案 48.4.** 稳定线性 Morita 语境中 fully dualizable 对象通常由 smooth 和 proper 这两个有限性条件控制。
+**答案 48.3.** Proper 要求底层 $k$-模完美，光滑要求对角双模 $A$ 在 $A^{op}\otimes_k^{\mathbb L}A$ 上完美。
 
-**答案 48.5.** 取 $P=k^n$ 与 $Q=(k^n)^*$，有
+**答案 48.4.** 在定理 48.6 中以 $\operatorname{Ind}$-完备化之间的 $k$-线性余极限保持函子为 1-态射。完全可对偶等价于同时光滑且 proper。若取的是小范畴间的正合函子所成的对称幺半 $(\infty,1)$-范畴，同一条件刻画对象可对偶。
+
+**答案 48.5.** Hochschild 链复形从 $1$ 次到 $0$ 次的微分把 $a\otimes b$ 送到 $ab-ba$，故 $HH_0(M_n(k))$ 是矩阵空间对交换子张成子空间的商。每个交换子的迹为零。反过来，对 $i\ne j$ 有 $E_{ij}=[E_{ii},E_{ij}]$ 与 $E_{ii}-E_{jj}=[E_{ij},E_{ji}]$，这些矩阵张成迹为零的子空间。矩阵迹在 $E_{11}$ 上为 $1$，因而在商上给出同构到 $k$。单位矩阵的类映到 $n\cdot1$，特征整除 $n$ 时该类为零。
+
+**答案 48.6.** 取 $A^{op}$ 为对偶，用正则双模作余评价与评价。trace 由余评价、交换对偶因子和评价复合得到，取值于张量单位的自态射范畴。
+
+**答案 48.7.** 在定理 48.9 的系数条件下，对 $E_1$-代数 $A$，带平移不变框架的圆周满足
 $$
-P\otimes_{M_n(k)}Q\simeq k,\qquad Q\otimes_kP\simeq M_n(k),
-$$
-故 Morita 等价。
-
-**答案 48.6.** Morita trace 是 Morita $(\infty,2)$-范畴中恒等双模 $\operatorname{id}_A$ 的 trace。
-
-**答案 48.7.** 对合适 $E_1$-代数，
-$$
-\operatorname{Tr}(\operatorname{id}_A)\simeq HH(A)\simeq\int_{S^1}A.
+\operatorname{Tr}(\operatorname{id}_A)\simeq HH(A)\simeq\int_{S^1}A .
 $$
 
-**答案 48.8.** Morita 等价对象的恒等 1-态射在共轭下对应，trace 不变；由 trace 与 $HH$ 的等价，$HH$ Morita 不变。
+**答案 48.8.** 取 Morita 双模 $P,Q$，使 $P\otimes_BQ\simeq A$、$Q\otimes_AP\simeq B$。展开中间相对张量的 bar，再应用带系数的 Hochschild 单纯 bar，得到双指标的系数 $P\otimes B^{\otimes n}\otimes Q\otimes A^{\otimes m}$。把两段循环换位后，它成为计算 $HH(B;Q\otimes_AP)$ 的双单纯对象，端面仍由相同的四个左右作用给出。逐变量保几何实现允许交换两次实现，故 $HH(A)\simeq HH(B)$。
 
-**答案 48.9.** Higher Hochschild object 可由
+**答案 48.9.** 逐个取圆周 trace，在积框架下得到
 $$
-\int_{S^k\times\mathbb R^{n-k}}A
+\int_{(S^1)^r\times\mathbb R^{n-r}}A .
 $$
-等因子化同调表达。
+积投影的推前比较每一次对圆周积分和对整个积流形积分的结果。
 
-**答案 48.10.** $k=1,n=1$ 时空间为 $S^1$，故得到 $\int_{S^1}A\simeq HH(A)$。
+**答案 48.10.** $r=1,n=1$ 时空间为 $S^1$，故得到 $\int_{S^1}A\simeq HH(A)$。
 
 **答案 48.11.** 增广 $E_n$-代数是 $E_n$-代数 $A$ 配态射 $\epsilon:A\to\mathbb 1$。
 
-**答案 48.12.** $E_n$-Koszul dual 可写为 $A^!=\operatorname{End}_A(\mathbb 1)$，也可由 $n$-重 bar/cobar 构造给出。
+**答案 48.12.** 余代数型对偶是 $\operatorname{Bar}^n(A)$。在 $k$-模中，其代数型线性对偶为 $A^!=\underline{\operatorname{Hom}}_k(\operatorname{Bar}^n(A),k)$。当 $n=1$ 时，$\operatorname{Bar}(A)\simeq k\otimes_A^{\mathbb L}k$，故其线性对偶的底层对象可由张量–Hom 伴随写成 $\underline{\operatorname{End}}_A(k)$。
 
-**答案 48.13.** 若 $A=\mathbb 1$，则
-$$
-A^!=\operatorname{End}_{\mathbb 1}(\mathbb 1)\simeq\mathbb 1.
-$$
+**答案 48.13.** 取 $A=k$ 带恒等增广。其 bar 构造在每个单纯次数取单位 $k$，结构映射由单位识别，所以实现仍为 $k$。迭代得 $\operatorname{Bar}^n(k)\simeq k$，取线性对偶即 $k^!\simeq k$。
 
-**答案 48.14.** Bar 构造把乘法迭代转成余乘法型结构，cobar 反向恢复乘法；在收敛条件下，局部代数数据由对偶余代数控制。
+**答案 48.14.** 归一化后的第 $m$ 项为 $V^{\otimes m}$，位于同调次数 $m$。首尾面在增广理想上为零，中间面相乘也为零。故 $m\ge0$ 时 $H_m(\operatorname{Bar}(k\oplus V))$ 有 $2^m$ 维，其他次数为零。取 $k$-线性对偶后，$H_{-m}((k\oplus V)^!)$ 有 $2^m$ 维，其他次数为零。
 
 **答案 48.15.** 自反性由恒等双模 $A:{}_AA_A$ 给出；若 $M:{}_AM_B$ 与 $N:{}_BN_A$ 互逆，则同一数据反向给出对称性；若 $A\sim B$ 与 $B\sim C$ 分别由可逆双模给出，则复合双模的相对张量积给出 $A\sim C$，结合律保证逆双模复合后的评价仍为恒等双模。
 
 ## 第四十九章
+
+[返回章末练习](49_derivators_homotopy_kan_extensions_and_stable_derivators.md#练习)
 
 **答案 49.1.** 预 derivator 是严格 2-函子 $\mathbb D:\mathbf{Cat}^{op}\to\mathbf{CAT}$。
 
@@ -2982,7 +3046,7 @@ $$
 
 **答案 49.4.** $u_!$ 是同伦左 Kan 延拓，$u_*$ 是同伦右 Kan 延拓。
 
-**答案 49.5.** 唯一函子 $u:I\to *$ 的左伴随 $u_!$ 把 $I$-图送到同伦余极限，右伴随 $u_*$ 送到同伦极限。
+**答案 49.5.** 唯一函子 $u:I\to *$ 的限制 $u^*$ 取常值图形，其左、右伴随分别求同伦余极限与同伦极限。离散三点集到两份点的双映射柱是两顶点间的三条边。把其中一条边当成生成树收缩，得到同伦推出 $S^1\vee S^1$。在 $h\mathcal S$ 中，向任意 $Y$ 的两个点的映射类相容，当且仅当两点所选分支相同，故普通推出为点。
 
 **答案 49.6.** 左 Kan 延拓点态公式为
 $$
@@ -2995,7 +3059,7 @@ $$
 
 **答案 49.9.** 稳定性定义即说明同伦 pushout square 同时为同伦 pullback square，反之亦然。
 
-**答案 49.10.** 稳定 derivator 的基础范畴 $\mathbb D(*)$ 有典范三角范畴结构。
+**答案 49.10.** 若 $\mathbb D$ 同时稳定且强，则 $\mathbb D(*)$ 有由同伦余纤维给出的典范三角结构。强性要求底层箭头函子 $\mathbb D(I\times[1])\to\operatorname{Fun}([1],\mathbb D(I))$ 满且本质满，故可用相干箭头表示底层态射，再补成用于计算余纤维的同伦推出方块。
 
 **答案 49.11.** 对 $\infty$-category $C$，定义
 $$
@@ -3008,73 +3072,88 @@ $$
 
 ## 第五十章
 
+[返回章末练习](50_stacks_gerbes_and_nonabelian_cohomology.md#练习)
+
 **答案 50.1.** Groupoid-valued prestack 是伪函子 $F:\mathcal C^{op}\to\mathbf{Grpd}$。
 
 **答案 50.2.** Stack 条件要求对每个覆盖 $U_\bullet\to U$，$F(U)\to\operatorname{Desc}(F,U_\bullet)$ 为 groupoids 的等价。
 
 **答案 50.3.** Set 可视为离散 groupoid；sheaf 的唯一粘合条件正是离散 groupoid 情形的 descent 等价。
 
-**答案 50.4.** Descent datum 为局部对象 $x_i$、重叠同构 $\phi_{ij}:x_i|_{U_{ij}}\to x_j|_{U_{ij}}$，满足三重交 cocycle 条件。
+**答案 50.4.** 下降数据为局部对象 $x_i$ 与重叠同构 $\phi_{ij}:x_i|_{U_{ij}}\to x_j|_{U_{ij}}$，三重交上须有 $\phi_{jk}\phi_{ij}=\phi_{ik}$。去往 $(y_i,\psi_{ij})$ 的态射是一族同构 $\alpha_i:x_i\to y_i$，限制到二重交时满足 $\psi_{ij}\alpha_i=\alpha_j\phi_{ij}$。
 
-**答案 50.5.** Stack 条件的本质满性给出全局粘合对象，完全忠实性给出唯一性到唯一同构。
+**答案 50.5.** 比较函子的本质满性给出全局粘合对象及其限制与指定下降数据的同构。完全忠实性保证两个这样的粘合对象之间有恰好一个与所给识别相容的同构。
 
 **答案 50.6.** $G$-torsor 是带右 $G$-作用、局部同构于 $G$ 正则作用的 sheaf。
 
 **答案 50.7.** $BG(U)$ 是 $U$ 上 $G|_U$-torsors 的 groupoid。
 
-**答案 50.8.** $H^1(U,G)$ 可识别为 $G$-torsors 的同构类，即 $\pi_0BG(U)$。
+**答案 50.8.** $H^1(U,G)$ 是 $G$-torsor 同构类组成的带基点集合 $\pi_0BG(U)$，基点由平凡 torsor 给出。
 
 **答案 50.9.** 平凡群的 torsor 局部且全局均为单点 sheaf，故每个 $BG(U)$ 为终 groupoid。
 
-**答案 50.10.** Gerbe 是局部非空且任意两个局部对象进一步局部同构的 stack；$A$-banded gerbe 还指定 automorphism sheaf 与 $A$ 的相容识别。
+**答案 50.10.** Gerbe 是对每个 $V$ 局部有对象，且 $\mathcal G(V)$ 中任意两个对象局部同构的群胚值栈。对阿贝尔群层 $A$，$A$-band 还给出 $\underline{\operatorname{Aut}}(x)\cong A|_V$，与限制相容，并把对象同构诱导的共轭作用识别为 $A|_V$ 的恒等。
 
-**答案 50.11.** $A$-banded gerbes 的等价类由 $H^2(U,A)$ 分类。
+**答案 50.11.** 固定阿贝尔群层 $A$，切片站点上的 $H^2(U,A)$ 分类 $A$-banded gerbes 的保 band 等价类。零类是 $BA|_U$，恰好对应有全局对象的 gerbes。给定全局对象 $x$，取 $\underline{\operatorname{Iso}}(x,-)$ 得到等价到 $A$-torsors 的栈。
 
-**答案 50.12.** 局部平凡化后，重叠比较给 $g_{ij}\in G(U_{ij})$，三重交条件为 $g_{ij}g_{jk}=g_{ik}$。
+**答案 50.12.** 设 $\phi_i$ 为右 $G$-torsor 的局部平凡化。过渡 $\phi_i\phi_j^{-1}$ 是左乘 $g_{ij}$，因此三重交上的复合给出 $g_{ij}g_{jk}=g_{ik}$。第 $i$ 个平凡化再左乘 $h_i$ 时，过渡变为 $h_i g_{ij}h_j^{-1}$。
+
+对圆周上的这两个连通开弧，过渡由两个重叠分量上的值 $(a,b)\in(\mathbb Z/2)^2$ 决定。改换平凡化同时给 $a,b$ 加上 $h_U-h_V$。故 $b-a$ 完全分类，共有两个同构类。全局截面在两开弧上分别由常数 $s_U,s_V$ 表示，要求 $s_U-s_V=a=b$。所以只有平凡类有全局截面，$(a,b)=(0,1)$ 无全局截面。
 
 **答案 50.13.** Higher stack 是满足超下降的 space-valued 或 $\infty$-groupoid-valued sheaf。
 
-**答案 50.14.** Groupoid 逐点取 nerve 得到 1-truncated spaces；groupoid descent 变为 1-truncated space descent。
+**答案 50.14.** 群胚取 nerve 得到 $1$-截断空间，函子与自然同构给出相应的映射空间。逐点取 nerve 将群胚下降的群胚极限识别为空间的 Čech 极限，反向用基本群胚恢复局部对象、过渡和相容性。有限截断的空间值层超完备，故这给出群胚值栈与超完备空间值层的 $1$-截断部分的等价。
 
 **答案 50.15.** Stack 条件给 $F(U)\to\operatorname{Desc}(F,U_\bullet)$ 的完全忠实性。相容的局部同构族正是 descent groupoid 中两个 descent data 之间的态射，因此唯一来自全局同构，说明 isomorphism presheaf 满足 sheaf 条件。
 
 ## 第五十一章
 
+[返回章末练习](51_categorical_galois_theory_descent_and_effective_descent.md#练习)
+
 **答案 51.1.** Descent datum 是 $X\to E$ 配同构 $\pi_1^*X\simeq\pi_2^*X$，满足三重纤维积上的 cocycle 条件。
 
 **答案 51.2.** Descent category 的对象为带 descent datum 的对象，态射为与 datum 相容的态射。
 
-**答案 51.3.** 对 $Y\to B$，$p^*Y=E\times_BY$；在 $E\times_BE$ 上两种拉回均同构于 $E\times_BE\times_BY$，给典范 descent datum。
+**答案 51.3.** $\operatorname{cmp}_p$ 将 $Y\to B$ 送到 $p^*Y=E\times_BY$ 及其典范下降数据。沿 $E\times_BE$ 的两个投影拉回后，都得到 $E\times_BE\times_BY$。用两个识别给出过渡同构，三重交上的复合及对角条件来自拉回泛性质。
 
-**答案 51.4.** $p$ effective descent，若 $p^*:\mathcal C_{/B}\to\operatorname{Desc}(p)$ 为等价。
+**答案 51.4.** $p$ 是有效下降态射，若比较函子 $\operatorname{cmp}_p:\mathcal C_{/B}\to\operatorname{Desc}(p)$ 是等价。
 
-**答案 51.5.** 若 $p$ 是同构，则 slice 拉回是等价，且 descent datum 平凡，因此 $p$ effective descent。
+**答案 51.5.** 若 $p$ 是同构，则 $E\times_BE\cong E$，沿对角线的条件迫使过渡同构为恒等。于是 $\operatorname{Desc}(p)\to\mathcal C_{/E}$ 与拉回 $p^*$ 都是等价，故比较函子 $\operatorname{cmp}_p$ 为等价。
 
-**答案 51.6.** Grothendieck topos 中 epimorphisms 是 effective descent morphisms。
+**答案 51.6.** Grothendieck topos 是 Barr 正合范畴，其中上满也是正则上满。由定理 51.6，上满 $p$ 的下降比较 $\operatorname{cmp}_p$ 是等价。核偶的余等化子保证相容态射唯一下降，而正合性还把对象的过渡关系实现为其商的核偶。反过来，若比较是等价，则 $p^*$ 保守。把 $p$ 分解为上满再接单态 $m$，由于 $p^*m$ 是同构，$m$ 也是同构，所以 $p$ 上满。
 
-**答案 51.7.** 伴随 $\Sigma_p\dashv p^*$ 的 monad 是 $T=p^*\Sigma_p$。展开 $T$-代数结构，可得典范等价
+**答案 51.7.** 伴随 $\Sigma_p\dashv p^*$ 的单子 $T=p^*\Sigma_p$ 将 $q:X\to E$ 送到 $E\times_BX\to E$。用广义元素写，作用 $a:TX\to X$ 满足 $a(q(x),x)=x$ 与 $a(e'',a(e',x))=a(e'',x)$。过渡 $\theta_{e,e'}$ 以 $a(e',-)$ 给出，反向过渡由 $a(e,-)$ 给出，单位律和乘法律保证它们互逆并满足三重相容。反过来由过渡定义 $a$，两式也成立。该识别把单子比较函子送到 $\operatorname{cmp}_p$，于是右伴随 $p^*$ 具有单子性，当且仅当 $p$ 是有效下降态射。
+
+**答案 51.8.** 结构由伴随 $I:\mathcal C\rightleftarrows\mathcal X:H$、单位与余单位，以及扩张类 $\mathcal E,\mathcal F$ 组成。两类均包含同构、在所需拉回下稳定并对复合封闭，且 $I(\mathcal E)\subseteq\mathcal F$、$H(\mathcal F)\subseteq\mathcal E$。可容许性要求各扩张切片上的右伴随 $H^B$ 完全忠实。
+
+**答案 51.9.** 平凡覆盖是单位自然性方块为拉回的扩张。覆盖是在某个单子扩张 $q:B'\to B$ 下拉回为平凡覆盖的扩张。这里的单子性针对指定扩张类所成的切片 $\mathcal C^{\mathcal E}_{/B}\to\mathcal C^{\mathcal E}_{/B'}$。
+
+**答案 51.10.** 在可容许的 Galois 结构中，$B$ 上平凡覆盖可写为 $B\times_{HIB}HQ\to B$，其中 $Q\to IB$ 属于 $\mathcal F$。沿 $h:B'\to B$ 拉回，用 $H$ 保持拉回和单位的自然性，将它写为
 $$
-\operatorname{Alg}_T(\mathcal C_{/E})\simeq\operatorname{Desc}(p).
+B'\times_{HIB'}H(IB'\times_{IB}Q)\longrightarrow B'.
 $$
-在此等价下，Beck 比较函子就是 descent 比较函子。因此 $p^*$ monadic 当且仅当 $p$ 是 effective descent morphism。
+因 $\mathcal F$ 在拉回下稳定，$IB'\times_{IB}Q\to IB'$ 仍是扩张。所以上式属于右伴随 $H^{B'}$ 的本质像。该右伴随由可容许性全忠实，其单位在本质像上是同构，故拉回仍为平凡覆盖。
 
-**答案 51.8.** 范畴 Galois 结构由反射伴随 $I\dashv H$ 及合适 extension/fibration 类组成，并要求 pullback 稳定和反射相容。
+**答案 51.11.** 正规扩张 $p$ 是满足 $p^*p$ 为平凡覆盖的单子扩张，也就是被自身分裂的单子扩张。
 
-**答案 51.9.** Trivial covering 是由反射子范畴对象拉回得到的 extension；covering 是经某 effective descent morphism 拉回后 trivial 的 extension。
+**答案 51.12.** 对正规扩张，把 $I$ 应用于核偶群胚 $E\times_BE\rightrightarrows E$。两个投影都为平凡覆盖，反射保持定义复合所需的拉回，所以反射后的图形有内部群胚的复合。
 
-**答案 51.10.** Trivial covering 是 pullback 得到的；再次 pullback 由 pullback 粘合性质仍为同类 pullback。
+**答案 51.13.** 在 admissible Galois 结构中，单子扩张 $p:E\to B$ 分裂的覆盖由 Galois 预群胚 $\operatorname{Gal}_\Gamma(p)$ 上的内部离散纤维化分类，纤维化各分量属于 $\mathcal F$。单子性先保证在扩张切片中从下降数据恢复对象与态射。$p$ 正规时，反射还保留核偶的可复合对的拉回，此时可用内部群胚及其作用表述分类。
 
-**答案 51.11.** Normal extension 是 covering $p$，使 $p^*p$ trivial 且 $p$ 满足有效下降。
+**答案 51.14.** 对有限 Galois 扩张 $L/K$，有
+$$
+L\otimes_K L\xrightarrow{\sim}\prod_{\sigma\in G}L,\qquad
+a\otimes b\longmapsto (a\sigma(b))_\sigma.
+$$
+在 $\sigma$ 分量，两个结构映射分别为恒等与 $\sigma$，下降同构的逆与 $v\mapsto 1\otimes v$ 复合得到 $\sigma$-半线性的 $\rho_\sigma$。三重张量积的分量 $a\otimes b\otimes c\mapsto a\sigma(b)\sigma\tau(c)$ 把过渡律写成 $\rho_\sigma\rho_\tau=\rho_{\sigma\tau}$。这也识别了相容态射。
 
-**答案 51.12.** Galois groupoid 是 kernel pair $E\times_BE\rightrightarrows E$ 在 Galois 结构下反射得到的内部 groupoid。
+对 $\mathbb C/\mathbb R$，假设共轭元素对应半线性对合 $c$。任取 $v\in V$，令 $u=(v+c(v))/2$、$w=(v-c(v))/(2i)$。由 $c^2=1$ 和半线性，$u,w$ 均在不动子空间 $V^c$ 中，且 $v=u+iw$。若 $u+iw=0$，施加 $c$ 得 $u-iw=0$，所以 $u=w=0$。由此 $\mathbb C\otimes_{\mathbb R}V^c\to V$ 是同构，且与共轭作用相容。
 
-**答案 51.13.** 在满足标准闭包公理的 admissible Galois 结构中，monadic extension $p:E\to B$ 保证 descent data 可有效恢复；范畴 Galois 基本定理据此把被 $p$ 分裂的 coverings 与 $\operatorname{Gal}_\Gamma(p)$ 上的内部离散纤维化（等价地，适当的内部作用）识别。若 $p$ normal，该 groupoid 由 $p$ 的 kernel pair 经反射得到。
-
-**答案 51.14.** 对有限 Galois 扩张 $L/K$，$L\otimes_KL\cong\prod_{\sigma\in G}L$；descent datum 等价于每个 $\sigma$ 的半线性作用，cocycle 即群作用律。
-
-**答案 51.15.** 同构 $e:E'\simeq E$ 诱导 slice 范畴等价 $\mathcal C_{/E}\simeq\mathcal C_{/E'}$，并把 $p$ 的 descent data 等价地运输为 $pe$ 的 descent data。因此两个比较函子在这些等价下对应，一个为等价当且仅当另一个为等价。
+**答案 51.15.** 同构 $e:E'\simeq E$ 诱导的拉回等价 $\mathcal C_{/E}\simeq\mathcal C_{/E'}$ 将二重、三重重叠及其下降相容性分别运输为 $pe$ 的相应数据。在所得等价 $\operatorname{Desc}(p)\simeq\operatorname{Desc}(pe)$ 下，$\operatorname{cmp}_p$ 与 $\operatorname{cmp}_{pe}$ 对应，故两者同时为等价。
 
 ## 第五十二章
+
+[返回章末练习](52_polynomial_functors_species_analytic_functors_and_w_types.md#练习)
 
 **答案 52.1.** 由 $I\xleftarrow{s}E\xrightarrow pB\xrightarrow tJ$ 定义 $P=\Sigma_t\Pi_ps^*:\mathcal C_{/I}\to\mathcal C_{/J}$。
 
@@ -3082,7 +3161,7 @@ $$
 
 **答案 52.3.** Container 是 shapes 集合 $B$ 与 positions 映射 $E\to B$，扩张为 $X\mapsto\sum_{b\in B}X^{E_b}$。
 
-**答案 52.4.** 一元多项式 $1\leftarrow E\to B\to1$ 唯一非平凡数据正是 $E\to B$，即 container。
+**答案 52.4.** 容器 $E\to B$ 给出一元多项式 $1\leftarrow E\to B\to1$，扩张为 $\sum_{b\in B}X^{E_b}$。若 $\eta$ 是从此扩张到由 $E'\to B'$ 得到的扩张的自然变换，取 $X=E_b$ 并应用 $\eta_{E_b}$ 到 $(b,\operatorname{id}_{E_b})$，得到形状 $g(b)$ 与位置映射 $h_b:E'_{g(b)}\to E_b$。对任意标号 $x:E_b\to X$，沿 $x$ 的自然性给出 $\eta_X(b,x)=(g(b),x\circ h_b)$。反过来，给定这些形状和位置映射，公式对标号的后复合自然，故定义一个自然变换。
 
 **答案 52.5.** Species 是函子 $F:\mathbf{FinBij}\to\mathbf{Set}$。
 
@@ -3095,11 +3174,11 @@ $$
 
 **答案 52.8.** $\Sigma_n$ 同时重排结构标号和标签位置；取商即遗忘具体编号。
 
-**答案 52.9.** W-type 是多项式函子 $P$ 的初代数 $\alpha:P(W)\to W$。
+**答案 52.9.** W-type 是 $P$ 的初代数。令 $X_0=\varnothing$，$X_{n+1}=1\sqcup X_n^3$，大小依次为 $0,1,2,9$。把第一项的元素解释为叶，三重积解释为有序的三个子树，就得到高度小于 $n$ 的有限有序三叉树。链的余极限含所有这类有限树。若 $\beta:1\sqcup B^3\to B$，先把叶送到 $\beta$ 在零元项上的值，再把三叉结点送到 $\beta$ 作用于三个子树的像所得的值。按高度递归构造同态，代数交换条件在每一步唯一决定它。
 
-**答案 52.10.** $1+X$-代数是点 $1\to A$ 与后继 $A\to A$；初此类代数正是自然数对象。
+**答案 52.10.** $1+X$-代数是对象 $A$ 配零点 $z$ 与后继 $s$。自然数对象的泛性质要求到每个这样的对象有唯一态射，保持零点和后继。这正是该代数范畴的初性。在集合中对应的函数由 $n\mapsto s^n(z)$ 给出。
 
-**答案 52.11.** 多项式单子是多项式函子配单位 $\eta:\operatorname{id}\to P$ 和乘法 $\mu:P^2\to P$，且二者为多项式自然变换。
+**答案 52.11.** 多项式单子是多项式函子配满足单子律的单位 $\eta:\operatorname{id}\to P$ 和乘法 $\mu:P^2\to P$。两者都是与多项式强度相容的笛卡尔自然变换，其自然性方块为拉回。
 
 **答案 52.12.** List functor 的单位给长度 1 列表，乘法拼接列表的列表；空列表和拼接结合律给单子律。
 
@@ -3109,11 +3188,15 @@ $$
 $$
 而 $P(X)\times_{P(Z)}P(Y)$ 中两边元素必须有同一 shape $b$，故它分解为上述 pullback 的不交并，等于 $P(X\times_ZY)$。
 
+对 $D=\{0,1\}$，$Q(D\times D)\to Q(D)\times Q(D)$ 把一对无序的坐标对送到两份投影多重集。只要任一份多重集有重复，匹配方式就唯一。两份都等于 $[0,1]$ 时恰有两种，分别为 $\{(0,0),(1,1)\}$ 与 $\{(0,1),(1,0)\}$。故目标九个点中一个有两个原像，其余八个各有一个。
+
 ## 第五十三章
 
-**答案 53.1.** $\infty$-cosmos 是满足 isofibration、equivalence、cotensor、pullback 等公理的 simplicially enriched category。
+[返回章末练习](53_infinity_cosmoi_model_independent_infinity_category_theory.md#练习)
 
-**答案 53.2.** Quasi-categories、complete Segal spaces、合适 marked simplicial sets 和 simplicial categories 都给例子。
+**答案 53.1.** 它是映射对象为拟范畴的单纯富范畴，并配有满足封闭性和表示性公理的 isofibration 类。定义 53.1 具体列出所需的富极限、余张量、Leibniz 余张量和映射对象上的提升条件。
+
+**答案 53.2.** 例子包括 quasi-categories、完全 Segal 空间、以及将等价边全部标记的自然标记 quasi-categories。对 quasi-category 的模型，富映射对象是整个 $\operatorname{Fun}(A,B)$，其中还含有不可逆的自然变换；指定的 isofibrations 是有等价提升性质的内纤维化。对其余两个模型，要配合该模型的单纯富化与指定的 isofibrations 验证定义 53.1。
 
 **答案 53.3.** $\mathcal K_2$ 与 $\mathcal K$ 同对象，Hom category 为 $h\operatorname{map}_{\mathcal K}(A,B)$。
 
@@ -3132,15 +3215,17 @@ $$
 \mathcal K_2(fc,y)\cong\mathcal K_2(c,uy)\cong\lim\mathcal K_2(D-,uy)\cong\lim\mathcal K_2(fD-,y).
 $$
 
-**答案 53.10.** Module/profunctor $A\nrightarrow B$ 是从 $A$ 到 $B$ 的 bimodule 型对象，可由 span、comma 或映射对象抽象表示。
+**答案 53.10.** 在第五十三章的方差约定下，广义态射 $A\nrightarrow B$ 给出 isofibration $M\to A\times B$。在 $\mathcal K/B$ 中对 $A$ 作 Cartesian 提升，在 $\mathcal K/A$ 中对 $B$ 作 coCartesian 提升，并且 $M$ 在 $\mathcal K/(A\times B)$ 中是群胚性的。这给出对 $A$ 反变、对 $B$ 协变的传输。
 
-**答案 53.11.** 态射 $f:A\to B$ 诱导 representable module $(a,b)\mapsto\operatorname{map}_B(fa,b)$。
+**答案 53.11.** 先用终态射 $B\to1$ 和 $\partial\Delta^1\hookrightarrow\Delta^1$ 的 Leibniz 余张量得到取端点的 isofibration $B^{\Delta^1}\to B\times B$。沿 $f\times\operatorname{id}_B:A\times B\to B\times B$ 拉回，得到表示 $f$ 的逗号对象 $f\downarrow B$。箭头对象表示恒等函子，其 module 的两种提升以及群胚性在这个变基下保留。在 quasi-category 模型中，$(a,b)$ 上的纤维是从 $fa$ 到 $b$ 的映射空间，即 $\operatorname{Map}_B(fa,b)$。
 
 **答案 53.12.** $\infty$-cosmos 抽取不同 $\infty$-category 模型共有结构，使伴随、极限、Kan 延拓等定理可跨模型转移。
 
 **答案 53.13.** Equivalence 按定义是在 homotopy 2-category 中为等价。2-category 中等价 1-态射由拟逆和单位余单位给出；拟逆可反向复合，且若两个复合因子中任意两个为等价，第三个也由拟逆复合得到。因此满足 $2$-out-of-$3$。
 
 ## 第五十四章
+
+[返回章末练习](54_orthogonality_factorization_systems_and_weak_factorization.md#练习)
 
 **答案 54.1.** $f\perp g$ 指任意以 $f$ 为左边、$g$ 为右边的交换方块存在唯一对角填充。
 
@@ -3150,7 +3235,9 @@ $$
 
 **答案 54.4.** 两个分解 $me=m'e'$ 之间由 $e\perp m'$ 与 $e'\perp m$ 得到互逆比较态射；唯一填充保证复合为恒等。
 
-**答案 54.5.** 每个函数分解为满射到像再单射入陪域。满射-单射方块中，填充由选择原像定义，单射保证良定义和唯一。
+**答案 54.5.** 每个函数 $f:X\to Y$ 可分成到像的满射 $e:X\to\operatorname{im}f$ 和像包含 $m:\operatorname{im}f\to Y$。设满射 $e':A\to B$ 在一个交换方块的左边，单射 $m':U\to V$ 在右边，上边为 $a$、下边为 $b$。对 $t\in B$，令填充 $h(t)$ 为 $a$ 在非空纤维 $(e')^{-1}(t)$ 上的值。方块交换使这一纤维的像都在 $(m')^{-1}(b(t))$ 内，单射性保证该值唯一。由此得到且唯一得到 $he'=a$、$m'h=b$。
+
+最后核对两类确是彼此的正交类。若 $f=me$ 左正交于所有单射，用 $f$ 对像包含 $m$ 提升，以上边 $e$、下边 $\operatorname{id}_Y$ 给方块，得到 $m$ 的右逆，因此 $m$ 可逆而 $f$ 满射。若 $f$ 右正交于所有满射，用到像的满射 $e$ 对 $f$ 提升，以上边 $\operatorname{id}_X$、下边 $m$ 给方块，得到 $e$ 的左逆，因此 $e$ 可逆而 $f$ 单射。
 
 **答案 54.6.** $X$ 为 $\mathcal S$-局部，若对每个 $s:A\to B$，$\mathcal C(B,X)\to\mathcal C(A,X)$ 为双射。
 
@@ -3158,13 +3245,15 @@ $$
 
 **答案 54.8.** 弱因子化系统是 $(\mathcal L,\mathcal R)$，每个态射分解为 $rl$，且 $\mathcal L$、$\mathcal R$ 由相互提升性质刻画，提升不要求唯一。
 
-**答案 54.9.** 正交提升给唯一填充，特别给存在填充；遗忘唯一性即得弱因子化系统。
+**答案 54.9.** 正交因子化系统已给出所需分解。设 $f=m e$ 对右类中每条态射有左提升性。用 $f$ 对 $m$ 提升，得到 $s$ 满足 $s f=e$、$m s=\operatorname{id}$。于是 $sm$ 和恒等态射都是由 $e\perp m$ 给出的同一方块的填充，故 $sm=\operatorname{id}$。所以 $m$ 可逆，$f$ 属于左类。对偶论证识别右类。两类原本互相正交，亦已互相满足所需的存在提升性。
 
-**答案 54.10.** 若 $f$ 是 $g\in\mathcal L$ 的 retract，则任意 $f$ 对 $r\in\mathcal R$ 的方块可扩张为 $g$ 的方块，取填充后沿 retract 投回得到填充；故 $f\in\mathcal L$。右类对偶。
+**答案 54.10.** 设 $f:A\to B$ 在箭头范畴中是 $g:C\to D$ 的收缩子，收缩数据为 $i_A,i_B,r_A,r_B$，其中 $r_Ai_A=\operatorname{id}_A$、$r_Bi_B=\operatorname{id}_B$。假设 $g\in\mathcal L$，给定对 $p:X\to Y$ 的任意方块，其左边为 $f$，上下边为 $a:A\to X$、$b:B\to Y$。把上下边换成 $ar_A$、$br_B$，就得到左边为 $g$ 的方块，因为 $r_Bg=fr_A$。若 $p\in\mathcal R$，该新方块有填充 $h:D\to X$。原方块用 $hi_B$ 填充，因为 $hi_Bf=hgi_A=ar_Ai_A=a$ 且 $p h i_B=b r_B i_B=b$。故 $f\in\mathcal L$。对偶论证得到 $\mathcal R$ 对收缩封闭。
 
 **答案 54.11.** 同构与任意态射正交，所以属于两类。若 $e_1,e_2\in\mathcal E$，则对任意 $m\in\mathcal M$ 的提升问题可先用 $e_1\perp m$ 再用 $e_2\perp m$ 逐步唯一填充，故 $e_2e_1\in\mathcal E$；$\mathcal M$ 的复合封闭对偶。
 
 ## 第五十五章
+
+[返回章末练习](55_sketches_doctrines_and_categorical_theories.md#练习)
 
 **答案 55.1.** Sketch 是小范畴配一族指定锥和指定余锥。
 
@@ -3186,13 +3275,15 @@ $$
 
 **答案 55.10.** 用 sorts $O,M$、源靶 $s,t$、恒等 $e$、pullback $M\times_OM$ 和复合 $c$，再加入结合与单位交换图，即得到小范畴的有限极限 sketch。
 
-**答案 55.11.** 小 sketch 在 locally presentable category 中的模型范畴在合适小性条件下 locally presentable。
+**答案 55.11.** 定理 55.12 取小的纯极限 sketch，并要求每个指定锥的指标范畴的态射数严格小于无限正则基数 $\kappa$。若目标 $\mathcal C$ 局部 $\kappa$-可表现，则模型范畴局部 $\kappa$-可表现，且包含到函子范畴的函子保持 $\kappa$-滤过余极限。集合值有限极限 sketch 可取 $\kappa=\omega$。本章的两个指定互异点的集合由有限混合 sketch 刻画，其模型范畴缺少相应的余等化子，说明混合情形需要另核对余极限存在。
 
 **答案 55.12.** 模型是满足保持指定锥/余锥条件的函子；模型间态射仍是普通自然变换，所以模型范畴是函子范畴的 full subcategory。
 
 **答案 55.13.** 若 $M:\mathcal S\to\mathcal C$ 把指定锥送为极限锥，且 $F:\mathcal C\to\mathcal D$ 保持这些极限，则 $FM$ 也把它们送为极限锥；指定余锥同理。自然变换后合成仍为自然变换，故得到模型范畴间函子。
 
 ## 第五十六章
+
+[返回章末练习](56_idempotents_karoubi_envelopes_and_absolute_colimits.md#练习)
 
 **答案 56.1.** 幂等态射是满足 $e^2=e$ 的自态射 $e:X\to X$。
 
@@ -3212,11 +3303,18 @@ $$
 
 **答案 56.9.** 绝对余极限是被所有函子保持的余极限。
 
-**答案 56.10.** 分裂 coequalizer 的泛性质由有限等式和 splitting data 验证；任意函子保持等式与复合，故保持它。
+**答案 56.10.** 若 $qf=qg$、$qs=\operatorname{id}$、$ft=\operatorname{id}$、$gt=sq$，任意余等化 $f,g$ 的 $h$ 都满足 $h=hft=hgt=hsq$。若 $kq=h$，则 $k=kqs=hs$，所以分解唯一。任何函子都保持这四条等式，像图形仍给出余等化子。
 
-**答案 56.11.** 普通范畴 Cauchy complete，若所有绝对余极限存在；普通小范畴中等价于幂等完备。
+在幺半群 $\{1,e\}$ 的单对象范畴中，余等化 $\operatorname{id}_X,e$ 的唯一候选是 $e$。但 $1\circ e=e\circ e$，分解失去唯一性。在 Karoubi 包络中取 $q=e:X\to(X,e)$、$s=e:(X,e)\to X$ 及 $t=\operatorname{id}_X$，这时 $qs=e=\operatorname{id}_{(X,e)}$，$et=sq=e$，另外两条分裂等式直接成立，故得到绝对余等化子。
 
-**答案 56.12.** Karoubi 包络自由加入所有幂等分裂：到任意幂等完备范畴的函子都唯一延拓到 $\operatorname{Kar}(\mathcal C)$。
+**答案 56.11.** 普通范畴是 Cauchy 完备的，当且仅当每个幂等态射都分裂。对富范畴的一般绝对权重刻画见外部输入定理 56.12。
+
+**答案 56.12.** 若 $\mathcal D$ 幂等完备，沿 $\mathcal C\to\operatorname{Kar}(\mathcal C)$ 限制给出函子范畴等价
+$$
+\operatorname{Fun}(\operatorname{Kar}(\mathcal C),\mathcal D)
+\simeq \operatorname{Fun}(\mathcal C,\mathcal D).
+$$
+扩张由在 $\mathcal D$ 中选择幂等分裂构造。两个扩张之间恰有一个与原函子识别相容的自然同构，见命题 56.13。
 
 **答案 56.13.** $\operatorname{Kar}(\mathcal C)$ 已幂等完备，因此由幂等完备范畴嵌入其 Karoubi 包络为等价，得到
 $$
@@ -3224,6 +3322,8 @@ $$
 $$
 
 ## 附录 A
+
+[返回章末练习](A_universes_and_size.md#练习)
 
 **答案 A.1.** $\mathbf{Set}_{\mathcal U}$ 的对象集可取为
 $\mathcal U$。若它是 $\mathcal U$-小的，则存在
@@ -3245,6 +3345,8 @@ $\mathcal V$-小族上的选择；后续态射作用由完全忠实性唯一决�
 
 ## 附录 B
 
+[返回章末练习](B_simplex_category_and_nerve_details.md#练习)
+
 **答案 B.1.** 例 $\alpha(0)=0,\alpha(1)=2,\alpha(2)=2$。像为 $\{0,2\}$，先满射 $[2]\to[1]$ 给 $0\mapsto0,1,2\mapsto1$，再单射 $[1]\to[4]$ 给 $0\mapsto0,1\mapsto2$。
 
 **答案 B.2.** 对 $k\in[n-2]$，两边都把 $k$ 送到 $[n]$ 中漏掉 $i$ 和 $j$ 后的第 $k$ 个元素；逐点相等。
@@ -3252,6 +3354,8 @@ $\mathcal V$-小族上的选择；后续态射作用由完全忠实性唯一决�
 **答案 B.3.** $\Lambda_1^3$ 是 $\Delta^3$ 的四个二维面中去掉第 1 个面的并。第 $i$ 个面为漏掉顶点 $i$ 的面，所以缺失面是 $(0,2,3)$；保留的三个面是 $(1,2,3)$、$(0,1,3)$、$(0,1,2)$。
 
 ## 附录 C
+
+[返回章末练习](C_universal_property_templates.md#练习)
 
 **答案 C.1.** 设 $(P,p_A,p_B)$ 与 $(Q,q_A,q_B)$ 都是
 $A,B$ 的积。由 $Q$ 的泛性质有唯一
@@ -3283,7 +3387,9 @@ $Y^A\times A\to Y$。
 
 ## 附录 E
 
-**答案 E.1.** $\Delta^0$ 各有一个顶点。join 把第一个顶点放在第二个顶点之前，并添加一条从前者到后者的边，因此得到有两个有序顶点的 $\Delta^1$。
+[返回章末练习](E_higher_categorical_technical_models.md#练习)
+
+**答案 E.1.** $(\Delta^0\star\Delta^0)_n$ 的元素由 $[n]$ 的一个前段和余下的后段给出，允许其中一段为空。把前段送到 $0$，后段送到 $1$，得到保序映射 $[n]\to[1]$。沿保序映射限制时，两种描述都拉回这两段，故双射给出单纯集同构。
 
 **答案 E.2.** $C_{/x}$ 的对象是映射 $\Delta^0\star\Delta^0\cong\Delta^1\to C$，其在右端顶点为 $x$；因此对象是 $C$ 中所有指向 $x$ 的边 $y\to x$。
 
@@ -3291,10 +3397,10 @@ $Y^A\times A\to Y$。
 
 **答案 E.4.** $C^\natural$ 标记所有等价边；$C^\sharp$ 标记全部 $1$-单纯形；$C^\flat$ 只标记退化边。三者满足 $C^\flat\subseteq C^\natural\subseteq C^\sharp$。
 
-**答案 E.5.** 映射空间定义说某条 lift 对所有测试对象诱导同伦拉回，即具有同伦泛性质；horn lifting 定义把同一泛性质展开为对所有有限单纯形边界数据的填充条件。模型范畴理论证明二者等价。
+**答案 E.5.** 设 $p:E\to B$ 为普通函子，末边为 $e:x\to y$。上方的 $\Lambda_2^2$ 数据还给出边 $g:z\to y$。底下的三角形给出 $\beta:p(z)\to p(x)$，满足 $p(e)\beta=p(g)$。填充是边 $h:z\to x$，满足 $p(h)=\beta$ 和 $eh=g$。当 $e$ 是普通 $p$-Cartesian 态射时，它的泛性质给出唯一的 $h$，而 nerve 中该三角形由这条复合等式确定。
 
 **答案 E.6.** marked simplicial set 标记边，即 $1$-单纯形；scaled simplicial set 标记 $2$-单纯形。前者适合记录等价或 Cartesian 边，后者适合记录 $2$-态射层面的可逆性和相干关系。
 
-**答案 E.7.** 它应记录三个对象、两条可复合 $1$-态射、第三条比较用的 $1$-态射，以及一个从某个复合到该比较态射的 $2$-态射；thin 标记说明该 $2$-态射被视为相干等式或可逆比较。
+**答案 E.7.** 数据是三个对象、三条 $1$-态射 $f_{01},f_{12},f_{02}$，以及比较 $2$-态射 $f_{02}\Rightarrow f_{12}f_{01}$。该三角形的 thin 标记表示比较 $2$-态射可逆。
 
 **答案 E.8.** 普通有向图只能记录 $f$ 和 $g$ 两条箭头。伴随还需要单位 $\eta:\operatorname{id}\Rightarrow gf$、余单位 $\varepsilon:fg\Rightarrow\operatorname{id}$ 以及三角恒等式，这些都是 $2$-态射及其关系，因此必须使用 $2$-维数据。

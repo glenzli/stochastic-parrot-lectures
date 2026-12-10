@@ -1,8 +1,8 @@
 # 第二章：泛性质与 Yoneda 引理
 
-许多数学对象不是由一份坐标或元素清单定义，而是由“所有映入它或从它映出的态射”唯一刻画。终对象、自由对象和张量积都体现这种泛性质；Yoneda 引理则把这一直觉精确化为自然变换集合与对象取值之间的双射，并说明一个对象在可表预层中的像保留全部态射信息。本章从始终对象和泛元素逐步走到 Yoneda 嵌入，特别强调唯一性总是相对于指定自然性变量而言。
+每个测试对象到终对象恰有一条态射。若把“恰有一条”换成由另一个函子给出的数据，便得到可表性的基本问题。Yoneda 引理说明怎样构造和辨认从可表预层出发的自然变换，章末会在第一章的单箭头范畴上逐分量计算。
 
-这里沿用第一章的范畴、反范畴、函子与自然变换。$\mathcal C$ 默认局部 $\mathcal U$-小；当使用 $\widehat{\mathcal C}$ 或要求自然变换全体为 $\mathcal U$-小集合时，再明确假设 $\mathcal C$ 为 $\mathcal U$-小。这样 Yoneda 公式的两端始终位于已声明的 universe 中。
+以下沿用第一章的大小约定。定理 2.7 将说明，源是可表预层时，自然变换集合是 $\mathcal U$-小的。
 
 ## 2.1 终对象与始对象
 
@@ -106,13 +106,13 @@ $\operatorname{El}(P)$ 的终对象。因此“表示对象唯一”精确地表
 
 ## 2.3 Yoneda 引理
 
-**定理 2.7（Yoneda 引理）.** 设 $\mathcal C$ 为 $\mathcal U$-小范畴，$F:\mathcal C^{\operatorname{op}}\to\mathbf{Set}_{\mathcal U}$ 为预层，$A\in\mathcal C$。存在 $\mathbf{Set}_{\mathcal U}$ 中的双射
+**定理 2.7（Yoneda 引理）.** 设 $\mathcal C$ 是 $\mathcal V$-小且局部 $\mathcal U$-小的范畴，$F:\mathcal C^{\operatorname{op}}\to\mathbf{Set}_{\mathcal U}$ 为预层，$A\in\mathcal C$。存在自然双射
 
 $$
 \operatorname{Nat}(\mathcal C(-,A),F)\cong F(A).
 $$
 
-该双射把自然变换 $\alpha:\mathcal C(-,A)\Rightarrow F$ 送到
+特别地，左边是 $\mathcal U$-小集合。该双射把自然变换 $\alpha:\mathcal C(-,A)\Rightarrow F$ 送到
 
 $$
 \alpha_A(\operatorname{id}_A)\in F(A).
@@ -188,13 +188,13 @@ $$
 
 所以双射对两个变量都自然。$\square$
 
-**推论 2.8.** Yoneda 嵌入
+**推论 2.8.** 在定理 2.7 的大小约定下，Yoneda 嵌入
 
 $$
 y:\mathcal C\to\widehat{\mathcal C},\qquad A\mapsto\mathcal C(-,A)
 $$
 
-完全忠实。
+完全忠实。若 $\mathcal C$ 只在 $\mathcal V$ 层小，须将目标 $\widehat{\mathcal C}=\operatorname{Fun}(\mathcal C^{\operatorname{op}},\mathbf{Set}_{\mathcal U})$ 视为局部 $\mathcal V$-小的范畴。
 
 **证明.** 对 $A,B\in\mathcal C$，由 Yoneda 引理应用于 $F=\mathcal C(-,B)$ 得
 
@@ -202,7 +202,7 @@ $$
 \operatorname{Nat}(\mathcal C(-,A),\mathcal C(-,B))\cong \mathcal C(A,B).
 $$
 
-该双射正是函子 $y$ 在 Hom 集上的映射。因此 $y$ 完全忠实。$\square$
+该双射的逆 $\mathcal C(A,B)\to\widehat{\mathcal C}(yA,yB)$ 把 $f:A\to B$ 送到逐对象后复合 $f$ 的自然变换，正是函子 $y$ 在 Hom 集上的映射。因此 $y$ 完全忠实。$\square$
 
 ## 2.4 Yoneda 的使用原则
 
@@ -228,7 +228,7 @@ $$
 \mathbf{Set}_{\mathcal U}\to\mathbf{Set}_{\mathcal U},
 $$
 
-则 $S$ 与 $A$ 同构。这里“表示对象唯一”不是集合元素层面的猜测，而是命题 2.9 的特例。
+则 $S$ 与 $A$ 同构。把命题 2.9 应用于 $\mathbf{Set}_{\mathcal U}^{\operatorname{op}}$，即可由给定的协变自然同构得到这个结论。
 
 ## 2.5 可表性、方差与自然性边界
 
@@ -344,11 +344,23 @@ $$
 即 $2\alpha_*=0$。由特征假设，$\alpha_*=0$，不可能可逆。因此
 $R_{\mathrm{triv}}$ 与 $R_{\mathrm{sgn}}$ 逐对象同构，却不自然同构。失败点正是群作用态射上的自然性方块。
 
-## 2.6 由全部映射重建对象
+## 2.6 单箭头上的 Yoneda 计算
 
-泛性质不是非正式描述，而是可表性或某个结构范畴中的始、终对象。Yoneda 引理说明：预层 $F$ 在对象 $A$ 上的元素，等价于从可表预层 $\mathcal C(-,A)$ 到 $F$ 的自然变换；该双射在对象变量上反变、在预层变量上协变。表示对象的唯一性只针对保持泛元素的同构。逐对象同构既不能修复方差不匹配，也不能替代自然性方块。
+**例子 2.16（单箭头预层）.** 令 $\mathcal C=[1]$，其中唯一的非恒等态射是 $s:0\to1$。取反变预层 $P$，令 $P(0)=\{a,b\}$、$P(1)=\{u,v\}$，并令 $P(s)$ 把 $u,v$ 都送到 $a$。用 $yi=\mathcal C(-,i)$ 表示第 $i$ 个可表预层。
+
+| 预层 | 在 $0$ 的值 | 在 $1$ 的值 | 沿 $s$ 的限制 |
+| --- | --- | --- | --- |
+| $y0$ | $\{\operatorname{id}_0\}$ | $\varnothing$ | 空函数 |
+| $y1$ | $\{s\}$ | $\{\operatorname{id}_1\}$ | $\operatorname{id}_1\mapsto s$ |
+| $P$ | $\{a,b\}$ | $\{u,v\}$ | $u,v\mapsto a$ |
+
+从 $y0$ 到 $P$ 的自然变换由 $\operatorname{id}_0$ 的像决定，可以取 $a$ 或 $b$。从 $y1$ 到 $P$ 的自然变换先选定 $\operatorname{id}_1$ 的像为 $u$ 或 $v$，自然性随后迫使 $s$ 的像为 $a$。因此，把两个 $y1\to P$ 沿 $y(s):y0\to y1$ 预复合，会得到同一个 $y0\to P$，其对应元素为 $a$。这就是定理 2.7 在对象变量中的自然性。
+
+[第五章](05_representables_density_generators.md) 将用这四条从可表预层到 $P$ 的态射重建 $P$，并说明这两次相同的预复合会如何进入余极限。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第二章)
 
 **练习 2.1.** 证明始对象若存在，则在唯一同构意义下唯一。
 
@@ -363,7 +375,7 @@ $$
 
 **练习 2.5.** 证明 Yoneda 嵌入反映同构：若 $y(f)$ 是预层同构，则 $f$ 是 $\mathcal C$ 中的同构。
 
-**练习 2.6.** 证明协变可表函子 $\mathcal C(A,-)$ 的表示对象唯一到唯一同构。
+**练习 2.6.** 给定同一个协变函子 $F$ 的两个表示，证明两个表示对象之间有唯一保持泛元素的同构。
 
 **练习 2.7.** 证明恒等函子
 $\operatorname{id}_{\mathbf{Set}_{\mathcal U}}$ 可表，并找出泛元素。

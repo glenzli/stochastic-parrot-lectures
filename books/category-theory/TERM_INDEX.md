@@ -46,6 +46,7 @@
 | 余反射子范畴 | coreflective subcategory | [第四章](04_adjoint_functors.md) | 包含函子有右伴随的全子范畴 |
 | Kan 延拓 | Kan extension | [第六章](06_kan_extensions.md) | 沿函子改变定义域的泛构造 |
 | 单子 | monad | [第七章](07_monads_and_algebras.md) | 自函子上的单位和乘法结构 |
+| 余单子 | comonad | [第七章](07_monads_and_algebras.md) | 定义 7.17，自函子上的余单位与余乘法结构 |
 | 幂等单子 | idempotent monad | [第七章](07_monads_and_algebras.md) | 乘法为自然同构的单子，常来自反射子范畴 |
 | Kleisli 范畴 | Kleisli category | [第七章](07_monads_and_algebras.md) | 单子的效应态射范畴 |
 | Eilenberg-Moore 范畴 | Eilenberg-Moore category | [第七章](07_monads_and_algebras.md) | 单子代数及其同态范畴 |
@@ -62,7 +63,7 @@
 | 闭幺半范畴 | closed monoidal category | [第九章](09_closed_categories_and_day_convolution.md) | 张量-Hom 伴随 |
 | 笛卡尔闭范畴 | cartesian closed category | [第九章](09_closed_categories_and_day_convolution.md) | 有有限积且积函子有指数右伴随的范畴 |
 | 评价态射 | evaluation morphism | [第九章](09_closed_categories_and_day_convolution.md) | 内部 Hom 的伴随余单位型态射 |
-| Day 卷积 | Day convolution | [第九章](09_closed_categories_and_day_convolution.md) | 预层范畴上的幺半结构 |
+| Day 卷积 | Day convolution | [第九章](09_closed_categories_and_day_convolution.md) | 沿底范畴张量的反向函子左延拓两个预层的外积，例子 9.16 逐度计算 |
 | 富范畴 | enriched category | [第十章](10_enriched_categories.md) | Hom 集替换为 Hom 对象 |
 | 富满忠实 | enriched fully faithful | [第十章](10_enriched_categories.md) | Hom 对象比较态射均为同构的富函子 |
 | 富自然变换 | enriched natural transformation | [第十章](10_enriched_categories.md) | 由 end 给出的富 Hom 对象 |
@@ -74,10 +75,10 @@
 | coend | coend | [第十一章](11_ends_and_coends.md) | 按自然性关系商掉的余积 |
 | co-Yoneda 引理 | co-Yoneda lemma | [第十一章](11_ends_and_coends.md) | 把预层表示为可表预层的 coend |
 | Fubini for ends/coends | Fubini theorem for ends/coends | [第十一章](11_ends_and_coends.md) | 在存在性条件下重排迭代 end 或 coend |
-| $\kappa$-滤过范畴 | $\kappa$-filtered category | [第十二章](12_presentable_and_accessible_categories.md) | 控制少于 $\kappa$ 大小图形的共同上界 |
+| $\kappa$-滤过范畴 | $\kappa$-filtered category | [第十二章](12_presentable_and_accessible_categories.md) | 每个大小小于 $\kappa$ 的图形都有余锥 |
 | $\kappa$-紧对象 | $\kappa$-presentable object | [第十二章](12_presentable_and_accessible_categories.md) | Hom 函子保持 $\kappa$-滤过余极限的对象 |
 | 可达范畴 | accessible category | [第十二章](12_presentable_and_accessible_categories.md) | 由小的紧对象族经滤过余极限生成的范畴 |
-| 可表现范畴 | presentable category | [第十二章](12_presentable_and_accessible_categories.md) | 由紧对象和滤过余极限控制的大范畴 |
+| 局部可表现范畴 | locally presentable category | [第十二章](12_presentable_and_accessible_categories.md) | 具有所有小余极限的可达普通范畴 |
 | 生成族 | generating family | [第五章](05_representables_density_generators.md) | 通过从小对象出发的态射检测平行态射 |
 | 生成元 | generator | [第五章](05_representables_density_generators.md) | 单对象生成族 |
 | 投射对象 | projective object | [第五章](05_representables_density_generators.md) | 对满射具有提升性质的对象 |
@@ -86,6 +87,9 @@
 | 核 | kernel | [第十三章](13_exact_abelian_grothendieck_categories.md) | 等化态射与零态射的泛对象 |
 | 余核 | cokernel | [第十三章](13_exact_abelian_grothendieck_categories.md) | 余等化态射与零态射的泛对象 |
 | Grothendieck 范畴 | Grothendieck category | [第十三章](13_exact_abelian_grothendieck_categories.md) | AB5 且有生成元的阿贝尔范畴 |
+| 正则上满 | regular epimorphism | [第十三章](13_exact_abelian_grothendieck_categories.md) | 某对平行态射的余等化子。有核偶时，也是其核偶的余等化子 |
+| 正则范畴 | regular category | [第十三章](13_exact_abelian_grothendieck_categories.md) | 有有限极限，每个态射可作正则上满–单态射分解，且正则上满在拉回下稳定 |
+| Barr 正合范畴 | Barr-exact category | [第十三章](13_exact_abelian_grothendieck_categories.md) | 每个内部等价关系都由核偶实现的正则范畴 |
 | coimage | coimage | [第十三章](13_exact_abelian_grothendieck_categories.md) | $\operatorname{coker}(\ker f)$，阿贝尔范畴中与 image 同构 |
 | 正合函子 | exact functor | [第十三章](13_exact_abelian_grothendieck_categories.md), [第二十章](20_stable_infinity_categories_and_spectra.md) | 保持短正合列或稳定正合结构的函子 |
 | Grothendieck 拓扑 | Grothendieck topology | [第十四章](14_sites_sheaves_and_topoi.md) | 用覆盖筛公理化覆盖关系 |
@@ -111,14 +115,14 @@
 | nerve | nerve | [第十七章](17_simplicial_sets_and_quasicategories.md) | 把普通范畴嵌入单纯集的全忠实构造 |
 | 标准单纯形 | standard simplex | [第十七章](17_simplicial_sets_and_quasicategories.md) | 可表单纯集 $\Delta^n=\Delta(-,[n])$ |
 | 内角 | inner horn | [第十七章](17_simplicial_sets_and_quasicategories.md) | quasi-category 中表达可复合性的 horn |
-| quasi-category | quasi-category | [第十七章](17_simplicial_sets_and_quasicategories.md) | 满足 inner horn 填充的单纯集 |
+| 拟范畴 | quasi-category | [第十七章](17_simplicial_sets_and_quasicategories.md) | 每个内角映射都能延拓到相应标准单纯形的单纯集 |
 | Kan 复形 | Kan complex | [第十七章](17_simplicial_sets_and_quasicategories.md) | 所有 horn 可填的单纯集，建模 spaces |
 | Joyal 模型结构 | Joyal model structure | [第十七章](17_simplicial_sets_and_quasicategories.md), [附录 E](E_higher_categorical_technical_models.md) | 以 quasi-category 为 fibrant object 的模型结构 |
 | join | join | [第十八章](18_limits_adjunctions_in_infinity_categories.md), [附录 E](E_higher_categorical_technical_models.md) | 定义 slice 和锥 |
 | slice quasi-category | slice quasi-category | [第十八章](18_limits_adjunctions_in_infinity_categories.md), [附录 E](E_higher_categorical_technical_models.md) | 高阶锥和逗号对象 |
 | 映射空间 | mapping space | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | Hom 集的高阶替代 |
-| 右映射空间 | right mapping space | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | 用 $\Delta^{n+1}$ 和常值末面建模 $\operatorname{Map}_C(x,y)$ |
-| 左映射空间 | left mapping space | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | 右映射空间的对偶模型 |
+| 右映射空间 | right mapping space | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | 在 $\Delta^{n+1}$ 上固定首面常值于源点、末顶点为目标 |
+| 左映射空间 | left mapping space | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | 在 $\Delta^{n+1}$ 上固定首顶点为源点、末面常值于目标 |
 | correspondence | correspondence | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | 用 $C^{op}\times D\to\mathcal S$ 表示广义态射空间 |
 | adjunction data | adjunction data | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | 由 $\Delta^1$ 上双纤维对象编码伴随、单位和余单位 |
 | walking adjunction | walking adjunction | [第十八章](18_limits_adjunctions_in_infinity_categories.md) | 由一个形式伴随生成的 2-范畴/高阶图形 |
@@ -137,6 +141,7 @@
 | 悬挂 | suspension | [第二十章](20_stable_infinity_categories_and_spectra.md) | $\Sigma X=\operatorname{cofib}(X\to0)$ |
 | 环路对象 | loop object | [第二十章](20_stable_infinity_categories_and_spectra.md) | $\Omega X=\operatorname{fib}(0\to X)$ |
 | t-结构 | t-structure | [第二十章](20_stable_infinity_categories_and_spectra.md) | 稳定 $\infty$-范畴中的截断和 heart 结构 |
+| 左完备 t-结构 | left complete t-structure | [第二十章](20_stable_infinity_categories_and_spectra.md) | 从范畴到相容的向下截断塔所组成的极限范畴的比较为等价 |
 | heart | heart | [第二十章](20_stable_infinity_categories_and_spectra.md) | t-结构的阿贝尔范畴核心 |
 | 长正合列 | long exact sequence | [第二十章](20_stable_infinity_categories_and_spectra.md) | t-结构 cohomology 对纤维-余纤维序列的正合输出 |
 | 谱序列 | spectral sequence | [第二十章](20_stable_infinity_categories_and_spectra.md) | 滤过对象的 associated graded 到 cohomology 的计算工具 |
@@ -159,7 +164,7 @@
 | $\operatorname{Pr}^L$ | $\operatorname{Pr}^L$ | [第二十三章](23_presentable_infinity_categories_and_localizations.md) | presentable $\infty$-categories 与左伴随组成的 $\infty$-范畴 |
 | profunctor | profunctor | [第二十四章](24_profunctors_cauchy_completion_and_correspondences.md) | 从 $\mathcal C$ 到 $\mathcal D$ 的广义态射 $\mathcal C^{op}\times\mathcal D\to\mathbf{Set}$ |
 | 可表示 profunctor | representable profunctor | [第二十四章](24_profunctors_cauchy_completion_and_correspondences.md) | 由函子表示为 $\mathcal D(Fc,d)$ 或 $\mathcal C(c,Gd)$ 的 profunctor |
-| Cauchy completion | Cauchy completion | [第二十四章](24_profunctors_cauchy_completion_and_correspondences.md) | 通过分裂幂等得到的 Karoubi 完备化 |
+| Cauchy 完备化 | Cauchy completion | [第二十四章](24_profunctors_cauchy_completion_and_correspondences.md)、[第五十六章](56_idempotents_karoubi_envelopes_and_absolute_colimits.md) | 对普通范畴取 Karoubi 包络。此时每个有右伴随的广义点均由对象表示 |
 | 加权余极限 | weighted colimit | [第二十四章](24_profunctors_cauchy_completion_and_correspondences.md) | 由权重 $W$ 加权的余极限，常用 coend 表示 |
 | $\infty$-correspondence | $\infty$-correspondence | [第二十四章](24_profunctors_cauchy_completion_and_correspondences.md) | space 值 profunctor 或高阶 span 型广义态射 |
 | 富 profunctor | enriched profunctor | [第二十五章](25_enriched_profunctors_equipments_and_base_change.md) | $\mathcal V$-富范畴之间的 $\mathcal V$-值广义态射 |
@@ -222,7 +227,7 @@
 | Morava $K$-theory | Morava $K$-theory | [第三十二章](32_chromatic_homotopy_bousfield_lattices_and_telescope_conjecture.md) | 检测 chromatic height 的谱 $K(n)$ |
 | chromatic type | chromatic type | [第三十二章](32_chromatic_homotopy_bousfield_lattices_and_telescope_conjecture.md) | 有限 $p$-local 谱第一个非零 Morava $K$ 高度 |
 | telescope | telescope | [第三十二章](32_chromatic_homotopy_bousfield_lattices_and_telescope_conjecture.md) | $v_n$-self map 迭代余极限得到的周期谱 |
-| telescope conjecture | telescope conjecture | [第三十二章](32_chromatic_homotopy_bousfield_lattices_and_telescope_conjecture.md) | 有限局部化与 telescope 局部化比较的猜想 |
+| telescope conjecture | telescope conjecture | [第三十二章](32_chromatic_homotopy_bousfield_lattices_and_telescope_conjecture.md) | 比较单高度的 $L_{T(n)}$ 与 $L_{K(n)}$，或累计高度的 $L_n^f$ 与 $L_n$。高度 $0,1$ 成立，各素数的高度 $n\ge 2$ 均有反例 |
 | chromatic fracture square | chromatic fracture square | [第三十二章](32_chromatic_homotopy_bousfield_lattices_and_telescope_conjecture.md) | 用低高度和 $K(n)$-local 部分粘合 $L_nX$ 的拉回方块 |
 | $D$-module | $D$-module | [第三十三章](33_d_modules_riemann_hilbert_and_de_rham_functors.md) | 微分算子层 $D_X$ 上的模 |
 | flat connection | flat connection | [第三十三章](33_d_modules_riemann_hilbert_and_de_rham_functors.md) | 曲率为零的联络，对应适当条件下的左 $D_X$-模 |
@@ -282,11 +287,12 @@
 | 因子化同调 | factorization homology | [第二十二章](22_higher_algebra_and_infinity_operads.md), [第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) | $E_n$-代数沿流形的对称幺半左 Kan 延拓 |
 | excision | excision | [第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) | 把 collar-gluing 下的因子化同调表达为相对张量积 |
 | 非阿贝尔 Poincare 对偶 | nonabelian Poincare duality | [第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) | $\int_MA$ 与 $\operatorname{Map}_c(M,B^nA)$ 的等价 |
-| factorization algebra | factorization algebra | [第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) | 对不交开集多重乘法并满足 Weiss descent 的局部到整体结构 |
+| 因子化代数 | factorization algebra | [第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) | 具有不交开集的多重乘法，且一元部分满足 Weiss 余层下降 |
+| Weiss 覆盖 | Weiss cover | [第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) | 每个有限点集都落在某一个覆盖元中 |
 | condensed set | condensed set | [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) | profinite 站点上的 set-valued sheaf |
 | condensed abelian group | condensed abelian group | [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) | profinite 站点上的 abelian group-valued sheaf |
 | solidification | solidification | [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) | 从 condensed abelian groups 到 solid objects 的反射性对称幺半局部化 |
-| solid tensor product | solid tensor product | [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) | $M\otimes^\solid N=(M\otimes N)^\solid$ |
+| solid tensor product | solid tensor product | [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) | $M\otimes^{\mathrm{solid}}N=(M\otimes N)^{\mathrm{solid}}$ |
 | solid module | solid module | [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) | solid commutative algebra 在 solid objects 中的模 |
 | analytic ring | analytic ring | [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) | condensed/solid 语境中编码解析完备性和模范畴的环状对象 |
 | 语法范畴 | syntactic category | [第四十四章](44_syntactic_categories_classifying_toposes_and_tripos.md) | 由理论的上下文、公式和函数式关系组成的分类范畴 |
@@ -305,14 +311,14 @@
 | flat modality | flat modality | [第四十六章](46_cohesive_toposes_modalities_and_differential_cohesion.md) | $\flat=\operatorname{Disc}\Gamma$，离散化全局截面的模态 |
 | sharp modality | sharp modality | [第四十六章](46_cohesive_toposes_modalities_and_differential_cohesion.md) | $\sharp=\operatorname{Codisc}\Gamma$，余离散化全局截面的模态 |
 | 左正合模态 | left exact modality | [第四十六章](46_cohesive_toposes_modalities_and_differential_cohesion.md) | 保持有限极限的反射性局部化，保证局部对象对有限极限封闭 |
-| differential cohesion | differential cohesion | [第四十六章](46_cohesive_toposes_modalities_and_differential_cohesion.md) | 含 de Rham 或 infinitesimal shape 模态的 cohesive 结构 |
+| de Rham 预栈 | de Rham prestack | [第四十六章](46_cohesive_toposes_modalities_and_differential_cohesion.md) | 将预栈在测试环上的值改取该环经典截断的约化商 |
 | exit path | exit path | [第四十七章](47_stratified_homotopy_exit_path_categories_and_constructible_sheaves.md) | 层标号只能沿偏序增大的层化路径 |
 | exit-path $\infty$-category | exit-path $\infty$-category | [第四十七章](47_stratified_homotopy_exit_path_categories_and_constructible_sheaves.md) | 由点和 exit simplices 组成的层化空间高阶范畴 |
 | constructible sheaf | constructible sheaf | [第四十七章](47_stratified_homotopy_exit_path_categories_and_constructible_sheaves.md) | 在每个 stratum 上局部常值的 sheaf |
 | conically stratified space | conically stratified space | [第四十七章](47_stratified_homotopy_exit_path_categories_and_constructible_sheaves.md) | 局部形如 $\mathbb R^k\times C(L)$ 的层化空间 |
 | 高阶 Morita 范畴 | higher Morita category | [第四十八章](48_higher_morita_traces_and_en_koszul_duality.md) | 以 $E_n$-代数和迭代双模为对象与态射的 $(\infty,n)$-范畴 |
 | Morita trace | Morita trace | [第四十八章](48_higher_morita_traces_and_en_koszul_duality.md) | Morita $(\infty,2)$-范畴中恒等双模的 trace |
-| higher Hochschild object | higher Hochschild object | [第四十八章](48_higher_morita_traces_and_en_koszul_duality.md) | 由球面或环形因子化同调表达的高阶 trace |
+| 逐圆周 Hochschild trace | iterated circle trace | [第四十八章](48_higher_morita_traces_and_en_koszul_duality.md) | 本章在积框架下逐个积分圆周，用环面与欧氏空间之积的因子化同调计算 |
 | $E_n$-Koszul duality | $E_n$-Koszul duality | [第四十八章](48_higher_morita_traces_and_en_koszul_duality.md) | 增广 $E_n$-代数与对偶余代数/代数之间的 bar-cobar 对偶 |
 | derivator | derivator | [第四十九章](49_derivators_homotopy_kan_extensions_and_stable_derivators.md) | 记录所有图形同伦范畴及同伦 Kan 延拓的 2-函子 |
 | stable derivator | stable derivator | [第四十九章](49_derivators_homotopy_kan_extensions_and_stable_derivators.md) | pushout 与 pullback 方块一致的 pointed derivator |
@@ -322,11 +328,14 @@
 | nonabelian cohomology | nonabelian cohomology | [第五十章](50_stacks_gerbes_and_nonabelian_cohomology.md) | 用 torsors、gerbes 和 higher stacks 描述的非交换上同调 |
 | effective descent morphism | effective descent morphism | [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md) | 使全局对象范畴等价于 descent data 范畴的态射 |
 | categorical Galois structure | categorical Galois structure | [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md) | 由反射、覆盖类和下降条件组成的抽象 Galois 理论框架 |
-| normal extension | normal extension | [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md) | 自身拉回后 trivial 且满足有效下降的 covering |
+| 单子扩张 | monadic extension | [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md) | 在指定扩张类所成的切片上，沿该扩张拉回的函子具有单子性 |
+| 正规扩张 | normal extension | [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md) | 被自身拉回为平凡覆盖的单子扩张 |
+| Galois 预群胚 | Galois pregroupoid | [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md) | 核偶群胚图形逐项反射所得，保留复合对的对象及其投影 |
 | polynomial functor | polynomial functor | [第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md) | 形如 $\Sigma_t\Pi_ps^*$ 的函子 |
 | species | species | [第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md) | 有限集合与双射 groupoid 上的集合值函子 |
 | analytic functor | analytic functor | [第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md) | 由 species 通过 $\sum_nF[n]\times_{\Sigma_n}X^n$ 生成的函子 |
 | W-type | W-type | [第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md) | 多项式函子的初代数 |
+| 初始链 | initial chain | [第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md) | 从始对象出发，在后继阶段应用端函子，在极限阶段取前项的余极限 |
 | $\infty$-cosmos | $\infty$-cosmos | [第五十三章](53_infinity_cosmoi_model_independent_infinity_category_theory.md) | 支持模型无关高阶范畴论的 simplicially enriched 结构 |
 | homotopy 2-category | homotopy 2-category | [第五十三章](53_infinity_cosmoi_model_independent_infinity_category_theory.md) | Hom 为映射 quasi-category 同伦范畴的 2-范畴 |
 | 正交性 | orthogonality | [第五十四章](54_orthogonality_factorization_systems_and_weak_factorization.md) | 交换方块存在唯一对角填充的态射关系 $f\perp g$ |

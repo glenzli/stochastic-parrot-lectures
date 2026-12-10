@@ -1,8 +1,6 @@
 # 附录 A：集合论宇宙与大小问题
 
-## 本章目标
-
-本附录固定本书使用的 universe 口径，并逐项确定集合范畴、函子范畴、自然变换集合、预层范畴、锥范畴和逗号范畴所在的层级。大小是对象类型的一部分；“所有小图形”中的“小”必须相对于已经声明的 universe 理解。
+构造函子范畴时，需要分别估计对象集和自然变换集合的大小。本附录固定全书的 universe 约定，并用乘积和余并的大小估计处理函子范畴、预层范畴、锥范畴和逗号范畴。
 
 ## A.1 Grothendieck universe 与元理论地位
 
@@ -18,7 +16,7 @@
 
 一个集合称为 $\mathcal U$-小，若它与 $\mathcal U$ 的某个元素双射。选定具体代表时，本书通常直接取该集合属于 $\mathcal U$。
 
-这些公理推出 $\mathcal U$ 对有限积、$\mathcal U$-小余并、子集、商集和函数集闭合。例如若 $A,B\in\mathcal U$，则
+这些公理推出 $\mathcal U$ 对有限积、子集、商集和函数集闭合。例如若 $A,B\in\mathcal U$，则
 
 $$
 B^A\subseteq\mathcal P(A\times B),
@@ -26,13 +24,15 @@ $$
 
 故函数集 $B^A$ 属于 $\mathcal U$。
 
+若 $I\in\mathcal U$ 且每个 $B_i\in\mathcal U$，则 $B=\bigcup_{i\in I} B_i\in\mathcal U$。将乘积 $\prod_i B_i$ 视为函数集 $B^I$ 的子集，将余并 $\coprod_i B_i$ 视为 $I\times B$ 的子集，两者均属于 $\mathcal U$。对仅给定为 $\mathcal U$-小的索引与因子，可先选择属于 $\mathcal U$ 的代表并沿双射传输乘积和余并。
+
 **元理论假设 A.2.** 本书固定三个嵌套的 Grothendieck universes
 
 $$
-\mathcal U\in\mathcal V\in\mathcal W.
+\omega\in\mathcal U\in\mathcal V\in\mathcal W.
 $$
 
-由传递性有 $\mathcal U\subseteq\mathcal V\subseteq\mathcal W$。三个 universe 的存在是本书采用的元理论假设，不是书内定理；在通常的 ZFC 实现中，它需要相应的大基数假设。正文只使用闭包性质，不尝试证明这些 universe 存在。
+要求 $\omega$ 属于 $\mathcal U$，保证最低一层也包含可数索引集，例如定义单纯集时会用到的单纯形范畴的对象集。由传递性有 $\mathcal U\subseteq\mathcal V\subseteq\mathcal W$。在通常的 ZFC 实现中，采用这些 universe 需要相应的大基数假设。下文使用它们的闭包性质。
 
 ## A.2 范畴的大小轮廓
 
@@ -65,17 +65,13 @@ $$
 
 **证明.** $\mathbf{Set}_{\mathcal U}$ 的对象集可取为 $\mathcal U$ 本身；由于 $\mathcal U\in\mathcal V$，它是 $\mathcal V$-小的。对 $A,B\in\mathcal U$，函数集 $B^A\in\mathcal U$，故 Hom 是 $\mathcal U$-小的。集合 $\mathcal U$ 不可能与任何 $x\in\mathcal U$ 双射：否则 $\mathcal P(x)\in\mathcal U$ 及传递性给出注入 $\mathcal P(x)\hookrightarrow\mathcal U\cong x$，与 Cantor 定理矛盾。因此 $\mathbf{Set}_{\mathcal U}$ 不是 $\mathcal U$-小的。
 
-一个 $\mathcal U$-小范畴可由 $\mathcal U$ 中的对象集、态射集、源靶映射、恒等映射和复合映射编码，所以所有此类编码组成 $\mathcal V$-小集合。若 $\mathcal C,\mathcal D$ 都是 $\mathcal U$-小范畴，则函子 $\mathcal C\to\mathcal D$ 的全体是若干 $\mathcal U$-小函数集乘积中由函子性等式切出的子集，因而仍为 $\mathcal U$-小。故 $\mathbf{Cat}_{\mathcal U}$ 局部 $\mathcal U$-小。它不是 $\mathcal U$-小：离散范畴构造把对象集
+为构造 $\mathbf{Cat}_{\mathcal U}$，采用对象集、态射集属于 $\mathcal U$ 的范畴编码。由闭包性质，源靶映射、恒等映射与复合映射的有限元组也可编码在 $\mathcal U$ 中。每个 $\mathcal U$-小范畴都可沿其对象集和态射集的双射传输为这样的范畴。全部这些编码组成 $\mathcal U$ 的一个子集，函子的总集则可用两个范畴编码与一个函子编码的三元组表示，故两者都为 $\mathcal V$-小。固定 $\mathcal C,\mathcal D$ 后，函子全体是两个 $\mathcal U$-小的函数集的乘积中由函子性等式切出的子集，故 $\mathbf{Cat}_{\mathcal U}$ 局部 $\mathcal U$-小。离散范畴构造把对象集
 $\mathcal U$ 注入 $\mathbf{Cat}_{\mathcal U}$ 的对象集；若后者与某个
 $x\in\mathcal U$ 双射，就会有注入 $\mathcal U\hookrightarrow x$。而
 $x\subseteq\mathcal U$，Cantor--Bernstein 会给出
-$x\cong\mathcal U$，与上一段的 Cantor 论证矛盾。$\square$
+$x\cong\mathcal U$，与上一段的 Cantor 论证矛盾。因此 $\mathbf{Cat}_{\mathcal U}$ 的对象集超出 $\mathcal U$ 层。$\square$
 
-**命题 A.6（自然变换的大小）.** 设 $\mathcal C$ 是 $\mathcal U$-小范畴，$\mathcal D$ 是 $\mathcal V$-小且局部 $\mathcal U$-小的范畴。若 $F,G:\mathcal C\to\mathcal D$，则
-
-$$
-\operatorname{Nat}(F,G)\in\mathbf{Set}_{\mathcal U}.
-$$
+**命题 A.6（自然变换的大小）.** 设 $\mathcal C$ 是 $\mathcal U$-小范畴，$\mathcal D$ 是 $\mathcal V$-小且局部 $\mathcal U$-小的范畴。若 $F,G:\mathcal C\to\mathcal D$，则 $\operatorname{Nat}(F,G)$ 为 $\mathcal U$-小集合。
 
 因此 $\operatorname{Fun}(\mathcal C,\mathcal D)$ 是 $\mathcal V$-小且局部 $\mathcal U$-小的。若 $\mathcal C$ 仅为 $\mathcal V$-小，则同一论证通常只能推出 $\operatorname{Nat}(F,G)$ 为 $\mathcal V$-小，不能推出它是 $\mathcal U$-小的。
 
@@ -86,7 +82,9 @@ $$
 \mathcal D(F(C),G(C))
 $$
 
-中满足所有自然性等式的族。索引集和每个因子均为 $\mathcal U$-小，故该乘积及其子集为 $\mathcal U$-小。函子全体由从 $\mathcal U$-小数据到 $\mathcal V$-小数据的映射编码，组成 $\mathcal V$-小集合。若对象索引集只在 $\mathcal V$ 中小，相应乘积一般也只在 $\mathcal V$ 中小。$\square$
+中满足所有自然性等式的族。索引集和每个因子均为 $\mathcal U$-小，故该乘积及其子集为 $\mathcal U$-小。函子全体和自然变换总集均可由 $\mathcal V$-小数据编码。
+
+当 $\mathcal C$ 是以 $\mathcal U$ 为对象集的离散范畴时，取常值函子 $F,G:\mathcal C\to\mathbf{Set}_{\mathcal U}$，分别取值 $1$ 和 $2$。每个分量独立选择，故 $\operatorname{Nat}(F,G)\cong 2^{\mathcal U}$。它是 $\mathcal V$-小集合，其基数由 Cantor 定理严格大于 $\mathcal U$ 的基数，因此超出 $\mathcal U$ 层。$\square$
 
 ## A.4 预层、锥与逗号范畴
 
@@ -97,7 +95,7 @@ $$
 =\operatorname{Fun}(\mathcal C^{\operatorname{op}},\mathbf{Set}_{\mathcal U})
 $$
 
-是 $\mathcal V$-小且局部 $\mathcal U$-小的范畴，通常不是 $\mathcal U$-小的。
+是 $\mathcal V$-小且局部 $\mathcal U$-小的范畴。它为 $\mathcal U$-小，当且仅当 $\mathcal C$ 为空范畴。
 
 **证明.** 预层的对象值、态射值与函子性等式由 $\mathcal U$-小份数据组成，而可取值的全部 $\mathcal U$-小集合组成 $\mathcal U\in\mathcal V$，故全部预层的编码构成 $\mathcal V$-小集合。
 
@@ -108,7 +106,7 @@ $$
 \mathbf{Set}_{\mathcal U}(F(C),G(C))
 $$
 
-中由自然性等式切出的子集，由命题 A.6 它是 $\mathcal U$-小的。当 $\mathcal C=*$ 时，$\widehat{\mathcal C}\simeq\mathbf{Set}_{\mathcal U}$；命题 A.5 表明后者不是 $\mathcal U$-小的，所以不能一般断言 $\widehat{\mathcal C}$ 为 $\mathcal U$-小。$\square$
+中由自然性等式切出的子集，由命题 A.6 它是 $\mathcal U$-小的。若 $\mathcal C$ 非空，固定一个对象 $c$。对每个 $A\in\mathcal U$ 取常值预层，评价于 $c$ 得到 $A$，故常值预层给出 $\mathcal U$ 到预层对象集的注入。命题 A.5 中的基数论证表明这个对象集超出 $\mathcal U$ 层。若 $\mathcal C$ 为空，只有空图形及其恒等自然变换，预层范畴是终范畴。$\square$
 
 **命题 A.8（常用索引范畴的大小）.** 设 $\mathcal J$ 与 $\mathcal C$ 为 $\mathcal U$-小范畴，$\mathcal D$ 局部 $\mathcal U$-小。
 
@@ -155,11 +153,11 @@ $$
 
 **资料定位 A.11.** Universe 约定采用 `SOURCES.md` 所列 SGA 4 的 Grothendieck-universe 口径；普通范畴的大小管理、函子范畴和预层范畴口径对照 Mac Lane 与 Riehl。本附录中的命题 A.5--A.9 均由定义在书内证明，不作为外部输入定理。
 
-## A.7 本章小结
-
-本书默认范畴在 $\mathcal V$ 层小、在 $\mathcal U$ 层局部小；单说“小范畴”或“小极限”时，小性相对于 $\mathcal U$。$\operatorname{Nat}(F,G)$ 是否仍为 $\mathcal U$-小取决于源范畴是否 $\mathcal U$-小。预层范畴通常在 $\mathcal V$ 层小而局部 $\mathcal U$-小。换 universe 可以容纳更多索引图形，却不能省略完备性假设中的大小上界。
+使用普通 Yoneda 或点态 Kan 延拓时，可以先核对源范畴的小性，再分别应用命题 A.6 和 A.8 计算自然变换与逗号范畴的层级。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#附录-a)
 
 **练习 A.1.** 解释为什么 $\mathbf{Set}_{\mathcal U}$ 不可能是 $\mathcal U$-小范畴。
 

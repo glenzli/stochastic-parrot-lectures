@@ -1,20 +1,20 @@
 # 第五十五章：Sketches、Doctrines 与范畴化理论
 
-一个代数理论可以列出运算和方程，也可以用 sketch 指定某些图形必须成为极限或余极限；模型便是把这些指定锥送到真实泛锥的函子。Doctrine 再规定允许保存的结构层次，例如有限积、有限极限、regular、coherent 或 geometric 结构。这样，Lawvere theories、essentially algebraic theories、语法范畴和分类 topos 可以在同一 2-范畴框架中比较。
-
-本章沿用极限、函子范畴、可表现范畴与语法范畴。不同 sketch 的模型类别与 morphism 类型必须匹配；可达性和自由 completion 结论会明确指定 sketch 的大小与允许的权。
+群的乘法对所有元素对都有定义，范畴的复合只对靶与源相等的态射对有定义。Sketch 可以指定一个积来容纳前者的输入，或指定一个拉回来容纳后者的输入。本章用这些泛性质描述模型，并计算一个同时指定极限与余极限的 sketch，说明指定图形的种类怎样改变模型范畴。
 
 ## 55.1 Sketch
 
-**定义 55.1.** 一个 sketch 由小范畴 $\mathcal S$、一族指定锥和一族指定余锥组成。若只指定有限极限锥，称为有限极限 sketch；若指定小极限或小余极限，称为相应类型的 sketch。
+**定义 55.1.** 本章的 sketch 由 $\mathcal U$-小范畴 $\mathcal S$、$\mathcal U$-小族指定锥和 $\mathcal U$-小族指定余锥组成，各锥与余锥的指标范畴也是 $\mathcal U$-小的。纯极限 sketch 只指定锥。有限极限 sketch 进一步要求每个指定锥的指标范畴只有有限条态射，指定锥的总数可以无限。
 
-**定义 55.2.** 设 $\mathcal C$ 有相应极限和余极限。Sketch $\mathcal S$ 在 $\mathcal C$ 中的模型是函子
+**定义 55.2.** Sketch $\mathcal S$ 在 $\mathcal C$ 中的模型是函子
 
 $$
 M:\mathcal S\to\mathcal C
 $$
 
-把指定锥送为极限锥，并把指定余锥送为余极限余锥。
+把指定锥送为极限锥，并把指定余锥送为余极限余锥。模型间的态射为自然变换。模型条件只要求这些指定图形的像有相应的泛性质。
+
+例如令 $\mathcal S$ 包含 $A,B,D$ 和两条态射 $D\to A,D\to B$，指定这个锥为二元积锥。在 $\mathbf{Set}$ 中，模型应使 $M(D)\to M(A)\times M(B)$ 成为双射。给两个模型之间的自然变换时，$D$ 处的分量由 $A,B$ 处的分量和这两个双射唯一决定。
 
 **命题 55.3.** 若 sketch 没有指定锥或余锥，则其 $\mathcal C$-模型范畴就是函子范畴 $\operatorname{Fun}(\mathcal S,\mathcal C)$。
 
@@ -22,7 +22,7 @@ $$
 
 ## 55.2 有限积理论
 
-**定义 55.4.** 一元 Lawvere theory 是带有限积的小范畴 $\mathbb T$，并指定对象 $t$，使每个对象都同构于某个有限幂 $t^n$。其在有有限积范畴 $\mathcal C$ 中的模型是保持有限积的函子
+**定义 55.4.** 单 sort 的 Lawvere theory 是带有限积的小范畴 $\mathbb T$，并指定对象 $t$，使每个对象都同构于某个有限幂 $t^n$。其在有有限积范畴 $\mathcal C$ 中的模型是保持有限积的函子
 
 $$
 \mathbb T\to\mathcal C.
@@ -46,16 +46,16 @@ $$
 
 **定义 55.7.** $\mathsf D$-理论是带 $\mathsf D$-结构的小范畴；$\mathsf D$-模型是保持 $\mathsf D$-结构的函子。
 
-**命题 55.8.** Doctrine 越强，模型函子的保持条件越强。
+**命题 55.8.** 设同一对范畴 $\mathbb T,\mathcal C$ 都配有相容的 $\mathsf D'$ 与 $\mathsf D$ 结构，且任意保 $\mathsf D'$ 结构的函子都保其下的 $\mathsf D$ 结构。则忘掉较强保持条件给出模型范畴的全包含。
 
-**证明.** 若 doctrine $\mathsf D'$ 包含 $\mathsf D$ 的所有结构并额外指定更多结构，则保持 $\mathsf D'$ 的函子特别保持 $\mathsf D$ 的结构。因此有包含
+**证明.** 假设给出对象集合的包含
 
 $$
 \operatorname{Mod}_{\mathsf D'}(\mathbb T,\mathcal C)\subseteq
 \operatorname{Mod}_{\mathsf D}(\mathbb T,\mathcal C)
 $$
 
-在对象层成立，态射层同为自然变换。$\square$
+而任意两个保结构函子之间的态射在两边都是自然变换，所以包含为全子范畴。$\square$
 
 ## 55.4 Essentially algebraic theories
 
@@ -71,13 +71,30 @@ $$
 
 **命题 55.11.** 小范畴的定义可由有限极限 sketch 表示。
 
-**证明.** 取两个 sort $O,M$，态射 $s,t:M\to O$，恒等 $e:O\to M$。可复合态射对象由指定 pullback $M\times_O M$ 给出，复合为 $c:M\times_OM\to M$。结合律和单位律是有限极限图上的交换条件。因此这些数据构成有限极限 sketch，其 Set-模型正是小范畴。$\square$
+**证明.** 取两个 sort $O,M$，态射 $s,t:M\to O$ 与 $e:O\to M$。指定由一个箭头的靶 $t$ 与下一个箭头的源 $s$ 形成的拉回，得到可复合二元组，再指定可复合三元组的有限极限锥。复合算子 $c$ 从二元组对象到 $M$。
+
+要求 $se=te=\operatorname{id}_O$，$c(f,g)$ 的源为 $s(f)$，靶为 $t(g)$。在 $M$ 上加入 $c(e(s(f)),f)=f=c(f,e(t(f)))$ 的单位方程，在三元组对象上加入 $c(c(f,g),h)=c(f,c(g,h))$ 的结合方程。图中把这些方程写为两条复合态射相等。指定拉回在 $\mathbf{Set}$ 中恰好提供可复合二元组与三元组，因此一个模型给出一个小范畴，反之由小范畴读取这些数据得到一个模型。自然变换在 $O,M$ 上的分量恰好给出保持所列数据的函子。$\square$
 
 ## 55.5 可表现性
 
-**外部输入定理 55.12.** 小有限极限 sketch 的 Set-模型范畴是 locally finitely presentable。更一般地，若一个小 sketch 只指定 $\kappa$-小极限，则其在 locally $\kappa$-presentable 目标中的模型，在相应可达性假设下形成 accessible、accessibly embedded 的全子范畴；若该子范畴还 cocomplete，则 locally presentable。任意混合指定极限与余极限的 sketch 不自动满足这一结论。
+**外部输入定理 55.12.** 设 $\kappa$ 是 $\mathcal U$-小的无限正则基数，$\mathcal S$ 是定义 55.1 的纯极限 sketch，且每个指定锥的指标范畴的态射数严格小于 $\kappa$。若 $\mathcal C$ 局部 $\kappa$-可表现，则 $\operatorname{Mod}_{\mathcal C}(\mathcal S)$ 也局部 $\kappa$-可表现，其包含到函子范畴的函子保持 $\kappa$-滤过余极限。特别地，小有限极限 sketch 的 $\mathbf{Set}_{\mathcal U}$-模型范畴局部有限可表现。
 
-**命题 55.13.** 若模型条件由极限保存给出，则模型范畴是函子范畴的 full subcategory。
+这个推论来自小正交类定理。设 $B$ 遍历 $\mathcal C$ 的一小族 $\kappa$-可表现强生成元。对 $A\in\mathcal S$，令 $L_A^B$ 在 $X$ 处取按 $\mathcal S(A,X)$ 索引的 $B$ 的余积。其泛性质给出自然双射
+
+$$
+\operatorname{Nat}(L_A^B,M)\cong\mathcal C(B,M(A)).
+$$
+
+对指定锥 $A\to D(j)$，函子 $M$ 保持该锥，当且仅当对每个 $B$，沿下面的箭头预复合诱导 Hom 双射。
+
+$$
+\operatorname{colim}_{j\in\mathcal J^{\operatorname{op}}}L_{D(j)}^B
+\longrightarrow L_A^B.
+$$
+
+这个双射比较 $\mathcal C(B,M(A))$ 与 $\lim_j\mathcal C(B,M(D(j)))$，故强生成族可检测 $M(A)\to\lim_j M(D(j))$ 是否为同构。每个 $L_A^B$ 的 $\kappa$-可表现性由 Hom 双射及余极限逐点计算得出，左端的 $\kappa$-可表现性来自集合中 $\kappa$-滤过余极限与 $\kappa$-小极限交换。所以这些箭头的两端都 $\kappa$-可表现，且它们组成小集合。函子范畴局部 $\kappa$-可表现，应用 $\kappa$-正交类定理即得结论。这些 Hom 双射也在逐点计算的 $\kappa$-滤过余极限下保持，故全包含保持该类余极限。[Adámek–Rosický，《Locally Presentable and Accessible Categories》，定理 1.39 的正交类方向、推论 1.40、1.54](https://www.cambridge.org/core/books/abs/locally-presentable-and-accessible-categories/locally-presentable-categories/7C005833BDB95AA2D19654FE35806077)。
+
+**命题 55.13.** 按定义 55.2 取模型间态射时，模型范畴是函子范畴的全子范畴。
 
 **证明.** 模型是满足额外条件的函子 $\mathcal S\to\mathcal C$，态射是自然变换。任意两个模型之间的态射没有额外结构，因为指定锥的保持是对象条件。因此模型范畴嵌入 $\operatorname{Fun}(\mathcal S,\mathcal C)$ 为 full subcategory。$\square$
 
@@ -89,11 +106,15 @@ $$
 
 **证明.** 设 $M:\mathcal S\to\mathcal C$ 是模型。对任一指定锥，$M$ 将其送为 $\mathcal C$ 中的极限锥；因 $F$ 保持这种极限，$FM$ 将其送为 $\mathcal D$ 中的极限锥。指定余锥同理。自然变换经 $F$ 后仍为自然变换，因此后合成确实给出模型范畴之间的函子。$\square$
 
-## 55.6 用指定泛锥表达理论
+## 55.6 混合 sketch 的边界
 
-Sketches 把理论表示为“图形加指定极限/余极限”；doctrines 指定允许的结构和保持结构的函子。有限积理论描述普通代数理论，有限极限 sketch 描述 essentially algebraic theories，geometric doctrine 连接分类 topos。由此，理论与模型本身也成为范畴论对象。
+**例子 55.15.** 取由对象 $0,1,X$、两个平行态射 $p,q:1\rightrightarrows X$ 与 $0\to1$ 生成的有限范畴，要求 $p,q$ 预复合 $0\to1$ 后相等。用空图的锥和余锥要求 $1$ 的像为终对象、$0$ 的像为始对象，再指定 $0$ 到两个 $1$ 的相同腿为 $p$ 与 $q$ 的拉回锥。在 $\mathbf{Set}$ 中，一个模型便是带两个按顺序指定的不同点 $a,b$ 的集合。因为 $p,q$ 各从单点集取值，拉回为空恰好要求 $a\ne b$。模型态射是分别保持 $a,b$ 的函数。
+
+令源模型为 $\{a,b,c\}$，目标模型为 $\{a,b\}$，取两条平行模型态射，均固定 $a,b$，分别把 $c$ 送到 $a$ 与 $b$。任何余等化它们的函数都必须把 $a,b$ 送到同一个点。目标若是另一个模型，其指定点必须不同，所以这对平行态射没有余等化子。这个有限混合 sketch 在集合中的模型范畴因而缺少小余极限，超出了定理 55.12 的纯极限假设。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第五十五章)
 
 **练习 55.1.** 定义 sketch。
 

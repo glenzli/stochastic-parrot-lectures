@@ -1,10 +1,55 @@
 # 数学审查记录
 
-本文档记录《范畴论》教材的审查清单、外部输入边界和最终数学收口结果。
+本文档记录《范畴论》讲义各轮审校的范围、外部输入边界和审查证据。定理的现行陈述见相应正文。
 
-## 全书审查清单
+## 2026-12-10 教材终稿审校
 
-- [x] 每章是否声明依赖前置知识。
+- 普通线逐章核对自然性、泛性质和例题的先修。补写富 Yoneda 的 Hom 箭头、自由模子范畴缺核的论证、集合滤过余极限保持有限极限，以及由两次 plus 推出层化左正合的证明。 [第十章](10_enriched_categories.md) · [第十三章](13_exact_abelian_grothendieck_categories.md) · [第十四章](14_sites_sheaves_and_topoi.md)
+- 高阶线复核准范畴的代表元、填充选择、结合与单位，核对 Cartesian 提升在纤维内的比较。微分的精确偶补齐构造，装备中的基变换用双侧伴随转置给出，并有两点反例。不同模型公用的加权极限口径限定为柔性权。 [第十八章](18_limits_adjunctions_in_infinity_categories.md) · [第二十章](20_stable_infinity_categories_and_spectra.md) · [第二十五章](25_enriched_profunctors_equipments_and_base_change.md) · [第五十三章](53_infinity_cosmoi_model_independent_infinity_category_theory.md)
+- 几何与下降线核对层的中间延拓、非正则联络、相干表示与紧性、经典解析环的完备条件、核偶商下的有效下降。Tannaka 章用特征二的循环群分别检验可对偶性与紧性，几何六操作按对应来源明定适用对象和操作。 [第三十一章](31_perverse_sheaves_recollement_and_t_structures.md) · [第三十六章](36_tannaka_duality_affine_group_schemes_and_higher_reconstruction.md) · [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md) · [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md)
+- 结合圆周同调、单纯空间的模态、Morita 的双 bar 以及多项式函子的初始链均补有可逐步检查的运算。独立审读复算了共轭轨道、单纯和双单纯结构映射、余离散函子前两层、二叉与三叉树的初始链。 [第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) · [第四十六章](46_cohesive_toposes_modalities_and_differential_cohesion.md) · [第四十八章](48_higher_morita_traces_and_en_koszul_duality.md) · [第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md)
+- 普通与高阶主线通过课程单元和配套综合题衔接。章末练习及综合题分别与相应题解互链。外部输入编号覆盖定理及有独立证明责任的外部推论。 [课程读法](README.md#课程读法) · [章末题解](SOLUTIONS.md) · [综合题](COMPREHENSIVE_EXERCISES.md) · [终稿验收](G_final_textbookization_audit.md)
+
+## 2026-12-10 自学路线与题解复校
+
+- 用自由幺半群贯通 Hom 双射、单位与余单位、列表单子的乘法，并用同一个 Yoneda 嵌入算出两个不同预层的点态 Kan 延拓及其诱导映射。删去点态公式中与泛箭头构造重复的证明。 [第四章](04_adjoint_functors.md) · [第六章](06_kan_extensions.md) · [第七章](07_monads_and_algebras.md)
+- 将同一内角的两个球面填充接到右映射空间的基本群，用末角和唯一分解两种方式检查同一条边的 Cartesian 性。综合题再用三个对象算出两种截面范畴。 [第十七章](17_simplicial_sets_and_quasicategories.md) · [第十八章](18_limits_adjunctions_in_infinity_categories.md) · [第十九章](19_cartesian_fibrations_and_straightening.md) · [综合题 9](COMPREHENSIVE_EXERCISES.md#综合题-9)
+- 专题加入同伦推出与底层推出、解析函子的弱拉回和幂等分裂前后的余等化子计算。三角结构定理按 Groth 的口径明确强性。 [第四十九章](49_derivators_homotopy_kan_extensions_and_stable_derivators.md) · [第五十二章](52_polynomial_functors_species_analytic_functors_and_w_types.md) · [第五十六章](56_idempotents_karoubi_envelopes_and_absolute_colimits.md)
+- 将七道综合题改为可计算的实例，删去第 5 题残留的旧小问解答，按实际使用处重写第 11 题参考答案。题目与题解互链，校验覆盖题号、小问和回跳。 [综合题](COMPREHENSIVE_EXERCISES.md) · [综合题解](COMPREHENSIVE_SOLUTIONS.md)
+
+## 2026-12-10 专题定理及适用假设复校
+
+- 第十三章补出正则上满与核偶的关系，证明阿贝尔范畴的 Barr 正合性，用群范畴、幺半群上满和置换群的奇偶性算例区分三者。 [第十三章](13_exact_abelian_grothendieck_categories.md)
+- 第四十八章按原文区分高阶 Morita 构造的两个层级、完全可对偶与对象对偶的两个环境。逐圆周 trace 保留积框架，校正将环面误写成球面的题解。结合 bar–cobar 等价给出具体的弱等价口径，平方零理想展示有限维系数也可能有多个非零同调次数的导出对偶。 [第四十八章](48_higher_morita_traces_and_en_koszul_duality.md)
+- 稳定专题区分原始 dg 商与幂等完备化，核对 Balmer 谱的保单位条件、$TC$ 的整系数与 $p$-完成公式、DGM 的连通与幂零假设，以及 Goodwillie 链式法则的中间代数和收敛边界。 [第三十章](30_dg_quotients_localizing_invariants_and_noncommutative_motives.md) · [第三十八章](38_topological_hochschild_homology_cyclotomic_trace_and_tc.md) · [第三十九章](39_goodwillie_calculus_excisive_functors_and_derivatives.md)
+- 几何专题按系数、方差和局部模型核对反常层、Riemann–Hilbert 与 exit-path 分类。用穿孔球比较延拓，用穿孔圆盘的 monodromy 算闭点余茎。派生几何的仿射切片取反范畴，并补上相对余切和形式模问题假设。 [第三十一章](31_perverse_sheaves_recollement_and_t_structures.md) · [第三十三章](33_d_modules_riemann_hilbert_and_de_rham_functors.md) · [第三十四章](34_derived_algebraic_geometry_cotangent_complexes_and_spectral_stacks.md) · [第四十七章](47_stratified_homotopy_exit_path_categories_and_constructible_sheaves.md)
+- 逻辑专题对齐四种逻辑的语法与模型，明确 tripos 的弱幂对象和 univalence 使用的规范映射。分别陈述两种正合完成，用像分解证明核偶商拉回稳定，并用混合 sketch 的有限反例限定可表现性。 [第四十一章](41_categorical_logic_dependent_type_theory_and_univalence.md) · [第四十四章](44_syntactic_categories_classifying_toposes_and_tripos.md) · [第四十五章](45_exact_completions_relations_allegories_and_regular_logic.md) · [第五十五章](55_sketches_doctrines_and_categorical_theories.md)
+
+## 2026-12-10 跨章算例与综合题复校
+
+- 同一个奇偶度数范畴贯穿张量、分次 coend、Day 卷积、内部 Hom 与富 Yoneda。改正富预层 end 的索引方差，并用逐度等化子显示自然性施加了哪些条件。 [第二编](README.md) · [富 Yoneda 算例](10_enriched_categories.md)
+- 从稳定范畴的余纤维计算进入反演整数的局部化，再由紧对象进入完美模与 Ind 恢复。两分支环给出紧对象商确需分裂的幂等，双数环上的循环模给出有限生成而不完美的边界。左完备的表述按相容截断塔的比较等价统一。 [第二十六章](26_compact_generation_brown_representability_and_bousfield_localization.md) · [第二十七章](27_dg_categories_enhancements_and_derived_morita_theory.md)
+- 三点到两点的有限满射贯穿 Čech 神经、分裂图形和切片下降。补齐余单子性转为 Čech 下降所需的全图形 Beck–Chevalley 条件。正则上满给出态射下降，Barr 正合性用于一般对象下降；Galois 分类区分一般单子扩张的预群胚与正规扩张的内部群胚。 [第三十五章](35_barr_beck_lurie_monadicity_and_descent.md) · [第五十一章](51_categorical_galois_theory_descent_and_effective_descent.md)
+- 高阶代数先讲 active/inert 分解和普通代数的恢复，再进入模、bar 与 Morita 等价。二维拓扑场论与因子化同调集中为章末选读。复核同一双边 bar 在集合中给出单点、在空间中给出分类空间的计算，并直接由非退化配对推导 Frobenius 恒等式。 [第二十二章](22_higher_algebra_and_infinity_operads.md)
+- 综合题增加按阅读进度查题的入口。第 3、5、6、10、12、17、30 题改为完整计算，分别检验预层自变换、Day 卷积、层下降、heart 中的核与余核、$E_2$ 乘法、有限滤过微分及实复标量下降。 [综合题](COMPREHENSIVE_EXERCISES.md) · [综合题解](COMPREHENSIVE_SOLUTIONS.md)
+
+## 2026-12-10 教材结构与例题复校
+
+- 主线分别取第一至第七章和第十七至第十九章。高阶路线先建立拟范畴、映射空间与纤维化。二维工具和模型比较集中供选读，walking adjunction 和带标记模型移到章内的主线之后。将第五十六章的幂等分裂置于第二十四章的 Cauchy 完备化之前。[总目录](README.md)
+- 普通范畴部分用同一个 $[1]$ 上的预层计算 Yoneda 对应、逐点等化子、密度分解与沿 Yoneda 的 Kan 延拓。右 Kan 公式由左 Kan 证明对偶推出。高阶部分用同一个群胚 $BC_2$ 计算同伦拉回和 Cartesian 截面，并比较离散空间反射内外的推出。[第二章](02_universal_properties_and_yoneda.md) [第十八章](18_limits_adjunctions_in_infinity_categories.md) [第二十三章](23_presentable_infinity_categories_and_localizations.md)
+- 增补了有限生成模未必为 $\omega$-紧对象、两次 plus 的作用不同、具右伴随的广义点可能不可表等边界算例。合并第二十四、五十六章的 Karoubi 论证，补足依赖和基变换的典范 mate 计算与普通右推前的映射空间判别。[第十二章](12_presentable_and_accessible_categories.md) [第十四章](14_sites_sheaves_and_topoi.md) [第二十四章](24_profunctors_cauchy_completion_and_correspondences.md) [第二十八章](28_six_functor_formalism_base_change_and_projection_formula.md)
+- 精简第四十二章等应用专题的重复说明，改以可追踪的计算导入外部输入，并同步改写相应题解。第四十二章区分不交乘法、Weiss 下降、乘法性与局部常值，第四十三章用收敛列检验点值能否检测凝聚态射为同构。[第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md) [第四十三章](43_condensed_sets_solid_modules_and_analytic_categories.md)
+
+## 2026-12-10 并行审校
+
+- 按章节依赖将目录分为八编。原章号继续用于正文、题解和文献定位。目录将 end/coend 放在 Day 卷积和富范畴之前，将正交与弱因子化放在模型范畴之前，将可表现性放在高阶 topos 之前。见 [总目录](README.md)。
+- 重新核对普通范畴部分的反例、左右伴随判别、局部有限可表现性的生成方式、模范畴的余极限及层化。附录补齐宇宙大小边界、普通 nerve 内角长边的一致性和 Cartesian 末角提升条件。
+- 高阶层论分别陈述 Čech 下降、超下降、超完备化与 Postnikov 收敛。高阶代数区分一般 $\infty$-operad 的公理与对称幺半 $\infty$-范畴的额外提升要求。可达性的 Ind 刻画以等价于 $\operatorname{Ind}_\kappa(C)$ 表述。
+- 统一第三十二章和题解对 telescope conjecture 的陈述。高度 $0,1$ 成立。对每个素数的每个高度 $n\ge2$，反例见 [Burklund–Hahn–Levy–Schlank，定理 A](https://arxiv.org/abs/2310.17459)。
+
+## 逐轮审校项目
+
+- [x] 在导言或具体回指处说明先修知识。
 - [x] 所有新增符号是否进入 `NOTATION.md`。
 - [x] 每个定义是否说明所在宇宙或范畴。
 - [x] 每个非平凡命题是否带完整证明或外部输入来源。
@@ -18,7 +63,7 @@
 - [x] 新外部输入定理是否进入 `THEOREM_DEPENDENCIES.md`。
 - [x] 章节资料源是否进入 `CHAPTER_SOURCE_NOTES.md`。
 
-## 已知外部边界
+## 既有审校覆盖与外部输入
 
 - 附录 A 现把嵌套 Grothendieck universes 与 $\mathcal V$-小选择明确列为元理论假设，并证明 $\mathbf{Set}_{\mathcal U}$、$\mathbf{Cat}_{\mathcal U}$、$\operatorname{Nat}$、函子范畴、预层范畴、锥范畴和逗号范畴的大小结论；“所有小极限”固定指 $\mathcal U$-小索引，且已有 $\mathcal V$-小积失败的边界例子。
 - 序章至第二章已完成 OET 基础重校：第一章补全“拟逆数据当且仅当完全忠实且本质满”的双向证明并隔离选择使用；第二章区分协变/反变泛元素，补全 Yoneda 在对象和预层两个变量上的自然性，明确表示只唯一到保持泛元素的同构，并用 $BC_2$ 表示给出真正的逐对象非自然反例。原先前置使用第三章余极限语言的“Yoneda 计算原则”已移除。
@@ -36,7 +81,7 @@
 - $\mathbf{Prof}$ 双范畴相干性、高阶 equipment、Brown 表示性、presentable 稳定商、dg 模模型结构、dg nerve 稳定性、导出 Morita 定理、Hochschild 型 Morita 不变性以及具体几何理论中的六操作存在性仍为外部输入。
 - 第二十九至第三十三章已进入终稿化第八轮：第二十九章补入 relative functor 的局部化导出、只倒置同构时的 nerve 恢复和 Dwyer-Kan equivalence 的 $2$-out-of-$3$；第三十章修正 flasque swindle 的加性证明，并补入 localizing invariant 的零判别、additive invariant 的直和公式和 derived Morita 不变性。
 - 第三十一至第三十三章补入 recollement 闭支撑 heart、$E$-equivalence、Bousfield equivalent 谱、等价运输 t-结构、heart 和伴随的形式命题。
-- Simplicial localization、hammock localization、Bergner-Joyal/Rezk 模型比较、Drinfeld quotient 构造、universal motives、K/HH/THH 局部化、perverse t-结构存在性、BBD gluing、Verdier 对偶 t-exactness、Morava $K$ 理论、Hopkins-Smith 定理、周期性定理、telescope conjecture、fracture square、Bernstein inequality、Riemann-Hilbert、$D$-module 六操作和 Kashiwara equivalence 仍为外部输入。
+- Simplicial localization、hammock localization、Bergner-Joyal/Rezk 模型比较、Drinfeld quotient 构造、universal motives、K/HH/THH 局部化、perverse t-结构存在性、BBD gluing、Verdier 对偶 t-exactness、Morava $K$ 理论、Hopkins-Smith 定理、周期性定理、telescope conjecture 的反例定理、fracture square、Bernstein inequality、Riemann-Hilbert、$D$-module 六操作和 Kashiwara equivalence 仍为外部输入。
 - 第三十四至第三十八章已进入终稿化第九轮：第三十四章补入派生仿射拉回公式、cotangent complex 零判别和点处切映射的表示性来源；第三十五章补入 comparison functor 与遗忘函子的关系、单子性在等价替换下不变和恒等 Cech descent；第三十六章补入由 $\operatorname{QCoh}$ 判别栈等价、由 $f^*$ 重构态射和 $BG$ 基点环路的张量自同构解释。
 - 第三十七至第三十八章补入支撑对平移、三角、张量幂的形式性质、Balmer spectrum 对 tt-functor 的反变函子性、相对 $K/TC$、相对 cyclotomic trace、$THH$ exact sequence 的零判别和相对不变量的 Morita 不变性。
 - Derived/spectral stack representability、QCoh compact generation、Lurie-Pridham formal moduli、IndCoh/singular support、Barr-Beck-Lurie、comonadic Barr-Beck、faithfully flat descent、经典/高阶 Tannaka、$\operatorname{QCoh}(BG)\simeq\operatorname{Rep}(G)$、Balmer 分类定理、$\operatorname{Spc}(\operatorname{Perf}(R))$ 计算、有限谱 Balmer spectrum、THH localizing 性、cyclotomic refinement、TC 公式、cyclotomic trace 和 DGM 定理仍为外部输入。
@@ -63,7 +108,7 @@
 - 范围边界已在附录 F 固定：修订范围控制在范畴论本体；外部领域深定理只登记为外部输入，不在本书内部闭合。
 - 附录 G 已固定终稿化标准；本轮已按该附录完成统一审查。
 
-## 出版级收口结果
+## 既有题解与引用审校
 
 1. 第三至第二十八章的短答案已抽查；第九至第十六章和第二十二、二十三、二十六章中最薄的核心条目已升级为逐步证明或可核查说明。
 2. 可达、可表现、sketch、doctrine、局部化、正交/弱因子化系统、Karoubi/Cauchy completion 和 $\infty$-cosmos 的内部依赖链已保持在范畴论本体范围内，外部领域深定理继续作为外部输入。

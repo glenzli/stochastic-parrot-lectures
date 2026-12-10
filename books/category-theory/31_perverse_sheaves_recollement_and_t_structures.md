@@ -1,18 +1,16 @@
 # 第三十一章：Perverse sheaves、recollement 与 t-结构
 
-普通 cohomological t-structure 不会同时尊重分层空间的维数和 Verdier 对偶。Perverse t-structure 通过每个 strata 上的支撑与余支撑消失条件重新放置 cohomological degrees，其 heart 中的对象才是 perverse sheaves。开闭分解给出的 recollement 允许从开子空间与闭子空间粘合 t-structure，也解释 intermediate extension $j_{!*}$ 的唯一性。本章以复代数簇或合理层化空间的 constructible derived category 为模型，逐步推导这些范畴论结构。
-
-所需语言是稳定 $\infty$-范畴、t-structure、heart、六操作和 Verdier 对偶。维数函数、stratification 与 constructibility 假设会在定理处固定；decomposition theorem 等几何深定理只作为外部输入，不从形式 recollement 误推。
+同一个局部系统在光滑复曲线上要放在次数 $-1$，在一点上则要放在次数 $0$，才能成为反常层（perverse sheaf）。反常 t-结构把这些平移写成各层上的支撑与余支撑条件。球去掉原点后，开部的常值局部系统有多种延拓，原点上的茎与余茎会决定哪一种是中间延拓。开闭分解的六操作沿用[第二十八章](28_six_functor_formalism_base_change_and_projection_formula.md)的记号。
 
 ## 31.1 可构造导出范畴与层化
 
-**定义 31.1.** 设 $X$ 为带有限 Whitney stratification 的空间，层分解为
+**定义 31.1.** 设 $X$ 为复代数簇的解析化，或有限维复解析空间，给定由光滑复子流形组成的 Whitney 层化。以下固定一份有限层化
 
 $$
 X=\bigsqcup_{\alpha\in A}S_\alpha.
 $$
 
-本章固定系数域 $\Lambda$。可构造导出范畴 $D^b_c(X,\Lambda)$ 是 $D^b(X,\Lambda)$ 中那些对象 $K$，使得每个 cohomology sheaf $H^i(K)$ 在每个 stratum $S_\alpha$ 上局部常值且 stalk 为有限维 $\Lambda$-向量空间。一般 Noetherian 系数环也有相应理论，但 Verdier 对偶和有限性假设需要另行调整。
+本章固定系数域 $\Lambda$。写 $D^b_c(X,\Lambda)$ 表示 $D^b(X,\Lambda)$ 中的可构造复形 $K$，其中每个上同调层 $H^i(K)$ 在各 $S_\alpha$ 上局部常值，且茎为有限维 $\Lambda$-向量空间。在代数情形处理一般态射时允许改取相容的代数 Whitney 加细。有限维性用于对偶与有界性的结论。若把域换为一般 Noetherian 系数环，需另行指定对偶、有限性和所用的 t-结构。
 
 **定义 31.2.** 对 stratum 嵌入 $i_\alpha:S_\alpha\hookrightarrow X$，称
 
@@ -24,13 +22,7 @@ $$
 
 **命题 31.3.** 对有限层化，stratum restrictions $\{i_\alpha^*\}_{\alpha\in A}$ 联合保守。
 
-**证明.** 对 strata 数目归纳。取开 stratum $j:U\hookrightarrow X$，令闭补为 $i:Z\hookrightarrow X$。若所有 stratum restrictions 均为零，则 $j^*K\simeq0$，而归纳假设给出 $i^*K\simeq0$。Recollement 的余纤维序列
-
-$$
-j_!j^*K\to K\to i_*i^*K
-$$
-
-两端为零，故 $K\simeq0$。这些限制函子正合；对态射取余纤维后还可知它们联合反映等价。$\square$
+**证明.** 每个点 $x\in X$ 属于某个 $S_\alpha$，且 $(i_\alpha^*K)_x\simeq K_x$。若所有 $i_\alpha^*K$ 为零，则 $K$ 的每个上同调层在所有点的茎都为零，所以 $K\simeq0$。限制函子正合，将此论证应用到任意态射的余纤维可知它们联合反映等价。$\square$
 
 ## 31.2 标准 t-结构与 perverse t-结构
 
@@ -46,7 +38,7 @@ $$
 
 其 heart 是可构造 sheaves 的阿贝尔范畴。
 
-**定义 31.5.** 设 $X$ 为复代数簇或复解析空间，取 middle perversity。定义
+**定义 31.5.** 在定义 31.1 的语境中，取中间反常度（middle perversity），定义
 
 $$
 {}^pD^{\le0}(X)=
@@ -64,9 +56,9 @@ $$
 \operatorname{Perv}(X)={}^pD^{\le0}(X)\cap{}^pD^{\ge0}(X)
 $$
 
-是阿贝尔范畴。
+是阿贝尔范畴。见 [BBD，*Faisceaux pervers*，§§1.4、2.1](https://publications.ias.edu/deligne/paper/396) 及 [Maxim–Schürmann，*Constructible sheaf complexes in complex geometry and applications*，Theorem 2.18](https://people.math.wisc.edu/~lmaxim/handbook.pdf)。
 
-**例子 31.7.** 若 $X$ 是光滑纯 $d$ 维复流形，则局部系统 $L[d]$ 是 perverse sheaf。这里平移 $[d]$ 反映了 perverse t-结构按复维数重新归一化。
+**例子 31.7.** 在以单个 stratum 看待的纯 $d$ 维复流形 $X$ 上，有限秩局部系统 $L$ 给出 perverse sheaf $L[d]$。此时 $i^*=i^!=\operatorname{id}$，两条消失条件合起来要求上同调集中于次数 $-d$。
 
 **命题 31.8.** 若 $X$ 为一点，则 $\operatorname{Perv}(X)$ 等于有限维 $\Lambda$-模范畴。
 
@@ -74,7 +66,9 @@ $$
 
 ## 31.3 Recollement 与 t-结构粘合
 
-**定义 31.9.** 设 $j:U\hookrightarrow X$ 为开嵌入，$i:Z\hookrightarrow X$ 为闭补。一个 t-结构在 recollement 下由 $U$ 与 $Z$ 上 t-结构粘合，若
+本章在可构造有界范畴中使用开闭分解时，$Z$ 是相容层化中的闭层并，$U$ 取诱导层化。对解析开嵌入的一般输入 $K$，要先确认 $j_!K$ 相对于 $X$ 的某个相容 Whitney 层化可构造，随后 $Rj_*K\simeq Rj_*j^*j_!K$ 也可构造。更一般地，复代数态射的 $Rf_*,Rf_!$ 保持代数可构造有界复形。对解析态射，$f$ 在复形的支撑上适当是一个充分条件。见 [Maxim–Schürmann，Theorems 2.5–2.6](https://people.math.wisc.edu/~lmaxim/handbook.pdf)。
+
+**定义 31.9.** 设 $j:U\hookrightarrow X$ 为开嵌入，$i:Z\hookrightarrow X$ 为闭补，并在相关有界可构造范畴上有第 28 章所述的 recollement。一个 t-结构在该 recollement 下由 $U$ 与 $Z$ 上 t-结构粘合，若
 
 $$
 K\in D^{\le0}(X)\iff j^*K\in D^{\le0}(U),\ i^*K\in D^{\le0}(Z),
@@ -90,7 +84,7 @@ $$
 D(Z)\rightleftarrows D(X)\rightleftarrows D(U)
 $$
 
-中，任给 $D(Z)$ 和 $D(U)$ 上的 t-结构，公式 31.9 定义 $D(X)$ 上唯一的粘合 t-结构；不需另加两侧 t-结构之间的相容条件。Perverse t-结构可由 strata 上按复维数平移的标准 t-结构逐层粘合得到。
+中，任给 $D(Z)$ 和 $D(U)$ 上的 t-结构，公式 31.9 定义 $D(X)$ 上唯一的粘合 t-结构。Perverse t-结构按照闭层与其开补的分解，由 strata 上按复维数平移的标准 t-结构逐层粘合得到。见 [BBD，*Faisceaux pervers*，Théorème 1.4.10](https://publications.ias.edu/sites/default/files/Faisceaux%20pervers.pdf#page=49)。
 
 **命题 31.11.** 若 $X=U\sqcup Z$ 的 perverse t-结构由 $U,Z$ 粘合，则 $K\in\operatorname{Perv}(X)$ 当且仅当
 
@@ -114,26 +108,34 @@ $$
 
 ## 31.4 中间延拓
 
-**定义 31.12.** 对开嵌入 $j:U\hookrightarrow X$，perverse heart 上有左正合或右正合的延拓函子。中间延拓 $j_{!*}$ 定义为
+**定义 31.12.** 在由 $U$ 与闭补粘合的 perverse t-结构下，定义 heart 上的中间延拓
 
 $$
 j_{!*}P=\operatorname{im}\bigl({}^pj_!P\to{}^pj_*P\bigr),
 $$
 
-其中 ${}^pj_!,{}^pj_*$ 表示取 perverse cohomology 后的相应 heart 函子。
+其中 ${}^pj_!P={}^{p}H^0(j_!P)$，${}^pj_*P={}^{p}H^0(Rj_*P)$。态射由 $j_!P\to Rj_*P$ 诱导，像取在反常 heart 中。$j^*$ 在 heart 上正合，这两个函子分别是它的左伴随与右伴随，分别右正合与左正合。
 
-**外部输入定理 31.13.** 若 $P\in\operatorname{Perv}(U)$，则 $j_{!*}P$ 是 $\operatorname{Perv}(X)$ 中唯一满足下列条件的对象：
+**外部输入定理 31.13.** 若 $P\in\operatorname{Perv}(U)$，则中间延拓 $j_{!*}P$ 连同其开部限制的识别，由下列条件刻画，且在保持该识别的唯一同构意义下唯一：
 
-1. $j^*j_{!*}P\simeq P$；
+1. 给定 $j^*j_{!*}P\simeq P$。
 2. 没有非零 subobject 或 quotient object 支撑在 $Z=X\setminus U$ 上。
 
-**命题 31.14.** 若 $P$ 是 simple perverse sheaf，则 $j_{!*}P$ 也是 simple，假设 $U$ 在支撑中稠密。
+这里的支撑条件等价于施加 $j^*$ 后为零。见 [BBD，*Faisceaux pervers*，§1.4](https://publications.ias.edu/deligne/paper/396) 及 [Maxim–Schürmann，Proposition 2.44](https://people.math.wisc.edu/~lmaxim/handbook.pdf)。
+
+**证明.** 记 $L={}^pj_!P$、$R={}^pj_*P$。对闭支撑对象 $Q$，由伴随知 $\operatorname{Hom}(L,Q)=0=\operatorname{Hom}(Q,R)$。因此 $L\to\operatorname{im}(L\to R)$ 排除了非零闭支撑商，而 $\operatorname{im}(L\to R)\hookrightarrow R$ 排除了非零闭支撑子对象。限制到开部，$L\to R$ 成为恒等，故其像的开部为 $P$。反过来，若 $K$ 满足两条条件，则伴随给出 $L\to K\to R$，限制后都为恒等。由于 $j^*$ 正合，第一箭头的余核与第二箭头的核都支撑在闭补上，从而都为零。这就把 $K$ 识别为像。两个相容的识别之差在开部为零，其像是闭支撑子对象，故识别唯一。$\square$
+
+**命题 31.14.** 若 $P$ 是 simple perverse sheaf，则 $j_{!*}P$ 也是 simple。
 
 **证明.** 设 $0\ne Q\subseteq j_{!*}P$ 是 perverse subobject。限制到 $U$ 得 $j^*Q\subseteq P$。因 $P$ simple，$j^*Q$ 为 $0$ 或 $P$。若 $j^*Q=0$，则 $Q$ 支撑在 $Z$ 上，与中间延拓无非零闭支撑 subobject 矛盾。故 $j^*Q=P$。此时 quotient $j_{!*}P/Q$ 限制到 $U$ 为零，故支撑在 $Z$ 上；中间延拓无非零闭支撑 quotient，因此 quotient 为零，$Q=j_{!*}P$。$\square$
 
+**穿孔球的计算.** 令 $X$ 为 $\mathbb C^d$ 中以 $0$ 为心的开球，$d\ge 1$，$U=X\setminus\{0\}$，$i:\{0\}\hookrightarrow X$。取 $P=\Lambda_U[d]$。因为小穿孔球形变收缩到 $S^{2d-1}$，$i^*Rj_*P$ 的非零上同调次数为 $-d$ 与 $d-1$，各为 $\Lambda$。当 $d\ge 2$，次数 $d-1$ 违反闭层上的支撑条件，故普通导出直接像已经越过反常 heart 的边界。
+
+常值复形 $\Lambda_X[d]$ 的茎是 $\Lambda[d]$，余茎由小球与穿孔小球的相对上同调计算，是 $\Lambda[-d]$。它在开部是 $P$，在原点同时满足 31.5 的两条不等式。对任意有限维 $\Lambda$-向量空间 $V$，$\operatorname{Hom}(V,i^!\Lambda_X[d])$ 和 $\operatorname{Hom}(i^*\Lambda_X[d],V)$ 都为零。由伴随和命题 31.17，这排除了非零闭支撑子对象和商对象。于是定理 31.13 给出 $j_{!*}P\simeq\Lambda_X[d]$。
+
 ## 31.5 Verdier 对偶与 perverse heart
 
-**外部输入定理 31.15.** Verdier duality $\mathbb D_X$ 交换 perverse t-结构的两半：
+**外部输入定理 31.15.** 在定义 31.1 的域系数、有限维可构造情形下，Verdier 对偶 $\mathbb D_X$ 是反等价，并交换 perverse t-结构的两半：
 
 $$
 \mathbb D_X({}^pD^{\le0})={}^pD^{\ge0},\qquad
@@ -145,6 +147,8 @@ $$
 $$
 \operatorname{Perv}(X)^{op}\simeq\operatorname{Perv}(X).
 $$
+
+**次数怎样交换.** Verdier 对偶是反等价且满足 $i_\alpha^!\mathbb D_X K\simeq\mathbb D_{S_\alpha}(i_\alpha^*K)$、$i_\alpha^*\mathbb D_X K\simeq\mathbb D_{S_\alpha}(i_\alpha^!K)$。见 [Maxim–Schürmann，Corollary 2.11](https://people.math.wisc.edu/~lmaxim/handbook.pdf)。在复维数为 $d$ 的层上，对偶化复形为 $\Lambda[2d]$，茎的有限维对偶把次数 $r$ 变成 $-r-2d$。于是 $r\le-d$ 恰好对应 $-r-2d\ge-d$，反向同理。这给出两半的交换。
 
 **命题 31.16.** 若 $P\in\operatorname{Perv}(U)$，则
 
@@ -180,7 +184,7 @@ $$
 
 ## 31.6 Nearby cycles 与 vanishing cycles 入口
 
-**定义 31.18.** 设 $f:X\to\mathbb C$ 为复代数或复解析映射，$i:X_0=f^{-1}(0)\hookrightarrow X$，$j:X_\eta=X\setminus X_0\hookrightarrow X$。固定方差为
+**定义 31.18.** 设 $f:X\to\mathbb C$ 为复代数或复解析映射，$i:X_0=f^{-1}(0)\hookrightarrow X$，$j:X_\eta=X\setminus X_0\hookrightarrow X$。沿 $f|_{X_\eta}$ 拉回 $\mathbb C^\times$ 的普遍覆盖，记所得覆盖为 $p:\widetilde X_\eta\to X_\eta$。邻近循环（nearby cycles）取 $R\psi_f(K)=i^*R(j\circ p)_*p^*K$。消失循环（vanishing cycles）取专化映射 $i^*K\to R\psi_f(j^*K)$ 的余纤维。两者的方差如下。
 
 $$
 R\psi_f:D^b_c(X_\eta,\Lambda)\to D^b_c(X_0,\Lambda),
@@ -188,21 +192,25 @@ R\psi_f:D^b_c(X_\eta,\Lambda)\to D^b_c(X_0,\Lambda),
 R\phi_f:D^b_c(X,\Lambda)\to D^b_c(X_0,\Lambda).
 $$
 
+这里代数情形使用代数可构造复形。在解析情形，式中 $D^b_c(X_\eta,\Lambda)$ 限于能延拓成 $X$ 上有界可构造复形的输入。
+
 **外部输入定理 31.19.** 在上述复代数或复解析可构造语境中，存在标准 distinguished triangle
 
 $$
 i^*K\longrightarrow R\psi_f(j^*K)\longrightarrow R\phi_f(K)\longrightarrow i^*K[1].
 $$
 
-在 middle perversity 约定下，$R\psi_f[-1]$ 与 $R\phi_f[-1]$ 对 perverse t-结构 t-exact；monodromy 版本还带有典范自同构。
+这些函子产生有界可构造复形，目标层化可按 $f$ 加细。中间反常度下，$R\psi_f[-1]$ 与 $R\phi_f[-1]$ 对相应的 perverse t-结构 t-exact。普遍覆盖的甲板变换给出 monodromy。见 [Maxim–Schürmann，§4.1 与 Theorem 4.22](https://people.math.wisc.edu/~lmaxim/handbook.pdf)。
 
-**注 31.20.** 这些函子是六操作、monodromy 和层化奇异性相互作用的入口。完整理论需要 étale 或解析 topology、monodromy action 和 vanishing cycle functor 的构造，本书当前只记录范畴论位置。
+**注 31.20.** 当 $f$ 是复圆盘的坐标且 $K=\Lambda_X[1]$ 时，小穿孔圆盘在指数普遍覆盖下的原像是一个左半平面。它可缩，故 $R\psi_f(j^*K)\simeq\Lambda[1]$，专化映射由常值截面的限制给出，是等价。此时 $R\phi_f(K)\simeq0$，而 $R\psi_f(j^*K)[-1]\simeq\Lambda$，正好落在一点上的反常 heart。
 
 ## 31.7 分层几何中的 heart
 
-Perverse t-结构由 restriction/corestriction 的维数不等式定义，也可通过 recollement 逐层粘合。其 heart 是阿贝尔范畴，稳定地承载中间延拓、Verdier 对偶、nearby cycles 和 vanishing cycles。范畴论上，perverse sheaves 展示了 t-结构、六操作、局部-整体粘合和对偶性如何共同产生新的 abelian category。
+穿孔球的计算把两种问题分开了。层化和有限性保证导出延拓仍然可构造，原点上的次数决定它是否在反常 heart 中。中间延拓由后一个条件及闭补上没有子商来判别。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第三十一章)
 
 **练习 31.1.** 定义可构造导出范畴 $D^b_c(X,\Lambda)$。
 
@@ -218,7 +226,7 @@ Perverse t-结构由 restriction/corestriction 的维数不等式定义，也可
 
 **练习 31.7.** 用粘合条件刻画 $K\in\operatorname{Perv}(X)$。
 
-**练习 31.8.** 定义中间延拓 $j_{!*}$。
+**练习 31.8.** 定义中间延拓 $j_{!*}$。在本章的穿孔球中，取 $d\ge 2$，计算 $i^*Rj_*\Lambda_U[d]$ 的上同调，并判断 $Rj_*\Lambda_U[d]$ 是否在反常 heart 中。
 
 **练习 31.9.** 证明中间延拓无非零闭支撑 subobject 或 quotient 的唯一性推出 simple 对象保持 simple。
 

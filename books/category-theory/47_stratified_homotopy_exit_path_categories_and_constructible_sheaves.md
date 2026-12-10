@@ -1,8 +1,6 @@
 # 第四十七章：层化同伦、Exit-path 范畴与可构造 Sheaves
 
-局部常值 sheaf 由基本 $\infty$-groupoid 的表示分类；层化空间上，sheaf 只要求在每个 stratum 内局部常值，并允许跨层发生单向 specialization。Exit-path $\infty$-category 把可从较奇异层“退出”的层化路径及其高阶同伦编码起来，constructible sheaves 因而可描述为其到目标范畴的函子。这个对应把 strata 上的局部系统和跨层粘合数据统一为一个范畴对象。
-
-本章使用 sheaves、$\infty$-categories、singular complexes 和 stratified spaces。Exit-path 分类需要 conical、locally contractible 等温和性条件；方差取决于 sheaf 还是 cosheaf，正文会固定方向而不把二者混同。
+穿孔圆盘上的局部系统由绕原点的 monodromy 控制。要在原点添一个茎，还须指定它怎样与穿孔圆盘上的数据相容。Exit-path $\infty$-范畴把层内同伦和从闭层到开层的方向一起编码。本章沿用[第二十一章](21_higher_topos_theory.md)的超层和[第二十八章](28_six_functor_formalism_base_change_and_projection_formula.md)的开闭粘合，用圆盘算出这一分类中的粘合目标。
 
 ## 47.1 层化空间
 
@@ -12,37 +10,37 @@ $$
 \pi:X\to P
 $$
 
-到偏序集 $P$ 的 Alexandrov 拓扑，使每个纤维 $X_p=\pi^{-1}(p)$ 称为 stratum。
+到偏序集 $P$ 的 Alexandrov 拓扑。这里开集是向上封闭的子集。每个纤维 $X_p=\pi^{-1}(p)$ 称为 stratum。
 
-**定义 47.2.** 层化空间称为 conically stratified，若每点邻域同胚于
+**定义 47.2.** 层化空间称为锥形层化（conically stratified），若每个 $x\in X_p$ 都有层化开邻域同胚于
 
 $$
-\mathbb R^k\times C(L)
+V\times C(L),
 $$
 
-并且层化由 $L$ 的层化和 cone point 诱导。
+其中 $V$ 经由锥顶切片与 $X_p$ 中的开邻域等同，$L$ 由 $P_{>p}$ 层化，$C(L)=\{*\}\sqcup(L\times\mathbb R_{>0})$ 为开锥。含锥顶的开集包含某个 $\{*\}\cup(L\times(0,\epsilon))$，离开锥顶用乘积拓扑。$V\times\{*\}$ 标为 $p$，其余层标由 $L$ 决定。见 [Lurie，*Higher Algebra*，Definitions A.5.3、A.5.5](https://www.math.ias.edu/~lurie/papers/HA.pdf)。
 
-**例子 47.3.** 带有限 Whitney stratification 的复代数簇在合适拓扑口径下给出 conically stratified spaces 的主要来源。
+**例子 47.3.** $\mathbb C^d$（$d\ge1$）按原点和其开补分成两层。原点处用极坐标得到球面 $S^{2d-1}$ 的开锥，非原点处的小球完全位于开层。由此得到一个锥形层化的 Whitney 层化例子。
 
 ## 47.2 Exit paths
 
-**定义 47.4.** 层化空间 $X\to P$ 中的 exit path 是路径 $\gamma:[0,1]\to X$，使其所在 stratum 随时间只能沿偏序向“较大”层移动：若 $t\le t'$，则 $\pi(\gamma(t))\le\pi(\gamma(t'))$。
+**定义 47.4.** 层化空间 $X\to P$ 中，宽泛意义的 exit path 是路径 $\gamma:[0,1]\to X$，其层标随时间非降，即 $t\le t'$ 蕴含 $\pi(\gamma(t))\le\pi(\gamma(t'))$。下文构造单纯集时进一步固定每个单纯形的层化。
 
-**定义 47.5.** Exit-path $\infty$-category $\operatorname{Exit}(X)$ 的对象为 $X$ 的点。其 $n$-单纯形不是任意连续映射 $\Delta^n\to X$：先给 $\Delta^n$ 赋由顶点次序诱导的标准层化，并选非降链
+**定义 47.5.** Exit-path 单纯集 $\operatorname{Exit}(X)$ 的顶点是 $X$ 的点。对拓扑单纯形 $|\Delta^n|$ 上的点 $(t_0,\ldots,t_n)$，其标准层标号是满足 $t_i>0$ 的最大下标 $i$。选一条非降链
 
 $$
 p_0\le p_1\le\cdots\le p_n
 $$
 
-作为到 $P$ 的层标号；一个 exit-simplex 是与这些层化相容的 stratified map
+作为 $[n]\to P$ 的层标号。一个 exit-simplex 是保持层标号的连续映射
 
 $$
-\Delta^n\longrightarrow X.
+|\Delta^n|\longrightarrow X.
 $$
 
-面与退化由标准单纯形的 stratified maps 诱导。
+面与退化由单调映射 $[m]\to[n]$ 对应的仿射映射诱导，它把最大非零坐标的下标送到对应下标。按这个约定，跨层的 $1$-单纯形在起点位于较低层，从任意正参数起位于较高层。若路径先在闭层停留一段正时间才退出，它仍满足 47.4 的单调性，但不满足此处的跨层 $1$-单纯形约定。
 
-**外部输入定理 47.6.** 若 $X$ conically stratified、paracompact，且 strata 与 links 满足通常局部可缩性条件，则 exit simplicial set 是 quasi-category。
+**外部输入定理 47.6.** 若 $X$ 锥形层化，则层标投影 $\operatorname{Exit}(X)\to N(P)$ 是内纤维化（inner fibration），故 $\operatorname{Exit}(X)$ 是拟范畴。其等价正是留在单个 stratum 内的路径。见 [Lurie，*Higher Algebra*，Definition A.6.2 与 Theorem A.6.4](https://www.math.ias.edu/~lurie/papers/HA.pdf)。
 
 **命题 47.7.** 若 $X$ 只有一个 stratum，则 $\operatorname{Exit}(X)$ 等价于 $X$ 的 fundamental $\infty$-groupoid。
 
@@ -50,9 +48,9 @@ $$
 
 ## 47.3 两层空间的方向性
 
-**命题 47.8.** 设 $X$ 有闭层 $Z$ 和开层 $U$，偏序取 $Z<U$。Exit path 可从 $Z$ 进入 $U$，但不可从 $U$ 进入 $Z$。
+**命题 47.8.** 设 $X$ 有闭层 $Z$ 和开层 $U$，偏序取 $Z<U$。若 exit path 跨层，则从 $Z$ 进入 $U$。
 
-**证明.** 若路径从 $Z$ 到 $U$，则层标号从 $Z$ 增大到 $U$，满足 $Z\le U$。若路径从 $U$ 到 $Z$，则存在 $t<t'$ 使标号从 $U$ 变为 $Z$，这要求 $U\le Z$，与偏序 $Z<U$ 矛盾。因此后者不是 exit path。$\square$
+**证明.** 由定义，exit path 的层标号非降，故一旦进入 $U$ 就只能留在 $U$。例如在 $[0,\infty)$ 取两层 $\{0\}$ 与 $(0,\infty)$，定义在 $[0,1]$ 上的路径 $t\mapsto t$ 跨越两层。对两个互不连通的单点层，则不存在跨层路径。$\square$
 
 **命题 47.9.** 把 $\operatorname{Exit}(X)$ 限制到某个单独 stratum $X_p$ 内的 exit simplices，得到的 simplicial set 等于 $X_p$ 的 singular complex，因此表示 $\Pi_\infty(X_p)$。
 
@@ -60,60 +58,66 @@ $$
 
 ## 47.4 可构造 Sheaves
 
-**定义 47.10.** 设 $X$ 层化。空间值 sheaf $F$ 称为 constructible，若对每个 stratum $X_p$，限制 $F|_{X_p}$ 是 locally constant sheaf。
+**定义 47.10.** 设 $X$ 层化。空间值层 $F$ 称为可构造（constructible），若其在每个 stratum 上的限制局部常值。若从 $C$ 值超层开始，并要求到各层的超限制局部等价于常值超层，则称为超可构造。常值超层是常值预层的超层化，超限制是先取层的逆像再超完备化。参见[第二十一章](21_higher_topos_theory.md)的超下降与超完备化。
 
-**外部输入定理 47.11（Exit-path 分类）.** 在定理 47.6 的假设下，有自然等价
-
-$$
-\operatorname{Shv}_{cbl}(X;\mathcal S)\simeq
-\operatorname{Fun}(\operatorname{Exit}(X),\mathcal S).
-$$
-
-更一般地，若 presentable $\infty$-category $C$ 的极限满足该 sheaf 理论所需的可交换性，则 $C$-值 constructible sheaves 由 $\operatorname{Fun}(\operatorname{Exit}(X),C)$ 分类。本章采用 sheaf 的这一协变 exit 约定；constructible cosheaves 对应相反的方差。
-
-**命题 47.12.** 单层情形中，该定理退化为 locally constant sheaves 与 fundamental $\infty$-groupoid 表示的等价。
-
-**证明.** 由命题 47.7，$\operatorname{Exit}(X)\simeq\Pi_\infty(X)$。Constructible 条件在单层情形正是 locally constant。因此定理 47.11 给出
+**外部输入定理 47.11（Exit-path 分类）.** 设 $X$ 锥形层化，各 stratum 局部弱可缩。记 $\operatorname{Cons}^{\mathrm{hyp}}_P(X;C)$ 为超可构造的 $C$ 值超层。若 $C$ 为可表现 $\infty$-范畴，且各 stratum 上的超限制在所有 $C$ 值超层上联合保守，则
 
 $$
-\operatorname{Loc}(X;\mathcal S)\simeq\operatorname{Fun}(\Pi_\infty(X),\mathcal S),
+\operatorname{Cons}^{\mathrm{hyp}}_P(X;C)\simeq
+\operatorname{Fun}(\operatorname{Exit}(X),C).
 $$
 
-这就是局部常值 sheaves 的单值化分类。$\square$
+对紧生成的 $C$，例如 $\mathcal S$，上述保守性成立。若 $X$ 和各 stratum 上的相应层范畴都已超完备，可直接把左侧写成通常的可构造层范畴。等价在点处取茎，层的传输按 $\operatorname{Exit}(X)$ 协变。见 [Porta–Teyssier，*Topological exodromy with coefficients*，Theorem 5.4.1、Remark 5.4.2 与 Corollary 6.2.5](https://arxiv.org/abs/2211.05004)。
+
+**命题 47.12.** 单层情形中，该定理给出局部常值超层与基本 $\infty$-群胚表示的等价。
+
+**证明.** 在定理 47.11 的单层情形，$\operatorname{Exit}(X)\simeq\Pi_\infty(X)$，超可构造条件即超局部常值。因而
+
+$$
+\operatorname{Loc}^{\mathrm{hyp}}(X;\mathcal S)\simeq\operatorname{Fun}(\Pi_\infty(X),\mathcal S),
+$$
+
+在 47.11 的超完备条件下，也可将左侧理解为通常的局部常值层。$\square$
 
 ## 47.5 Recollement 与 Exit 分类
 
-**命题 47.13.** 对开闭分解 $j:U\hookrightarrow X$、$i:Z\hookrightarrow X$，constructible sheaf 由 $U$ 上对象、$Z$ 上对象和从 $Z$ 的 exit-link 到 $U$ 的相容传输数据粘合。
+**命题 47.13.** 在定理 47.11 的口径下，若 $j:U\hookrightarrow X$ 与 $i:Z\hookrightarrow X$ 分别由层指标中的开集和闭补给出，则全局超可构造层由 $F_U$、$F_Z$ 及一条 $F_Z\to i^*j_*F_U$ 的态射分类。这里的逆像按超限制理解。
 
-**证明.** Exit-path 分类把 constructible sheaf 化为函子
+**证明.** 这里用超层口径下的开闭 recollement，[Porta–Teyssier，Corollary 6.7.2](https://arxiv.org/abs/2211.05004)。全局对象可由拉回恢复：
 
 $$
-F:\operatorname{Exit}(X)\to C.
+j_*F_U\times_{i_*i^*j_*F_U}i_*F_Z.
 $$
 
-限制到 full subcategories $\operatorname{Exit}(U)$ 与 $\operatorname{Exit}(Z)$ 给出两部分数据。跨越开闭分解的非恒等信息来自从 $Z$ 中点出发并进入 $U$ 的 exit morphisms；没有从 $U$ 回到 $Z$ 的 morphisms。函子性要求这些跨层 morphisms 给出从闭层数据到开层附近数据的相容映射。$\square$
+限制到 $U$ 得 $F_U$，限制到 $Z$ 得 $F_Z$。对全局对象取两侧限制及其单位诱导的粘合态射，再作这一拉回，由两侧限制联合保守恢复原对象。这些构造在态射上也自然，给出与粘合数据范畴的等价。$\square$
+
+**穿孔圆盘的计算.** 取 $C=\mathcal D(\Lambda)$、$Z=\{0\}$，开层上的局部系统由复形 $M$ 与 monodromy $T:M\simeq M$ 给出。$i^*j_*F_U$ 由原点的小穿孔圆盘上的导出截面取茎。缩小半径的限制给出等价，因为同心穿孔圆盘的包含是同伦等价，所以任选一个小穿孔圆盘就能算此茎。这个计算是 [Porta–Teyssier，Lemma 6.7.3](https://arxiv.org/abs/2211.05004) 的圆锥例子。
+
+圆周由一个顶点与一条边组成。把沿边传输得到的截面与原截面以指定的同伦识别，给出 $\operatorname{id}_M$ 与 $T$ 的同伦等化子，即 $\operatorname{fib}(T-\operatorname{id}_M)$。因此闭层对象 $N$ 要给出一条 $N\to\operatorname{fib}(T-\operatorname{id}_M)$ 的粘合态射。若 $T=\operatorname{id}_M$，该目标为 $M\oplus M[-1]$。取 $M=\Lambda[1]$，相应上同调在 $-1$ 与 $0$ 次各有一份 $\Lambda$，恢复了第三十一章 $d=1$ 时的两个茎次数。
 
 ## 47.6 Perverse Sheaves 的范畴论影子
 
-**定义 47.14.** 层化空间上的 perverse sheaf 可视为 constructible derived sheaf，在支撑和余支撑条件下落入 perverse t-结构的 heart。
+**定义 47.14.** 在第三十一章的复代数或复解析层化和域系数口径中，反常层是反常 t-结构 heart 中的有界有限维可构造复形。所用反常度由复维数固定，见[定义 31.5](31_perverse_sheaves_recollement_and_t_structures.md)。
 
-**命题 47.15.** Exit-path 分类说明 perverse sheaf 的底层可构造信息由有向高阶范畴控制。
+**命题 47.15.** 设两层满足 47.11 与 47.14 的假设。在稳定系数下，粘合态射 $F_Z\to i^*j_*F_U$ 的纤维是闭层余限制 $i^!F$。因此对这样的两层空间，支撑和余支撑条件分别检验闭层对象和该纤维的次数。
 
-**证明.** Perverse sheaf 首先是 constructible derived sheaf。因此遗忘 t-结构条件后，它的可构造局部系统和跨层 monodromy 数据由 $\operatorname{Exit}(X)$ 上的函子编码。Perverse 条件再对这些数据施加同调维数和 exactness 限制。故 exit-path 范畴给出底层有向高阶组合骨架。$\square$
+**证明.** 在稳定范畴中，[第二十八章](28_six_functor_formalism_base_change_and_projection_formula.md)的开闭局部化三角给出 $i_*i^!F\to F\to j_*j^*F$。应用 $i^*$，利用 $i^*i_*\simeq\operatorname{id}$，得到纤维序列 $i^!F\to F_Z\to i^*j_*F_U$。故两条条件分别作用于 $F_Z$ 和此纤维，开部另须满足自身的反常条件。穿孔圆盘中，闭层维数为 $0$，故要求 $N$ 无正次上同调，而 $\operatorname{fib}(N\to\operatorname{fib}(T-\operatorname{id}_M))$ 无负次上同调。$\square$
 
 ## 47.7 层化因子化同调
 
-**外部输入定理 47.16.** 对 conically stratified manifolds，有层化版本的 $\operatorname{Disk}$-范畴和因子化同调。其系数由适合各层和链接的代数数据给出，并满足层化 excision。
+**外部输入定理 47.16.** 取锥形光滑层化空间的一类基本模型 $\mathcal B$，以及张量积逐变量保持小余极限的可表现对称幺半目标范畴。像[第四十二章](42_factorization_homology_en_algebras_and_nonabelian_poincare_duality.md)那样，把 $\operatorname{Disk}(\mathcal B)$-代数沿基本模型的有限不交并到 $\mathcal B$-流形的包含作左 Kan 延拓。所得层化因子化同调满足沿层化领圈的张量切除。基本模型和其嵌入都采用相同的切向结构。见 [Ayala–Francis–Tanaka，*Factorization homology of stratified spaces*，Definition 2.14 与 Theorem 2.43](https://arxiv.org/abs/1409.0848)。
 
-**命题 47.17.** 单层流形上的层化因子化同调恢复普通因子化同调。
+**命题 47.17.** 若只取光滑 $n$ 维的基本模型，并采用第四十二章的 framing，层化因子化同调恢复普通因子化同调。
 
 **证明.** 单层情形中允许的局部模型只有普通 $\mathbb R^n$，层化 $\operatorname{Disk}$-范畴退化为 $\operatorname{Disk}_n$，层化 open embeddings 退化为普通 open embeddings。于是左 Kan 延拓定义与第四十二章的定义相同。$\square$
 
 ## 47.8 由 exit paths 分类可构造层
 
-Exit-path $\infty$-category 把层化空间中的方向性和高阶同伦合为一个范畴对象。Constructible sheaves 被分类为 exit-path 范畴上的函子；perverse sheaves 在此基础上加入 t-结构条件；层化因子化同调则把同一局部到整体思想推广到带奇异层的流形。
+穿孔圆盘上，有向传输把闭层的茎送到开层 monodromy 的同伦不动点。反常度再约束这个茎和传输纤维的次数，因而同一份粘合数据既能用于分类，也能用于检验余支撑。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第四十七章)
 
 **练习 47.1.** 定义层化空间。
 
@@ -133,11 +137,11 @@ Exit-path $\infty$-category 把层化空间中的方向性和高阶同伦合为�
 
 **练习 47.9.** 说明单层情形如何恢复局部常值 sheaf 的分类。
 
-**练习 47.10.** 用 exit-path 描述开闭分解中的粘合数据。
+**练习 47.10.** 写出开闭分解中的粘合数据。对穿孔圆盘上的局部系统 $(M,T)$，计算闭点处的粘合目标和闭点余茎。
 
 **练习 47.11.** 说明 perverse sheaf 与 constructible sheaf 的关系。
 
-**练习 47.12.** 解释 exit-path 范畴为何是 perverse sheaf 的底层组合骨架。
+**练习 47.12.** 在命题 47.15 的两层情形下，说明如何从闭层粘合态射检验支撑与余支撑条件。
 
 **练习 47.13.** 陈述层化因子化同调。
 

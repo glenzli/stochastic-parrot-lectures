@@ -1,24 +1,22 @@
 # 第二十六章：紧生成、Brown 表示性与 Bousfield 局部化
 
-稳定 presentable $\infty$-范畴通常规模巨大，但若由一小族紧对象生成，许多全局问题可以降到这些生成元上的映射谱。Brown 表示性把保持适当余积并满足同调条件的反变函子识别为可表函子，从而导出右伴随的存在。Bousfield 局部化则通过局部对象与 acyclic 对象分解范畴，Verdier quotient 描述把指定态射强制为等价的稳定版本。本章比较这些构造，并说明紧生成在可达性与局部化保持紧对象之间的作用。
-
-所需语言是 presentable/stable $\infty$-范畴、映射谱和 t-结构。Brown 定理、compact generation 与 telescope 型结论的假设不会混用；每个局部化都会明确其 kernel、local objects、可达性及是否保持紧对象。
+第二十章算出 $D(\mathbb Z)$ 中乘以 $m\ge2$ 的余纤维是 $\mathbb Z/m$。反演 $m$ 时，这个余纤维变为零。要识别整个商范畴，还需判断哪些对象必然随它一同变为零，以及哪些紧对象能从商以前的紧对象得到。
 
 ## 26.1 紧对象与紧生成
 
-**定义 26.1.** 设 $C$ 为有小余积的 $\infty$-范畴。对象 $K\in C$ 称为 compact，若映射空间函子
+**定义 26.1.** 设 $C$ 有小滤过余极限。对象 $K\in C$ 称为紧，若映射空间函子
 
 $$
 \operatorname{Map}_C(K,-):C\to\mathcal S
 $$
 
-保持滤过余极限。若 $C$ 稳定，也常要求映射谱函子
+保持小滤过余极限。在稳定可表现情形，也可用映射谱函子
 
 $$
 \operatorname{Map}^{\operatorname{Sp}}_C(K,-)
 $$
 
-保持滤过余极限；在稳定 presentable 语境下这与上式相容。
+是否保持小滤过余极限来判别。由映射谱取无限环路空间恢复映射空间，该操作保持滤过余极限。反过来，$\Sigma^nK$ 对所有 $n\in\mathbb Z$ 都紧，故映射谱的比较映射在每个同伦群上都是同构。
 
 **定义 26.2.** 稳定 presentable $\infty$-范畴 $C$ 称为 compactly generated，若存在一小集 compact objects $\mathcal G$，使得 $X\simeq0$ 当且仅当对所有 $G\in\mathcal G$ 和所有 $n\in\mathbb Z$，
 
@@ -30,19 +28,20 @@ $$
 
 **例子 26.3.** 谱范畴 $\mathbf{Sp}$ 由 sphere spectrum $\mathbb S$ 紧生成。环谱 $R$ 的模范畴 $\operatorname{Mod}_R$ 由自由模 $R$ 紧生成。环 $A$ 的导出 $\infty$-范畴 $D(A)$ 由 $A$ 作为复形集中在 $0$ 次的对象紧生成。
 
-**命题 26.4.** 若 $C$ 由 compact objects 集合 $\mathcal G$ 生成，且 $F:C\to D$ 是保持小余积的正合函子，则 $F$ 保守当且仅当 $F$ 在 $\mathcal G$ 生成的检测族上检测零对象。
-
-**证明.** 若 $F$ 保守且 $F(X)\simeq0$，则 $F(X)\simeq F(0)$，保守性推出 $X\simeq0$，所以 $F$ 检测零对象。反过来设 $F(X)\simeq0$。对所有 $G\in\mathcal G$ 和 $n\in\mathbb Z$，若 $F$ 在生成检测族上反映零，则由 $F(X)=0$ 推出所有
+**命题 26.4.** 稳定 $\infty$-范畴之间的正合函子 $F:C\to D$ 保守，当且仅当 $F(X)\simeq0$ 蕴含 $X\simeq0$。若 $C$ 由定义 26.2 中的紧对象族 $\mathcal G$ 生成，则一个充分条件是对所有 $G\in\mathcal G$、$n\in\mathbb Z$ 和 $X\in C$，比较
 
 $$
-\pi_0\operatorname{Map}_C(\Sigma^nG,X)
+\pi_0\operatorname{Map}_C(\Sigma^nG,X)\longrightarrow
+\pi_0\operatorname{Map}_D(\Sigma^nFG,FX)
 $$
 
-为零。由于 $\mathcal G$ 生成 $C$，定义 26.2 给出 $X\simeq0$。对一般态射 $u:X\to Y$，若 $F(u)$ 为等价，则 $F(\operatorname{fib}u)\simeq0$；由刚证的零对象反映性，$\operatorname{fib}u\simeq0$，故 $u$ 为等价。$\square$
+为单射。
+
+**证明.** 若 $F$ 保守且 $F(X)\simeq0$，则 $0\to X$ 经 $F$ 后成为等价，故 $X\simeq0$。反过来，若 $F(u)$ 是等价，正合性给出 $F(\operatorname{fib}u)\simeq0$。由反映零对象得 $\operatorname{fib}u\simeq0$，所以 $u$ 是等价。在所述单射条件下，$F(X)\simeq0$ 使所有左侧群为零，定义 26.2 就给出 $X\simeq0$。$\square$
 
 ## 26.2 Localizing subcategories 与 Verdier quotient
 
-**定义 26.5.** 稳定 $\infty$-范畴 $C$ 的全子范畴 $L\subseteq C$ 称为 localizing subcategory，若它稳定，且对 $C$ 中所有小余积封闭。
+**定义 26.5.** 稳定 $\infty$-范畴 $C$ 的全子范畴 $L\subseteq C$ 称为 localizing subcategory，若它对等价、有限极限、有限余极限及 $C$ 中的所有小余积封闭。若 $C$ 可表现，该条件也给出对所有小余极限的封闭性。
 
 **定义 26.6.** 若 $L\subseteq C$ 是稳定全子范畴，Verdier quotient 或稳定商
 
@@ -58,41 +57,11 @@ $$
 
 其像为那些把 $L$ 送为零的正合函子。
 
-**外部输入定理 26.7.** 若 $C$ 是稳定 presentable $\infty$-范畴，$L\subseteq C$ 是由一小集对象生成的 localizing subcategory，则 Verdier quotient $C/L$ 存在且 presentable，商函子 $C\to C/L$ 是 accessible exact localization。
+**外部输入定理 26.7.** 若 $C$ 是稳定 presentable $\infty$-范畴，$L\subseteq C$ 是由一小集对象生成的 localizing subcategory，则 Verdier quotient $C/L$ 存在且可表现。商函子 $q:C\to C/L$ 是可达的正合局部化，有全忠实右伴随，且其核（送为零的对象组成的全子范畴）恰为 $L$。[Blumberg–Gepner–Tabuada, §5.1](https://arxiv.org/abs/1001.2282)
 
-**例子 26.8.** 在导出范畴中，把 acyclic complexes 作为 localizing subcategory 商掉，可从同伦范畴层面得到 derived category 的 Verdier quotient。稳定 $\infty$-范畴口径下，这一过程由 localization of chain complexes at quasi-isomorphisms 提升为保留映射空间的稳定局部化。
+**例子 26.8.** 设 $R$ 为环，$K(R)$ 为 $R$-模复形关于链同伦的普通同伦范畴，$\operatorname{Ac}(R)$ 为其中的无环复形全子范畴。导出范畴 $D(R)$ 在普通三角范畴层面是 Verdier 商 $K(R)/\operatorname{Ac}(R)$。若用 $\infty$-局部化反演拟同构，则由同一个弱等价类得到带映射空间的导出 $\infty$-范畴。
 
-## 26.3 Brown 表示性
-
-**定义 26.9.** 设 $C$ 是有小余积的稳定 $\infty$-范畴。函子
-
-$$
-H:C^{op}\to\mathbf{Sp}
-$$
-
-称为精确且满足 wedge axiom，若它把余纤维序列送到纤维序列，并把小余积送到小积。
-
-**外部输入定理 26.10（Brown 表示性）.** 若 $C$ 是 compactly generated stable presentable $\infty$-范畴，则每个精确且满足 wedge axiom 的函子
-
-$$
-H:C^{op}\to\mathbf{Sp}
-$$
-
-可由某个对象 $X\in C$ 表示：
-
-$$
-H(-)\simeq\operatorname{Map}^{\mathbf{Sp}}_C(-,X).
-$$
-
-这里右端是稳定 $\infty$-范畴的映射谱。下一命题关于右伴随的存在性使用 presentable 伴随函子定理，不把它与 Brown 表示性混作同一个陈述。
-
-**命题 26.11.** 若 $F:C\to D$ 是 presentable stable $\infty$-categories 之间保持小余积的正合函子，则 $F$ 有右伴随。
-
-**证明.** 因 $C,D$ presentable，第二十三章的 presentable $\infty$-范畴伴随函子定理说明保持所有小余极限的函子是左伴随。正合函子保持有限余极限，题设保持小余积；在稳定 presentable 范畴中，小余极限由小余积和有限余极限生成。因此 $F$ 保持小余极限，故有右伴随。$\square$
-
-**注 26.12.** Brown 表示性在三角范畴层面常用于证明右伴随存在；presentable $\infty$-范畴层面则由伴随函子定理给出更结构化版本。二者在稳定同伦论中相互解释。
-
-## 26.4 Bousfield localization
+## 26.3 Bousfield localization
 
 **定义 26.13.** 设 $C$ 为稳定 presentable $\infty$-范畴。Bousfield localization 是 exact accessible localization
 
@@ -104,7 +73,7 @@ $$
 
 **命题 26.14.** $L$-acyclic objects 构成 localizing subcategory，$L$-local objects 构成稳定 presentable 反射子范畴。
 
-**证明.** $L$ 正合，故若 $X\to Y\to Z$ 是余纤维序列，应用 $L$ 后仍为余纤维序列。若其中两个对象被 $L$ 送为零，则第三个也被送为零，因此 acyclic objects 稳定。$L$ 保持小余积，所以 acyclic objects 对小余积封闭，故为 localizing subcategory。局部对象是局部化的本质像，由第二十三章 accessible localization 定理，它们构成 presentable 反射子范畴；正合性保证其稳定。$\square$
+**证明.** 写 $q:C\rightleftarrows C_L:i$ 为反射，$L=iq$。因为 $L$ 正合，其核对有限极限和有限余极限封闭。若每个 $qX_j\simeq0$，则 $q(\coprod_jX_j)\simeq\coprod_jqX_j\simeq0$，因为 $q$ 是左伴随，右侧余积在 $C_L$ 中计算。这证明核对 $C$ 的小余积封闭。局部对象由第二十三章的可达局部化定理组成可表现反射子范畴。对局部对象组成的有限图形，取它在 $C$ 中的极限或余极限。$\operatorname{id}_C\to L$ 在图形上逐点等价，且 $L$ 正合，故极限或余极限仍局部。因此 $C_L$ 稳定。$\square$
 
 **命题 26.15.** 对任意 $X\in C$，存在余纤维序列
 
@@ -124,33 +93,7 @@ $$
 
 **例子 26.16.** 在谱范畴中，给定同调理论 $E$，$E$-localization 把诱导 $E_*$-同构的态射变为等价。$E$-acyclic spectra 是 $E\wedge X\simeq0$ 的谱。常见例子包括有理化、$p$-localization 和 Morava $K$-theory localization。
 
-## 26.5 Smashing localization
-
-**定义 26.17.** 谱范畴或闭幺半稳定 presentable $\infty$-范畴中的 Bousfield localization $L$ 称为 smashing，若存在对象 $E$，使得
-
-$$
-LX\simeq E\otimes X
-$$
-
-对所有 $X$ 自然成立。谱范畴中写为 $LX\simeq E\wedge X$。
-
-**命题 26.18.** 若 $L$ 是 smashing localization，则 $L$ 保持所有小余极限。
-
-**证明.** 函子 $E\otimes-$ 是左伴随，因此保持所有小余极限。若 $L\simeq E\otimes-$，则 $L$ 也保持所有小余极限。$\square$
-
-**例子 26.19.** 有理化 $X\mapsto H\mathbb Q\wedge X$ 是 smashing localization。某些 chromatic localization 是 smashing，某些则不是；这正是稳定同伦论中 telescope conjecture 等问题的背景。
-
-## 26.6 紧对象与局部化的相互作用
-
-**外部输入定理 26.20.** 设 $C$ 为 compactly generated stable presentable $\infty$-category，$L\subseteq C$ 为由 compact objects 集合生成的 localizing subcategory。则 quotient $C/L$ 仍 compactly generated，并且其 compact objects 由 $C^\omega$ 中 compact objects 的相应 Verdier quotient 幂等完备化给出：
-
-$$
-(C/L)^\omega\simeq\operatorname{Kar}(C^\omega/L^\omega).
-$$
-
-这是 Neeman-Thomason 型定理的 $\infty$-范畴版本。
-
-## 26.7 局部等价的余纤维判别
+## 26.4 局部等价的余纤维判别
 
 **定义 26.21.** 对 exact localization $L:C\to C$，态射 $f:X\to Y$ 称为 $L$-equivalence，若 $Lf$ 是等价。
 
@@ -176,17 +119,99 @@ $$
 
 在稳定范畴中，$LX\to LY$ 是等价，当且仅当其余纤维为零。因此 $Lf$ 是等价，当且仅当 $L\operatorname{cofib}(f)\simeq0$，也就是 $\operatorname{cofib}(f)$ 为 $L$-acyclic。$\square$
 
-**推论 26.23.** 若 $A_X\to X\to LX$ 是命题 26.15 的局部化余纤维序列，则 $X\to LX$ 是 $L$-equivalence，且 $A_X$ 是所有阻碍 $X$ 局部性的 acyclic 部分。
+**推论 26.23.** 在命题 26.15 的余纤维序列中，$X\to LX$ 是 $L$-equivalence。特别地，$X$ 局部当且仅当 $A_X\simeq0$。
 
-**证明.** 由余纤维序列 $A_X\to X\xrightarrow{\eta_X}LX$，态射 $\eta_X$ 的余纤维为 $\Sigma A_X$。因为 $LA_X\simeq0$ 且 $L$ 正合，$L\Sigma A_X\simeq0$。命题 26.22 应用于 $\eta_X$ 给出它是 $L$-equivalence；纤维 $A_X$ 正是被局部化杀掉的部分。$\square$
+**证明.** $\eta_X:X\to LX$ 的余纤维为 $\Sigma A_X$，它被正合函子 $L$ 送为零，故 $\eta_X$ 是 $L$-equivalence。它本身是等价当且仅当其纤维 $A_X$ 为零，这正是局部性的条件。$\square$
 
 **例子 26.24.** 若 $L$ 是有理化 $H\mathbb Q\wedge-$，则 $f$ 是有理等价，当且仅当 $\operatorname{cofib}(f)$ 的有理化为零。这个表述只使用稳定范畴的余纤维演算，而不依赖具体谱同伦群计算。
 
-## 26.8 生成元、表示性与局部对象
+## 26.5 Smashing localization
 
-紧生成把稳定 presentable $\infty$-范畴的大小控制在小的 compact objects 上。Brown 表示性和 presentable 伴随函子定理保证许多自然函子有伴随。Bousfield localization、Verdier quotient 和 smashing localization 则描述稳定同伦论和导出范畴中最常见的“局部化计算”。
+**定义 26.17.** 在谱范畴或闭对称幺半稳定可表现 $\infty$-范畴中，若有自然等价
+
+$$
+LX\simeq L(\mathbb 1)\otimes X
+$$
+
+对所有 $X$ 成立，则称 $L$ 为 smashing localization。在谱范畴中，张量积是 smash product。
+
+**命题 26.18.** 若 $L$ 是 smashing localization，则 $L$ 保持所有小余极限。
+
+**证明.** 函子 $L(\mathbb 1)\otimes-$ 有闭结构给出的右伴随，因此保持所有小余极限。这里结论针对以 $C$ 为目标的自函子 $L$。反射 $q:C\to C_L$ 在其局部对象目标中自动保持小余极限，见命题 26.14。$\square$
+
+**例子 26.19.** 谱的有理化是以 $H\mathbb Q$ 为单位对象像的 smashing localization，$LX\simeq H\mathbb Q\wedge X$。以下整数局部化也有这样的张量公式。
+
+## 26.6 导出局部化的计算
+
+设 $R$ 是交换环，$s\in R$，写 $S=R[1/s]$。延伸标量 $qX=S\otimes_R^{\mathbb L}X$ 的右伴随 $i:D(S)\to D(R)$ 是限制标量。因为 $S$ 平坦且 $S\otimes_R S\cong S$，余单位 $qi\to\operatorname{id}$ 是等价。因此 $iq$ 是 Bousfield 局部化。上同调上的单位为 $H^n(X)\to H^n(X)[1/s]$。所以 $X$ 局部当且仅当每个 $H^n(X)$ 上乘以 $s$ 可逆，$qX\simeq0$ 当且仅当每个上同调类被某个 $s$ 的幂杀掉。
+
+记 $K=\operatorname{cofib}(s:R\to R)$，$\operatorname{Loc}(K)$ 为含 $K$ 的最小 localizing subcategory。由于 $q$ 正合、保持余极限且 $qK\simeq0$，它把 $\operatorname{Loc}(K)$ 送为零。为求反向包含，先写出
+
+$$
+iqX\simeq\operatorname*{colim}\bigl(X\xrightarrow{s}X\xrightarrow{s}X\to\cdots\bigr).
+$$
+
+这是把 $X\otimes_R^{\mathbb L}-$ 应用于 $R[1/s]$ 的同一余极限公式。单位 $X\to iqX$ 由 $s^r:X\to X$（$r\ge0$）构成，源图形恒为 $X$，靶的过渡态射为 $s$。余纤维与余极限交换，故单位的余纤维是各 $\operatorname{cofib}(s^r:X\to X)$ 的余极限。
+
+当 $r=1$ 时，该余纤维是 $X\otimes_R^{\mathbb L}K$。使这个张量积落入 $\operatorname{Loc}(K)$ 的对象 $X$ 组成含 $R$ 的 localizing subcategory，由例子 26.3 知它等于 $D(R)$。对一般 $r$，复合 $s^r=s\circ s^{r-1}$ 给出余纤维序列
+
+$$
+\operatorname{cofib}(s^{r-1}:X\to X)\longrightarrow
+\operatorname{cofib}(s^r:X\to X)\longrightarrow
+\operatorname{cofib}(s:X\to X).
+$$
+
+这是余纤维的推出方块拼接所得。由归纳法，所有层都在 $\operatorname{Loc}(K)$ 中，所以单位的余纤维也在其中。特别地，若 $qX\simeq0$，则 $\Sigma X$ 在 $\operatorname{Loc}(K)$ 中，因而 $X$ 也在其中。
+
+任何把 $\operatorname{Loc}(K)$ 送为零的正合函子 $F$ 都把每条单位 $X\to iqX$ 送为等价，因此由 $Fi$ 经 $q$ 分解。$qi\simeq\operatorname{id}$ 使该分解在函子范畴中唯一，从而得到 $D(R)/\operatorname{Loc}(K)\simeq D(R[1/s])$。对于整数例子，$K\simeq\mathbb Z/m$，所以商中恰好消去上同调逐元素被 $m$ 的幂杀掉的复形。
+
+## 26.7 紧对象的 Verdier 商
+
+**外部输入定理 26.20.** 设 $C$ 是紧生成的稳定可表现 $\infty$-范畴，$L\subseteq C$ 由一小集在 $C$ 中紧的对象作为 localizing subcategory 生成。在这些假设下，$L^\omega=L\cap C^\omega$，商函子 $q$ 保持紧对象，$C/L$ 由紧对象生成，且
+
+$$
+(C/L)^\omega\simeq\operatorname{Kar}(C^\omega/L^\omega).
+$$
+
+具体地，$C^\omega/L^\omega$ 全忠实地嵌入 $(C/L)^\omega$，后者的每个对象是某个 $qK$（$K\in C^\omega$）的 retract。这是 Neeman–Thomason 型定理的 $\infty$-范畴版本。[Blumberg–Gepner–Tabuada, 命题 5.13 及 §5.2](https://arxiv.org/abs/1001.2282)
+
+上一节的 $K=\operatorname{cofib}(s:R\to R)$ 是紧的。从余纤维出发的映射空间是拉回，而空间的滤过余极限保持有限极限，所以紧对象间态射的余纤维仍紧。取 $R=\mathbb Z$ 与 $s=m$，定理于是把 $D(\mathbb Z[1/m])^\omega$ 写成 $D(\mathbb Z)^\omega$ 对 $\operatorname{thick}(\mathbb Z/m)$ 的商再作幂等完备化。这里 $\operatorname{thick}$ 表示对有限稳定运算和 retract 取闭包。
+
+幂等完备化在别的环上确实会补入对象。取域 $k$，设 $R=k[x,y]/(xy)$，反演 $s=x+y$。$\operatorname{Spec}R$ 的两条坐标轴在原点相交，所以完美复形的虚秩在两条轴上相同。虚秩是一个有限生成投射模的有界复形各项的秩的交错和，因而在 $\operatorname{Spec}R$ 上局部常值。反演 $s$ 后，原点被去掉，$e=x/(x+y)$ 是幂等元，在其中一条轴上为 $1$，在另一条轴上为 $0$。于是 $eR[1/s]$ 是 $qR$ 的紧直和因子，在两个分支上的秩分别为 $1$ 与 $0$。它无法由任何 $D(R)^\omega$ 对象直接局部化得到，却出现在商的幂等完备化中。[Stacks Project，完美复形的有界有限投射刻画](https://stacks.math.columbia.edu/tag/0656)
+
+## 26.8 Brown 表示性
+
+**定义 26.9.** 设 $C$ 是有小余积的稳定 $\infty$-范畴。函子
+
+$$
+H:C^{op}\to\mathbf{Sp}
+$$
+
+称为精确且满足 wedge axiom，若它把余纤维序列送到纤维序列，并把小余积送到小积。
+
+**外部输入定理 26.10（Brown 表示性）.** 若 $C$ 是 compactly generated stable presentable $\infty$-范畴，则每个精确且满足 wedge axiom 的函子
+
+$$
+H:C^{op}\to\mathbf{Sp}
+$$
+
+可由某个对象 $X\in C$ 表示：
+
+$$
+H(-)\simeq\operatorname{Map}^{\mathbf{Sp}}_C(-,X).
+$$
+
+说明如何从空间的表示性得到谱的表示性。$H$ 把有限余极限送为有限极限，并把小余积送为积，所以 $\Omega^\infty H$ 把所有小余极限送为极限。用定理 23.16 取预层范畴到 $C$ 的可达反射 $q:\mathcal P(A)\to C$。对 $\Omega^\infty H\circ q^{op}$，先在可表预层上求值，再按余极限的表示性延拓，得到代表预层 $a\mapsto\Omega^\infty H(qj(a))$。这里用到任一预层都是可表预层的余极限。该代表预层对 $q$ 倒置的态射局部，因而属于 $C$，记所对应的对象为 $X$。这给出 $\Omega^\infty H\simeq\operatorname{Map}_C(-,X)$。最后对稳定的 $C^{op}$ 应用定理 20.7，$\Omega^\infty$ 全忠实地比较两个正合谱值函子，所得到的空间值等价提升为谱值等价。[Lurie, HTT, 定理 5.1.5.6](https://www.math.ias.edu/~lurie/papers/HTT.pdf)
+
+**命题 26.11.** 若 $F:C\to D$ 是 presentable stable $\infty$-categories 之间保持小余积的正合函子，则 $F$ 有右伴随。
+
+**证明.** 因 $C,D$ presentable，第二十三章的 presentable $\infty$-范畴伴随函子定理说明保持所有小余极限的函子是左伴随。正合函子保持有限余极限，题设保持小余积；在稳定 presentable 范畴中，小余极限由小余积和有限余极限生成。因此 $F$ 保持小余极限，故有右伴随。$\square$
+
+**注 26.12.** 经典 Brown 表示性也可用于处理三角范畴中的右伴随问题：对 $Y$ 把 $\operatorname{Hom}(F(-),Y)$ 识别为可表函子，再用 Yoneda 将代表对象组织成右伴随。命题 26.11 在可表现的 $\infty$-范畴层面直接使用伴随函子定理。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第二十六章)
 
 **练习 26.1.** 写出 compact object 的定义。
 
@@ -214,7 +239,7 @@ $$
 
 **练习 26.13.** 说明为什么 smashing localization 保持小余极限。
 
-**练习 26.14.** 解释 Neeman-Thomason 型定理中为什么需要幂等完备化。
+**练习 26.14.** 在 $R=k[x,y]/(xy)$ 反演 $x+y$ 的例子中，解释为什么秩分别为 $1$ 与 $0$ 的直和因子需要在紧对象商做幂等完备化后才出现。
 
 **练习 26.15.** 证明命题 26.22 的反向。
 

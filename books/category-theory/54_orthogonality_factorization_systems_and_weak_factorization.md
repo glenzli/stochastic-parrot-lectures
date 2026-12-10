@@ -1,8 +1,6 @@
 # 第五十四章：正交性、因子化系统与弱因子化系统
 
-给定两类态射 $\mathcal E$ 与 $\mathcal M$，正交性要求每个 $e\in\mathcal E$ 对每个 $m\in\mathcal M$ 的提升存在且唯一；若每个态射还能按 $m\circ e$ 分解，便得到因子化系统。弱因子化系统只要求提升存在，因而允许同伦意义下的选择，并成为模型范畴中 cofibration--trivial fibration 配对的基础。反射局部化、像分解和小对象论证都可以用这一语言比较。
-
-本章只使用交换方形、提升性质、极限/余极限与模型范畴定义。Functorial factorization、algebraic weak factorization 与 small object argument 需要额外小性条件，正文会在调用时单独陈述。
+把函数写成到像的满射再接上像的包含时，像由唯一的同构确定。把同一函数写成进入不交并的单射再接上满射时，提升可以有多种选择。两种分解分别展示了正交因子化系统和弱因子化系统，后者也出现在第十六章的模型范畴公理中。
 
 ## 54.1 正交性
 
@@ -69,7 +67,9 @@ $$
 X\twoheadrightarrow \operatorname{im}(f)\hookrightarrow Y.
 $$
 
-设 $e:A\twoheadrightarrow B$ 为满射，$m:X\hookrightarrow Y$ 为单射。给交换方块，欲定义填充 $h:B\to X$。对 $b\in B$，取 $a\in A$ 使 $e(a)=b$，令 $h(b)$ 为上边映射 $A\to X$ 在 $a$ 的值。若 $a,a'$ 有同一像，则它们在 $Y$ 中像相同；因 $m$ 单射，二者在 $X$ 中像相同，故 $h$ 良定义。满射性保证存在，单射性保证唯一。$\square$
+设 $e:A\twoheadrightarrow B$ 为满射，$m:X\hookrightarrow Y$ 为单射。给交换方块，欲定义填充 $h:B\to X$。对 $b\in B$，令 $h(b)$ 为上边 $A\to X$ 在 $e^{-1}(b)$ 上的值。该纤维非空，且纤维中的元素在 $Y$ 中的像相同，所以单射性使它们在 $X$ 中也有相同的像。由方块交换得下三角交换，满射性使这样的 $h$ 唯一。
+
+还要检查正交类没有别的态射。若 $f=me$ 左正交于任意单射，取左边为 $f$、右边为其像包含 $m$，上边为 $e$、下边为恒等的方块。提升给出 $m$ 的右逆，故 $m$ 是同构，$f$ 满射。若 $f=me$ 右正交于任意满射，取左边为到像的满射 $e$、右边为 $f$，上边为恒等、下边为 $m$ 的方块。提升使 $e$ 有左逆，故 $e$ 是同构，$f$ 单射。$\square$
 
 ## 54.4 反射局部化与正交对象
 
@@ -95,6 +95,16 @@ $$
 
 等价于给映射 $A\to X$。对角填充 $B\to X$ 正是把该映射沿 $s$ 延拓。存在唯一填充等价于 $\mathcal C(B,X)\to\mathcal C(A,X)$ 为双射。$\square$
 
+在 $\infty$-范畴中，同一个条件写成映射空间的比较
+
+$$
+\operatorname{Map}(B,X)\longrightarrow
+\operatorname{Map}(A,X)\times_{\operatorname{Map}(A,Y)}
+\operatorname{Map}(B,Y)
+$$
+
+为等价。右侧的点给出相干交换的方块，每个同伦纤维是它的填充空间。取 $Y$ 为终对象便得到第二十三章的局部对象判据。普通范畴的 nerve 中这些映射空间离散，因此恢复定义 54.1。[Lurie, HTT, 定义 5.2.8.1](https://people.math.harvard.edu/~lurie/papers/HTT.pdf)
+
 ## 54.5 弱因子化系统
 
 **定义 54.9.** 弱因子化系统是两类态射 $(\mathcal L,\mathcal R)$，满足：
@@ -103,11 +113,13 @@ $$
 2. $\mathcal L$ 由对 $\mathcal R$ 有左提升性质的态射组成。
 3. $\mathcal R$ 由对 $\mathcal L$ 有右提升性质的态射组成。
 
-提升只要求存在，不要求唯一。
+提升只要求存在。对一族态射 $\mathcal S$，记 ${}^\square\mathcal S$ 为对其中每条态射有左提升性质的态射类，$\mathcal S^\square$ 为相应右提升类。
 
 **命题 54.10.** 每个正交因子化系统给出弱因子化系统。
 
-**证明.** 正交因子化系统已经给出分解。若 $e\in\mathcal E$、$m\in\mathcal M$，则每个交换方块有唯一填充，特别有填充。因此 $\mathcal E$ 对 $\mathcal M$ 有左提升性质，$\mathcal M$ 对 $\mathcal E$ 有右提升性质。唯一性被遗忘后得到弱因子化系统。$\square$
+**证明.** 正交因子化给出分解及两类态射间填充的存在性。还需证明具有相应存在性提升性质的态射都属于原来的类。设 $f:X\to Y$ 对所有 $\mathcal M$ 中态射有左提升性质，取分解 $f=me$，其中 $e:X\to Z$、$m:Z\to Y$。由以 $f$ 为左边、$m$ 为右边、$e$ 为上边、$\operatorname{id}_Y$ 为下边的方块，得到 $s:Y\to Z$，满足 $sf=e$ 与 $ms=\operatorname{id}_Y$。
+
+在以 $e$ 为左边、$m$ 为右边、$e$ 为上边、$m$ 为下边的方块中，$\operatorname{id}_Z$ 与 $sm$ 都是填充。由 $e\perp m$ 的唯一性，$sm=\operatorname{id}_Z$，故 $m$ 是同构。与同构后复合保持左正交性，因此 $f\in\mathcal E$。对偶论证得到 $\mathcal M$ 恰为有右提升性质的整个类。$\square$
 
 ## 54.6 闭包性质
 
@@ -121,11 +133,15 @@ $$
 
 若 $e_1,e_2\in\mathcal E$，则对任意 $m\in\mathcal M$ 和以 $e_2e_1$ 为左边的方块，先用 $e_1\perp m$ 得到第一步唯一填充，再用 $e_2\perp m$ 得到第二步唯一填充；唯一性同样逐步推出。因此 $e_2e_1\perp m$，故 $e_2e_1\in\mathcal E$。$\mathcal M$ 对复合封闭的证明对偶。$\square$
 
-## 54.7 提升性质怎样决定态射类
+## 54.7 单射与满射的弱因子化
 
-正交性把“唯一提升”编码为态射间关系；正交因子化系统给出唯一中间对象的分解理论；弱因子化系统放松唯一性，保留同伦论所需的提升结构。反射局部化可用正交对象刻画，模型范畴的 cofibration/fibration 结构则由弱因子化系统组织。
+在附录 A 的选择口径下，$\mathbf{Set}$ 中的（单射，满射）也构成弱因子化系统。函数 $f:X\to Y$ 先沿左包含进入 $X\amalg Y$，再经 $[f,\operatorname{id}_Y]$ 满射到 $Y$。给定左边为单射、右边为满射的方块，填充在子集上的值已给定，在补集上的值可逐点取右边满射的原像。对 $\varnothing\to *$ 有右提升性质的函数必满射。若函数合并两个不同元素，用上边 $X\to\{0,1\}$ 分开它们、右边取 $\{0,1\}\to*$，便得到无法填充的方块，所以左类恰为单射。
+
+以 $\varnothing\to *$ 为左边、$\{0,1\}\to*$ 为右边，同一方块有两个填充。这使得弱因子化的提升性质与像分解中的正交性可以直接比较。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第五十四章)
 
 **练习 54.1.** 定义 $f\perp g$。
 

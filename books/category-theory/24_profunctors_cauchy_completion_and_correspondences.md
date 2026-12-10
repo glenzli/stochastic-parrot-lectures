@@ -1,8 +1,6 @@
 # 第二十四章：Profunctor、Cauchy 完备化与 Correspondence
 
-函子 $F:\mathcal C\to\mathcal D$ 只能记录确定方向的对象映射，而许多对应、双模和积分变换更自然地由双变量函子 $\mathcal D^{\mathrm{op}}\times\mathcal C\to\mathbf{Set}$ 表示；这就是 profunctor。两个 profunctor 的复合通过 coend 对中间变量取商，Yoneda 引理保证 representable profunctor 恢复普通函子。这个 bicategory 还自然识别 Cauchy 完备化：可分裂幂等元恰对应具有右伴随的某类广义态射。
-
-本章综合使用 Yoneda、coend、双范畴和幺半/富范畴。我们会逐项验证复合的结合相干、companion/conjoint 和 representability 判据，为下一章的 enriched equipment 与后续 Morita 理论提供普通范畴模型。
+每个函子 $F:\mathcal C\to\mathcal D$ 给出集合 $\mathcal D(Fc,d)$，随 $c$ 反变、随 $d$ 协变。若只给这些双变量集合及其函子作用，何时仍能找回一个函子 $F$？本章先用 coend 复合双变量函子，再从最小的源范畴出发，证明具有右伴随的广义点恰为可表函子的收缩子。幂等分裂与 Karoubi 包络的具体构造见 [第五十六章](56_idempotents_karoubi_envelopes_and_absolute_colimits.md)。
 
 ## 24.1 Profunctor
 
@@ -124,58 +122,47 @@ $$
 
 ## 24.4 Cauchy 完备化与幂等分裂
 
-**定义 24.9.** 范畴 $\mathcal C$ 称为幂等完备或 Cauchy complete，若每个幂等态射
+**定义 24.9.** 每个幂等态射都分裂的普通范畴称为幂等完备，也称为 Cauchy 完备（Cauchy complete）。幂等分裂的数据见定义 56.2。
 
-$$
-e:X\to X,\qquad e^2=e
-$$
+**定义 24.10.** 采用第五十六章的 Karoubi 包络作为 $\mathcal C$ 的 Cauchy 完备化。根据定义 56.4，其对象为 $(X,e)$，其中 $e:X\to X$ 幂等。从 $(X,e)$ 到 $(Y,f)$ 的态射是满足 $u=fu=ue$ 的 $u:X\to Y$。
 
-都分裂，即存在 $r:X\to Y$ 与 $s:Y\to X$，使得
-
-$$
-sr=e,\qquad rs=\operatorname{id}_Y.
-$$
-
-**定义 24.10.** 小范畴 $\mathcal C$ 的 Cauchy 完备化 $\operatorname{Kar}(\mathcal C)$ 的对象为对 $(X,e)$，其中 $e:X\to X$ 是幂等。态射
-
-$$
-(X,e)\to(Y,f)
-$$
-
-为 $\mathcal C$ 中态射 $u:X\to Y$，满足
-
-$$
-u=fu=ue.
-$$
-
-复合由 $\mathcal C$ 中复合给出。
-
-**命题 24.11.** $\operatorname{Kar}(\mathcal C)$ 是幂等完备的，并且嵌入
-
-$$
-\mathcal C\to\operatorname{Kar}(\mathcal C),\qquad X\mapsto(X,\operatorname{id}_X)
-$$
-
-对任意幂等完备范畴 $\mathcal D$ 满足预复合等价
+**命题 24.11.** $\operatorname{Kar}(\mathcal C)$ 幂等完备。对任意幂等完备范畴 $\mathcal D$，沿全忠实嵌入 $i:X\mapsto(X,\operatorname{id}_X)$ 预复合给出以下范畴等价。
 
 $$
 \operatorname{Fun}(\operatorname{Kar}(\mathcal C),\mathcal D)
-\simeq
+\xrightarrow{\ \simeq\ }
 \operatorname{Fun}(\mathcal C,\mathcal D)
 $$
 
-在保持幂等分裂数据的意义下成立。
+**证明.** 幂等完备性、嵌入的全忠实性与函子范畴等价分别是第五十六章的命题 56.5、56.6 与 56.13。$\square$
 
-**证明.** 在 $\operatorname{Kar}(\mathcal C)$ 中，对象 $(X,e)$ 的幂等 $e$ 已由
+**命题 24.12（有右伴随的广义点）.** 设 $\mathcal C$ 为小范畴，$\mathbf 1$ 为终范畴。把 $P:\mathcal C\to\mathbf{Set}$ 看作 profunctor $\mathbf 1\nrightarrow\mathcal C$。则 $P$ 有右伴随，当且仅当它在函子范畴中是某个协变可表函子 $\mathcal C(c,-)$ 的收缩子。
+
+**证明.** 设 $P\dashv Q$，其中 $Q$ 对应反变函子 $\mathcal C^{\operatorname{op}}\to\mathbf{Set}$。单位选取 coend $\int^{c\in\mathcal C}P(c)\times Q(c)$ 的一个元素，取其代表 $(c,p,q)$。余单位的分量是
 
 $$
-(X,\operatorname{id})\xrightarrow{e}(X,e)
-\xrightarrow{e}(X,\operatorname{id})
+\varepsilon_{x,y}:Q(x)\times P(y)\longrightarrow \mathcal C(x,y).
 $$
 
-分裂。一般幂等态射的分裂可通过同样的 Karoubi envelope 构造完成。若 $\mathcal D$ 幂等完备，任意函子 $F:\mathcal C\to\mathcal D$ 把幂等 $e$ 送到 $\mathcal D$ 中可分裂幂等 $F(e)$，于是可把 $(X,e)$ 送到 $F(e)$ 的像对象。态射条件 $u=fu=ue$ 保证该赋值在分裂像之间良定义。反向由沿嵌入 $\mathcal C\to\operatorname{Kar}(\mathcal C)$ 限制得到。两者互逆到自然同构。$\square$
+于是有自然变换 $s:P\to\mathcal C(c,-)$ 与 $r:\mathcal C(c,-)\to P$，其中 $s_y(u)=\varepsilon_{c,y}(q,u)$，$r_y(f)=P(f)(p)$。$P$ 的三角恒等式把 $u$ 送到 $P(\varepsilon_{c,y}(q,u))(p)$ 后得到 $u$，故 $rs=\operatorname{id}_P$。
 
-**注 24.12.** Cauchy completion 也可由可表预层在小余极限中的绝对闭包刻画：它加入所有由幂等分裂产生的 retract。该观点连接到富范畴中的 Cauchy modules 和 Morita 理论。
+反过来，设 $rs=\operatorname{id}_P$。协变 Yoneda 给出 $e:c\to c$，使 $sr$ 是用 $e$ 预复合的幂等自然变换。$s$ 将 $P(y)$ 识别为固定点集合 $\{f:c\to y\mid fe=f\}$。取
+
+$$
+Q(x)=\{g:x\to c\mid eg=g\}.
+$$
+
+单位取 $(c,e,e)$ 的类，余单位取 $(g,f)\mapsto fg$。三角复合在 $P(y)$ 上把 $f$ 送到 $fe=f$，在 $Q(x)$ 上把 $g$ 送到 $eg=g$。故 $P\dashv Q$。$\square$
+
+**推论 24.21.** $\mathcal C$ 幂等完备，当且仅当每个有右伴随的 $P:\mathbf 1\nrightarrow\mathcal C$ 都可表。对命题 24.12 中的 $e$，扩入 Karoubi 包络后有自然识别
+
+$$
+P(y)\cong\operatorname{Kar}(\mathcal C)((c,e),i(y)).
+$$
+
+**证明.** 若 $e=jp$、$pj=\operatorname{id}_d$，其中 $j:d\to c$、$p:c\to d$，则 $f\mapsto fj$ 和 $g\mapsto gp$ 给出 $P(y)\cong\mathcal C(d,y)$。反之，若 $P$ 已由 $d$ 表示，对 $r,s$ 用协变 Yoneda，得到 $j,p$ 且满足同样的分裂等式。每个 $e$ 都给出命题 24.12 中的 $P$，故可表示性判据逐个检测幂等分裂。末式来自定义 24.10，因为射到 $i(y)$ 的态射条件恰为 $fe=f$。$\square$
+
+**例子 24.22.** 取例子 19.C 中的单对象范畴 $\mathcal C$，将对象记为 $c$，自态射幺半群为 $\{1,e\}$，其中 $e^2=e\ne1$。幂等 $e$ 无法分裂，因为两元素的乘积等于 $1$ 只可能是 $1\cdot1$。相应的 $P(c)=\{e\}$ 有右伴随，但唯一可表函子 $\mathcal C(c,-)$ 在 $c$ 上有两个元素，因此 $P$ 不可表。在 $\operatorname{Kar}(\mathcal C)$ 中，新对象 $(c,e)$ 表示了这个广义点。富范畴版本见 [Kelly–Schmitt，§6](https://tac.mta.ca/tac/volumes/14/17/14-17abs.html)。
 
 ## 24.5 Profunctor 与加权余极限
 
@@ -229,13 +216,13 @@ $$
 C^{op}\times D\to\mathcal S.
 $$
 
-它也可由 straightening 表为总空间 $M\to C\times D$：在 $C$ 方向满足 Cartesian 条件、在 $D$ 方向满足 coCartesian 条件。裸 span
+等价地，视为 $C\times D^{op}$ 上的空间值反变函子，按第十九章的 straightening 对应于右纤维化
 
 $$
-C\xleftarrow{}M\xrightarrow{}D
+M\longrightarrow C\times D^{op}.
 $$
 
-通常不自动给出 profunctor；只有当合成映射带有上述双纤维化结构时，二者才由 straightening 对应。
+右纤维化是纤维都为 $\infty$-群胚的 Cartesian fibration，此处它的 $(c,d)$ 纤维就是 $P(c,d)$。总空间和底空间之间的映射连同纤维化条件编码了两变量的作用。
 
 **外部输入定理 24.16.** 小 $\infty$-范畴、space 值 profunctors
 
@@ -250,7 +237,7 @@ $$
 \int^{d\in D}P(c,d)\times Q(d,e).
 $$
 
-该结构是 ordinary $\mathbf{Prof}$ 的高阶版本，也是第二十二章 Morita $\infty$-范畴中“以 bimodule 为态射、相对张量积为复合”的抽象原型。
+这个 coend 在空间中计算。即使每项取离散空间，复合也可能有非离散的同伦型。例子 22.AB 的两端取平凡作用的单点，在单对象群胚 $BC_2$ 上计算同伦 coend，就给出该群胚的分类空间。第二十五章把这一水平复合放进同时含垂直函子的框架。[Ruit, Formal category theory in $\infty$-equipments I, §3–5](https://arxiv.org/abs/2308.03583)
 
 ## 24.7 可表示 Profunctor、关系与边界例子
 
@@ -282,13 +269,15 @@ $$
 P:\mathcal C^{op}\times\mathcal D\to\mathbf{Set}
 $$
 
-只是给每对对象 $(c,d)$ 指定一个集合 $P(c,d)$。若所有 $P(c,d)$ 至多一个元素，则它等价于从对象集 $\operatorname{Ob}\mathcal C$ 到 $\operatorname{Ob}\mathcal D$ 的二元关系。此时 coend 复合退化为关系复合：
+只是给每对对象 $(c,d)$ 指定一个集合 $P(c,d)$。若所有 $P(c,d)$ 至多一个元素，则它等价于从对象集 $\operatorname{Ob}\mathcal C$ 到 $\operatorname{Ob}\mathcal D$ 的二元关系。对离散中间范畴，coend 是各 $P(c,d)\times Q(d,e)$ 的不交并。取结果是否非空，得到关系复合：
 
 $$
 (Q\circ P)(c,e)\ne\varnothing
 \quad\Longleftrightarrow\quad
 \exists d,\ P(c,d)\ne\varnothing,\ Q(d,e)\ne\varnothing.
 $$
+
+集合值复合仍保留中间对象。例如首尾各只有一个对象，中间有两个对象，且所有指定集合均为单点，则复合值有两个元素。
 
 **命题 24.20.** 函子 $F:\mathcal C\to\mathcal D$ 完全忠实，当且仅当由 profunctor 伴随 $F_*\dashv F^*$ 的单位
 
@@ -298,19 +287,13 @@ $$
 
 为同构。
 
-**证明.** 单位在 $(c,c')$ 处分量是
+**证明.** 推论 24.8 已计算单位的分量恰为 $F$ 的 Hom 映射。单位可逆意味着这些映射逐点为双射，因而 $F$ 完全忠实。$\square$
 
-$$
-\mathcal C(c,c')\to\mathcal D(Fc,Fc').
-$$
-
-这正是 $F$ 的 Hom 映射。因此所有分量为双射，当且仅当 $F$ 完全忠实。$\square$
-
-## 24.8 广义态射与 Cauchy 完备化
-
-Profunctor 把函子、关系、双模和 correspondence 统一为“广义态射”。Coend 复合给出 $\mathbf{Prof}$ 的双范畴结构；Cauchy completion 说明幂等分裂是 Morita 不变量的基本有限性修正；$\infty$-correspondence 则把这些思想提升到高阶范畴和高阶代数。
+下一章将改变值域，把集合换成富范畴的基底，并追问复合所需的余极限和伴随数据如何随方块变化。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第二十四章)
 
 **练习 24.1.** 给定函子 $F:\mathcal C\to\mathcal D$，写出 $F_*$ 与 $F^*$ 的定义。
 
@@ -320,7 +303,7 @@ Profunctor 把函子、关系、双模和 correspondence 统一为“广义态�
 
 **练习 24.4.** 说明命题 24.7 的余单位如何由 $\mathcal D$ 中复合给出。
 
-**练习 24.5.** 在一个范畴中写出幂等态射分裂的定义。
+**练习 24.5.** 在有限集合范畴中，取 $c=\{0,1,2\}$ 及幂等映射 $e(0)=e(1)=0$、$e(2)=2$。找出表示函子 $Y\mapsto\{f:c\to Y\mid fe=f\}$ 的有限集 $d$，并写出相应的自然双射。
 
 **练习 24.6.** 验证 $\operatorname{Kar}(\mathcal C)$ 中态射条件 $u=fu=ue$ 对复合封闭。
 

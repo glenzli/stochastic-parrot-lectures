@@ -1,8 +1,6 @@
 # 第三十七章：Tensor triangular geometry、Balmer spectrum 与支撑理论
 
-交换环的素理想由乘法检测，稳定张量范畴中的 prime thick tensor ideals 扮演同样角色。Balmer spectrum 把这些素理想组成拓扑空间，对象的支撑则记录它在哪些素点不消失；在 $\operatorname{Perf}(R)$ 上可恢复 $\operatorname{Spec}R$，在稳定同伦和表示论中则产生 chromatic 或 support-variety 几何。本章建立 prime、support datum 与分类定理的精确关系，并区分小的紧对象范畴与其 presentable completion。
-
-所需背景是稳定/三角范畴、幂等完备、厚子范畴、紧对象和对称幺半结构。Thomason subset 分类与具体谱识别作为带假设的外部输入；rigidity、essential smallness 和 tensor ideal 条件会在每条定理中保留。
+第二十六章反演 $m$ 时，$\mathbb Z/m$ 在完美复形范畴中被送为零。本章给这个现象一个几何解释。对象的 Balmer 支撑记录它在哪些素点非零，扩张标量诱导谱之间反向的映射，反演 $m$ 恰好保留支撑之外的素点。
 
 ## 37.1 Tensor triangulated categories
 
@@ -14,7 +12,7 @@ $$
 
 且 $\otimes$ 对每个变量都保持 distinguished triangles。
 
-在稳定 $\infty$-范畴语境中，通常从小幂等完备稳定对称幺半 $\infty$-范畴 $C$ 出发，取 $T=hC$。
+本章的 tt-函子指正合、强对称幺半函子，特别地保单位与张量积。若从小幂等完备的稳定对称幺半 $\infty$-范畴 $C$ 出发，则要求张量在每个变量中保持有限余极限，再取 $T=hC$。此时也简记 $\operatorname{Spc}(C)=\operatorname{Spc}(hC)$。
 
 **定义 37.2.** $T$ 的 thick tensor ideal 是 full triangulated subcategory $I\subseteq T$，满足：
 
@@ -47,7 +45,7 @@ $$
 \operatorname{supp}(x)=\{\mathfrak p\in\operatorname{Spc}(T)\mid x\notin\mathfrak p\}.
 $$
 
-Balmer 拓扑规定每个 $\operatorname{supp}(x)$ 为闭集；它们构成闭集的一组基，并且补集 $U(x)$ 是 quasi-compact open。
+Balmer 拓扑的闭集是这些支撑的任意交。等价地，$U(x)=\{\mathfrak p\mid x\in\mathfrak p\}$ 构成一组拟紧开基。[Balmer，定义 2.1 与推论 2.7](https://arxiv.org/abs/math/0409360)
 
 **命题 37.6.** 对 $x,y\in T$，有
 
@@ -78,13 +76,14 @@ $$
 
 的子集，其中每个 $Z_\lambda$ 为闭集且 $X\setminus Z_\lambda$ quasi-compact open。若 $X$ Noetherian，这恰好是 specialization-closed subsets；对一般 spectral space，不能删去 quasi-compact-complement 条件。
 
-**外部输入定理 37.8（Balmer 分类定理）.** 对 rigid tt-category $T$，radical thick tensor ideals 与 $\operatorname{Spc}(T)$ 的 Thomason subsets 之间存在包含保持对应：
+**外部输入定理 37.8（Balmer 分类定理）.** 对 tt-category $T$，radical thick tensor ideals（定义 37.9）与 $\operatorname{Spc}(T)$ 的 Thomason subsets 之间有互逆的包含保持对应
 
 $$
-I\mapsto\bigcup_{x\in I}\operatorname{supp}(x).
+I\longmapsto\bigcup_{x\in I}\operatorname{supp}(x),\qquad
+Y\longmapsto\{x\in T\mid\operatorname{supp}(x)\subseteq Y\}.
 $$
 
-在许多 noetherian 情形下，这给出 thick tensor ideals 与 specialization-closed subsets 的分类。
+见 [Balmer，*The Spectrum of Prime Ideals in Tensor Triangulated Categories*，Theorem 4.10](https://math.ucla.edu/~balmer/Pubfile/Spectrum.pdf)。
 
 **定义 37.9.** Thick tensor ideal $I$ 的 radical 定义为
 
@@ -92,15 +91,16 @@ $$
 \sqrt I=\{x\in T\mid x^{\otimes n}\in I\text{ for some }n\ge1\}.
 $$
 
+若 $T$ 中每个对象都可对偶，则每个厚张量理想都是 radical。因为由评价和余评价的三角恒等式，$x$ 是 $x^{\otimes n}\otimes(x^\vee)^{\otimes(n-1)}$ 的 retract。故在这一情形，分类定理适用于全部厚张量理想，特别地空支撑检测零对象。[Balmer，备注 4.3 与定理 4.10](https://arxiv.org/abs/math/0409360)
+
 **命题 37.10.** 若 $I$ 为 radical thick tensor ideal，则
 
 $$
-x\in I\Rightarrow \operatorname{supp}(x)\subseteq\bigcup_{y\in I}\operatorname{supp}(y).
+x\in I\quad\Longleftrightarrow\quad
+\operatorname{supp}(x)\subseteq\bigcup_{y\in I}\operatorname{supp}(y).
 $$
 
-反过来，Balmer 分类定理说明支撑包含关系可在刚性假设下检测 radical membership。
-
-**证明.** 第一部分由并的定义立即得到。反向不是形式推论，而是定理 37.8 的内容：支撑落在 $I$ 的 Thomason 支撑中时，$x$ 属于与该 Thomason 子集对应的 radical thick tensor ideal。$\square$
+**证明.** 正向来自并集的定义。反向由定理 37.8 中 $I$ 对应的 Thomason 子集的逆像公式给出。$\square$
 
 ## 37.4 例子：交换环与 perfect complexes
 
@@ -116,29 +116,31 @@ $$
 \{\mathfrak p\in\operatorname{Spec}R\mid P_{\mathfrak p}\not\simeq0\}.
 $$
 
+具体地，环的素理想 $\mathfrak p$ 对应厚张量理想 $\{P\mid P_{\mathfrak p}\simeq0\}$。[Balmer，推论 5.6；Thomason 的完美复形分类](https://arxiv.org/abs/math/0409360)
+
 **命题 37.12.** 对任意交换环 $R$ 与 perfect $R$-complex $P$，有
 
 $$
 P\simeq0\quad\Longleftrightarrow\quad\operatorname{supp}(P)=\varnothing.
 $$
 
-**证明.** 正向显然。反向假设 $P_{\mathfrak p}\simeq0$ 对所有素理想成立。局部化与有限 perfect complex 的 cohomology 交换，故每个 $H^i(P)$ 在所有素理想处局部化为零。任意非零模都有非空支撑：取非零元，其 annihilator 包含于某个素理想，该元在相应局部化中仍非零。因此 $H^i(P)=0$ 对所有 $i$ 成立，故 $P\simeq0$。此论证不需要 Noetherian 假设。$\square$
+**证明.** 若 $P\simeq0$，各局部化 $P_{\mathfrak p}$ 均为零。反过来，若 $P_{\mathfrak p}\simeq0$ 对所有素理想成立，由局部化正合，每个 $H^i(P)$ 在所有素理想处局部化为零。若某个 $H^i(P)$ 含非零元，取包含该元的零化理想的素理想，则该元在相应局部化中仍非零。故所有 $H^i(P)$ 为零，从而 $P\simeq0$。$\square$
 
 ## 37.5 例子：有限谱与 chromatic primes
 
-**外部输入定理 37.13.** $p$-local finite spectra 的 tt-geometry 与 chromatic thick subcategory theorem 相容。其 prime thick tensor ideals 由 chromatic type 给出，Balmer spectrum 是按高度排列的空间。
+**外部输入定理 37.13.** 在有限 $p$-局部谱的范畴中，素厚张量理想为 $\mathcal C_{p,n}=\{F\mid K(n-1)_*F=0\}$（$1\le n<\infty$）及 $\mathcal C_{p,\infty}=\{0\}$。这里 $K(0)=H\mathbb Q$，$\mathcal C_{p,n}$ 由 chromatic type 至少为 $n$ 的谱组成。理想随 $n$ 增大而递减，而 $\mathfrak p$ 的点闭包由所有 $\mathfrak q\subseteq\mathfrak p$ 组成。[Balmer–Sanders，§§1–2](https://arxiv.org/abs/1508.03969)
 
-**命题 37.14.** 若有限 $p$-local 谱 $F$ 的 type 至少为 $n$，则它属于由 type $n$ spectra 生成的 thick tensor ideal。
+**命题 37.14.** 设 $0\le n<\infty$。若有限 $p$-局部谱 $F$ 的 type 至少为 $n$，则它属于任一恰为 type $n$ 的有限 $p$-局部谱所生成的厚张量理想。
 
 **证明.** 这是厚子范畴定理的直接应用。有限 $p$-local spectra 的 thick subcategories 按 type 线性排列；type 至少为 $n$ 的对象正构成相应厚子范畴。该子范畴对 smash product 封闭，因此是 thick tensor ideal。$\square$
 
 ## 37.6 Tensor triangular geometry 与局部化
 
-**命题 37.15.** 若 $I\subseteq T$ 是 thick tensor ideal，则 Verdier quotient $T/I$ 典范继承张量结构，商函子 $T\to T/I$ 是 tt-functor。
+**命题 37.15.** 若 $I\subseteq T$ 是 thick tensor ideal，则 Verdier quotient $T/I$ 典范继承张量结构。其幂等完备化 $\operatorname{Kar}(T/I)$ 是 tt-category，且复合 $T\to T/I\to\operatorname{Kar}(T/I)$ 是 tt-functor。
 
-**证明.** 因 $I$ 是 tensor ideal，若 $x\to x'$ 的锥在 $I$ 中，则对任意 $y$，$x\otimes y\to x'\otimes y$ 的锥也在 $I$ 中。故张量把被倒置的态射送到被倒置的态射，从而由 Verdier quotient 泛性质下降到 $T/I$。对称幺半相干由 $T$ 中相干下降得到。$\square$
+**证明.** 因 $I$ 是 tensor ideal，若 $x\to x'$ 的锥在 $I$ 中，则对任意 $y$，$x\otimes y\to x'\otimes y$ 的锥也在 $I$ 中。故张量由 Verdier 商的泛性质下降到 $T/I$，对称幺半相干也由 $T$ 中的相干下降得到。张量再按 $(x,e)\otimes(y,f)=(x\otimes y,e\otimes f)$ 延伸到幂等完备化。这里采用三角范畴幂等完备化的三角结构，使原商的精确张量延伸为精确张量。$\square$
 
-**注 37.16.** 这与第二十六章的稳定 presentable quotient 和第三十二章的 chromatic localization 对应：小的 compact 层面由 tt-geometry 分类，大的 presentable 层面由 Bousfield localization 实现。
+**注 37.16.** 记 $q:T\to\operatorname{Kar}(T/I)$ 为这条商函子。其谱映射把 $\operatorname{Spc}(\operatorname{Kar}(T/I))$ 同胚到由 $\mathfrak p\supseteq I$ 组成的子空间。这个子空间是 $\bigcup_{x\in I}\operatorname{supp}(x)$ 的补；若 $I$ 由单个对象 $x$ 生成，它就是基本开集 $U(x)$。[Balmer，命题 3.11 与 3.13](https://arxiv.org/abs/math/0409360)
 
 ## 37.7 支撑的形式性质与函子性
 
@@ -176,7 +178,7 @@ $$
 
 这说明把对象替换为正张量幂不改变其支撑。$\square$
 
-**命题 37.19（谱的函子性）.** 若 $F:T\to T'$ 是 tt-functor，则对任意 prime $\mathfrak q\in\operatorname{Spc}(T')$，原像
+**命题 37.19（谱的函子性）.** 若 $F:T\to T'$ 正合且强对称幺半，则对任意 prime $\mathfrak q\in\operatorname{Spc}(T')$，原像
 
 $$
 F^{-1}(\mathfrak q)=\{x\in T\mid F(x)\in\mathfrak q\}
@@ -197,16 +199,20 @@ $$
 由 $\mathfrak q$ prime，$F(x)\in\mathfrak q$ 或 $F(y)\in\mathfrak q$，即 $x\in F^{-1}(\mathfrak q)$ 或 $y\in F^{-1}(\mathfrak q)$。连续性由
 
 $$
-F^{-1}_{\operatorname{Spc}}(\operatorname{supp}(x))=\operatorname{supp}(F(x))
+\operatorname{Spc}(F)^{-1}(\operatorname{supp}(x))=\operatorname{supp}(F(x))
 $$
 
-对支撑基开集的计算得到。$\square$
+得到，因为支撑的补集构成拓扑的一组开基。$\square$ [Balmer，命题 3.6](https://arxiv.org/abs/math/0409360)
 
-## 37.8 稳定张量范畴的素谱
+这里保单位用于保证原像为真理想。取 $T=T'=\operatorname{Perf}(k)$，其中 $k$ 是域。零函子正合，且有 $F(x\otimes y)\simeq F(x)\otimes F(y)$，但把单位也送为零。零理想是 $T'$ 的素理想，因为域上的两个非零完美复形的张量仍非零。它的原像却是整个 $T$。
 
-Tensor triangular geometry 用 prime thick tensor ideals 构造 $\operatorname{Spc}(T)$，把稳定同伦论、代数几何和表示论中的支撑理论统一起来。Balmer spectrum 把“对象在哪里非零”变成拓扑支撑；分类定理把 radical thick tensor ideals 与 Thomason subsets 对应。它是 compact tensor triangulated categories 的几何化语言。
+## 37.8 反演整数与开子空间
+
+给定整数 $m\ge2$，$\operatorname{Perf}(\mathbb Z)$ 中 $\mathbb Z/m$ 的支撑为 $V(m)=\{(p)\mid p\text{ 是素数且 }p\mid m\}$，因为局部化后它为零恰当且仅当 $m$ 可逆。$\operatorname{Perf}(\mathbb Z)$ 由单位 $\mathbb Z$ 作有限稳定运算和取 retract 得到，故 $\mathbb Z/m$ 生成的厚子范畴已对与完美复形张量封闭。于是定理 26.20 的局部化是对此厚张量理想取商再幂等完备化。注 37.16 给出谱映射的像 $U(\mathbb Z/m)=D(m)$，它包含泛点 $(0)$ 和所有 $p\nmid m$ 的素点。这就是环的局部化 $\mathbb Z\to\mathbb Z[1/m]$ 所诱导的开嵌入。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第三十七章)
 
 **练习 37.1.** 定义 tt-category。
 
@@ -236,4 +242,4 @@ Tensor triangular geometry 用 prime thick tensor ideals 构造 $\operatorname{S
 
 **练习 37.14.** 证明 $\operatorname{supp}(x^{\otimes n})=\operatorname{supp}(x)$。
 
-**练习 37.15.** 证明 tt-functor $F:T\to T'$ 诱导 $\operatorname{Spc}(T')\to\operatorname{Spc}(T)$。
+**练习 37.15.** 证明 tt-函子 $F:T\to T'$ 诱导 $\operatorname{Spc}(T')\to\operatorname{Spc}(T)$。指出证明在哪一步用了保单位，以及第 37.7 节的零函子在哪一步失败。

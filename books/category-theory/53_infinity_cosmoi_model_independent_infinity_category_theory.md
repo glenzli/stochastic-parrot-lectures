@@ -1,14 +1,18 @@
 # 第五十三章：$\infty$-Cosmos 与模型无关的高阶范畴论
 
-Quasi-categories、complete Segal spaces 和单纯范畴各自实现高阶范畴，但许多伴随、极限与 Kan 延拓定理只依赖它们共有的 enriched 与 isofibration 结构。$\infty$-cosmos 把这些共同公理抽取出来，并在其 homotopy 2-category 中发展模型无关的高阶范畴论。Modules、comma objects 与 weighted limits 由此能一次证明，再应用到不同模型。
-
-本章使用 simplicial enrichment、isofibrations、2-categories 与 profunctors。Cosmos 公理不会被简化为“任意富范畴”；每个模型是否满足 completeness、cotensor 和 flexible weighted limit 条件会明确作为外部验证。
+第十五章用单位、余单位和三角恒等式表示伴随，第十八章用映射空间表示它。$\infty$-cosmos 的同伦 $2$-范畴组织前一种数据，逗号对象给出后一种数据的富范畴版本。本章通过构造逗号对象所用的拉回，检查这两种描述依赖哪些模型结构。
 
 ## 53.1 $\infty$-Cosmos 的对象
 
-**定义 53.1.** 一个 $\infty$-cosmos 是带有对象、映射 quasi-categories、isofibrations、equivalences、products、cotensors 和 pullbacks of fibrations 的 simplicially enriched category $\mathcal K$，满足一组稳定性和完备性公理。
+**定义 53.1.** 一个 $\infty$-cosmos 是映射对象均为 quasi-category 的单纯富范畴 $\mathcal K$，配有一类称为 isofibrations 的态射，满足下列公理。
 
-**外部输入定理 53.2.** Quasi-categories、complete Segal spaces、marked simplicial sets 的合适 fibrant objects 和某些 simplicial categories 形成 $\infty$-cosmoi。
+1. 在单纯富范畴意义下，存在终对象、小积、isofibration 沿任意态射的拉回、由 isofibration 组成的可数塔的极限，以及由小单纯集给出的余张量。
+2. Isofibrations 包含同构和所有到终对象的态射，并对复合、小积、拉回、可数塔的逆极限和沿单纯集单态的 Leibniz 余张量封闭。具体地，若 $g:E\to B$ 是 isofibration，$i:U\hookrightarrow V$ 是单态，则诱导映射 $E^V\to E^U\times_{B^U}B^V$ 仍是 isofibration。
+3. 若 $g:E\to B$ 是 isofibration，则对任意 $X\in\mathcal K$，后合成给出 quasi-categories 的 isofibration $\operatorname{map}_{\mathcal K}(X,E)\to\operatorname{map}_{\mathcal K}(X,B)$。
+
+见 [Riehl–Verity，《Elements of $\infty$-Category Theory》，Definition 1.2.1](https://emilyriehl.github.io/files/elements.pdf)。
+
+**外部输入定理 53.2.** Quasi-categories、完全 Segal 空间以及自然标记的 quasi-categories 都有相应的 $\infty$-cosmos 结构。在 quasi-category 的 cosmos 中，$\operatorname{map}_{\mathcal K}(A,B)=\operatorname{Fun}(A,B)$，所以这个富映射对象本身可以含有不可逆的自然变换。其最大 Kan 子复形只保留自然等价。其他模型要用相应的富映射对象与指定的 isofibrations。[Riehl–Verity, *Elements of $\infty$-Category Theory*, §1.2 与附录 E](https://emilyriehl.github.io/files/elements.pdf)
 
 **定义 53.3.** $\infty$-cosmos 中的对象称为 $\infty$-categories，映射对象记作
 
@@ -26,13 +30,13 @@ $$
 
 **命题 53.5.** 若 $\operatorname{map}_{\mathcal K}(A,B)$ 是 quasi-category，则 $h\operatorname{map}_{\mathcal K}(A,B)$ 是普通范畴。
 
-**证明.** Quasi-category 的同伦范畴由对象为 0-单纯形、态射为 1-单纯形按 2-单纯形生成的同伦关系取商得到。内角填充保证复合存在且结合到同伦；取商后结合律和单位律严格成立，因此为普通范畴。$\square$
+**证明.** 在 $\operatorname{map}_{\mathcal K}(A,B)$ 上应用定理 18.2。富复合是单纯集映射，并且 $h$ 保持有限积，因为两分量各自的边同伦与复合逐项计算。因此这些同伦范畴组成一个严格 $2$-范畴。$\square$
 
 ## 53.3 等价与 Isofibration
 
-**定义 53.6.** $\infty$-cosmos 中态射 $f:A\to B$ 称为 equivalence，若它在 homotopy 2-category $\mathcal K_2$ 中为等价。
+**定义 53.6.** $\infty$-cosmos 中态射 $f:A\to B$ 称为 equivalence，若对每个 $X$，后合成 $\operatorname{map}_{\mathcal K}(X,A)\to\operatorname{map}_{\mathcal K}(X,B)$ 是 quasi-categories 的等价。由 [Riehl–Verity，Lemma 1.2.15](https://emilyriehl.github.io/files/elements.pdf)，这也等价于 $f$ 在 $\mathcal K_2$ 中为等价。
 
-**定义 53.7.** Isofibration 是 $\infty$-cosmos 公理指定的一类 fibration-like maps，要求对等价提升稳定，并在 pullback 下稳定。
+**约定 53.7.** Isofibration 指定义 53.1 中指定的态射类。对 quasi-category 模型，这类态射是满足等价提升条件的 inner fibrations。在一般 $\mathcal K$ 中，提升性质可在各 $\operatorname{map}_{\mathcal K}(X,-)$ 上使用。
 
 **命题 53.8.** Isofibration 的 pullback 仍为 isofibration。
 
@@ -48,9 +52,11 @@ $$
 
 配单位和余单位 2-态射，满足三角恒等式。
 
-**外部输入定理 53.10.** 在 $\infty$-cosmos 中，homotopy 2-category 中的 adjunction 等价于 quasi-categorical adjunction 的多种模型定义。
+**外部输入定理 53.10.** 在任意 $\infty$-cosmos 中，$f:A\to B$ 与 $u:B\to A$ 的伴随给出 $A\times B$ 上的逗号对象等价 $f\downarrow B\simeq A\downarrow u$。在 quasi-category 模型中，这个比较等价于第十八章的自然等价 $\operatorname{Map}_B(fa,b)\simeq\operatorname{Map}_A(a,ub)$，从而也可反过来刻画伴随。[Riehl–Verity, *Elements of $\infty$-Category Theory*, §4.1 与附录 F.1](https://emilyriehl.github.io/files/elements.pdf)
 
-**命题 53.11.** 设 $f:A\rightleftarrows B:u$ 是 $\infty$-cosmos 所表示的 $\infty$-categories 之间的伴随。若 $D:J\to A$ 有 colimit $c$，则 $fc$ 是 $fD$ 的 colimit。
+在 $(a,b)$ 处，比较把 $\phi:fa\to b$ 送到 $u(\phi)\eta_a$，反向把 $\psi:a\to ub$ 送到 $\varepsilon_b f(\psi)$。自然性和三角恒等式使这两步在映射空间层面互逆。在普通范畴中同一公式就是伴随的 Hom 集双射。
+
+**命题 53.11.** 在 quasi-category 模型中，设 $f:A\rightleftarrows B:u$ 是伴随，且 $f\dashv u$。若 $D:J\to A$ 有 colimit $c$，则 $fc$ 是 $fD$ 的 colimit。
 
 **证明.** 对每个 $y\in B$，伴随与 colimit 的映射空间刻画给出
 
@@ -68,29 +74,33 @@ $$
 
 ## 53.5 Modules 与 weighted limits
 
-**定义 53.12.** 在 $\infty$-cosmos 中，module 或 profunctor $M:A\nrightarrow B$ 可由 span 型或 comma 型对象表示，抽象地扮演从 $A$ 到 $B$ 的 bimodule。
+**定义 53.12.** 沿用第二十四章的方差，module $M:A\nrightarrow B$ 由 isofibration $M\to A\times B$ 给出。它在 $B$ 上的切片内是 Cartesian fibration，对应 $A$ 的反变性。在 $A$ 上的切片内是 cocartesian fibration，对应 $B$ 的协变性。它作为 $\mathcal K/(A\times B)$ 中的对象还应当是群胚性的，即从该切片中任意对象映入它所得的映射 quasi-category 为 Kan complex。这是 [Riehl–Verity，《Kan extensions and the calculus of modules for $\infty$-categories》，Definition 3.1.1](https://arxiv.org/abs/1507.01460) 中两端按本书方差排列后的写法。
 
-**外部输入定理 53.13.** $\infty$-cosmos 中可发展 modules、collages、weighted limits 和 Kan extensions 的模型无关理论，并恢复 quasi-category 口径下的相应构造。
+**外部输入定理 53.13.** 在任意 $\infty$-cosmos 中，modules 给出可讨论点态 Kan 延拓的虚双范畴结构。小的柔性权（flexible weights）所加权的富极限总存在，并由保持公理中指定极限的 cosmos 函子保留。柔性权可由边界包含张量可表权后逐次附着得到。模块是否存在复合与所讨论的点态 Kan 延拓是否存在，仍须各自检验表示性。[Riehl–Verity, *Elements of $\infty$-Category Theory*, 命题 6.2.8 与第八章](https://emilyriehl.github.io/files/elements.pdf)
+
+给定小单纯富指标范畴 $\mathcal J$、图形 $D:\mathcal J\to\mathcal K$ 和权 $W:\mathcal J\to\mathbf{sSet}$，该富极限 $L$ 的条件是对每个 $X$，$\operatorname{map}_{\mathcal K}(X,L)$ 自然同构于从 $W$ 到 $\operatorname{map}_{\mathcal K}(X,D-)$ 的富自然变换单纯集。这里的同构是富极限的定义，所表示的高阶泛性质依赖权的选取。
 
 **命题 53.14.** Representable module 由态射 $f:A\to B$ 诱导。
 
-**证明.** 普通范畴中函子 $f:A\to B$ 诱导 profunctor $B(f-, -)$。在 $\infty$-cosmos 中，用映射 quasi-category 或 comma object 替代 Hom 集，得到对象对 $(a,b)$ 的映射空间 $\operatorname{map}_B(fa,b)$。该构造对 $A$ 反变、对 $B$ 协变，并满足 module 的相干性，因此给 representable module。$\square$
+**证明.** 终态射 $B\to1$ 与单态 $\partial\Delta^1\hookrightarrow\Delta^1$ 的 Leibniz 余张量是取端点的 isofibration $B^{\Delta^1}\to B\times B$。沿 $f\times\operatorname{id}_B:A\times B\to B\times B$ 拉回便得到逗号对象 $f\downarrow B$。箭头对象是恒等函子表示的 module，沿两个分量上的函子变基保留定义 53.12 的两个提升性质和群胚性。因此 $f\downarrow B$ 表示所求 module。在 quasi-category 模型中，其 $(a,b)$ 处的纤维等价于 $\operatorname{Map}_B(fa,b)$。$\square$ [Riehl–Verity, *Elements of $\infty$-Category Theory*, §§3.4、7.2](https://emilyriehl.github.io/files/elements.pdf)
 
 ## 53.6 模型无关性的意义
 
-**命题 53.15.** 若两个 $\infty$-category 模型之间有保持 simplicial enrichment、isofibrations、equivalences、cotensors 与指定 flexible limits 的 cosmos equivalence，则在这些结构中表述的伴随、极限和 Kan 延拓定理可跨模型转移。
+**命题 53.15.** 设 $F:\mathcal K\to\mathcal L$ 是保持定义 53.1 中指定结构的单纯富函子，在对象上本质满，且在各映射 quasi-category 上给出等价。则 $F$ 在同伦 $2$-范畴上给出双等价，保留并反映给定的单位、余单位所构成的伴随。
 
-**证明.** $\infty$-cosmos 等价保持对象、映射 quasi-categories、equivalences、isofibrations 以及由这些结构定义的 comma、slice、adjunction 和 limit。若某定理的陈述和证明只使用这些保持结构，则沿等价运输后仍成立。$\square$
+**证明.** 取同伦范畴后，映射 quasi-category 的等价变为 Hom 范畴的等价；加上对象本质满，便得到双等价。$2$-函子保持单位、余单位和复合，因此保持三角恒等式。每个 Hom 函子又忠实，故若两条三角恒等式在目标中成立，它们在源中也成立。对模块与点态 Kan 延拓的模型不变性，进一步使用虚双范畴层面的比较。$\square$ [Riehl–Verity, *Elements of $\infty$-Category Theory*, §11.3](https://emilyriehl.github.io/files/elements.pdf)
 
 **命题 53.16.** $\infty$-cosmos 中的 equivalences 满足 $2$-out-of-$3$。
 
 **证明.** 按定义，$f$ 是 equivalence 当且仅当它在 homotopy 2-category $\mathcal K_2$ 中为等价。任意 2-category 中的等价 1-态射满足 $2$-out-of-$3$：若 $f,g$ 为等价，则 $gf$ 的拟逆由拟逆反向复合给出；若 $gf$ 与 $f$ 为等价，则 $g\simeq (gf)f^{-1}$ 为等价；另一种情形同理。因此 $\mathcal K$ 中 equivalences 也满足 $2$-out-of-$3$。$\square$
 
-## 53.7 跨模型的高阶范畴演算
+## 53.7 同一逗号对象的两个读法
 
-$\infty$-cosmos 为高阶范畴论提供模型无关的公理框架。它保留足以讨论伴随、极限、isofibrations、modules 和 weighted limits 的结构，同时避免在每个定理中重新选择 quasi-category、Segal space 或 simplicial category 模型。
+取普通函子 $f:A\to B$，在 quasi-category 模型中用其 nerve。此时 $f\downarrow B$ 的对象为 $(a,b,fa\to b)$，态射正是让相应方块交换的两条边，固定 $(a,b)$ 后得到离散集合 $B(fa,b)$。一般模型仍可先取箭头对象再沿两个端点拉回，所得纤维由映射空间代替 Hom 集。这把第二十四章的可表示 profunctor 与定义 53.12 的 module 连起来。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第五十三章)
 
 **练习 53.1.** 定义 $\infty$-cosmos。
 

@@ -12,7 +12,7 @@ $$
 
 ## 28.1 六操作资料的抽象形式
 
-**定义 28.1.** 设 $\mathcal B$ 是带有有限拉回的 $\infty$-范畴，称为基范畴。一个稳定系数系统是一个反变函子
+**定义 28.1.** 设 $\mathcal B$ 是有拉回的 $\infty$-范畴，称为基范畴。一个稳定系数系统是一个反变函子
 
 $$
 \mathcal D:\mathcal B^{op}\to\operatorname{CAlg}(\operatorname{Pr}^L_{\operatorname{st}})
@@ -59,23 +59,21 @@ $$
 
 ## 28.2 伴随与基本函子关系
 
-**命题 28.5.** 若 $f^*$ 是闭对称幺半的左伴随，则它保持单位对象和张量积：
+**命题 28.5.** 若 $f^*$ 是强对称幺半函子，则其结构比较给出自然等价
 
 $$
 f^*\mathbb 1_Y\simeq\mathbb 1_X,\qquad
 f^*(A\otimes_YB)\simeq f^*A\otimes_Xf^*B.
 $$
 
-**证明.** 闭对称幺半函子按定义配有这些结构态射，并且在强幺半情形它们为等价。六操作形式主义要求 $f^*$ 为强对称幺半左伴随，因此得到两个自然等价。$\square$
+**证明.** 这两条比较是强对称幺半结构的单位和二元张量约束。它们是等价，且满足幺半相干性。$\square$
 
-**命题 28.6.** 设 $f^*\dashv f_*$。存在自然态射
+**命题 28.6.** 设 $f^*\dashv f_*$ 且 $f^*$ 强对称幺半。对每个 $A\in\mathcal D(Y)$、$B\in\mathcal D(X)$，有自然等价
 
 $$
-f_*\,\underline{\operatorname{Hom}}_X(f^*A,B)\to
+f_*\,\underline{\operatorname{Hom}}_X(f^*A,B)\simeq
 \underline{\operatorname{Hom}}_Y(A,f_*B).
 $$
-
-若 $A$ dualizable 且投影公式对 $A^\vee$ 成立，则该态射为等价。
 
 **证明.** 对任意 $C\in\mathcal D(Y)$，由闭结构和伴随有自然等价链
 
@@ -99,7 +97,7 @@ $$
 \operatorname{Map}_Y(C,\underline{\operatorname{Hom}}_Y(A,f_*B)).
 $$
 
-Yoneda 给出所需自然态射；若 $A$ dualizable，内部 Hom 可写为 $A^\vee\otimes-$，再用投影公式把比较态射识别为等价。$\square$
+两端对测试对象 $C$ 的映射空间自然等价，故由 Yoneda 得到对象等价。$\square$
 
 ## 28.3 基变换
 
@@ -149,21 +147,21 @@ $$
 
 自然性来自单位、余单位和伪函子相干。$\square$
 
-**注 28.9.** 与命题 28.8 不同，仅有四个伴随和方块的伪函子相干并不足以强制产生非常基变换态射。一个六操作形式主义还需给出 exchange transformation
+**注 28.9.** 非常基变换是六操作形式主义另给的交换变换
 
 $$
 g^*f_!\longrightarrow f'_!g'^*
 $$
 
-及其与复合、单位和 mate 对应的相容性。在具体 sheaf 理论中，该态射通常由紧化或支撑条件构造；它何时为等价是几何定理，而非纯形式伴随演算的结论。
+及其与复合、单位和 mate 对应的相容性。按此方向，取两边复合的右伴随会反转比较，得到 $g'_*f'^!\to f^!g_*$。在具体层理论中可以用紧化或支撑条件构造交换变换，再证明它在指定方块上可逆。
 
-**外部输入定理 28.10（两种标准基变换定理）.** 对局部紧、有限维并带有限分层的空间及其可构造 sheaves，若 $f$ proper，则命题 28.8 的比较给出
+**外部输入定理 28.10（两种标准基变换定理）.** 设 $f$ 是局部紧 Hausdorff 空间之间的 proper 映射，$g$ 是局部紧 Hausdorff 空间之间任意的连续基变换。对有界下方的阿贝尔层复形，命题 28.8 的比较给出
 
 $$
 g^*Rf_*\simeq Rf'_*g'^*.
 $$
 
-对 scheme 的 étale 导出范畴，若 $f$ proper 且系数为与各剩余特征互素的 torsion ring，则同一 proper base change 等价成立。非常推前 $f_!$、motivic sheaves 与 $D$-modules 各有相应基变换定理，但其可分离有限型、可构造性或特征假设必须按所用形式主义另行陈述；本章不把这些版本合并为一个无条件定理。
+这里 $g^*,g'^*$ 表示层的逆像。对概形的 étale 站点，若 $f$ proper，则对挠阿贝尔层（以及有界下方且上同调层为挠的复形）也有相应等价。复形版本由高阶直像的基变换和有界下方超上同调谱序列得到。[Stacks Project, 拓扑 proper base change 与 étale proper base change](https://stacks.math.columbia.edu/tag/09V4) [étale 定理 59.91.11](https://stacks.math.columbia.edu/tag/095T)
 
 ## 28.4 投影公式
 
@@ -173,13 +171,15 @@ $$
 f_!(A\otimes_X f^*B)\to f_!A\otimes_Y B
 $$
 
-为等价。普通推前版本为
+为等价。对普通推前 $f_*$，由伴随直接构造的比较方向是
 
 $$
-f_*(A\otimes_X f^*B)\to f_*A\otimes_Y B.
+f_*A\otimes_Y B\longrightarrow f_*(A\otimes_X f^*B).
 $$
 
-**命题 28.12.** 若 $f_!$ 是 $\mathcal D(Y)$-线性函子，其中 $\mathcal D(X)$ 通过 $f^*$ 成为 $\mathcal D(Y)$-模范畴，则投影公式成立。
+最后一个比较对应于先将 $f^*(f_*A\otimes_Y B)$ 写成 $f^*f_*A\otimes_X f^*B$，再应用 $f^*\dashv f_*$ 的余单位。若 $B$ 可对偶，强对称幺半的 $f^*$ 保持 $B$ 的对偶，命题 28.6 对 $B^\vee$ 的比较便给出这个投影比较的可逆性。
+
+**命题 28.12.** 若 $f_!$ 带有 $\mathcal D(Y)$-线性结构，且投影比较取为该结构给出的映射，则投影公式成立。这里 $\mathcal D(X)$ 通过 $f^*$ 成为 $\mathcal D(Y)$-模范畴。
 
 **证明.** $\mathcal D(Y)$-线性意味着对 $A\in\mathcal D(X)$ 和 $B\in\mathcal D(Y)$，结构等价
 
@@ -222,9 +222,9 @@ $$
 
 称为 proper pushforward compatibility。
 
-**命题 28.15.** 若 $f$ proper 且非常基变换对 $f_!$ 成立，则普通基变换对 $f_*$ 成立。
+**命题 28.15.** 设 $f,f'$ 都 proper，且两条 proper 识别 $f_!\simeq f_*$、$f'_!\simeq f'_*$ 把给定的非常基变换比较识别为命题 28.8 的普通比较。若非常比较可逆，则普通比较可逆。
 
-**证明.** 由 proper compatibility，$f_!\simeq f_*$；拉回后的 $f'$ 仍 proper 时也有 $f'_!\simeq f'_*$。非常基变换等价
+**证明.** 在这两个相容的 proper 识别下，非常基变换等价
 
 $$
 g^*f_!\simeq f'_!g'^*
@@ -278,13 +278,13 @@ $$
 \mathbb D_X(K)=\underline{\operatorname{Hom}}_X(K,\omega_X).
 $$
 
-**命题 28.20.** 若 $K$ 在 $\mathcal D(X)$ 中 dualizable，则自然映射
+**命题 28.20.** 若 $K$ 在 $\mathcal D(X)$ 中可对偶，则对每个 $L$，由评价构造的自然映射
 
 $$
 \mathbb D_X(K)\otimes_X L\to\underline{\operatorname{Hom}}_X(K,L\otimes_X\omega_X)
 $$
 
-在 $L=\mathbb 1_X$ 时给出 $\mathbb D_X(K)\simeq K^\vee\otimes_X\omega_X$。
+是等价，且 $\mathbb D_X(K)\simeq K^\vee\otimes_X\omega_X$。
 
 **证明.** $K$ dualizable 意味着
 
@@ -298,35 +298,56 @@ $$
 \mathbb D_X(K)=\underline{\operatorname{Hom}}_X(K,\omega_X)\simeq K^\vee\otimes_X\omega_X.
 $$
 
-更一般的映射由闭结构的张量-Hom 伴随给出。$\square$
+所给映射在此识别下就是 $(K^\vee\otimes_X\omega_X)\otimes_XL\simeq K^\vee\otimes_X(L\otimes_X\omega_X)$，由张量的结合性和对称性给出，因而可逆。$\square$
 
-**外部输入定理 28.21（Verdier 对偶公式）.** 在合适可构造或紧性假设下，有自然等价
+**外部输入定理 28.21（Verdier 对偶公式）.** 在层的六操作语境中，设相关 $f_!\dashv f^!$ 和结构态射的异常拉回存在，且有异常推前的投影公式与 $p_X^!\simeq f^!p_Y^!$ 的复合相干。对 $K\in\mathcal D(Y)$ 和 $A\in\mathcal D(X)$ 有自然等价
 
 $$
 f^!\mathbb D_Y(K)\simeq \mathbb D_X(f^*K),
 $$
 
-并且 proper $f$ 满足
+以及
 
 $$
-\mathbb D_Y f_*K\simeq f_*\mathbb D_XK.
+\mathbb D_Y f_!A\simeq f_*\mathbb D_XA.
 $$
 
-光滑或局部 complete intersection 态射还具有 purity 公式，把 $f^!$ 表示为 $f^*$ 后张量相对 dualizing object 并平移。
-
-## 28.7 六操作与 equipment 的关系
-
-**命题 28.22.** 六操作中的基变换方块可视为 equipment 中 exact square 的高阶版本。
-
-**证明.** 在第二十五章中，equipment 的 exact square 表示 companion/conjoint 沿方块复合时给出的比较 $2$-态射为同构。六操作形式主义把对象 $X$ 送到范畴 $\mathcal D(X)$，把态射 $f$ 送到伴随对 $f^*\dashv f_*$ 或 $f_!\dashv f^!$。Cartesian 方块上的比较态射
+对第一个公式，取测试对象 $T\in\mathcal D(X)$。由 $f_!\dashv f^!$、闭结构、投影公式与 $f^!\omega_Y\simeq\omega_X$，
 
 $$
-g^*f_*\to f'_*g'^*,\qquad g^*f_!\to f'_!g'^*
+\begin{aligned}
+\operatorname{Map}_X(T,f^!\mathbb D_YK)
+&\simeq \operatorname{Map}_Y(f_!T\otimes_Y K,\omega_Y)\\
+&\simeq \operatorname{Map}_Y(f_!(T\otimes_X f^*K),\omega_Y)\\
+&\simeq \operatorname{Map}_X(T\otimes_X f^*K,\omega_X)\\
+&\simeq \operatorname{Map}_X(T,\mathbb D_X f^*K).
+\end{aligned}
 $$
 
-正是“沿两条路径重索引并推前”之间的高阶 Beck-Chevalley 比较。因此 exact square 的思想在稳定 presentable $\infty$-范畴值语境中表现为基变换等价。$\square$
+对第二个公式，取 $S\in\mathcal D(Y)$，依次使用闭结构、投影公式和 $f_!\dashv f^!$，把 $\operatorname{Map}_Y(S,\mathbb D_Y f_!A)$ 变成 $\operatorname{Map}_X(f^*S\otimes_X A,\omega_X)$。再由闭结构与 $f^*\dashv f_*$，得到 $\operatorname{Map}_Y(S,f_*\mathbb D_XA)$。两次计算对测试对象自然，故由 Yoneda 给出相应等价。当 $f$ proper 且 $f_!\simeq f_*$ 时，第二式左边也可写为 $\mathbb D_Y f_*A$。把 $\mathbb D_X$ 用作反变等价还需该理论的双重对偶定理及其有限性假设。[Scholze, Six-Functor Formalisms, Lecture I](https://ncatlab.org/nlab/files/Scholze-SixOperations.pdf#page=9)
 
-**注 28.23.** 这解释了为什么本书先建立 profunctor、equipment 和 indexed categories，再进入六操作。六操作不是孤立的几何技术，而是范畴化的 base change 与 adjunction calculus。
+## 28.7 用映射空间检验普通基变换
+
+**命题 28.22.** 固定定义 28.7 的方块和 $A\in\mathcal D(X)$。普通基变换在 $A$ 上的比较是等价，当且仅当对每个 $B\in\mathcal D(Y')$，映射空间之间的映射
+
+$$
+\operatorname{Map}_{Y'}(B,g^*f_*A)
+\longrightarrow
+\operatorname{Map}_{X'}(f'^*B,g'^*A)
+$$
+
+是等价。该映射把 $u:B\to g^*f_*A$ 送到以下复合
+
+$$
+f'^*B\xrightarrow{f'^*u}f'^*g^*f_*A
+\simeq g'^* f^*f_*A\xrightarrow{g'^*\varepsilon_A}g'^*A,
+$$
+
+其中 $\varepsilon$ 是 $f^*\dashv f_*$ 的余单位。
+
+**证明.** 对命题 28.8 的比较应用 $\operatorname{Map}_{Y'}(B,-)$，再对靶端应用 $f'^*\dashv f'_*$。由三角恒等式，命题 28.8 所插入的单位恰好被这一步伴随识别消去，给出所写复合。对所有 $B$ 测试比较的可逆性由高阶 Yoneda 引理保证。$\square$
+
+**注 28.23.** 例子 25.12 的两侧比较都由同一个重索引方块取 mate。命题 25.13 算出其中依赖和一侧的典范比较，命题 28.22 则给出检验右推前一侧的方法。若使用非常推前，比较的构造与可逆条件由具体理论提供，见注 28.9。
 
 ## 28.8 形式相干的低维检查
 
@@ -384,6 +405,8 @@ $$
 
 ## 练习
 
+[查看本章题解](SOLUTIONS.md#第二十八章)
+
 **练习 28.1.** 定义稳定系数系统 $\mathcal D:\mathcal B^{op}\to\operatorname{CAlg}(\operatorname{Pr}^L_{\operatorname{st}})$。
 
 **练习 28.2.** 解释为什么 $f^*$ 保持小余极限时有右伴随 $f_*$。
@@ -394,7 +417,7 @@ $$
 
 **练习 28.5.** 构造普通基变换态射 $g^*f_*\to f'_*g'^*$。
 
-**练习 28.6.** 构造非常基变换态射 $g^*f_!\to f'_!g'^*$ 的伴随描述。
+**练习 28.6.** 写出给定的非常基变换比较 $g^*f_!\to f'_!g'^*$ 的右 mate，并核对其方向。
 
 **练习 28.7.** 写出投影公式。
 
@@ -402,7 +425,7 @@ $$
 
 **练习 28.9.** 证明投影公式对复合封闭。
 
-**练习 28.10.** 说明 proper $f$ 下 $f_!\simeq f_*$ 如何把非常基变换转为普通基变换。
+**练习 28.10.** 在 proper 识别与基变换比较相容时，说明如何把非常基变换等价转为普通基变换等价。
 
 **练习 28.11.** 对开闭分解 $U\hookrightarrow X\hookleftarrow Z$，写出 recollement 的两个余纤维序列。
 
@@ -412,7 +435,7 @@ $$
 
 **练习 28.14.** 若 $K$ dualizable，证明 $\mathbb D_X(K)\simeq K^\vee\otimes\omega_X$。
 
-**练习 28.15.** 解释六操作基变换与 equipment 中 Beck-Chevalley 条件的关系。
+**练习 28.15.** 指出普通右推前的基变换比较是哪一个方块的 mate，并写出它在对象 $A\in\mathcal D(X)$ 处可逆的映射空间判据。非常推前的比较来自什么数据？
 
 **练习 28.16.** 对恒等态射验证投影公式退化为恒等同构。
 

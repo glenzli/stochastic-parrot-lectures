@@ -1,8 +1,6 @@
 # 第五十六章：幂等分裂、Karoubi 包络与绝对余极限
 
-幂等态射 $e:X\to X$ 在集合和模范畴中总能表示为某个 retract，但一般范畴未必包含它的像。Karoubi 包络以普适方式补入全部幂等分裂，得到 Cauchy 完备范畴。另一方面，被所有函子保持的绝对余极限恰刻画这种无需额外结构即可识别的 retract 型构造；在富范畴中，它们推广为绝对加权余极限，并与具有伴随的 profunctors 相连。
-
-本章使用 retract、余等化子、profunctor、富范畴和加权余极限。我们会证明 Karoubi 包络的普适性质，并区分 ordinary Cauchy completeness、富 Cauchy completeness 与“具有所有小余极限”，后三者并不等价。
+一个单对象范畴可以有满足 $e^2=e$ 的箭头，却找不到分裂它的对象。Karoubi 包络保留原有态射，只添入这个幂等所需的收缩子。本章从最小的二元素幺半群算出新对象的 Hom 集，再用同一个例子检验分裂与绝对余极限的关系。
 
 ## 56.1 幂等与分裂
 
@@ -20,7 +18,9 @@ $$
 
 使 $rs=\operatorname{id}_Y$ 且 $sr=e$。
 
-**命题 56.3.** 若幂等分裂，则分裂对象在唯一同构意义下唯一。
+取幺半群 $\{1,e\}$，其中 $1$ 是单位，$e$ 吸收，即 $1e=e1=e^2=e$。它给出只有对象 $X$ 的范畴 $\mathcal C$。若 $e$ 在其中分裂，必须有 $rs=1$。由于含 $e$ 的任何两因子乘积都为 $e$，这迫使 $r=s=1$，无法满足 $sr=e$。
+
+**命题 56.3.** 给定同一幂等态射的两个分裂，恰有一个与两侧分裂态射相容的同构。
 
 **证明.** 设 $e=sr=s'r'$ 是两个分裂，且 $rs=\operatorname{id}_Y$、$r's'=\operatorname{id}_{Y'}$。定义
 
@@ -34,7 +34,7 @@ $$
 vu=rs'r's= r e s = r s r s = \operatorname{id}_Y,
 $$
 
-同理 $uv=\operatorname{id}_{Y'}$。故 $Y\cong Y'$。$\square$
+同理 $uv=\operatorname{id}_{Y'}$。又 $ur=r'e=r'$ 且 $s'u=es=s$。满足 $ur=r'$ 的同构必有 $u=urs=r's$，故相容同构唯一。$\square$
 
 ## 56.2 Karoubi 包络
 
@@ -54,14 +54,16 @@ $$
 
 **命题 56.5.** $\operatorname{Kar}(\mathcal C)$ 中每个幂等都分裂。
 
-**证明.** 设 $p:(X,e)\to(X,e)$ 为 $\operatorname{Kar}(\mathcal C)$ 中幂等。则在 $\mathcal C$ 中 $p^2=p$ 且 $p= epe$。对象 $(X,p)$ 存在于 $\operatorname{Kar}(\mathcal C)$。态射
+**证明.** 设 $p:(X,e)\to(X,e)$ 为 $\operatorname{Kar}(\mathcal C)$ 中幂等。则在 $\mathcal C$ 中 $p^2=p$ 且 $p=epe$，继而 $ep=p=pe$。对象 $(X,p)$ 存在于 $\operatorname{Kar}(\mathcal C)$，条件 $p^2=p=ep=pe$ 也保证下列两个箭头满足 56.4 的态射条件。
 
 $$
 r:(X,e)\to(X,p),\quad r=p,\qquad
 s:(X,p)\to(X,e),\quad s=p
 $$
 
-满足 $rs=p$ 在 $(X,p)$ 上为恒等，且 $sr=p$ 为原幂等。因此 $p$ 分裂。$\square$
+它们满足 $rs=p$ 在 $(X,p)$ 上为恒等，且 $sr=p$ 为原幂等。因此 $p$ 分裂。$\square$
+
+**二元素幺半群的计算.** 对 56.2 后的 $\mathcal C$，包络有两个对象 $(X,1)$ 与 $(X,e)$。原对象的自态射仍是 $\{1,e\}$。只要源或靶是 $(X,e)$，条件 $f=dfe$ 中至少有一个吸收因子，所以该 Hom 集只含箭头 $e$。因此新增对象既初又终，是零对象。取 $r=e:(X,1)\to(X,e)$、$s=e:(X,e)\to(X,1)$，则 $rs=e$ 是新对象的恒等，而 $sr=e$ 是旧对象的非恒等幂等。
 
 **命题 56.6.** 嵌入 $i:\mathcal C\to\operatorname{Kar}(\mathcal C)$ 把 $X$ 送到 $(X,\operatorname{id}_X)$，且全忠实。
 
@@ -103,15 +105,17 @@ qf=qg,\qquad qs=\operatorname{id}_Q,\qquad
 ft=\operatorname{id}_B,\qquad gt=sq.
 $$
 
-这些等式直接验证 $q$ 的 coequalizer 泛性质。任意函子保持复合、恒等与等式，因此把这组 splitting data 送到同样的分裂 coequalizer 数据；故任意函子保持它。$\square$
+若 $h:B\to Z$ 满足 $hf=hg$，则 $h= hft=hgt=hsq$，故它经 $q$ 分解为 $hs$。若 $kq=h$，则 $k=kqs=hs$，说明分解唯一。任意函子都保持这些等式，所以同一论证表明它保持这个余等化子。$\square$
+
+对幂等 $e:X\to X$，取 $f=\operatorname{id}_X$、$g=e$。若 $e=sr$ 且 $rs=\operatorname{id}_Y$，则 $q=r$、$t=\operatorname{id}_X$ 满足上面的四个式子。因此分裂对象是 $\operatorname{id}_X,e$ 的绝对余等化子。反过来，若 $r:X\to Y$ 是这两箭头的余等化子，则 $e$ 本身等化两箭头，故唯一给出 $s:Y\to X$ 使 $sr=e$。由 $rsr=re=r$ 及余等化子是上满，得到 $rs=\operatorname{id}_Y$，即分裂。
 
 ## 56.5 Cauchy 完备性
 
-**定义 56.11.** 普通范畴 $\mathcal C$ 称为 Cauchy complete，若所有绝对余极限存在。对普通小范畴，这等价于幂等完备。
+**定义 56.11.** 普通范畴 $\mathcal C$ 称为 Cauchy complete，若每个幂等态射都分裂。该条件也可用绝对权重刻画，见定理 56.12。
 
-**外部输入定理 56.12.** 在 enriched category theory 中，Cauchy completion 等价于加入所有绝对加权余极限；普通范畴情形退化为 Karoubi 包络。
+**外部输入定理 56.12.** 设富集基底 $\mathcal V$ 是完备、余完备的局部小对称闭幺半范畴，$\mathcal A$ 是小 $\mathcal V$-范畴。Cauchy 完备化是 $\mathcal A$ 对绝对加权余极限的自由完备化。绝对权重的意思是所有相应的加权余极限一旦存在，就由任意 $\mathcal V$-函子保持。取 $\mathcal V=\mathbf{Set}$ 时给出 Karoubi 包络，富范畴中的 Cauchy 预层与分配子表述见[第二十四章](24_profunctors_cauchy_completion_and_correspondences.md)。[Kelly–Schmitt，*Notes on enriched categories with colimits of some class*，Theorem 6.22 与 §7](https://arxiv.org/abs/math/0509102)
 
-**命题 56.13.** 若 $\mathcal D$ 幂等完备，则预合成 $i:\mathcal C\to\operatorname{Kar}(\mathcal C)$ 给出范畴等价
+**命题 56.13.** 在使 $\mathcal C$ 为小范畴的宇宙中工作。若 $\mathcal D$ 幂等完备，则预合成 $i:\mathcal C\to\operatorname{Kar}(\mathcal C)$ 给出范畴等价
 
 $$
 \operatorname{Fun}(\operatorname{Kar}(\mathcal C),\mathcal D)
@@ -121,7 +125,9 @@ $$
 
 因此 Karoubi 包络是幂等完备化。
 
-**证明.** 命题 56.5 说明 $\operatorname{Kar}(\mathcal C)$ 幂等完备，命题 56.6 给出全忠实嵌入。若 $F:\mathcal C\to\mathcal D$，则对每个 $(X,e)$，幂等 $F(e)$ 在 $\mathcal D$ 中可分裂；令扩张在 $(X,e)$ 上取该分裂对象，并用 $f=dfe$ 诱导分裂对象间态射。分裂对象及其诱导态射的选择空间可缩，故得到本质唯一的扩张。对自然变换作同一限制与扩张，说明预合成函子全忠实且本质满，因而为等价。$\square$
+**证明.** 给定 $F:\mathcal C\to\mathcal D$，对每个 $(X,e)$ 选取分裂 $FX\xrightarrow{r_e}Y_e\xrightarrow{s_e}FX$，满足 $s_er_e=F(e)$、$r_es_e=\operatorname{id}_{Y_e}$。对恒等幂等选恒等分裂。扩张取 $(X,e)\mapsto Y_e$，在 $f:(X,e)\to(X',e')$ 上取 $r_{e'}F(f)s_e$。关系 $f=e'fe$ 保证它保持复合，而 $(X,e)$ 的恒等态射是 $e$，由 $r_eF(e)s_e=\operatorname{id}_{Y_e}$ 可知恒等也被保持。
+
+给定 $F,G$ 之间的自然变换 $\alpha$，按各自所选分裂的记号，扩张在 $(X,e)$ 上的分量为 $r_e^G\alpha_Xs_e^F$。自然性来自 $\alpha$ 的自然性及分裂等式。任意两个已有扩张之间的自然变换，也必由其在 $\mathcal C$ 上的分量通过此式给出，因为 $(X,e)$ 是 $i(X)$ 的收缩子。故限制函子全忠实且本质满。结合命题 56.5，这给出所述幂等完备化。$\square$
 
 **命题 56.14.** Karoubi 包络是幂等的：
 
@@ -133,9 +139,11 @@ $$
 
 ## 56.6 分裂幂等与绝对余极限
 
-幂等分裂是范畴中 retract 存在性的最小完备性要求。Karoubi 包络自由加入所有幂等的分裂。绝对余极限是不依赖目标函子的余极限，普通范畴中与幂等分裂紧密相关；富范畴中则导向 Cauchy completion 和 Morita 理论。
+在二元素幺半群中，原幂等 $e$ 是新增零对象的恒等态射，也是分裂箭头在原对象上的复合。余等化子的计算给出同一件事的泛性质，因而这个余等化子可由任意函子运输。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第五十六章)
 
 **练习 56.1.** 定义幂等态射。
 
@@ -155,7 +163,7 @@ $$
 
 **练习 56.9.** 定义绝对余极限。
 
-**练习 56.10.** 说明分裂 coequalizer 为何是绝对余极限。
+**练习 56.10.** 说明分裂余等化子为何是绝对余极限。对本章的二元素幺半群范畴，比较 $\operatorname{id}_X,e$ 在原范畴与 Karoubi 包络中是否有余等化子，并写出包络中的分裂数据。
 
 **练习 56.11.** 定义 Cauchy complete。
 

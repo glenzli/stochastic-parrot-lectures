@@ -1,8 +1,6 @@
 # 第十七章：单纯集与 quasi-category
 
-普通范畴的 nerve 不只记录对象和态射，也把每串可复合态射编码成高维单纯形；内角填充在其中表达复合的存在与相干唯一性。Quasi-category 保留这一内角条件，却允许填充空间非平凡，从而把高阶同伦纳入“范畴”本身。本章从单纯形范畴 $\Delta$ 和单纯集的面、退化算子开始，构造标准单纯形与角，最后证明普通范畴 nerve 是 quasi-category，并说明外角与可逆性之间的关系。
-
-这里只要求熟悉范畴、函子和反范畴；单纯复形的几何直觉有帮助但不是前提。后续的映射空间、极限、伴随与 Cartesian fibration 都依赖本章的 inner horn 口径，因此每个 horn inclusion 和填充条件都会写明维数与缺失面。
+给定两条可复合的边 $x\to y\to z$，把它们补成一个三角形，就能指定第三边 $x\to z$ 以及见证复合的 $2$-单纯形。本章先定义“补三角形”所需的单纯集和角，再比较两种情形。普通范畴的 nerve 给出唯一填充，quasi-category 的内角公理只要求存在填充。最后用外角考察一条边何时有逆。
 
 ## 17.1 单纯形范畴
 
@@ -22,13 +20,13 @@
 
 **证明.** 保序映射的复合仍保序，恒等函数保序。函数复合满足结合律和单位律，因此 $\Delta$ 是范畴。$\square$
 
-**定义 17.3.** 对 $0\leq i\leq n$，第 $i$ 个上同调面映射
+**定义 17.3.** 对 $n\ge1$、$0\leq i\leq n$，第 $i$ 个共面映射（coface）
 
 $$
 \delta^i:[n-1]\to[n]
 $$
 
-是唯一的严格递增且漏掉 $i$ 的保序单射。对 $0\leq i\leq n$，第 $i$ 个上同调退化映射
+是唯一的严格递增且漏掉 $i$ 的保序单射。对 $n\ge0$、$0\leq i\leq n$，第 $i$ 个共退化映射（codegeneracy）
 
 $$
 \sigma^i:[n+1]\to[n]
@@ -106,9 +104,9 @@ $$
 \delta^i:\Delta^{n-1}\to\Delta^n,\qquad 0\leq i\leq n
 $$
 
-生成的子单纯集。
+生成的子单纯集。零维情形约定 $\partial\Delta^0=\varnothing$。
 
-**定义 17.10.** 对 $0\leq i\leq n$，第 $i$ 个角（horn）
+**定义 17.10.** 对 $n\ge1$、$0\leq i\leq n$，第 $i$ 个角（horn）
 
 $$
 \Lambda_i^n\subseteq\Delta^n
@@ -136,25 +134,9 @@ $$
 \Delta^n\to X.
 $$
 
-也就是说，任意内角嵌入
+等价地，投影 $X\to\Delta^0$ 对每个内角包含 $\Lambda_i^n\hookrightarrow\Delta^n$ 都有右提升性质。
 
-$$
-\Lambda_i^n\hookrightarrow\Delta^n
-$$
-
-对于 $X$ 都具有右提升性质：
-
-$$
-\begin{matrix}
-\Lambda_i^n&\longrightarrow&X\\
-\downarrow&&\downarrow\\
-\Delta^n&\longrightarrow&*
-\end{matrix}
-$$
-
-其中虚线填充 $\Delta^n\to X$ 要求存在，但不要求唯一。
-
-**约定 17.12.** 本书后文若不特别说明，$\infty$-范畴指 quasi-category。此约定不是说其他模型不重要，而是为了固定证明语言；与 simplicial categories、complete Segal spaces 和 relative categories 的比较将在后续章节处理。
+**约定 17.12.** 本书默认用 quasi-category 表示 $\infty$-范畴。第二十九章再比较单纯范畴、完全 Segal 空间和相对范畴的模型。
 
 ## 17.5 普通范畴的 nerve
 
@@ -194,13 +176,7 @@ $$
 
 **定理 17.15.** 对任意普通范畴 $\mathcal C$，$N(\mathcal C)$ 是 quasi-category。更强地，$N(\mathcal C)$ 对所有内角都有唯一填充。
 
-**证明.** 一个 $\Delta^n\to N(\mathcal C)$ 等价于一个函子 $[n]\to\mathcal C$，也等价于给出对象
-
-$$
-X_0,\dots,X_n
-$$
-
-和所有 $i\leq j$ 的态射 $X_i\to X_j$，并满足由 $[n]$ 中唯一复合关系强制的相容性。一个内角 $\Lambda_i^n\to N(\mathcal C)$ 已经包含所有相邻边 $X_{k-1}\to X_k$，并包含足够的二维面来强制所有长边必须是这些相邻边的复合。由于普通范畴中的复合严格结合，缺失的第 $i$ 个面被唯一确定。附录 B 的定理 B.4 展开了这一论证，并证明唯一填充。故 $N(\mathcal C)$ 满足所有内角填充条件，是 quasi-category。$\square$
+**证明.** 一个 $\Delta^n\to N(\mathcal C)$ 由相邻边组成的可复合串唯一决定。给定内角后，按通常复合补齐长边。必须再核对这样得到的长边与内角中已经给出的长边一致。附录 B 的定理 B.4 分别用二维复合、三维结合律以及四维以上各三角面已经给出，证明了这一点。因此每个内角都有唯一填充。$\square$ [附录 B](B_simplex_category_and_nerve_details.md)
 
 ## 17.6 三个基本计算
 
@@ -268,7 +244,23 @@ $$
 
 给出一条候选复合边以及一个二维单纯形，表示这条边确实是 $f$ 与 $g$ 的一个复合。
 
-关键差别是：填充只要求存在，不要求唯一。多个填充之间再由更高维单纯形组织，其“唯一性”应理解为同伦意义下的可缩选择空间，而不是集合论意义下的唯一元素。后续章节会把这句话转化为映射空间和同伦范畴的严格定义。
+若把一个填充记作 $\sigma$，就有 $d_2\sigma=f$、$d_0\sigma=g$，而 $d_1\sigma$ 是这次填充给出的复合边。甚至在三条边都固定之后，填充也可以不同。
+
+取 $X=\operatorname{Sing}_\bullet(S^2)$，其中奇异 $n$-单纯形是连续映射 $|\Delta^n|\to S^2$，并固定一点 $b\in S^2$。给 $\Lambda^2_1$ 的两条边都赋值为 $b$ 处的常值边。一种填充 $\sigma_0$ 是整个三角形上的常值映射。另一种填充 $\sigma_1$ 先把整个边界压成一点，再经保向同胚把所得球面识别为 $S^2$，使压缩点对应 $b$。
+
+$$
+|\Delta^2|\longrightarrow |\Delta^2|/|\partial\Delta^2|
+\cong S^2.
+$$
+
+这两个三角形的三条边全相同，压缩边界后得到的映射度数分别为 $0$ 与 $1$。因此它们无法在固定整个边界的条件下同伦。若只固定给定的角，设 $(t_0,t_1,t_2)$ 是三角形的重心坐标，$m=\min(t_0,t_2)$。形变
+
+$$
+(t_0,t_1,t_2)\longmapsto (t_0-sm,\ t_1+2sm,\ t_2-sm)
+\qquad (0\leq s\leq1)
+$$
+
+逐点固定角的两条边，并在 $s=1$ 时把整个三角形压到角上。把 $\sigma_1$ 与这段形变复合，就得到到 $\sigma_0$ 的相对角同伦，其中第三边可随 $s$ 变化。例子 18.18 将固定三条边所见的差别读成映射空间中的一条闭路。[Lurie, Kerodon, 命题 1.2.5.8](https://kerodon.net/tag/002K)
 
 ## 17.8 Kan 复形与 Joyal 模型结构
 
@@ -290,11 +282,11 @@ $$
 
 **命题 17.18.** 若 $X$ 是 Kan 复形，则 $hX$ 中每个态射都是同构。
 
-**证明.** 设 $f:x\to y$ 是 $X$ 的一条边。外 horn 填充给出 $g:y\to x$ 以及二维单纯形，表达 $g f$ 与 $\operatorname{id}_x$ 同伦；另一个外 horn 填充给出二维单纯形，表达 $f g$ 与 $\operatorname{id}_y$ 同伦。因此 $f$ 在同伦范畴 $hX$ 中有逆。$\square$
+**证明.** 设 $f:x\to y$ 是一条边。对顶点为 $x,y,x$ 的 $\Lambda_0^2$ 指定边 $f,\operatorname{id}_x$，填充得到 $g:y\to x$，使 $[g][f]=[\operatorname{id}_x]$。对顶点为 $y,x,y$ 的 $\Lambda_2^2$ 指定边 $\operatorname{id}_y,f$，填充得到 $h:y\to x$，使 $[f][h]=[\operatorname{id}_y]$。这里的复合按照定理 18.2 的内角规则在同伦范畴中计算。左右逆满足 $[g]=[g][f][h]=[h]$，故 $[f]$ 可逆。$\square$
 
-**外部输入定理 17.19（Joyal 模型结构）.** $\mathbf{sSet}$ 上存在模型结构，其 cofibration 为单射，fibrant objects 为 quasi-categories，weak equivalences 为 categorical equivalences。该模型结构称为 Joyal 模型结构。其证明和 categorical equivalence 的若干等价刻画见 Joyal、Lurie HTT、Cisinski 和 Kerodon。
+**外部输入定理 17.19（Joyal 模型结构）.** $\mathbf{sSet}$ 上存在模型结构，其余纤维化为单射，纤维对象为 quasi-categories，弱等价为范畴等价。何为范畴等价可用附录 E.6 的测试说明。附录 E.15 还用 $\Delta^1\to\Delta^0$ 区别它与 Kan–Quillen 弱等价。[Lurie, HTT, 定理 2.2.5.1](https://people.math.harvard.edu/~lurie/papers/HTT.pdf)
 
-**注 17.20.** Kan-Quillen 模型结构把 Kan 复形作为 fibrant objects，用来建模 spaces 或 $\infty$-群胚；Joyal 模型结构把 quasi-categories 作为 fibrant objects，用来建模 $\infty$-范畴。二者的差别正是“所有态射可逆”与“一般态射不必可逆”的差别。
+**注 17.20.** Kan–Quillen 模型结构把 Kan 复形作为纤维对象，用来建模空间或 $\infty$-群胚。Joyal 模型结构的纤维对象是 quasi-categories。其中一个 quasi-category 为 Kan 复形，当且仅当每条边都是第十八章意义下的等价边；充分性由可逆边的外角提升定理给出。[Lurie, Kerodon, 命题 4.4.2.1](https://kerodon.net/tag/019C)
 
 ## 17.9 Nerve 的全忠实与边界例子
 
@@ -328,15 +320,19 @@ $$
 g=g\operatorname{id}_y=g(fh)=(gf)h=\operatorname{id}_x h=h,
 $$
 
-故 $g$ 同时是 $f$ 的左右逆。每个态射可逆，$\mathcal C$ 是群胚。反过来，若 $\mathcal C$ 是群胚，则外角填充可由逆态射构造，内角填充由普通复合唯一给出；所有 horn 均可填。因此 $N(\mathcal C)$ 是 Kan 复形。$\square$
+故 $g$ 同时是 $f$ 的左右逆。每个态射可逆，$\mathcal C$ 是群胚。
+
+反过来，设 $\mathcal C$ 是群胚。一维角用恒等边填充，二维外角的缺边由复合与求逆给出，所有内角由定理 17.15 填充。三维外角已确定所有边，只缺一个三角关系。记 $f_{ij}$ 为从第 $i$ 个顶点到第 $j$ 个顶点的边。缺面为 $123$ 时，已知关系给出 $f_{13}f_{01}=f_{23}f_{12}f_{01}$，消去 $f_{01}$ 得所需关系。缺面为 $012$ 时，已知关系给出 $f_{23}f_{02}=f_{23}f_{12}f_{01}$，消去 $f_{23}$ 即可。四维以上每个三角面已在角中，因此所有边和复合关系共同给出函子 $[n]\to\mathcal C$。这覆盖全部角。$\square$
 
 **例子 17.23.** $\Delta^1\cong N([1])$ 是 quasi-category，但不是 Kan 复形。因为 $[1]$ 中唯一非恒等态射 $0\to1$ 不可逆，命题 17.22 排除了 Kan 性。这个例子是“范畴”不同于“空间”的最小单纯集模型。
 
 ## 17.10 内角填充怎样编码复合
 
-单纯集是 $\Delta$ 上的预层。标准单纯形由 Yoneda 表示，角是标准单纯形的特定子单纯集。quasi-category 是满足所有内角填充条件的单纯集。普通范畴通过全忠实 nerve 嵌入 quasi-category 世界；区别在于普通范畴的内角填充唯一，而一般 quasi-category 只要求存在。Kan 复形是所有 horn 可填的 quasi-category，因而建模 $\infty$-群胚；Joyal 模型结构则把 quasi-category 组织成同伦理论。
+从普通范畴的 nerve 到一般 quasi-category，新的问题是如何保留不同填充之间的资料。下一章依次构造同伦范畴和映射空间，再用群胚的 nerve 计算一个普通拉回与同伦拉回不同的例子。[第十八章](18_limits_adjunctions_in_infinity_categories.md)
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第十七章)
 
 **练习 17.1.** 写出 $\Delta([1],[2])$ 的全部元素，并说明它们对应 $\Delta^2$ 的哪些 $1$-单纯形。
 

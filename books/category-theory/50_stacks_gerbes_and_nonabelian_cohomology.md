@@ -1,32 +1,32 @@
 # 第五十章：Stacks、Gerbes 与非阿贝尔上同调
 
-集合值 sheaf 的粘合只要求元素相等；几何对象往往只有局部同构，且同构本身还要满足 cocycle 相干。Groupoid-valued stack 保留这一级自同构，higher stack 则继续保留更高同伦。Torsor 由 classifying stack $BG$ 分类，gerbe 可视为局部非空、局部连通的 stack，并在适当交换或带带状结构下对应二阶上同调。本章从 fibered category 与 descent data 开始，逐步走向非阿贝尔上同调的类型正确陈述。
-
-背景包括 Grothendieck topology、Cech nerve、2-categories 与 higher topoi。我们会区分 prestack、stack、hyperstack 和 gerbe，并明确 $H^1$ 是 pointed set、$H^2$ 需要何种系数结构；不把非阿贝尔上同调写成普通群。
+局部对象都可取成同一个平凡对象，粘合后的整体还可能不同吗？圆周上的 $\mathbb Z/2$-torsor 给出这样的例子：两个开弧上都平凡，两个重叠分量却可以用不同的同构粘合。[第二十一章](21_higher_topos_theory.md)的 Čech 条件用于群胚值取值时，正好记录这些同构，以及比较不同粘合对象的态射。
 
 ## 50.1 预 Stack 与 Stack
 
-**定义 50.1.** 设 $(\mathcal C,J)$ 为站点。一个 groupoid-valued prestack 是伪函子
+**定义 50.1.** 设 $(\mathcal C,J)$ 为站点。本章把群胚值伪函子称为预栈（prestack）：
 
 $$
 F:\mathcal C^{op}\to\mathbf{Grpd}.
 $$
 
-**定义 50.2.** Prestack $F$ 称为 stack，若对每个覆盖 $U_\bullet\to U$，自然函子
+以下按有重叠拉回的覆盖族写公式；一般站点可用覆盖筛。作为伪函子，反复限制之间的相干同构计入下文公式。
+
+**定义 50.2.** 预栈 $F$ 称为栈（stack），若对每个覆盖 $\mathcal U=\{U_i\to U\}$，自然限制函子
 
 $$
-F(U)\to\operatorname{Desc}(F,U_\bullet)
+F(U)\longrightarrow\operatorname{Desc}(F,\mathcal U)
 $$
 
-为 groupoids 的等价。
+是群胚的等价。右侧下降群胚的对象与态射见定义 50.4。
 
 **命题 50.3.** Set-valued sheaf 可视为离散 groupoid-valued stack。
 
-**证明.** 集合 $S$ 可视为只有恒等态射的离散 groupoid。若 $F$ 是 sheaf，则覆盖上的匹配族唯一粘合为全局截面；这正是离散 groupoid 情形的 descent 等价。反过来，离散 stack 的 descent 等价在对象集上给出 sheaf 条件。$\square$
+**证明.** 在离散群胚中，重叠上的同构等同于截面相等。于是比较函子在对象集上的双射就是[命题 21.5](21_higher_topos_theory.md)的等化子条件。$\square$
 
-## 50.2 Descent data
+## 50.2 粘合对象与粘合同构
 
-**定义 50.4.** 覆盖 $\{U_i\to U\}$ 上对象的 descent datum 由对象 $x_i\in F(U_i)$、同构
+**定义 50.4.** 覆盖 $\mathcal U=\{U_i\to U\}$ 的下降群胚 $\operatorname{Desc}(F,\mathcal U)$ 的对象由局部对象 $x_i\in F(U_i)$、同构
 
 $$
 \phi_{ij}:x_i|_{U_{ij}}\xrightarrow{\sim}x_j|_{U_{ij}}
@@ -38,11 +38,17 @@ $$
 \phi_{jk}\phi_{ij}=\phi_{ik}
 $$
 
-组成。
+组成。把三重交条件沿对角线限制，得到各 $\phi_{ii}$ 沿对角线的拉回为恒等。态射 $(x_i,\phi_{ij})\to(y_i,\psi_{ij})$ 是一族同构 $\alpha_i:x_i\to y_i$，在每个二重交上满足
+
+$$
+\psi_{ij}\,\alpha_i|_{U_{ij}}=\alpha_j|_{U_{ij}}\,\phi_{ij}.
+$$
 
 **命题 50.5.** Stack 条件保证带 descent datum 的局部对象可有效粘合。
 
-**证明.** Stack 条件说 $F(U)\to\operatorname{Desc}(F,U_\bullet)$ 是等价。给定 descent datum 即 $\operatorname{Desc}(F,U_\bullet)$ 的对象。等价的本质满性给出 $x\in F(U)$ 映到该 descent datum；完全忠实性保证粘合对象在唯一同构意义下唯一。$\square$
+**证明.** 本质满性给出全局对象 $x$ 及其限制与指定下降数据的识别。完全忠实性保证两个这样的粘合对象之间，存在唯一与所选识别相容的同构。若只指定同构类而不指定识别，全局对象可以仍有自同构。$\square$
+
+只验证局部同构的粘合，给出的是比较函子的完全忠实性；要让每份局部对象数据都能实现，还要检查本质满性。这是后文用 torsor 检验的两项条件。
 
 ## 50.3 Classifying stacks 与 torsors
 
@@ -50,23 +56,25 @@ $$
 
 **定义 50.7.** Classifying stack $BG$ 把 $U$ 送到 $U$ 上 $G|_U$-torsors 的 groupoid。
 
-**外部输入定理 50.8.** $BG$ 是 stack，且
+**外部输入定理 50.8.** $BG$ 是栈。定义非阿贝尔上同调 $H^1(U,G)$ 为带基点的同构类集合 $\pi_0 BG(U)$，基点是平凡 torsor。若 $G$ 是阿贝尔群层，这个定义与通常的层上同调 $H^1(U,G)$ 一致。见 [Giraud，*Cohomologie non abélienne*，Chapitre III](https://link.springer.com/chapter/10.1007/978-3-662-62103-5_5) 和 [Stacks Project，Tag 03AG](https://stacks.math.columbia.edu/tag/03AG)。
+
+**对象与态射怎样粘合.** 给定局部 torsors $P_i$ 和过渡 $\phi_{ij}$，对 $V\to U$ 记 $V_i=V\times_U U_i$、$V_{ij}=V\times_U U_i\times_U U_j$。令 $P(V)$ 是相容的局部截面族
 
 $$
-H^1(U,G)
+\bigl\{(s_i)_i\in\prod_iP_i(V_i):\ \phi_{ij}(s_i|_{V_{ij}})=s_j|_{V_{ij}}\text{ 对所有 }i,j\bigr\}.
 $$
 
-可识别为 $G$-torsors 的同构类，即 $\pi_0 BG(U)$。
+定义中的两组限制都是层的态射，按此等化子取截面得到一个层。若 $V\to U$ 经某个 $U_i$，则一个 $s\in P_i(V)$ 沿 $V_j\to V$ 拉回后再用 $\phi_{ij}$ 传送到 $P_j(V_j)$。三重交条件使这些截面相容。反向看相容族，它在 $V_i$ 的分量沿 $V\to V_i$ 的对角截面限制为 $s$，原来的各分量由相容性恢复。这给出 $P|_{U_i}\cong P_i$。逐分量的右作用在 $\phi_{ij}$ 下相容，故成为全局作用，且局部仍为 torsor。相容的局部等变同构逐分量作用在这个等化子上，其逆也相容，因而唯一地下降。这两项分别验证本质满性与完全忠实性。一般的层粘合见 [Stacks Project，Tag 04TS](https://stacks.math.columbia.edu/tag/04TS)。
 
 **命题 50.9.** 若 $G$ 为平凡群 sheaf，则 $BG$ 等价于终 stack。
 
-**证明.** 平凡群作用的 torsor 局部同构于单点 sheaf。由于没有非平凡 automorphisms 或 twisting，任意 torsor 全局同构于单点 sheaf。故每个 $U$ 上 $BG(U)$ 为终 groupoid，自然地给出终 stack。$\square$
+**证明.** 平凡群的 torsor 在每个覆盖块上各有一个截面，它们的限制在重叠处也唯一而相等。沿任一测试对象拉回覆盖后，同样的粘合给出唯一截面，故该 torsor 同构于终层，且只有恒等自同构。$\square$
 
 ## 50.4 Gerbes
 
-**定义 50.10.** Stack $\mathcal G$ 称为 gerbe，若它局部非空，且任意两个局部对象在进一步覆盖后局部同构。
+**定义 50.10.** Stack $\mathcal G$ 称为 gerbe，若对每个 $V\in\mathcal C$ 都有覆盖 $\{V_i\to V\}$ 使各 $\mathcal G(V_i)$ 非空，且任意 $x,y\in\mathcal G(V)$ 都在某个覆盖上同构。
 
-**定义 50.11.** 若 $A$ 为 abelian sheaf of groups，$A$-banded gerbe 是每个对象的 automorphism sheaf 与 $A$ 相容识别的 gerbe。
+**定义 50.11.** 若 $A$ 是阿贝尔群层，$A$-banded gerbe 是带有同构 $\underline{\operatorname{Aut}}(x)\simeq A|_V$ 的 gerbe，其中 $x$ 遍历各 $\mathcal G(V)$ 中的对象。这些同构与限制相容，并使任意 $x\cong y$ 诱导的共轭作用对应于 $A|_V$ 上的恒等。
 
 **外部输入定理 50.12.** 若 $A$ 是 abelian sheaf of groups，则 $A$-banded gerbes 的等价类由通常的 sheaf cohomology group
 
@@ -74,11 +82,13 @@ $$
 H^2(U,A)
 $$
 
-分类。这里的 $H^2(U,A)$ 是阿贝尔上同调；只有把 band 推广为非交换群、crossed module 或更高群对象后，才进入相应的非阿贝尔 $H^2$ 型分类。
+分类。这里的 $H^2(U,A)$ 是切片站点上的阿贝尔层上同调，零类对应于 $BA|_U$。分类使用保持给定 band 的等价。见 [Giraud，*Cohomologie non abélienne*，Chapitre IV、§3.4.2](https://link.springer.com/chapter/10.1007/978-3-662-62103-5_6)。
 
-## 50.5 Cech cocycles
+例如，若 $\mathcal G(U)$ 有对象 $x$，则 $\underline{\operatorname{Iso}}(x|_V,y)$ 是 $A|_V$-torsor，作用是预合成 $x|_V$ 的自同构。这个构造给出 $\mathcal G|_U\to BA|_U$。局部选定同构 $x|_V\cong y$ 后，态射对应 $A|_V$ 的平移，因而此函子在态射的层上是同构。任意 $A$-torsor 局部平凡，对它的平移过渡使用这同一个态射对应，再按栈条件粘合，就得到它的原像。因此有全局对象当且仅当 gerbe 等价于 $BA|_U$。
 
-**命题 50.13.** 对 sheaf of groups $G$，覆盖 $\{U_i\to U\}$ 上的 $G$-torsor descent datum 给出 1-cocycle
+## 50.5 二重交上的过渡函数与圆周例子
+
+**命题 50.13.** 对 sheaf of groups $G$，在平凡化一个右 $G$-torsor 的覆盖 $\{U_i\to U\}$ 上，平凡化的过渡映射给出 1-cocycle
 
 $$
 g_{ij}\in G(U_{ij})
@@ -86,7 +96,7 @@ $$
 
 满足 $g_{ij}g_{jk}=g_{ik}$。
 
-**证明.** 局部平凡化 $P|_{U_i}\cong G|_{U_i}$ 后，重叠 $U_{ij}$ 上两个平凡化的比较为 $G$-equivariant automorphism of $G$，由右乘某个 $g_{ij}\in G(U_{ij})$ 给出。三重交上 descent cocycle 条件正是
+**证明.** 记 $\phi_i:P|_{U_i}\to G|_{U_i}$ 为右 $G$-等变平凡化。这里 $g_{ij}$ 记录从 $j$ 块到 $i$ 块的过渡，按定义 50.4 的索引方向则比较 $g_{ji}$。右正则 $G$-作用的等变自同构 $h$ 满足 $h(x)=h(1)x$，故 $\phi_i\phi_j^{-1}$ 由左乘 $g_{ij}=(\phi_i\phi_j^{-1})(1)$ 给出。三重交上过渡的复合对应
 
 $$
 g_{ij}g_{jk}=g_{ik}.
@@ -94,17 +104,23 @@ $$
 
 $\square$
 
+取 $X=S^1$，覆盖元为 $U=X\setminus\{1\}$ 和 $V=X\setminus\{-1\}$，群层 $G$ 为局部常值的 $\mathbb Z/2$ 值函数层。$U$ 与 $V$ 各连通，交集恰有上、下两个连通分量。在两个覆盖元上取平凡 torsor，令从 $V$ 到 $U$ 的过渡在上、下分量分别为加 $0$、加 $1$。反向取逆，同一覆盖元的过渡取恒等。这满足三重交的复合条件：重复覆盖元时，所需复合是与恒等复合，或与逆映射复合。由 50.8 得到一个全局 torsor。
+
+若这个 torsor 有全局截面，则该截面在 $U,V$ 的两个坐标分别是常数 $h_U,h_V\in\mathbb Z/2$。重叠相容要求 $h_U-h_V$ 在上半周为 $0$，在下半周为 $1$，矛盾。因此没有全局截面，所得 torsor 非平凡。两个平凡局部对象只有在保留过渡同构之后，才确定这次粘合。
+
+更一般地，在这一覆盖上已平凡的 torsor 由两个重叠分量上的过渡值 $(a,b)\in(\mathbb Z/2)^2$ 给出。改换两个平凡化会同时加上 $h_U-h_V$，于是同构类恰由 $b-a$ 区分。$b-a=0$ 可化为恒等过渡，$b-a=1$ 正是上述无全局截面的情形。
+
 ## 50.6 Higher stacks
 
-**定义 50.14.** Higher stack 是满足超下降的 space-valued 或 $\infty$-groupoid-valued sheaf
+**定义 50.14.** 本章称满足[定义 21.B](21_higher_topos_theory.md)的超下降的空间值层为 higher stack
 
 $$
 F:\mathcal C^{op}\to\mathcal S.
 $$
 
-**命题 50.15.** Groupoid-valued stacks 经 nerve 全忠实嵌入 hypercomplete space-valued stacks 的 $1$-截断部分。
+**命题 50.15.** 将栈态射与它们之间的可逆自然变换一并考虑，群胚值栈经 nerve 与超完备空间值层的 $1$-截断部分等价。
 
-**证明.** Groupoid 的 nerve 是 1-truncated space。把 groupoid-valued stack $F$ 逐点取 nerve，得到 space-valued presheaf $NF$。Groupoid descent 等价在 nerve 后变为 1-truncated spaces 的 descent 等价。$\infty$-topos 中每个 $n$-截断对象都 hypercomplete，所以 $NF$ 自动满足 hyperdescent；nerve 在 groupoids 上全忠实，故得到所述嵌入。$\square$
+**证明.** 群胚和等价、自然同构构成的同伦理论经 nerve 等价于 $1$-截断空间。取值在群胚的伪函子对应取值在这些空间的相干函子。逐点取 nerve 将下降群胚识别为空间中的 Čech 极限，反向可用基本群胚恢复局部对象、过渡及其相容性。所得空间值层恰是 $1$-截断层，第二十一章证明每个有限截断层都超完备。$\square$
 
 **命题 50.16.** 若 $F$ 是 groupoid-valued stack，则任意两个对象 $x,y\in F(U)$ 的 isomorphism presheaf
 
@@ -114,19 +130,13 @@ $$
 
 是 $U$ 上的 sheaf。
 
-**证明.** Stack 条件中函子
+**证明.** 对任意 $V\to U$ 及其覆盖，重叠相容的局部同构恰好给出定义 50.4 的一个态射，源与靶分别是 $x|_V$ 和 $y|_V$ 的限制数据。比较函子的完全忠实性把它唯一地还原为 $F(V)$ 中的同构。$\square$
 
-$$
-F(U)\to\operatorname{Desc}(F,U_\bullet)
-$$
-
-是 groupoids 的等价，特别是完全忠实。对覆盖 $\{U_i\to U\}$，一族局部同构 $\alpha_i:x|_{U_i}\to y|_{U_i}$ 若在重叠上相容，就给出 descent groupoid 中从 $x$ 的 descent datum 到 $y$ 的 descent datum 的态射。完全忠实性给出唯一全局同构 $\alpha:x\to y$ 粘合这些 $\alpha_i$。这正是 isomorphism presheaf 的 sheaf 条件。$\square$
-
-## 50.7 从同构粘合到非阿贝尔上同调
-
-Stacks 把 sheaf 条件从元素提升到对象和同构；torsors 由 classifying stacks 表示；gerbes 是高一阶的局部对象粘合结构；非阿贝尔上同调用 cocycles、torsors、gerbes 和 higher stacks 统一描述局部到整体的 obstruction。它是 descent、几何栈和高阶 topos 的核心桥梁。
+圆周上没有全局截面的 torsor，仍是由有效的下降数据得到的全局对象。[下一章](51_categorical_galois_theory_descent_and_effective_descent.md)把问题移到沿一个态射的切片上，区分给定数据能否得到全局对象，以及相容的局部态射能否唯一下降。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第五十章)
 
 **练习 50.1.** 定义 groupoid-valued prestack。
 
@@ -150,7 +160,7 @@ Stacks 把 sheaf 条件从元素提升到对象和同构；torsors 由 classifyi
 
 **练习 50.11.** 说明 $H^2(U,A)$ 与 gerbes 的关系。
 
-**练习 50.12.** 从 torsor descent datum 写出 Cech 1-cocycle。
+**练习 50.12.** 写出 $G$-torsor 在平凡化覆盖上的 Čech 1-余循环。对在本章圆周覆盖上已平凡的 $\mathbb Z/2$-torsors，计算改换平凡化后的过渡值，求同构类数，并判断哪些有全局截面。
 
 **练习 50.13.** 定义 higher stack。
 

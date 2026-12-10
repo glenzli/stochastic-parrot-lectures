@@ -18,7 +18,7 @@ $$
 M:\mathcal A\nrightarrow\mathcal B.
 $$
 
-**例子 25.2.** 当 $\mathcal V=\mathbf{Set}$ 时，定义 25.1 恢复普通 profunctor。当 $\mathcal V=\mathbf{Ab}$ 时，得到加性 profunctor；当 $\mathcal V=\mathbf{Sp}$ 时，得到谱值 profunctor。
+**例子 25.2.** 当 $\mathcal V=\mathbf{Set}$ 时，定义 25.1 恢复普通 profunctor。当 $\mathcal V=\mathbf{Ab}$ 时，得到加性 profunctor。谱值版本用谱的模型作富化底，或在高阶富范畴中以谱 $\infty$-范畴作底。
 
 **定义 25.3.** 富恒等 profunctor 为 Hom 对象
 
@@ -62,9 +62,9 @@ $$
 
 ## 25.3 Equipment、companion 与 conjoint
 
-**定义 25.7.** 一个 equipment 是双范畴 $\mathbb E$，其中有一类垂直态射和一类水平态射，并且每个垂直态射 $f:A\to B$ 都有 companion $f_*:A\nrightarrow B$ 与 conjoint $f^*:B\nrightarrow A$，满足相应单位/余单位二重胞腔和三角恒等式。
+**定义 25.7.** Equipment 是一个双重范畴，其中有垂直态射、水平态射和四边形的胞腔。水平复合可以由相干同构给出结合律与单位律，所以水平态射和垂直边为恒等的胞腔形成双范畴。Equipment 还要求每个垂直态射 $f:A\to B$ 有 companion $f_*:A\nrightarrow B$ 及 conjoint $f^*:B\nrightarrow A$，带有满足单位关系的配对胞腔。它们在水平双范畴中给出伴随 $f_*\dashv f^*$。[Shulman, Framed bicategories and monoidal fibrations, §4 与附录 A](https://arxiv.org/abs/0706.1286)
 
-在 $\mathbf{Prof}$ 中，普通函子 $F:\mathcal C\to\mathcal D$ 的 companion 和 conjoint 正是第二十四章的
+在 $\mathbf{Prof}$ 的 equipment 中，普通函子 $F:\mathcal C\to\mathcal D$ 的 companion 和 conjoint 正是第二十四章的
 
 $$
 F_*(c,d)=\mathcal D(Fc,d),\qquad
@@ -104,7 +104,7 @@ A'&\xRightarrow{N}&B'
 \end{matrix}
 $$
 
-它可理解为从 $M$ 到 $g^*Nf_*$ 或从 $g_*M$ 到 $Nf_*$ 的比较态射，具体方向依赖所采用的 companion/conjoint 约定。
+按本书约定，它可表示为 $M\to g^*Nf_*$，或经 $g_*\dashv g^*$ 表示为 $g_*M\to Nf_*$。
 
 在 $\mathbf{Prof}$ 中，这样的二重胞腔就是自然变换
 
@@ -122,7 +122,7 @@ u\downarrow&&\downarrow v\\
 \end{matrix}
 $$
 
-以及自然变换 $\alpha:vF\Rightarrow Gu$，则 $\alpha$ 诱导 profunctor 二重胞腔
+以及自然变换 $\alpha:Gu\Rightarrow vF$，则 $\alpha$ 诱导 profunctor 二重胞腔
 
 $$
 F_*\to v^*G_*u_*.
@@ -134,11 +134,24 @@ $$
 \mathcal B(Fa,b)\to\mathcal B'(Gu(a),v(b))
 $$
 
-给出，具体为先用 $v$ 作用，再与 $\alpha_a$ 比较。
+给出，具体为 $\varphi\mapsto v(\varphi)\circ\alpha_a$。
 
 ## 25.5 Exact squares 与 Beck-Chevalley 条件
 
-**定义 25.11.** 在 equipment 中，一个方块称为 exact，若由 companion/conjoint 得到的典范 mate 是同构。对 ordinary indexed categories，这类同构通常称为 Beck-Chevalley isomorphism。
+**定义 25.11.** Beck–Chevalley 条件总是对指定的 mate 而言。本章在 $\mathbf{Prof}$ 中称例子 25.10 的自然方块为 exact，若其双侧 mate
+
+$$
+F_*u^*\longrightarrow v^*G_*
+$$
+
+是同构。具体地，从胞腔 $F_*\to v^*G_*u_*$ 出发，在右边接 $u^*$，再用余单位 $u_*u^*\to\operatorname{id}_{\mathcal A'}$。分量由代表元上的映射
+
+$$
+[r:a'\to ua,\ s:Fa\to b]
+\longmapsto v(s)\circ\alpha_a\circ G(r)
+$$
+
+给出，类型是 $\mathcal B'(Ga',vb)$ 中的态射。自然性使这个公式尊重 coend 的平衡关系。
 
 **例子 25.12.** 设有拉回方块
 
@@ -150,35 +163,23 @@ Y'&\xrightarrow{g}&Y.
 \end{matrix}
 $$
 
-在集合、sheaf 或合适 topos 的情形中，拉回函子与依赖和/推前之间常有 Beck-Chevalley 比较
+若各拉回函子有右伴随 $f^*\dashv f_*$、$f'^*\dashv f'_*$，则拉回复合的自然同构诱导右推前比较
 
 $$
 g^*f_*\to f'_*g'^*.
 $$
 
-当该比较为同构时，称 base change 对该方块成立。
+当该比较为同构时，称右推前基变换对该方块成立。若还有左伴随 $f_!\dashv f^*$、$f'_!\dashv f'^*$，则同一拉回复合的比较也给出 $f'_!g'^*\to g^*f_!$。下面的集合例子使用这个左推前版本。
 
-**命题 25.13.** 在 $\mathbf{Set}$ 的 slice 范畴中，若上方方块是集合的拉回方块，则 pullback 与 dependent sum 满足 Beck-Chevalley 同构。
+**命题 25.13.** 对例子 25.12 的集合拉回方块，记 $\Sigma_f\dashv f^*$ 和 $\Sigma_{f'}\dashv f'^*$ 为切片范畴中的依赖和伴随。左基变换的典范比较 $\Sigma_{f'}g'^*\to g^*\Sigma_f$ 是自然同构。
 
-**证明.** 对映射 $p:E\to X$，沿 $f:X\to Y$ 的 dependent sum 是复合 $E\to X\to Y$。先沿 $f$ 求和再沿 $g:Y'\to Y$ 拉回，得到集合
-
-$$
-Y'\times_YE.
-$$
-
-另一方面，先沿 $g':X'\to X$ 拉回得到
+**证明.** 在 $p:E\to X$ 上，$\Sigma_f$ 把结构映射换成 $fp:E\to Y$。将 $X'$ 写成 $Y'\times_YX$，比较的源和靶分别是 $Y'$ 上的集合 $X'\times_X E$ 与 $Y'\times_Y E$。比较由 $\Sigma_f\dashv f^*$ 的单位和 $\Sigma_{f'}\dashv f'^*$ 的余单位给出。前者送 $e$ 到 $(p(e),e)$，用 $g'^* f^*\cong f'^*g^*$ 改写中间项，再由余单位去掉 $X'$ 坐标。所得映射为
 
 $$
-X'\times_XE,
+((y',x),e)\longmapsto(y',e).
 $$
 
-再沿 $f':X'\to Y'$ 求和，即视为 $Y'$ 上对象。由于 $X'\cong Y'\times_YX$，有自然同构
-
-$$
-X'\times_XE\cong Y'\times_YE.
-$$
-
-该同构与到 $Y'$ 的结构映射相容，因此给出 Beck-Chevalley 同构。$\square$
+拉回条件给出 $x=p(e)$，故逆映射为 $(y',e)\mapsto((y',p(e)),e)$。两式与 $Y'$ 上的结构映射和 $E$ 的态射相容。$\square$
 
 ## 25.6 Indexed categories 与 Cartesian fibration
 
@@ -196,31 +197,35 @@ $$
 
 **命题 25.15.** 普通 Grothendieck fibration $p:E\to B$ 与 indexed category $B^{op}\to\mathbf{Cat}$ 等价到伪自然等价。
 
-**证明.** 从 indexed category 到 fibration 是第十九章的 ordinary Grothendieck construction。反向地，给定 fibration $p:E\to B$，每个 $b$ 的纤维为 $E_b$。对 $\alpha:b\to c$ 和 $y\in E_c$，选择 Cartesian lift $\alpha^*y\to y$，得到重索引函子 $\alpha^*:E_c\to E_b$。Cartesian lift 的复合唯一性给出 $(\beta\alpha)^*\cong\alpha^*\beta^*$ 的伪函子相干。两种构造互逆到等价。$\square$
+**证明.** 从 indexed category 出发，沿用第十九章的普通 Grothendieck 构造。复合时，在 $\alpha^*\beta^*z$ 与 $(\beta\alpha)^*z$ 之间插入伪函子的复合约束，单位也用相应的单位约束。伪函子的相干保证结合律和单位律，标准提升由纤维中的恒等态射给出。
+
+反向，给定 $p:E\to B$，为 $\alpha:b\to c$ 和 $y\in E_c$ 选取 Cartesian 提升 $\alpha^*y\to y$。对 $E_c$ 中的态射，沿目标对象的提升唯一分解得到其拉回，分解唯一性给出函子性。把已选的 $(\beta\alpha)^*$ 提升同先后两条提升比较，得到伪函子的复合同构。三重复合的两个比较都与同一 Cartesian 提升相容，故由唯一分解而相等。对单位的验证相同。重建的总范畴中的跨纤维态射，与 $E$ 中的态射以“纤维内因子后接已选提升”互相对应。变更提升时得到自然同构，因此所得 indexed category 在伪自然等价意义下确定。$\square$
 
 **注 25.16.** 第十九章的 Cartesian fibration 与 straightening 是命题 25.15 的 $\infty$-范畴版本。Equipment 语言进一步允许在每个纤维之间使用 profunctors 作为水平态射，而不只使用函子。
 
 ## 25.7 高阶 equipment 与 Morita
 
-**外部输入定理 25.17.** 存在多种模型把 equipment、double category 或 framed bicategory 提升到 $(\infty,2)$-范畴或更高结构。小 $\infty$-范畴、functors、correspondences 和二重胞腔可组织成高阶 equipment；稳定 presentable $\infty$-categories、bimodules 和相对张量积给出 Morita 型高阶 equipment。
+**外部输入定理 25.17.** 小 $\infty$-范畴、函子及空间值 profunctors 组织成 $\infty$-equipment。函子作垂直态射，空间值 profunctors 作水平态射。按前一章的方差约定，使用水平取反的版本。可对应地在 $\infty$-cosmos 中以具有群胚纤维的模块构造 virtual equipment。[Ruit, Formal category theory in $\infty$-equipments I, §3–5](https://arxiv.org/abs/2308.03583) [Riehl–Verity, Kan extensions and the calculus of modules for $\infty$-categories](https://arxiv.org/abs/1507.01460)
 
-这些模型用于精确定义高阶 Beck-Chevalley 条件、base change、six functor formalisms 和 extended TFT 中的可对偶性。
+这些模型使从复合比较取 mate 的操作可在高阶范畴中进行。Morita 双模的计算同样使用相对张量积作为水平复合，见第二十二章。
 
 ## 25.8 Mate 对应与低维 exact square
 
-**定义 25.18.** 设 $L\dashv R$ 与 $L'\dashv R'$ 为两个伴随。给定自然变换
+**定义 25.18.** 设 $L:\mathcal C\rightleftarrows\mathcal D:R$ 与 $L':\mathcal C'\rightleftarrows\mathcal D':R'$ 为两个伴随，另有 $A:\mathcal C'\to\mathcal C$、$B:\mathcal D'\to\mathcal D$。给定自然变换
 
 $$
 \alpha:L A\to B L',
 $$
 
-其右 mate 是由单位和余单位复合得到的自然变换
+其右 mate 是由单位 $\eta$ 和余单位 $\varepsilon'$ 复合得到的自然变换
 
 $$
-A R'\to R B.
+AR'\xrightarrow{\eta AR'} RLAR'
+\xrightarrow{R\alpha R'} RBL'R'
+\xrightarrow{RB\varepsilon'} RB.
 $$
 
-反向也可从右 mate 恢复左 mate。Mate 对应是伴随演算中把“左伴随侧方块”转为“右伴随侧方块”的标准操作。
+反向对 $\beta:AR'\to RB$ 作复合 $LA\to LAR'L'\to LRBL'\to BL'$，首步用 $\eta'$，末步用 $\varepsilon$。两种构造由三角恒等式互逆。
 
 **命题 25.19.** 在 $\mathbf{Prof}$ 中，若自然方块严格交换
 
@@ -238,7 +243,7 @@ $$
 F_*\to v^*G_*u_*
 $$
 
-是由恒等比较诱导的。若方块是同构交换，则相应 mate 也是同构。
+在每个 $(a,b)$ 处经 co-Yoneda 识别为函子 $v$ 在 $\mathcal B(Fa,b)$ 上的 Hom 映射。因而在 $v$ 完全忠实时该胞腔为同构。
 
 **证明.** 在 $(a,b)$ 处，左侧为 $\mathcal B(Fa,b)$。右侧经 co-Yoneda 化简为
 
@@ -252,15 +257,19 @@ $$
 \mathcal B(Fa,b)\to\mathcal B'(vF(a),v(b))=\mathcal B'(Gu(a),v(b)).
 $$
 
-这正是由 $v$ 作用于态射得到的二重胞腔。若方块以自然同构交换，则用该自然同构前后复合得到可逆比较；mate 对应保持可逆性，因为它由伴随等价的映射集同构定义。$\square$
+这正是由 $v$ 作用于态射得到的二重胞腔。若方块给定自然同构 $Gu\cong vF$，则此 Hom 映射再与该同构给出的预复合双射相接。可逆性仍取决于相应的 Hom 映射。$\square$
 
-**例子 25.20.** 恒等拉回方块的 Beck-Chevalley 比较是恒等同构。复合两个满足 Beck-Chevalley 的方块时，外矩形的比较是两个比较同构的复合；因此 exact squares 对水平和垂直粘合封闭，这是六操作中基变换相干的低维原型。
+例如取 $\mathcal B=[1]$，其余三个范畴为终范畴，$F$ 选取顶点 $1$。方块严格交换，在 $b=0$ 处上述胞腔是 $\varnothing\to\{*\}$。反过来，即使这一胞腔是同构，双侧 mate 仍可能失去可逆性。取 $\mathcal A=\mathcal B=\mathcal B'=\mathbf1$，$\mathcal A'$ 为两个对象 $a_0,a_1$ 的离散范畴，令 $u$ 选中 $a_0$。此时 $v$ 是恒等，命题 25.19 的胞腔是同构。在 $(a_1,*)$ 处，双侧 mate 的源按公式含有空集 $\mathcal A'(a_1,a_0)$ 作为因子，故为空，靶则为单点。
 
-## 25.9 Equipment 中的基变换
+**例子 25.20.** 固定同一套重索引函子与伴随，始终取例子 25.12 中同一侧的比较。恒等方块的 mate 是恒等，因为单位和余单位的复合为三角恒等式。对水平或垂直粘合的两个方块，把外矩形的比较按定义展开，复合伴随的单位与余单位分别展开为各自的单位与余单位。相邻的单位与余单位按自然性和三角恒等式化简，得到两个小方块的 mates 经相应函子复合后再相接。故两个小方块的比较若可逆，外矩形的比较也可逆。
 
-富 profunctor 把第二十四章的广义态射推广到富环境。Equipment 同时记录垂直函子和水平 profunctor，使 companion、conjoint、base change 与 Beck-Chevalley 条件成为统一语言。它是从 ordinary indexed categories 过渡到 Cartesian fibrations、correspondences 和 Morita $(\infty,2)$-范畴的关键桥梁。
+## 25.9 从重索引到右推前
+
+[第二十八章](28_six_functor_formalism_base_change_and_projection_formula.md)用 $f^*\dashv f_*$ 的余单位和 $f'^*\dashv f'_*$ 的单位写出右推前比较，再用映射空间检验它。与本章的双侧 mate 一样，先指定要转置的两条边，再判断所得比较是否可逆。
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第二十五章)
 
 **练习 25.1.** 写出 $\mathcal V$-profunctor 的定义。
 
@@ -292,6 +301,6 @@ $$
 
 **练习 25.15.** 写出一个左 mate 到右 mate 的单位-余单位复合公式。
 
-**练习 25.16.** 在命题 25.19 中逐对象计算二重胞腔的分量。
+**练习 25.16.** 在命题 25.19 的方块中计算二重胞腔与定义 25.11 的双侧 mate。用两点离散范畴的例子说明两者的可逆性可以不同。
 
 **练习 25.17.** 说明 exact squares 为什么应当对粘合封闭。

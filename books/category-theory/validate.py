@@ -5,16 +5,24 @@ from __future__ import annotations
 
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
 CHAPTER_FILE = re.compile(r"^(?:[0-9][0-9]|[ABCE])_.*\.md$")
+CHAPTER_TITLE = re.compile(r"^# (序章|第[^：:\n]+章|附录 [ABCE])(?=[：:\n])", re.M)
+CONTENTS_FILE = re.compile(r"^(?:[0-9]{2}|[A-Z])_.*\.md$")
 MARKDOWN_LINK = re.compile(r"\[[^\]\n]+\]\(([^)]+)\)")
+EXTERNAL_INPUT = re.compile(
+    r"^\*\*外部输入(?:定理|推论|引理|命题|构造)\s+((?:[0-9]+|[A-Z])\.[0-9A-Z]+)(?=[.（( ])",
+    re.M,
+)
+INDEX_ROW = re.compile(r"^- (?:第 ([0-9]+) 章|附录 ([A-Z]))：([^。\n]+)。$", re.M)
 EXERCISE = re.compile(r"^\*\*练习\s+([0-9]+|[A-Z])\.([0-9]+)\.\*\*", re.M)
 ANSWER = re.compile(r"^\*\*答案\s+([0-9]+|[A-Z])\.([0-9]+)\.\*\*", re.M)
-COMPREHENSIVE = re.compile(r"^\*\*综合题\s+([0-9]+)\.\*\*", re.M)
-COMPREHENSIVE_ANSWER = re.compile(r"^## 综合题\s+([0-9]+)$", re.M)
+ANSWER_SECTION = re.compile(r"^## ([^\n]+)\n(.*?)(?=^## |\Z)", re.M | re.S)
+NUMBERED_PART = re.compile(r"^([0-9]+)\. ", re.M)
 FORBIDDEN = (
     "证明草图",
     "完整证明需要",
@@ -43,6 +51,52 @@ def check_links(md_files: list[Path], failures: list[str]) -> None:
                 fail(f"missing link in {path.name}: {target}", failures)
 
 
+def read_section(path: Path, heading: str, failures: list[str]) -> str:
+    text = path.read_text(encoding="utf-8")
+    section = re.search(rf"^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if section is None:
+        fail(f"missing section in {path.name}: {heading}", failures)
+        return ""
+    return section.group(1)
+
+
+def check_contents(md_files: list[Path], failures: list[str]) -> None:
+    contents = read_section(ROOT / "README.md", "总目录", failures)
+    available = {path.name for path in md_files if CONTENTS_FILE.fullmatch(path.name)}
+    listed = Counter(
+        target for target in MARKDOWN_LINK.findall(contents) if CONTENTS_FILE.fullmatch(target)
+    )
+    for filename in sorted(available - listed.keys()):
+        fail(f"missing chapter or appendix in contents: {filename}", failures)
+    for filename, count in sorted(listed.items()):
+        if count > 1:
+            fail(f"repeated chapter or appendix in contents: {filename}", failures)
+
+
+def check_external_index(md_files: list[Path], failures: list[str]) -> None:
+    section = read_section(ROOT / "THEOREM_DEPENDENCIES.md", "正文编号索引", failures)
+    defined: Counter[str] = Counter()
+    for path in md_files:
+        defined.update(EXTERNAL_INPUT.findall(path.read_text(encoding="utf-8")))
+
+    indexed: Counter[str] = Counter()
+    for chapter, appendix, entries in INDEX_ROW.findall(section):
+        group = chapter or appendix
+        for label in entries.split("，"):
+            label = label.strip()
+            if label.partition(".")[0] != group:
+                fail(f"external input under the wrong heading: {label}", failures)
+            indexed[label] += 1
+
+    for label in sorted(defined.keys() - indexed.keys()):
+        fail(f"external input missing from index: {label}", failures)
+    for label in sorted(indexed.keys() - defined.keys()):
+        fail(f"external input index points to no external statement: {label}", failures)
+    for label in sorted(defined.keys() | indexed.keys()):
+        if defined[label] > 1 or indexed[label] > 1:
+            fail(f"external input number repeated in manuscript or index: {label}", failures)
+
+
 def check_structure(chapter_files: list[Path], failures: list[str]) -> None:
     for path in chapter_files:
         text = path.read_text(encoding="utf-8")
@@ -58,26 +112,87 @@ def check_forbidden_markers(md_files: list[Path], failures: list[str]) -> None:
                 fail(f"forbidden marker in {path.name}: {marker}", failures)
 
 
-def check_exercise_answers(chapter_files: list[Path], failures: list[str]) -> tuple[int, int]:
-    solutions = (ROOT / "SOLUTIONS.md").read_text(encoding="utf-8")
-    answer_keys = {f"{a}.{b}" for a, b in ANSWER.findall(solutions)}
-    exercises: list[str] = []
+def read_comprehensive_sections(
+    filename: str, heading: str, failures: list[str]
+) -> dict[str, str]:
+    text = (ROOT / filename).read_text(encoding="utf-8")
+    pattern = re.compile(
+        rf"^{heading} 综合题 ([0-9]+)[ \t]*\n(.*?)(?=^#{{1,3}} |\Z)",
+        re.M | re.S,
+    )
+    sections: dict[str, str] = {}
+    for key, body in pattern.findall(text):
+        if key in sections:
+            fail(f"duplicate comprehensive heading in {filename}: problem {key}", failures)
+        sections[key] = body
+    if not sections:
+        fail(f"missing comprehensive headings in {filename}", failures)
+    return sections
+
+
+def check_chapter_answers(chapter_files: list[Path], failures: list[str]) -> int:
+    solution_file = ROOT / "SOLUTIONS.md"
+    solutions = solution_file.read_text(encoding="utf-8")
+    sections = ANSWER_SECTION.findall(solutions)
+    answer_sections = dict(sections)
+    for title, count in Counter(title for title, _ in sections).items():
+        if count != 1:
+            fail(f"repeated chapter answer heading: {title}", failures)
+
+    seen_titles = set()
+    count = 0
     for path in chapter_files:
-        exercises.extend(f"{a}.{b}" for a, b in EXERCISE.findall(path.read_text(encoding="utf-8")))
+        text = path.read_text(encoding="utf-8")
+        title_match = CHAPTER_TITLE.search(text)
+        if not title_match:
+            fail(f"cannot identify chapter title for answers: {path.name}", failures)
+            continue
+        title = title_match[1]
+        seen_titles.add(title)
+        exercises = read_section(path, "练习", failures)
+        questions = EXERCISE.findall(exercises)
+        count += len(questions)
+        if title not in answer_sections:
+            fail(f"missing chapter answer heading: {title}", failures)
+            continue
+        answers = answer_sections[title]
+        if questions != ANSWER.findall(answers) or len(questions) != len(set(questions)):
+            fail(f"exercise and answer numbers do not match in {title}", failures)
+        slug = title.lower().replace(" ", "-")
+        if f"{solution_file.name}#{slug}" not in MARKDOWN_LINK.findall(exercises):
+            fail(f"missing chapter solutions link in {path.name}", failures)
+        if f"{path.name}#练习" not in MARKDOWN_LINK.findall(answers):
+            fail(f"missing return link in solutions for {title}", failures)
+    for title in sorted(answer_sections.keys() - seen_titles):
+        fail(f"chapter answer heading without source: {title}", failures)
+    return count
 
-    for key in exercises:
-        if key not in answer_keys:
-            fail(f"missing solution: exercise {key}", failures)
 
-    comprehensive = (ROOT / "COMPREHENSIVE_EXERCISES.md").read_text(encoding="utf-8")
-    comprehensive_solutions = (ROOT / "COMPREHENSIVE_SOLUTIONS.md").read_text(encoding="utf-8")
-    comp_keys = set(COMPREHENSIVE.findall(comprehensive))
-    comp_answer_keys = set(COMPREHENSIVE_ANSWER.findall(comprehensive_solutions))
-    for key in sorted(comp_keys, key=int):
-        if key not in comp_answer_keys:
+def check_comprehensive_answers(failures: list[str]) -> int:
+    exercise_file = "COMPREHENSIVE_EXERCISES.md"
+    solution_file = "COMPREHENSIVE_SOLUTIONS.md"
+    problems = read_comprehensive_sections(exercise_file, "###", failures)
+    answers = read_comprehensive_sections(solution_file, "##", failures)
+    for key in sorted(problems.keys() | answers.keys(), key=int):
+        if key not in answers:
             fail(f"missing comprehensive solution: problem {key}", failures)
+            continue
+        if key not in problems:
+            fail(f"comprehensive solution without a problem: {key}", failures)
+            continue
+        parts = NUMBERED_PART.findall(problems[key])
+        answer_parts = NUMBERED_PART.findall(answers[key])
+        if parts != answer_parts:
+            fail(
+                f"comprehensive problem {key} has parts {parts}, solution has {answer_parts}",
+                failures,
+            )
+        anchor = f"#综合题-{key}"
+        for body, target in ((problems[key], solution_file), (answers[key], exercise_file)):
+            if target + anchor not in MARKDOWN_LINK.findall(body):
+                fail(f"comprehensive problem {key} lacks a link to {target + anchor}", failures)
 
-    return len(exercises), len(comp_keys)
+    return len(problems)
 
 
 def main() -> int:
@@ -86,9 +201,12 @@ def main() -> int:
     failures: list[str] = []
 
     check_links(md_files, failures)
+    check_contents(md_files, failures)
+    check_external_index(md_files, failures)
     check_structure(chapter_files, failures)
     check_forbidden_markers(md_files, failures)
-    exercise_count, comprehensive_count = check_exercise_answers(chapter_files, failures)
+    exercise_count = check_chapter_answers(chapter_files, failures)
+    comprehensive_count = check_comprehensive_answers(failures)
 
     print(f"markdown_files={len(md_files)}")
     print(f"structured_chapters={len(chapter_files)}")

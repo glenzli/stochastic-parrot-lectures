@@ -1,10 +1,8 @@
 # 第三十二章：Chromatic homotopy、Bousfield lattice 与 telescope conjecture
 
-一个谱可能被某种同调理论完全看不见；Bousfield class 只记录这种消失信息，并按可见性组成格。固定素数后，Morava $K(n)$ 把稳定同伦范畴按形式群高度分层，Johnson--Wilson 理论和 chromatic tower 则逐级重建有限谱。历史上的 telescope conjecture 比较由有限谱产生的 telescopic 局部化与 Johnson--Wilson 局部化；它在高度 $0,1$ 成立，而在每个素数的所有高度 $n\ge2$ 均已知不成立。本章把这些问题写成稳定 presentable 范畴中的 localization 陈述。
+一个稳定局部化在所有有限谱上的零检测，能否决定它在任意谱上的零检测？沿用[第二十六章的稳定商与紧生成](26_compact_generation_brown_representability_and_bousfield_localization.md)，本章用色层局部化回答这一问题。固定素数 $p$，先用同调理论的零对象确定局部化，再用 Moore 谱检验两个高度，最后比较由有限谱生成的局部化与 Johnson–Wilson 局部化。
 
-读者需要谱、smash product、Bousfield localization、紧生成和 smashing localization。Nilpotence、periodicity 与 chromatic convergence 作为精确标记的外部输入；telescope conjecture 会作为历史命题连同其反例定理陈述。
-
-## 32.1 Bousfield 类与格结构
+## 32.1 由零对象比较同调理论
 
 **定义 32.1.** 对谱 $E$，其 Bousfield class 定义为
 
@@ -26,7 +24,7 @@ $$
 F\wedge X\simeq0\Rightarrow E\wedge X\simeq0.
 $$
 
-直觉上，$\langle E\rangle\le\langle F\rangle$ 表示 $E$ 看见的信息不多于 $F$。
+这个偏序按零对象类的反向包含排列。把两种同调理论合在一起检测时，零对象类取交。
 
 **命题 32.3.** 若存在谱 $G$ 使 $E\simeq F\wedge G$，则 $\langle E\rangle\le\langle F\rangle$。
 
@@ -38,7 +36,7 @@ $$
 
 故每个 $F$-acyclic 都是 $E$-acyclic，得到 $\langle E\rangle\le\langle F\rangle$。$\square$
 
-**命题 32.4.** 对任意族 $\{E_i\}$，楔和 $\bigvee_iE_i$ 的 Bousfield class 满足
+**命题 32.4.** 对任意小族 $\{E_i\}$，楔和的 Bousfield class
 
 $$
 \left\langle\bigvee_iE_i\right\rangle
@@ -52,9 +50,9 @@ $$
 \left(\bigvee_iE_i\right)\wedge X\simeq\bigvee_i(E_i\wedge X).
 $$
 
-该谱为零当且仅当所有 $E_i\wedge X$ 为零。因此 $\bigvee_iE_i$-acyclics 是所有 $E_i$-acyclics 的交。按定义 32.2，这给出最小的共同上界，即 join。$\square$
+每个 $E_i\wedge X$ 都是右端的收缩子，因为可以用零态射把其他项投影掉。因此右端为零当且仅当所有 $E_i\wedge X$ 为零。于是 $\bigvee_iE_i$-acyclics 是所有 $E_i$-acyclics 的交。按定义 32.2，这给出最小的共同上界。$\square$
 
-## 32.2 Morava $K$-theory 与高度
+## 32.2 有限谱的高度与 Moore 谱
 
 **外部输入定理 32.5.** 固定素数 $p$。零高度 Morava 理论为有理同调理论
 
@@ -76,21 +74,29 @@ $$
 \operatorname{supp}_{chr}(X)=\{n\ge0\mid K(n)\wedge X\not\simeq0\}.
 $$
 
-若该集合有最大元，可把它称为 $X$ 的最大 chromatic height；一般谱不必有单一有限高度。
+有限非零 $p$-局部谱的 type 是这个集合的最小元。按惯例，零谱的 type 为 $\infty$。
 
-**外部输入定理 32.7（厚子范畴定理）.** 在 $p$-local finite spectra 的稳定同伦范畴中，thick subcategories 由 chromatic type 分类。具体地，有限谱 $F$ 的 type 至少为 $n$ 当且仅当
+**外部输入定理 32.7（厚子范畴定理）.** 在有限 $p$-局部谱的稳定同伦范畴中，每个非零厚子范畴恰由某个条件 $\mathrm{type}(F)\ge n$ 给出，其中 $n\ge0$。也就是说，该厚子范畴由满足下式的有限谱 $F$ 组成
 
 $$
-K(0)_*F=\cdots=K(n-1)_*F=0.
+K(i)_*F=0\qquad(0\le i<n).
 $$
 
-有限谱的厚子范畴形成按 type 线性排列的链。
+零厚子范畴对应 $n=\infty$。这些厚子范畴随 $n$ 增大而递减。
 
 **命题 32.8.** 若有限 $p$-local 谱 $F$ 的 type 为 $n$，则 $K(m)\wedge F\simeq0$ 对 $m<n$，且 $K(n)\wedge F\not\simeq0$。
 
-**证明.** 这是 type 定义的直接翻译。$K(m)_*F=0$ 等价于 $K(m)\wedge F\simeq0$，因为 $K(m)$-模谱由其同伦群检测零对象。Type 为 $n$ 表示 $n$ 是第一个非零 Morava $K$-theory 高度。$\square$
+**证明.** $K(m)_*F$ 是 $K(m)\wedge F$ 的同伦群。谱的同伦群检测零对象，结论由 type 的定义得到。$\square$
 
-## 32.3 有限局部化与 telescope
+取 $M(p)$ 为 $p$-局部球谱上的乘 $p$ 态射的余纤维，即 Moore 谱。与 $K(n)$ 取 smash product 保持余纤维，因而
+
+$$
+K(n)\wedge M(p)\simeq\operatorname{cofib}\bigl(K(n)\xrightarrow{p}K(n)\bigr).
+$$
+
+当 $n=0$ 时，乘 $p$ 在 $\mathbb Q$ 上可逆，余纤维为零。当 $n\ge1$ 时，乘 $p$ 在 $\pi_0K(n)\cong\mathbb F_p$ 上是零。余纤维长正合序列于是给出 $\mathbb F_p\hookrightarrow\pi_0(K(n)\wedge M(p))$。所以 $M(p)$ 的色层支撑是 $\{1,2,\ldots\}$，type 为 $1$。
+
+## 32.3 两种由高度规定的局部化
 
 **定义 32.9.** 设 $F$ 是 type $n$ 有限谱。一个 $v_n$-self map 是映射
 
@@ -112,13 +118,14 @@ $$
 L_n=L_{E(n)}
 $$
 
-为 Johnson--Wilson $E(n)$-局部化。令 $L_n^f$ 为远离 type $n+1$ 有限谱厚子范畴的有限局部化；周期性定理给出
+为 Johnson--Wilson $E(n)$-局部化。令 $L_n^f$ 为把 type 至少为 $n+1$ 的有限谱所生成的局部化子范畴送为零的有限局部化。标准的 Bousfield 类计算给出
 
 $$
-L_n^f\simeq L_{T(0)\vee\cdots\vee T(n)}.
+L_n^f\simeq L_{T(0)\vee\cdots\vee T(n)},\qquad
+L_n\simeq L_{K(0)\vee\cdots\vee K(n)}.
 $$
 
-因此 $L_n^f$ 是 telescopic 局部化，而 $L_n$ 是 chromatic 局部化。
+按命题 32.4，右侧第二个楔和给出联合的 Morava $K$ 检测。因此 $L_0M(p)\simeq0$，$L_1M(p)\not\simeq0$。$L_n^f$ 与 $L_n$ 对有限谱给出同样的零检测，因为两者的有限无环谱都是 type 至少为 $n+1$ 的谱。两条计算及自然比较 $L_n^f\to L_n$ 见 [Wolcott，§2D](https://msp.org/pjm/2015/276-2/pjm-v276-n2-p14-p.pdf)。
 
 **历史猜想 32.12（Telescope conjecture）.** 高度 $n$ 的 telescope conjecture 断言自然比较
 
@@ -126,33 +133,33 @@ $$
 L_n^fX\longrightarrow L_nX
 $$
 
-对所有 $p$-局部谱 $X$ 都是等价。等价地，它断言
+对所有 $p$-局部谱 $X$ 都是等价。逐层版本主张
 
 $$
 \langle T(n)\rangle=\langle K(n)\rangle.
 $$
 
-**外部输入定理 32.13（当前状态）.** Telescope conjecture 在高度 $0$ 与 $1$ 成立。Burklund--Hahn--Levy--Schlank 证明：对每个素数 $p$ 及每个 $n\ge2$，存在 $p$-局部谱 $X$ 使
+截至高度 $n$ 的比较成立，当且仅当从 $0$ 到 $n$ 的逐层版本都成立。两种表述对所有高度同时量化时等价。见 [Wolcott，Theorem 3.2](https://msp.org/pjm/2015/276-2/pjm-v276-n2-p14-p.pdf)。
+
+**外部输入定理 32.13（反例定理与低高度情形）.** 两种比较在高度 $0$ 与 $1$ 成立。Burklund、Hahn、Levy 与 Schlank 的 [Theorem A](https://arxiv.org/abs/2310.17459) 证明，对每个素数 $p$ 及每个 $n\ge2$，存在 $T(n)$-局部而非 $K(n)$-局部的谱。因此 $\langle T(n)\rangle\ne\langle K(n)\rangle$，并由 32.12 的比较得到
 
 $$
-L_n^fX\not\simeq L_nX;
+L_n^f\not\simeq L_n.
 $$
 
-因而历史猜想在所有这些高度均不成立。无条件成立的是定义 32.11 的 telescopic 检测公式；错误的是把它进一步等同于 $E(n)$-局部化。
-
-## 32.4 Chromatic fracture squares
+## 32.4 用拉回装配一层
 
 **外部输入定理 32.14.** 对每个 $p$-局部谱 $X$ 与 $n\ge1$，存在 chromatic fracture square，把 $L_nX$ 由 $L_{n-1}X$ 与 $K(n)$-local 信息粘合：
 
 $$
-\begin{array}{c}
-L_nX\to L_{K(n)}X\\
-\downarrow\quad\downarrow\\
-L_{n-1}X\to L_{n-1}L_{K(n)}X.
+\begin{array}{ccc}
+L_nX&\longrightarrow&L_{K(n)}X\\
+\downarrow&&\downarrow\\
+L_{n-1}X&\longrightarrow&L_{n-1}L_{K(n)}X.
 \end{array}
 $$
 
-该方块为 homotopy pullback。
+该方块为同伦拉回。两高度的这一记法是一般断裂立方的特例，取 $F(1)=E(n-1)$、$F(2)=K(n)$。见 [Antolín-Camarena–Barthel，*Chromatic Fracture Cubes*，Proposition 3.2 及其后算例](https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/fracture-cubes.pdf#page=5)。
 
 **命题 32.15.** 若 chromatic fracture square 是拉回方块，则 $L_nX\simeq0$ 当且仅当 $L_{n-1}X\simeq0$ 且 $L_{K(n)}X\simeq0$。
 
@@ -163,29 +170,21 @@ L_{n-1}L_n\simeq L_{n-1},\qquad
 L_{K(n)}L_n\simeq L_{K(n)}.
 $$
 
-因此 $L_nX\simeq0$ 蕴含另外两个局部化均为零。反过来，若 $L_{n-1}X\simeq0$ 且 $L_{K(n)}X\simeq0$，则右下角也为零；定理 32.14 的拉回为 $0\times_0 0\simeq0$，故 $L_nX\simeq0$。注意这里只由“拉回方块”本身不能推出正向结论，正向还使用了上述局部化复合公式。$\square$
+这是因为两种检测都包含在 $E(n)$ 的联合检测中。它们把 $L_nX\simeq0$ 送到零对象，给出正向。反向时，右侧和左下角都是零，右下角也为零，故 $L_nX\simeq0\times_00\simeq0$。$\square$
 
-## 32.5 与范畴论结构的关系
+## 32.5 有限谱能决定哪些稳定商
 
 **命题 32.16.** Chromatic localization 是第二十六章 Bousfield localization 的特例。
 
-**证明.** 每个同调理论或谱 $E$ 给出 $E$-acyclic objects
+**证明.** 对 $E=K(n)$、$E(n)$、$T(n)$ 或前述楔和，局部化 $L_E$ 的核是 $E$-无环谱。第二十六章用这个核刻画局部对象，因而适用于这些同调局部化。$\square$
+
+**命题 32.17.** 记 $C=\mathbf{Sp}_{(p)}$、$A=\ker L_n$。有限谱生成 $A$，当且仅当比较 $L_n^f\to L_n$ 为等价。在这一情形，Neeman–Thomason 型定理给出
 
 $$
-\{X\mid E\wedge X\simeq0\}.
+(C/A)^\omega\simeq\operatorname{Kar}\bigl(C^\omega/(A\cap C^\omega)\bigr).
 $$
 
-若相应 accessible localization 存在，则局部对象和局部化函子正是第二十六章定义的 Bousfield localization。取 $E=K(n)$、$E(n)$、$T(n)$ 或它们的楔和，即得到 chromatic localization。$\square$
-
-**命题 32.17.** Smashing chromatic localization 与 compact objects 的行为受 Neeman-Thomason 型定理约束。
-
-**证明.** Smashing localization $L$ 保持小余极限，并由 acyclic localizing subcategory $A$ 控制。若 $A$ 由 compact objects 生成，则第二十六章的 Neeman-Thomason 型定理给出 quotient compact objects 的描述：
-
-$$
-(\mathbf{Sp}/A)^\omega\simeq\operatorname{Kar}(\mathbf{Sp}^\omega/A^\omega).
-$$
-
-因此有限谱层面的 thick subcategories 与大稳定范畴的 Bousfield localization 相互约束。$\square$
+**证明.** 由 32.11，两种局部化的无环有限谱都是 $A\cap C^\omega$。$L_n^f$ 的核按定义由这批谱生成。两个稳定局部化等价当且仅当它们的核相同，给出第一条结论。当核由紧对象生成时，第二十六章的紧对象商定理给出公式。结合 32.13，对每个 $n\ge2$，$A$ 含有有限无环谱所不能生成的对象。$\square$
 
 ## 32.6 Bousfield 类决定的局部化
 
@@ -199,37 +198,17 @@ $$
 
 **命题 32.19.** 若 $\langle E\rangle=\langle F\rangle$，则 $E$-equivalences 与 $F$-equivalences 相同。特别地，若相应 Bousfield localizations 存在，则它们有相同的局部等价类和相同的 acyclic objects，因而表示同一个局部化问题。
 
-**证明.** 对任意态射 $f$，
-
-$$
-f\text{ 是 }E\text{-equivalence}
-\iff
-\operatorname{cofib}(f)\in\langle E\rangle.
-$$
-
-若 $\langle E\rangle=\langle F\rangle$，右侧条件等价于 $\operatorname{cofib}(f)\in\langle F\rangle$，即 $f$ 是 $F$-equivalence。Bousfield localization 的核和局部等价类由这些 acyclic cofibers 决定，因此两者表示同一局部化问题。$\square$
+**证明.** 定义 32.18 将同调等价判别为余纤维属于相应的 Bousfield 类。类相同给出同样的局部等价，再由局部化的泛性质比较。$\square$
 
 **命题 32.20.** 若 $\langle E\rangle\le\langle F\rangle$，则每个 $F$-equivalence 都是 $E$-equivalence。
 
-**证明.** 设 $f:X\to Y$ 是 $F$-equivalence，则
+**证明.** 若 $f$ 是 $F$-等价，则 $\operatorname{cofib}(f)$ 属于 $\langle F\rangle\subseteq\langle E\rangle$，故 $f$ 是 $E$-等价。$\square$
 
-$$
-F\wedge\operatorname{cofib}(f)\simeq0.
-$$
-
-由 $\langle E\rangle\le\langle F\rangle$ 的定义，每个 $F$-acyclic 对象都是 $E$-acyclic，故
-
-$$
-E\wedge\operatorname{cofib}(f)\simeq0.
-$$
-
-因此 $f$ 是 $E$-equivalence。$\square$
-
-## 32.7 按高度观察稳定同伦
-
-Chromatic homotopy theory 把谱按 Morava $K(n)$ 的高度分层。Bousfield lattice 记录不同同调理论的检测能力；厚子范畴定理说明有限 $p$-local spectra 的 thick subcategories 由高度分类；telescopic 局部化由显式周期谱给出，而 telescope conjecture 曾断言它与 $E(n)$-局部化相同，现知该比较在所有高度 $n\ge2$ 失败；fracture square 则把高度 $n$ 信息由低高度和 $K(n)$-local 部分粘合。
+有限谱的分类确定了 $L_n^f$ 的核，也为[第三十七章](37_tensor_triangular_geometry_balmer_spectra_and_support.md)的有限谱 Balmer 谱提供例子。色层收敛及反例的构造在本仓《Chromatic Homotopy Theory：高度、局部化与谱的色层》中展开。[第五章色层局部化与收敛](https://github.com/glenzli/stochastic-parrot-lectures/blob/main/books/chromatic-homotopy-theory/05_chromatic_localization_fracture_and_convergence.md) · [第七章望远镜猜想与 redshift](https://github.com/glenzli/stochastic-parrot-lectures/blob/main/books/chromatic-homotopy-theory/07_redshift_telescope_and_frontier_2026.md)
 
 ## 练习
+
+[查看本章题解](SOLUTIONS.md#第三十二章)
 
 **练习 32.1.** 定义谱 $E$ 的 Bousfield class。
 
