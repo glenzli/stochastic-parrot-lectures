@@ -1,6 +1,6 @@
 # 附录 A.2 感知机收敛定理
 
-[卷一 1.2 节](../../vol-01/ch01_early_ai_perceptron_connectionism.md#section-1-2)中，每次更新都把权重向某个正确分隔方向推进一点。只要这种推进有统一正下界，并能同时限制权重范数的增长，就能控制更新总数。
+[卷一 1.2 节](../../vol-01/ch01_early_ai_perceptron_connectionism.md#user-content-section-1-2)中，每次更新都把权重向某个正确分隔方向推进一点。只要这种推进有统一正下界，并能同时限制权重范数的增长，就能控制更新总数。
 
 ## A.2.1 设定与更新约定
 

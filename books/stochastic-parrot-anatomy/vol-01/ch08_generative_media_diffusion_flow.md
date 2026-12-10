@@ -151,7 +151,7 @@ x_t=\sqrt{\bar\alpha_t}x_0
 +\sqrt{1-\bar\alpha_t}\,\varepsilon.
 $$
 
-这里 $\rho$ 是时间步的采样分布，常取离散均匀分布。简化 MSE 可以让训练更重视完整变分目标里权重较小的时刻。原始目标与最终像素的解码见 [DDPM 原论文](SOURCE_NOTES.md#ref-ho-ddpm-2020)。
+这里 $\rho$ 是时间步的采样分布，常取离散均匀分布。简化 MSE 可以让训练更重视完整变分目标里权重较小的时刻。原始目标与最终像素的解码见 [DDPM 原论文](SOURCE_NOTES.md#user-content-ref-ho-ddpm-2020)。
 
 ### 8.5.1 噪声、干净样本、score 与 velocity
 
@@ -240,7 +240,7 @@ $$
 
 ## 8.9 同一个网络怎样走出不同采样轨迹
 
-给定同一个去噪网络，DDPM 和 DDIM 仍可使用不同的日程、随机项和步数。卷二给出了[两种更新及跳步算例](../vol-02/ch05_iterative_generation.md)。连续时间还提供另一组可比对象。若反向 SDE 和概率流 ODE 从同一正确终端分布出发，使用精确 score 并精确求解，两者在每个时刻的边际分布相同。前者的随机轨迹和后者的确定性流不同，有限步近似的误差也要分别估计。[Score SDE 原论文](SOURCE_NOTES.md#ref-song-score-sde-2021)。
+给定同一个去噪网络，DDPM 和 DDIM 仍可使用不同的日程、随机项和步数。卷二给出了[两种更新及跳步算例](../vol-02/ch05_iterative_generation.md)。连续时间还提供另一组可比对象。若反向 SDE 和概率流 ODE 从同一正确终端分布出发，使用精确 score 并精确求解，两者在每个时刻的边际分布相同。前者的随机轨迹和后者的确定性流不同，有限步近似的误差也要分别估计。[Score SDE 原论文](SOURCE_NOTES.md#user-content-ref-song-score-sde-2021)。
 
 ## 8.10 视频要跨帧保留哪些信息
 
@@ -270,7 +270,7 @@ q(x_{t-1},x_t\mid\tilde x_0)\,
 \widetilde p_\theta(\tilde x_0\mid x_t,c).
 $$
 
-若前向过程只允许词元保留原值或变成吸收态 `[MASK]`，与该前向过程相容的精确反向过程可以把 `[MASK]` 恢复为普通词元。一个位置若已经是普通词元，沿前向核反查，它只能来自同一个词元。重新遮蔽或改写已有词元需要额外的更新规则。逆模型可以读取同一份尚未完成的序列，同时预测多个位置的状态。[D3PM 原论文](SOURCE_NOTES.md#ref-austin-d3pm-2021)
+若前向过程只允许词元保留原值或变成吸收态 `[MASK]`，与该前向过程相容的精确反向过程可以把 `[MASK]` 恢复为普通词元。一个位置若已经是普通词元，沿前向核反查，它只能来自同一个词元。重新遮蔽或改写已有词元需要额外的更新规则。逆模型可以读取同一份尚未完成的序列，同时预测多个位置的状态。[D3PM 原论文](SOURCE_NOTES.md#user-content-ref-austin-d3pm-2021)
 
 ## 8.12 生成质量怎样测量
 
@@ -285,7 +285,7 @@ $$
 \right).
 $$
 
-FID 比较选定特征的前两阶矩，有限样本估计有偏。比较时应固定特征网络、预处理与样本数。KID 使用特征上的核 MMD 平方，可以用独立两样本构造无偏估计。有限样本估计偶尔为负，并不表示总体 MMD 平方为负。precision/recall 型指标可用于区分样本质量与模式覆盖，数值仍取决于特征空间和邻域定义。原始定义与有限样本讨论见 [FID](SOURCE_NOTES.md#ref-heusel-fid-2017) 和 [KID](SOURCE_NOTES.md#ref-binkowski-kid-2018)。
+FID 比较选定特征的前两阶矩，有限样本估计有偏。比较时应固定特征网络、预处理与样本数。KID 使用特征上的核 MMD 平方，可以用独立两样本构造无偏估计。有限样本估计偶尔为负，并不表示总体 MMD 平方为负。precision/recall 型指标可用于区分样本质量与模式覆盖，数值仍取决于特征空间和邻域定义。原始定义与有限样本讨论见 [FID](SOURCE_NOTES.md#user-content-ref-heusel-fid-2017) 和 [KID](SOURCE_NOTES.md#user-content-ref-binkowski-kid-2018)。
 
 这些指标使用固定特征，所以还要另测指令是否兑现。例如生成视频时，单帧清晰不足以回答“先亮红灯，再亮绿灯”是否被遵守。若需要检查近似复现，可与已知训练图像或视频片段做匹配，接近的样本仍需核对实际来源。
 

@@ -160,7 +160,7 @@ $$
 
 $\widehat A_t$ 由奖励与价值估计得到。优势为正时，把 $\rho_t$ 提高到 $1+\epsilon$ 以上，裁剪后的单项已经不再增长。优势为负时，把 $\rho_t$ 降到 $1-\epsilon$ 以下，也无法继续提高该项。这个操作作用在目标上，实际策略的概率比仍可越过两条界线。
 
-在 RLHF 中，PPO 负责用已有的奖励和轨迹更新策略。逐步推导见[强化学习与 PPO 附录](../appendices/learning-notes/a.11_rl_and_ppo.md)。出处见 [PPO 论文](SOURCE_NOTES.md#ref-schulman-ppo-2017)与 [InstructGPT 论文](SOURCE_NOTES.md#ref-ouyang-2022)。
+在 RLHF 中，PPO 负责用已有的奖励和轨迹更新策略。逐步推导见[强化学习与 PPO 附录](../appendices/learning-notes/a.11_rl_and_ppo.md)。出处见 [PPO 论文](SOURCE_NOTES.md#user-content-ref-schulman-ppo-2017)与 [InstructGPT 论文](SOURCE_NOTES.md#user-content-ref-ouyang-2022)。
 
 ## 5.6 DPO：从正则化最优策略到分类损失
 
@@ -202,7 +202,7 @@ $$
 =\sum_{t=1}^{|y|}\log\pi_\theta(y_t\mid x,y_{<t}).
 $$
 
-长度因此进入目标。把总和改成长度平均可以改变长度偏置，却也改变标准 DPO 所对应的隐式 reward。偏好候选的长度分布、截断与结束 token 必须共同检查。DPO 来源见 [Rafailov et al., 2023](SOURCE_NOTES.md#ref-rafailov-dpo-2023)。
+长度因此进入目标。把总和改成长度平均可以改变长度偏置，却也改变标准 DPO 所对应的隐式 reward。偏好候选的长度分布、截断与结束 token 必须共同检查。DPO 来源见 [Rafailov et al., 2023](SOURCE_NOTES.md#user-content-ref-rafailov-dpo-2023)。
 
 一次更新可以提高胜方相对于败方的概率比，同时降低两条回答的绝对概率。例如，第三个候选涨分更多，就可能分走一部分概率。模型工程 Wiki 用两种参数化算出同一个偏好损失，比较更新后的概率各落到哪里。[DPO 的三候选算例](https://glenzli.com/books/ai-stuffs/posttraining-deep/#dpo-likelihood)
 
@@ -257,7 +257,7 @@ $$
 
 减去组均值严格消除奖励的加性平移。若 $\varepsilon_{\mathrm{std}}=0$ 且标准差非零，正比例缩放也不改变 $\widehat A_i$。存在稳定项时，缩放前后的标准差都远大于它才可近似忽略这一影响。一组奖励全同，例如某道题的候选全错，组内优势项为零。若目标还保留 KL 项，该组仍可能产生正则化梯度。
 
-可验证 reward 通常只证明测试通过，不证明推理文本忠实反映内部因果过程。模型可能利用测试缺口、浮点容差、环境状态或答案泄漏。隐藏测试、沙箱、过程检查与对抗样本分别覆盖不同风险。来源见 [Shao et al., 2024](SOURCE_NOTES.md#ref-shao-deepseekmath-2024) 与 [DeepSeek-AI, 2025](SOURCE_NOTES.md#ref-deepseek-r1-2025)。
+可验证 reward 通常只证明测试通过，不证明推理文本忠实反映内部因果过程。模型可能利用测试缺口、浮点容差、环境状态或答案泄漏。隐藏测试、沙箱、过程检查与对抗样本分别覆盖不同风险。来源见 [Shao et al., 2024](SOURCE_NOTES.md#user-content-ref-shao-deepseekmath-2024) 与 [DeepSeek-AI, 2025](SOURCE_NOTES.md#user-content-ref-deepseek-r1-2025)。
 
 ## 5.9 拒答与安全后训练
 
@@ -281,7 +281,7 @@ D_{\mathrm{KL}}
 \|p_{\mathrm{stud},T}(\cdot\mid c_t)\right).
 $$
 
-固定教师时，乘上 $T^2$ 的单位置损失对学生第 $j$ 个 logit 的导数是 $T(p_{\mathrm{stud},T}(j\mid c_t)-p_{\mathrm{teach},T}(j\mid c_t))$。固定两边的 logits 取高温时，括号内的概率差是 $O(T^{-1})$。这个系数补偿了高温下梯度额外缩小的量级，实际配方还可以加入真实标签上的交叉熵。若已知的教师输出只有文本，可以用教师样本或轨迹训练学生。教师与学生使用不同词元化时，直接逐词元算上述 KL 还需要定义共同的事件空间。参见 [Hinton et al., 2015](SOURCE_NOTES.md#ref-hinton-distillation-2015)。
+固定教师时，乘上 $T^2$ 的单位置损失对学生第 $j$ 个 logit 的导数是 $T(p_{\mathrm{stud},T}(j\mid c_t)-p_{\mathrm{teach},T}(j\mid c_t))$。固定两边的 logits 取高温时，括号内的概率差是 $O(T^{-1})$。这个系数补偿了高温下梯度额外缩小的量级，实际配方还可以加入真实标签上的交叉熵。若已知的教师输出只有文本，可以用教师样本或轨迹训练学生。教师与学生使用不同词元化时，直接逐词元算上述 KL 还需要定义共同的事件空间。参见 [Hinton et al., 2015](SOURCE_NOTES.md#user-content-ref-hinton-distillation-2015)。
 
 学生获得的是蒸馏数据中可学习的教师行为，不是教师权重或完整内部机制。能力受学生架构、容量、tokenizer、采样分布和选择器限制。
 
@@ -315,7 +315,7 @@ $$
 
 QLoRA 冻结以 4 位存储的底模权重，计算时按需反量化。梯度穿过冻结的底模运算传到 LoRA 模块，优化器只为可训练参数维护状态和执行更新。这节省训练显存。合并 adapter 后若要重新量化，仍需检验合并后的误差。
 
-来源见 [Hu et al., 2021](SOURCE_NOTES.md#ref-hu-lora-2021) 与 [Dettmers et al., 2023](SOURCE_NOTES.md#ref-dettmers-qlora-2023)。
+来源见 [Hu et al., 2021](SOURCE_NOTES.md#user-content-ref-hu-lora-2021) 与 [Dettmers et al., 2023](SOURCE_NOTES.md#user-content-ref-dettmers-qlora-2023)。
 
 ![LoRA 的低秩更新结构](chapter_05/images/lora_diagram.png)
 

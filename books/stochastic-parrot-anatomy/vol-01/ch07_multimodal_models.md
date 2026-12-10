@@ -94,7 +94,7 @@ $$
 
 ## 7.5 BLIP-2 怎样训练连接器
 
-BLIP-2 的视觉编码器在两阶段都冻结。第一阶段让查询变换器根据图像特征做图文对比、图文匹配和图像条件文本生成。第二阶段把查询结果经线性投影接入冻结的语言模型，并继续训练视觉到语言的生成接口。这个实例明确了学习发生在哪里，也解释了为何可以在保留两个预训练模型的同时适配接口。[BLIP-2 原论文](SOURCE_NOTES.md#ref-li-blip2-2023)。
+BLIP-2 的视觉编码器在两阶段都冻结。第一阶段让查询变换器根据图像特征做图文对比、图文匹配和图像条件文本生成。第二阶段把查询结果经线性投影接入冻结的语言模型，并继续训练视觉到语言的生成接口。这个实例明确了学习发生在哪里，也解释了为何可以在保留两个预训练模型的同时适配接口。[BLIP-2 原论文](SOURCE_NOTES.md#user-content-ref-li-blip2-2023)。
 
 ## 7.6 音频与语音
 
@@ -139,4 +139,4 @@ $$
 
 系统还可能调用 OCR 或检测器，再把外部结果交给语言模型。比较两个图文系统的读数准确率时，要记录照片实际使用的分辨率，并说明是否启用了外部 OCR。
 
-本章的架构来源包括 [ViT](SOURCE_NOTES.md#ref-dosovitskiy-2020)、[CLIP](SOURCE_NOTES.md#ref-radford-clip-2021)、[LLaVA](SOURCE_NOTES.md#ref-liu-llava-2023)、[Flamingo](SOURCE_NOTES.md#ref-alayrac-flamingo-2022)与 [Whisper](SOURCE_NOTES.md#ref-radford-whisper-2022)。给一段文字，再让模型画出照片，就需要生成图像自身的表示。第八章从像素和离散图像码讲起。
+本章的架构来源包括 [ViT](SOURCE_NOTES.md#user-content-ref-dosovitskiy-2020)、[CLIP](SOURCE_NOTES.md#user-content-ref-radford-clip-2021)、[LLaVA](SOURCE_NOTES.md#user-content-ref-liu-llava-2023)、[Flamingo](SOURCE_NOTES.md#user-content-ref-alayrac-flamingo-2022)与 [Whisper](SOURCE_NOTES.md#user-content-ref-radford-whisper-2022)。给一段文字，再让模型画出照片，就需要生成图像自身的表示。第八章从像素和离散图像码讲起。

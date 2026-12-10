@@ -4,7 +4,7 @@
 
 同一句话可以用来训练续写，也可以藏掉几个词，让模型从两侧把它们补回来。ELMo、BERT、GPT、T5 和 BART 的差异，可以先从每个预测位置能看到什么、需要恢复什么读起。
 
-<a id="section-4-1"></a>
+<a id="section-4-1"></a><a id="user-content-section-4-1"></a>
 
 ## 4.1 预训练问题的统一记号
 
@@ -59,7 +59,7 @@ $\alpha_k$ 表示训练时抽到各来源的概率。例如以等长数据块为
 
 如果同一新闻稿的转载分别进入训练集和验证集，验证损失可能偏低。只按文档 ID 划分无法解决这类重叠，可以先识别近重复文档，再把同组资料划在同一侧。正式评测还要核对题目或答案是否已出现在训练材料中。去重规则要连同抽样配方记录，因为代码样板等正当重复也可能被过严的规则删掉。来源快照与删除规则见[第十二章](ch12_model_data_lifecycle.md)。
 
-子词切分与语料去重的研究入口分别见 [Kudo & Richardson, 2018](SOURCE_NOTES.md#ref-kudo-sentencepiece-2018) 和 [Lee et al., 2022](SOURCE_NOTES.md#ref-lee-dedup-2022)。
+子词切分与语料去重的研究入口分别见 [Kudo & Richardson, 2018](SOURCE_NOTES.md#user-content-ref-kudo-sentencepiece-2018) 和 [Lee et al., 2022](SOURCE_NOTES.md#user-content-ref-lee-dedup-2022)。
 
 ### 4.2.1 Packing 的边界
 
@@ -102,7 +102,7 @@ $$
 
 复现实验时，还要对齐学习率日程、精度与梯度裁剪等直接改变优化轨迹的设置。[激活重算](../appendices/learning-notes/a.6_backpropagation.md)则用重新计算换显存，重算须对应同一次前向。
 
-解耦 weight decay 的来源见 [Loshchilov & Hutter, 2019](SOURCE_NOTES.md#ref-loshchilov-adamw-2019)。
+解耦 weight decay 的来源见 [Loshchilov & Hutter, 2019](SOURCE_NOTES.md#user-content-ref-loshchilov-adamw-2019)。
 
 ## 4.4 ELMo：把双向语言模型当作特征源
 
@@ -141,7 +141,7 @@ $$
 s_l=\frac{e^{a_l}}{\sum_je^{a_j}}.
 $$
 
-$h_{t,0}$ 对应位置 $t$ 的词元输入表示，$h_{t,l}$ 在 $l\ge1$ 时拼接两方向第 $l$ 层的隐藏状态，$s_l$ 和 $\gamma$ 由下游任务学习。原始 ELMo 的典型用法是固定预训练网络，把求得的表示作为下游特征。参见 [Peters et al., 2018](SOURCE_NOTES.md#ref-peters-2018)。
+$h_{t,0}$ 对应位置 $t$ 的词元输入表示，$h_{t,l}$ 在 $l\ge1$ 时拼接两方向第 $l$ 层的隐藏状态，$s_l$ 和 $\gamma$ 由下游任务学习。原始 ELMo 的典型用法是固定预训练网络，把求得的表示作为下游特征。参见 [Peters et al., 2018](SOURCE_NOTES.md#user-content-ref-peters-2018)。
 
 <a id="section-4-2"></a>
 
@@ -184,7 +184,7 @@ $$
 
 原始 BERT 还使用 Next Sentence Prediction。正样本取同一文档中紧接片段 A 的片段 B，负样本则用从语料抽取的随机片段。等比例混合的标签记录的是构造方式。RoBERTa 比较了带 NSP 与不带 NSP 的若干输入组织方式，并在更大的数据、批量和训练配方下给出整体结果。解读 NSP 的作用时，应分别核对目标的消融与整套配方的影响。
 
-微调时，任务头与 encoder 参数通常共同更新。预训练降低了每个下游任务从零开始学习表示的成本，却没有保证语料事实正确、偏差消失或部署分布不变。来源见 [Devlin et al., 2018](SOURCE_NOTES.md#ref-devlin-2018) 与 [Liu et al., 2019](SOURCE_NOTES.md#ref-liu-roberta-2019)。
+微调时，任务头与 encoder 参数通常共同更新。预训练降低了每个下游任务从零开始学习表示的成本，却没有保证语料事实正确、偏差消失或部署分布不变。来源见 [Devlin et al., 2018](SOURCE_NOTES.md#user-content-ref-devlin-2018) 与 [Liu et al., 2019](SOURCE_NOTES.md#user-content-ref-liu-roberta-2019)。
 
 <a id="section-4-3"></a>
 
@@ -227,7 +227,7 @@ GPT-1 展示生成式预训练后再进行任务微调；GPT-2 更系统地研�
 
 上下文学习不等于在一次请求中永久更新参数。示例通过当前 token 序列改变条件计算，模型权重通常保持不变。模型可能从示例推断标签映射、格式或局部任务，也可能只复用表面模式；应通过反转标签、替换语义和改变示例顺序等对照实验区分。
 
-GPT-1 至 GPT-3 的入口见 [Radford et al., 2018](SOURCE_NOTES.md#ref-radford-2018)、[Radford et al., 2019](SOURCE_NOTES.md#ref-radford-2019) 与 [Brown et al., 2020](SOURCE_NOTES.md#ref-brown-2020)。
+GPT-1 至 GPT-3 的入口见 [Radford et al., 2018](SOURCE_NOTES.md#user-content-ref-radford-2018)、[Radford et al., 2019](SOURCE_NOTES.md#user-content-ref-radford-2019) 与 [Brown et al., 2020](SOURCE_NOTES.md#user-content-ref-brown-2020)。
 
 ### 4.6.3 缩放与固定计算预算
 
@@ -254,7 +254,7 @@ $$
 
 <img src="chapter_04/images/scaling_law_plot.png" width="80%" />
 
-平均 loss 的平滑变化也不保证每项行为指标平滑。提示格式、后训练、评测污染、工具使用和测试时计算都可能改变观察结果。来源见 [Kaplan et al., 2020](SOURCE_NOTES.md#ref-kaplan-2020) 与 [Hoffmann et al., 2022](SOURCE_NOTES.md#ref-hoffmann-2022)。
+平均 loss 的平滑变化也不保证每项行为指标平滑。提示格式、后训练、评测污染、工具使用和测试时计算都可能改变观察结果。来源见 [Kaplan et al., 2020](SOURCE_NOTES.md#user-content-ref-kaplan-2020) 与 [Hoffmann et al., 2022](SOURCE_NOTES.md#user-content-ref-hoffmann-2022)。
 
 ### 4.6.4 基座模型还不是助手
 
@@ -316,7 +316,7 @@ $$
 [-\log p_\theta(x\mid\widetilde x)].
 $$
 
-噪声可包括 token masking、删除、文本填充和句序打乱。噪声过程决定训练中哪些信息被保留，BART 的重建目标还包含了许多在输入中已经可见的位置。参见 [Raffel et al., 2020](SOURCE_NOTES.md#ref-raffel-2020) 与 [Lewis et al., 2019/2020](SOURCE_NOTES.md#ref-lewis-bart-2019)。
+噪声可包括 token masking、删除、文本填充和句序打乱。噪声过程决定训练中哪些信息被保留，BART 的重建目标还包含了许多在输入中已经可见的位置。参见 [Raffel et al., 2020](SOURCE_NOTES.md#user-content-ref-raffel-2020) 与 [Lewis et al., 2019/2020](SOURCE_NOTES.md#user-content-ref-lewis-bart-2019)。
 
 ## 4.8 用信息流而不是品牌名比较模型
 

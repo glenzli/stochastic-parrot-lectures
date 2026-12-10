@@ -18,7 +18,7 @@ $$
 
 每个位置先用 query 和各可见位置的 key 做匹配，再按匹配得分对 value 加权。匹配所用的向量来自学到的投影，同一个位置可以同时读取多个来源。
 
-早期的 encoder-decoder 注意力可见于 Bahdanau 等人的机器翻译模型。解码器在每一步读取编码器的不同位置。self-attention 的 query、key 和 value 则来自同一序列。参见[原论文](SOURCE_NOTES.md#ref-bahdanau-2015)。
+早期的 encoder-decoder 注意力可见于 Bahdanau 等人的机器翻译模型。解码器在每一步读取编码器的不同位置。self-attention 的 query、key 和 value 则来自同一序列。参见[原论文](SOURCE_NOTES.md#user-content-ref-bahdanau-2015)。
 
 ## 3.2 单头缩放点积注意力
 
@@ -163,7 +163,7 @@ $$
 
 以 $32$ 个 query 头共享 $8$ 个 KV 头为例，缓存只需保存原来四分之一组 key 和 value。计算仍要处理全部 $32$ 个 query 头各自的读取得分。
 
-MQA、GQA 与 IO-aware 精确 attention 的来源分别见 [Shazeer, 2019](SOURCE_NOTES.md#ref-shazeer-mqa-2019)、[Ainslie et al., 2023](SOURCE_NOTES.md#ref-ainslie-gqa-2023) 和 [Dao et al., 2022](SOURCE_NOTES.md#ref-dao-flashattention-2022)。
+MQA、GQA 与 IO-aware 精确 attention 的来源分别见 [Shazeer, 2019](SOURCE_NOTES.md#user-content-ref-shazeer-mqa-2019)、[Ainslie et al., 2023](SOURCE_NOTES.md#user-content-ref-ainslie-gqa-2023) 和 [Dao et al., 2022](SOURCE_NOTES.md#user-content-ref-dao-flashattention-2022)。
 
 ## 3.5 MLP、残差流与归一化
 
@@ -181,7 +181,7 @@ $$
 
 各子层依次从 $X_0,U_0,X_1,\ldots$ 读取表示并加回自己的输出，这条更新路径称为残差流（residual stream）。有些架构会再对加回的分量做 dropout、缩放或门控。
 
-2017 年原始 Transformer 在每个子层与残差相加后做 LayerNorm，即 post-norm。这里的两式采用 pre-norm，并省略了 encoder-decoder 原架构中的 cross-attention 子层。比较论文或配置时，要先对上这两个区别。参见[原始架构](SOURCE_NOTES.md#ref-vaswani-2017)。
+2017 年原始 Transformer 在每个子层与残差相加后做 LayerNorm，即 post-norm。这里的两式采用 pre-norm，并省略了 encoder-decoder 原架构中的 cross-attention 子层。比较论文或配置时，要先对上这两个区别。参见[原始架构](SOURCE_NOTES.md#user-content-ref-vaswani-2017)。
 
 对单个 token 向量 $x\in\mathbb R^d$，令 $\mu(x)=d^{-1}\sum_{j=1}^d x_j$，并取 $\varepsilon>0$。LayerNorm 与 RMSNorm 可分别写为
 
@@ -212,7 +212,7 @@ $$
 
 其中 $W_g,W_u\in\mathbb R^{d\times d_{ff}}$，$W_d\in\mathbb R^{d_{ff}\times d}$。忽略 bias，其参数量是 $3dd_{ff}$。标准两层 FFN 的参数量是 $2dd_{ff}$；若标准 FFN 取 $d_{ff}=4d$，则为保持近似相同参数预算，SwiGLU 常取 $d_{ff}$ 接近 $8d/3$，再按硬件粒度取整。这是预算换算，不是必须遵守的架构定律。
 
-RMSNorm 与 gated FFN 的研究入口见 [Zhang & Sennrich, 2019](SOURCE_NOTES.md#ref-zhang-rmsnorm-2019) 和 [Shazeer, 2020](SOURCE_NOTES.md#ref-shazeer-glu-2020)。
+RMSNorm 与 gated FFN 的研究入口见 [Zhang & Sennrich, 2019](SOURCE_NOTES.md#user-content-ref-zhang-rmsnorm-2019) 和 [Shazeer, 2020](SOURCE_NOTES.md#user-content-ref-shazeer-glu-2020)。
 
 ## 3.6 位置信息与 RoPE 的相对位移性质
 
@@ -254,7 +254,7 @@ $$
 
 位置插值或频率缩放可使位置编码适用于更长的输入。要检验这样的扩展是否保住了远处的信息，可以在输入中移动关键证据并重新测量回答。第十章会用这种评测方式讨论长上下文。
 
-RoPE 的原始构造见 [Su et al., 2021](SOURCE_NOTES.md#ref-su-rope-2021)。
+RoPE 的原始构造见 [Su et al., 2021](SOURCE_NOTES.md#user-content-ref-su-rope-2021)。
 
 ![位置编码随位置变化的示例](chapter_03/images/positional_encoding.png)
 
@@ -350,7 +350,7 @@ MoE 扩大总参数容量，每个 token 只选择 $k$ 个专家。实现还要�
 
 因此必须分开报告总参数、每 token 激活参数、路由负载和通信成本。
 
-top-1 稀疏专家、容量和均衡项的代表性来源见 [Fedus, Zoph & Shazeer, 2021](SOURCE_NOTES.md#ref-switch-transformer-2021)。
+top-1 稀疏专家、容量和均衡项的代表性来源见 [Fedus, Zoph & Shazeer, 2021](SOURCE_NOTES.md#user-content-ref-switch-transformer-2021)。
 
 ## 3.10 注意力之外的状态空间序列模型
 
@@ -387,7 +387,7 @@ $$
 
 注意力显式保留可按内容读取的历史 KV，SSM 把历史压进状态。二者有不同的记忆、并行与硬件特征，混合架构也可在不同层使用两者。没有一种序列算子在全部长度、硬件和任务上占优。
 
-选择性 SSM 与结构化状态空间对偶视角分别见 [Gu & Dao, 2023](SOURCE_NOTES.md#ref-gu-mamba-2023) 和 [Dao & Gu, 2024](SOURCE_NOTES.md#ref-dao-gu-mamba2-2024)。
+选择性 SSM 与结构化状态空间对偶视角分别见 [Gu & Dao, 2023](SOURCE_NOTES.md#user-content-ref-gu-mamba-2023) 和 [Dao & Gu, 2024](SOURCE_NOTES.md#user-content-ref-dao-gu-mamba2-2024)。
 
 ![选择性状态空间模型的信息流](chapter_03/images/mamba_ssm_flow.svg)
 

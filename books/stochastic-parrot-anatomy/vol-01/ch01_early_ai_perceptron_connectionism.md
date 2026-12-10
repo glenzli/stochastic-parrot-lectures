@@ -62,7 +62,7 @@ $$
 
 三者不是按模型名称划分。Transformer 可以接受监督微调、自监督预训练和强化学习后训练；同一个系统也可以把神经预测嵌入符号约束与搜索。
 
-<a id="section-1-2"></a>
+<a id="section-1-2"></a><a id="user-content-section-1-2"></a>
 
 ## 1.2 感知机：可学习的线性阈值
 
@@ -137,7 +137,7 @@ XOR 在两个输入相同时输出 $0$，不同时输出 $1$。正类 $(0,1),(1,
 
 <img src="chapter_01/images/xor_problem.png" width="85%" />
 
-Minsky 与 Papert 在专著中研究了受限感知机的表示能力，包括奇偶性问题。这里的四点例子只涉及原输入上的单次仿射阈值。允许输入先做非线性映射，就改变了假设族。参见[原著的出版社入口](SOURCE_NOTES.md#ref-minsky-papert-1969)。
+Minsky 与 Papert 在专著中研究了受限感知机的表示能力，包括奇偶性问题。这里的四点例子只涉及原输入上的单次仿射阈值。允许输入先做非线性映射，就改变了假设族。参见[原著的出版社入口](SOURCE_NOTES.md#user-content-ref-minsky-papert-1969)。
 
 <a id="section-1-3"></a>
 

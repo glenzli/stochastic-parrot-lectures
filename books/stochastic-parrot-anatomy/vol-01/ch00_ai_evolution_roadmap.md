@@ -2,7 +2,7 @@
 
 早期系统的一道难题是怎样写出足够多的规则，让机器可以处理新情况。感知机把一部分规则交给样本来决定，深层网络进一步学习输入的表示。到了可以续写整段文字的模型，仍有许多规则需要在运行时明定，例如系统获准读哪些资料、何时可以执行一个动作。
 
-读技术史可以顺着下图的年代走。第一次跟公式时，先用向量内积算一遍[感知机更新](ch01_early_ai_perceptron_connectionism.md#section-1-2)。遇到反向传播，可以先读[附录 A.6 的单样本梯度](../appendices/learning-notes/a.6_backpropagation.md#a62-单样本-affine-层)，用矩阵形状核对每一步的乘法。学到语言模型时，把[注意力的可见范围](ch03_attention_transformer_sequence_architectures.md#33-因果掩码与-padding-掩码)和[预训练的计分位置](ch04_pretrained_language_models.md#section-4-1)对着看，一处读前向，另一处读训练目标。
+读技术史可以顺着下图的年代走。第一次跟公式时，先用向量内积算一遍[感知机更新](ch01_early_ai_perceptron_connectionism.md#user-content-section-1-2)。遇到反向传播，可以先读[附录 A.6 的单样本梯度](../appendices/learning-notes/a.6_backpropagation.md#a62-单样本-affine-层)，用矩阵形状核对每一步的乘法。学到语言模型时，把[注意力的可见范围](ch03_attention_transformer_sequence_architectures.md#33-因果掩码与-padding-掩码)和[预训练的计分位置](ch04_pretrained_language_models.md#user-content-section-4-1)对着看，一处读前向，另一处读训练目标。
 
 ```mermaid
 flowchart LR
@@ -15,11 +15,11 @@ flowchart LR
 
 ## 0.1 从可计算规则到可学习参数
 
-1943 年，McCulloch 与 Pitts 把简化神经元写成阈值逻辑元件。图灵在 1950 年以模仿游戏重构“机器能否思考”的提问。1955 年的达特茅斯提案使用了“人工智能”一词，所提议的夏季研究项目于次年举行。参见[图灵的论文](SOURCE_NOTES.md#ref-turing-1950)与[达特茅斯提案](SOURCE_NOTES.md#ref-dartmouth-1955)。
+1943 年，McCulloch 与 Pitts 把简化神经元写成阈值逻辑元件。图灵在 1950 年以模仿游戏重构“机器能否思考”的提问。1955 年的达特茅斯提案使用了“人工智能”一词，所提议的夏季研究项目于次年举行。参见[图灵的论文](SOURCE_NOTES.md#user-content-ref-turing-1950)与[达特茅斯提案](SOURCE_NOTES.md#user-content-ref-dartmouth-1955)。
 
 早期路线大致形成两个重心。符号方法显式表示对象、关系和规则，再通过逻辑或搜索求解；连接主义让大量简单单元通过权重组合，并尝试从数据修正这些权重。二者从来没有完全隔绝，现代系统仍把神经感知、程序执行、搜索和约束求解组合在一起。
 
-Rosenblatt 在 1958 年发表了感知机论文。今天常用感知机的线性阈值版本介绍按误分类样本更新的办法。对原始二元输入只施加一次线性阈值，无法表示 XOR。Minsky 与 Papert 研究了感知机的表示限制，包括受连接约束时计算奇偶性的困难。关于一类模型的表示结论只能解释一部分研究选择。参见[感知机论文](SOURCE_NOTES.md#ref-rosenblatt-1958)与 [Minsky、Papert 的专著](SOURCE_NOTES.md#ref-minsky-papert-1969)。
+Rosenblatt 在 1958 年发表了感知机论文。今天常用感知机的线性阈值版本介绍按误分类样本更新的办法。对原始二元输入只施加一次线性阈值，无法表示 XOR。Minsky 与 Papert 研究了感知机的表示限制，包括受连接约束时计算奇偶性的困难。关于一类模型的表示结论只能解释一部分研究选择。参见[感知机论文](SOURCE_NOTES.md#user-content-ref-rosenblatt-1958)与 [Minsky、Papert 的专著](SOURCE_NOTES.md#user-content-ref-minsky-papert-1969)。
 
 [第一章](ch01_early_ai_perceptron_connectionism.md)将分别讨论符号结构、感知机、多层非线性、SVM 与树集成。
 
@@ -35,17 +35,17 @@ Rosenblatt 在 1958 年发表了感知机论文。今天常用感知机的线性
 
 AlexNet 在 2012 年 ImageNet 竞赛中的结果常被视为深度学习转折点。关键并非某个组件独自解决了训练，而是卷积归纳偏置、ReLU、dropout、数据规模与 GPU 计算形成可扩展组合。随后，VGG 展示了规则化深层堆叠，ResNet 用恒等残差路径缓解深层退化，视觉模型由手工特征管线转向端到端表示学习。
 
-许多序列系统使用 RNN、LSTM 或 GRU，并可把它们组合成 encoder-decoder。递推状态允许处理可变长度输入，时间维上的状态更新仍有先后依赖。早期的固定向量翻译模型把整句源文压入一个向量。Bahdanau 等人的翻译模型让解码器在每个输出步对各源位置的编码状态分别加权，缓解了这处瓶颈。参见[原论文](SOURCE_NOTES.md#ref-bahdanau-2015)。
+许多序列系统使用 RNN、LSTM 或 GRU，并可把它们组合成 encoder-decoder。递推状态允许处理可变长度输入，时间维上的状态更新仍有先后依赖。早期的固定向量翻译模型把整句源文压入一个向量。Bahdanau 等人的翻译模型让解码器在每个输出步对各源位置的编码状态分别加权，缓解了这处瓶颈。参见[原论文](SOURCE_NOTES.md#user-content-ref-bahdanau-2015)。
 
 ## 0.4 Transformer 与预训练接口
 
-2017 年的 Transformer 用 attention 和逐位置 MLP 取代主干递推。训练时，各位置可以并行计算，任意一对互相可见的位置之间可直接传递信息。稠密 attention 要处理随序列长度二次增长的位置对。朴素实现还会保存同样规模的分数矩阵，分块算法可以不物化整张矩阵。原始 Transformer 在输入上加入位置编码。参见[原论文](SOURCE_NOTES.md#ref-vaswani-2017)及[第三章](ch03_attention_transformer_sequence_architectures.md)。
+2017 年的 Transformer 用 attention 和逐位置 MLP 取代主干递推。训练时，各位置可以并行计算，任意一对互相可见的位置之间可直接传递信息。稠密 attention 要处理随序列长度二次增长的位置对。朴素实现还会保存同样规模的分数矩阵，分块算法可以不物化整张矩阵。原始 Transformer 在输入上加入位置编码。参见[原论文](SOURCE_NOTES.md#user-content-ref-vaswani-2017)及[第三章](ch03_attention_transformer_sequence_architectures.md)。
 
 同一类注意力构件可以用于不同目标。BERT 让两侧信息参与补全，GPT 则按序列前缀学习续写。[第四章](ch04_pretrained_language_models.md)把这些目标和 ELMo、T5、BART 放在一起，比较各自能读什么、需要预测什么。
 
 ## 0.5 Scaling 改变了训练制度
 
-给定训练计算预算，可以训练一个较大的模型、让它少读一些数据，也可以让较小的模型读得更多。缩放研究先在一批模型与数据量上测量损失，再估算预算如何分配。这个估计依赖所用的模型、数据和训练配方。收益是否延伸到某个任务，还要测该任务本身。[计算最优训练](SOURCE_NOTES.md#ref-hoffmann-2022)。
+给定训练计算预算，可以训练一个较大的模型、让它少读一些数据，也可以让较小的模型读得更多。缩放研究先在一批模型与数据量上测量损失，再估算预算如何分配。这个估计依赖所用的模型、数据和训练配方。收益是否延伸到某个任务，还要测该任务本身。[计算最优训练](SOURCE_NOTES.md#user-content-ref-hoffmann-2022)。
 
 ## 0.6 从基座模型到助手与推理模型
 

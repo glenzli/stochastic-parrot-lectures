@@ -75,7 +75,7 @@ P(E)\le e^\varepsilon Q(E)+\delta,\qquad
 Q(E)\le e^\varepsilon P(E)+\delta.
 $$
 
-若公开训练状态或派生模型，证明须声明是否也覆盖它们。Sekhari 等人在定义中允许遗忘算法接触训练统计量，并在重训后对空请求应用遗忘算法。TOFU 评测固定任务里的遗忘与保留表现，能提供经验数据。参见 [Sekhari 等（2021），定义 2](https://arxiv.org/html/2103.03279)与[本卷 TOFU 来源](SOURCE_NOTES.md#ref-tofu-unlearning-2024)。
+若公开训练状态或派生模型，证明须声明是否也覆盖它们。Sekhari 等人在定义中允许遗忘算法接触训练统计量，并在重训后对空请求应用遗忘算法。TOFU 评测固定任务里的遗忘与保留表现，能提供经验数据。参见 [Sekhari 等（2021），定义 2](https://arxiv.org/html/2103.03279)与[本卷 TOFU 来源](SOURCE_NOTES.md#user-content-ref-tofu-unlearning-2024)。
 
 即使新版本通过了目标测试，还要核对旧权重的离线副本、灰度路由和回滚包。服务若回滚到原快照，原有数据仍可能影响之后的回答。
 
@@ -103,4 +103,4 @@ Shadow 将流量副本送给新版本，用户仍收到原版本的回答。新�
 
 回到开头那条只写着 `latest` 的日志。能按请求查到当时加载的模型、对话模板、检索版本和解码设置，才有了逐步复查的起点。卷二沿这样的请求展开一次生成。
 
-数据和模型报告可参考 [Model Cards](SOURCE_NOTES.md#ref-mitchell-model-cards-2019) 与 [Datasheets for Datasets](SOURCE_NOTES.md#ref-gebru-datasheets-2021)。可证明的删除条件见[本卷认证删除资料](SOURCE_NOTES.md#ref-guo-certified-removal-2020)。
+数据和模型报告可参考 [Model Cards](SOURCE_NOTES.md#user-content-ref-mitchell-model-cards-2019) 与 [Datasheets for Datasets](SOURCE_NOTES.md#user-content-ref-gebru-datasheets-2021)。可证明的删除条件见[本卷认证删除资料](SOURCE_NOTES.md#user-content-ref-guo-certified-removal-2020)。

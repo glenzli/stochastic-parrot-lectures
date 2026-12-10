@@ -107,7 +107,7 @@ waiting -> prefill -> decode -> finished
              +-> preempted / swapped / recompute <-+
 ```
 
-当物理块不足时，可拒绝新请求、暂停并换出 KV、回收后重算前缀，或抢占低优先级请求。每种策略在吞吐、延迟与额外计算之间取舍。PagedAttention 与 vLLM 的研究入口见 [Kwon et al., 2023](SOURCE_NOTES.md#ref-kwon-pagedattention-2023)。
+当物理块不足时，可拒绝新请求、暂停并换出 KV、回收后重算前缀，或抢占低优先级请求。每种策略在吞吐、延迟与额外计算之间取舍。PagedAttention 与 vLLM 的研究入口见 [Kwon et al., 2023](SOURCE_NOTES.md#user-content-ref-kwon-pagedattention-2023)。
 
 ## 6.5 连续批处理与调度
 
@@ -202,7 +202,7 @@ $$
 
 实际算法让 draft 一次提出 $\gamma$ 个词元，目标模型并行计算各候选前缀上的 $p_i$，再从左到右校正。首个拒绝处改从残差分布抽样，并丢弃后面的候选。只要先前候选都已接受，当前提议仍是在相同前缀上由相应 $q_i$ 给出的下一词元。若全部接受且尚未达到停止条件，再从目标模型对下一位置的分布抽一个额外词元。每个实际输出位置的条件分布都与直接目标采样一致，完整序列也遵循同一停止规则，例如遇到结束词元即停止。
 
-如果为了速度改用“分数足够高就接受”等启发式规则，上述等分布保证不再成立。收益取决于 draft 成本、接受长度、验证 batch 和硬件利用率；候选常被拒绝时，额外 draft 计算可能得不偿失。来源见 [Leviathan et al., 2023](SOURCE_NOTES.md#ref-leviathan-speculative-2023)。Medusa、EAGLE 和多 token 预测头改变候选产生方式，也必须单独说明其验证规则是否精确保持目标分布。
+如果为了速度改用“分数足够高就接受”等启发式规则，上述等分布保证不再成立。收益取决于 draft 成本、接受长度、验证 batch 和硬件利用率；候选常被拒绝时，额外 draft 计算可能得不偿失。来源见 [Leviathan et al., 2023](SOURCE_NOTES.md#user-content-ref-leviathan-speculative-2023)。Medusa、EAGLE 和多 token 预测头改变候选产生方式，也必须单独说明其验证规则是否精确保持目标分布。
 
 ## 6.8 多设备并行与通信边界
 
