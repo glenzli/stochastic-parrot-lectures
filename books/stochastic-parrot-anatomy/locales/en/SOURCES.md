@@ -27,4 +27,3 @@ The relevant sections link to engineering examples you can run or reproduce offl
 5. Consult official documentation for the target version when checking a product behavior, legal rule, or deployment interface. Specifications and behavior can change across versions.
 
 The Volume IV sources cover attribution graphs, attention feature interaction, SAE evaluation and audits, identifiable SAEs, and chain-of-thought monitorability, as publicly documented through July 2026. These lines of work indicate the boundaries of what has been studied so far.
-

@@ -25,4 +25,3 @@ The core derivations assume linear algebra, multivariable calculus, and introduc
 `A.1`–`A.12` are local to these notes. The Volume III probability toolkit also has sections numbered `A.1` and so on. Cite the file or topic alongside the number to identify the intended result.
 
 Each appendix ends with the primary sources it relies on. For historical details, model families, and rapidly changing engineering facts, consult the source notes for the relevant volume. The appendix sources specifically support the mathematical results and algorithm definitions stated there.
-

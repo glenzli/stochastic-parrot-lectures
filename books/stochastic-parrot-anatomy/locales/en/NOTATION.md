@@ -74,4 +74,3 @@ To speak of the probability of a class of answers, specify the event set or codi
 - To the right of a conditioning bar, list the actual model inputs or the conditions specified for the statistical analysis. Unobserved conditions on the world side have to be modeled explicitly before including them in $c$.
 - Identify which random variable is averaged in an empirical mean, model expectation, or expectation over training randomness.
 - Chapters can reuse letters after redefining them at first use.
-

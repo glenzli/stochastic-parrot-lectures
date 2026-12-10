@@ -33,4 +33,3 @@ The technical volumes use vector inner products, matrix multiplication, the chai
 | Volume V, [When I Say “I”](vol-05/ch02_when_i_say_i.md) and [the final chapter](vol-05/ch09_misunderstand_precisely.md) | For the claim “I checked,” identify the facts a reader can verify, the commitments the system can make, and the authority it must obtain separately. |
 
 The [exhibition case study](case_exhibition.md) supplies the announcements, execution records, and a table of paired outcomes. Try checking them yourself before reading the explanations.
-

@@ -48,4 +48,3 @@
 | First-person interface | The design choice to have an assistant say “I” during collaboration. Claims about subjectivity require separate evidence. |
 
 For more specific terms, see the glossaries for [Volume I](vol-01/GLOSSARY.md), [Volume II](vol-02/GLOSSARY.md), [Volume III](vol-03/REFERENCE.md), and [Volume IV](vol-04/GLOSSARY.md), and the [concepts in Volume V](vol-05/GLOSSARY.md).
-

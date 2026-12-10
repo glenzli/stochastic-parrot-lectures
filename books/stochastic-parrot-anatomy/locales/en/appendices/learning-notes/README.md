@@ -28,4 +28,3 @@ These notes support the formulas used in Volume I. Each note states its assumpti
 - For the main probability notation, see the [probability toolkit](../../vol-03/APPENDIX_PROBABILITY.md). The principal treatments of calibration, model uncertainty, and interpretability are in Volumes III and IV.
 
 These notes let readers return from Volume I to formulas, proofs, and sources they can check without interrupting the technical narrative.
-

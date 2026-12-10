@@ -29,4 +29,3 @@ For a textbook reading, start with [prerequisites and a study plan](00_preface_a
 ## Scope and Prerequisites
 
 The first four volumes use basic linear algebra, calculus, and probability. Volume V also stands on its own as a collection of essays. For hands-on work on the engineering problems in the book, see the demonstrations and experiments in the [Model Engineering Wiki](https://glenzli.com/books/ai-stuffs/).
-
