@@ -19,7 +19,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 BOOKS = (
-    "category-theory",
     "chromatic-homotopy-theory",
     "computation-types-semantics",
     "condensed-mathematics",
