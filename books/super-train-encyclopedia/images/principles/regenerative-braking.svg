@@ -1,29 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
-  <title id="title">列车减速时把一部分转动能量变回电</title>
-  <desc id="desc">图从左向右分三格：列车减速时车轮仍在转；车轮带着牵引电动机工作成发电机；一部分电沿电缆回到车载电池，让电量增加一格。列车仍需其他制动装置共同停车。</desc>
-  <defs><marker id="blueArrow" viewBox="0 0 18 18" refX="15" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2 16 9 2 16Z" fill="#4c8fb5"/></marker></defs>
-  <rect width="1200" height="675" rx="34" fill="#fff9ed"/>
-  <g fill="#f6f0e4" stroke="#d8d0c2" stroke-width="4"><rect x="35" y="45" width="330" height="565" rx="28"/><rect x="435" y="45" width="330" height="565" rx="28"/><rect x="835" y="45" width="330" height="565" rx="28"/></g>
-  <g font-family="system-ui, sans-serif" fill="#25364a" text-anchor="middle">
-    <text x="200" y="104" font-size="32" font-weight="850">① 车轮还在转</text><text x="600" y="104" font-size="32" font-weight="850">② 电动机变发电机</text><text x="1000" y="104" font-size="32" font-weight="850">③ 电回来一部分</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 424" role="img" aria-labelledby="title description">
+  <title id="title">YC1 再生制动剖视图</title>
+  <desc id="description">车轮在减速时带动同一台牵引电机发电。如果车顶电池可以充电，回生电就经过变流器和电缆进入车顶电池。</desc>
+  <defs>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#f8fafb"/><stop offset="1" stop-color="#bbc5cb"/>
+    </linearGradient>
+    <marker id="power" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="19" markerHeight="19" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l10 5-10 5z" fill="#08677e"/>
+    </marker>
+  </defs>
+  <rect width="920" height="424" fill="#fbfcfd"/>
+  <path d="M56 342H864" stroke="#697680" stroke-width="4"/>
+  <path d="M72 352h778" stroke="#d0d7dd" stroke-width="7" stroke-dasharray="16 11"/>
+  <path d="M108 300h704" stroke="#717e86" stroke-width="17"/>
+  <path d="M103 170q0-35 43-35h608q43 0 51 31v123H103z" fill="url(#body)" stroke="#636f78" stroke-width="3"/>
+  <path d="M754 135q43 0 51 31v123h-47v-86h-13v-55z" fill="#28353e"/>
+  <path d="M756 167h35v54h-35z" fill="#768e9b"/>
+  <circle cx="789" cy="260" r="7" fill="#edf0e8"/>
+  <g fill="#435964" stroke="#edf0f2" stroke-width="3">
+    <rect x="114" y="179" width="51" height="42" rx="3"/>
+    <rect x="237" y="179" width="52" height="42" rx="3"/>
+    <rect x="303" y="179" width="52" height="42" rx="3"/>
+    <rect x="467" y="179" width="52" height="42" rx="3"/>
+    <rect x="534" y="179" width="51" height="42" rx="3"/>
+    <rect x="687" y="179" width="46" height="42" rx="3"/>
   </g>
-  <path d="M79 362V243Q79 188 139 188H275Q333 188 340 362Z" fill="#67ad8a" stroke="#25364a" stroke-width="8"/>
-  <path d="M126 229H282Q305 229 318 290H106Q113 248 126 229Z" fill="#dff2f6" stroke="#25364a" stroke-width="5"/>
-  <g fill="#465864" stroke="#25364a" stroke-width="6"><circle cx="147" cy="402" r="48"/><circle cx="287" cy="402" r="48"/></g>
-  <path d="M105 511H313" stroke="#677986" stroke-width="12" stroke-linecap="round"/>
-  <path d="M116 442c-55-28-57-96-8-132" fill="none" stroke="#4c8fb5" stroke-width="8" stroke-linecap="round" marker-end="url(#blueArrow)"/>
-  <text x="200" y="568" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="700" fill="#52687c">列车正在慢下来</text>
-  <g transform="translate(600 333)">
-    <circle r="112" fill="#e7c367" stroke="#25364a" stroke-width="9"/>
-    <path d="M-42-44v88M42-44v88M-42-44 0 8 42-44" fill="none" stroke="#25364a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-148 0h31M117 0h31" stroke="#4c8fb5" stroke-width="9" stroke-linecap="round"/>
-    <path d="M-4-151c87 3 154 70 156 153" fill="none" stroke="#4c8fb5" stroke-width="8" marker-end="url(#blueArrow)"/>
+  <g fill="#c37747" stroke="#874620" stroke-width="2">
+    <rect x="177" y="161" width="51" height="125" rx="3"/>
+    <rect x="370" y="161" width="51" height="125" rx="3"/>
+    <rect x="620" y="161" width="51" height="125" rx="3"/>
   </g>
-  <text x="600" y="535" text-anchor="middle" font-family="system-ui, sans-serif" font-size="27" font-weight="750" fill="#25364a">原来推轮子的机器，反过来发电</text>
-  <g transform="translate(1000 324)">
-    <rect x="-112" y="-123" width="224" height="246" rx="28" fill="#5f9fc7" stroke="#25364a" stroke-width="9"/><path d="M112-35h28v70h-28" fill="#25364a"/>
-    <rect x="-72" y="53" width="38" height="36" rx="6" fill="#dff2f6"/><rect x="-20" y="18" width="38" height="71" rx="6" fill="#dff2f6"/><rect x="32" y="-20" width="38" height="109" rx="6" fill="#e7c367"/>
+  <path d="M202 161v125m193-125v125m250-125v125" stroke="#874620" stroke-width="2"/>
+  <path d="M190 180v42m24-42v42m169-42v42m24-42v42m226-42v42m24-42v42" stroke="#334a58" stroke-width="9" stroke-linecap="round"/>
+  <g fill="#35444d" stroke="#232f37" stroke-width="3">
+    <circle cx="141" cy="317" r="23"/><circle cx="208" cy="317" r="23"/>
+    <circle cx="668" cy="317" r="23"/><circle cx="735" cy="317" r="23"/>
   </g>
-  <text x="1000" y="535" text-anchor="middle" font-family="system-ui, sans-serif" font-size="27" font-weight="750" fill="#25364a">电池多存下一点电</text>
-  <path d="M382 327H419M782 327H819" stroke="#4c8fb5" stroke-width="8" stroke-linecap="round" marker-end="url(#blueArrow)"/>
+  <path d="M735 317h-38" stroke="#bd966e" stroke-width="8"/>
+  <circle cx="735" cy="317" r="9" fill="#bd966e"/>
+  <circle cx="697" cy="317" r="16" fill="#9b6f48" stroke="#5e4835" stroke-width="3"/>
+  <g fill="#e2eaf0" stroke="#425762" stroke-width="3">
+    <rect x="495" y="303" width="107" height="29" rx="4"/>
+    <rect x="598" y="103" width="117" height="33" rx="4"/>
+  </g>
+  <path d="M609 115h94" stroke="#b0c6cf" stroke-width="9" stroke-linecap="round"/>
+  <path d="M609 115h56" stroke="#08677e" stroke-width="9" stroke-linecap="round"/>
+  <g fill="none" stroke="#08677e" stroke-width="5" stroke-linejoin="round" marker-end="url(#power)">
+    <path d="M680 317h-74"/>
+    <path d="M534 303v-16q0-15 15-15h32V143q0-22 13-22"/>
+  </g>
+  <g fill="none" stroke="#697680" stroke-width="2">
+    <path d="M658 100V71"/><path d="M527 334l-31 43"/>
+    <path d="M694 334l-35 43"/><path d="M739 337l34 40"/>
+  </g>
+  <g fill="#23313a" font-family="system-ui, sans-serif" font-size="34" font-weight="650" text-anchor="middle">
+    <text x="658" y="58">车顶电池</text><text x="486" y="411">变流器</text>
+    <text x="642" y="411">牵引电机</text><text x="805" y="411">车轮</text>
+  </g>
 </svg>

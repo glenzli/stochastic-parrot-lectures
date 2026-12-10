@@ -67,6 +67,8 @@
 ---
 
 <!-- integrated-learning:after-083:start -->
+<a id="suspension"></a>
+
 ### 🔍 车轮咚一下，床为什么只轻轻晃？
 
 ![真实转向架上的弹簧和减振器](images/principles/photos/p003-bogie-suspension.webp)
@@ -75,7 +77,13 @@
 
 先看真车：轮子上方的大弹簧可以压短，旁边的减振器会拉住摇晃。
 
-![两格图显示车轮撞到小凸起，而车厢里的小熊只轻轻晃动](images/principles/suspension-comfort.svg)
+按播放，跟着车轮经过轨面的小起伏，再看看弹簧和车厢。
+
+<div data-mb-component="suspension">
+
+![车底转向架的两个轮对沿轨道滚过小起伏，金色弹簧托着车身](images/principles/animation-stills/suspension.webp)
+
+</div>
 
 车轮撞到不平的地方，弹簧就压短。减振器把大颠簸变成小摇晃，床上的小熊就不会被抛起来。
 
@@ -83,6 +91,8 @@
 <summary>🔎 给大人再讲一点</summary>
 
 常见转向架有一级和二级悬挂。弹簧储存并释放能量，减振器逐渐耗散振动；设计要同时照顾轮轨接触和车辆稳定，并非越软越好。
+
+[查看原理图](images/principles/suspension-comfort.svg)
 
 </details>
 

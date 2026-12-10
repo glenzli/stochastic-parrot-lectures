@@ -841,6 +841,7 @@ def check_principle_assets(
     svgs = sorted(principle_dir.rglob("*.svg"))
     photo_dir = principle_dir / "photos"
     generated_dir = principle_dir / "generated"
+    stills = sorted((principle_dir / "animation-stills").glob("*.webp"))
     photos = sorted(photo_dir.rglob("*.webp")) if photo_dir.is_dir() else []
     generated = sorted(generated_dir.rglob("*.webp")) if generated_dir.is_dir() else []
     all_webps = sorted(principle_dir.rglob("*.webp"))
@@ -893,14 +894,14 @@ def check_principle_assets(
             "expected generated cutaways",
         )
 
-    recognised_webps = {path.resolve() for path in photos + generated}
+    recognised_webps = {path.resolve() for path in photos + generated + stills}
     unclassified_webps = [
         path for path in all_webps if path.resolve() not in recognised_webps
     ]
     for path in unclassified_webps:
         reporter.add(
             path,
-            "principle WebP must be stored under photos/ or generated/",
+            "principle WebP must be stored under photos/, generated/ or animation-stills/",
         )
 
     referenced_paths = {
@@ -927,6 +928,10 @@ def check_principle_assets(
                 image,
                 "generated cutaway is not referenced by a numbered chapter",
             )
+
+    for image in stills:
+        if image.resolve() not in chapter_referenced_paths:
+            reporter.add(image, "animation still is not referenced by a numbered chapter")
 
     check_principle_photo_inventory(photos, texts, references, reporter)
     return len(svgs), len(photos), len(generated)
@@ -974,7 +979,7 @@ def check_integrated_learning(texts: dict[Path, str], reporter: Reporter) -> Non
         ]
         raw_chapter_principles.extend(chapter_principles)
         if not chapter_principles:
-            reporter.add(path, "must contain at least one integrated principle SVG")
+            reporter.add(path, "must contain at least one integrated principle SVG reference")
 
         marker_tokens = list(INTEGRATED_MARKER_RE.finditer(text))
         marker_blocks = list(INTEGRATED_BLOCK_RE.finditer(text))
@@ -1024,7 +1029,7 @@ def check_integrated_learning(texts: dict[Path, str], reporter: Reporter) -> Non
             if len(principle_paths) != 1:
                 reporter.add(
                     path,
-                    f"principle after card {number} must contain exactly one SVG "
+                    f"principle after card {number} must reference exactly one SVG "
                     f"(found {principle_paths})",
                     marker_line,
                 )

@@ -43,9 +43,17 @@
 ---
 
 <!-- integrated-learning:after-124:start -->
+<a id="wheel-slip"></a>
+
 ### 🔍 跟着 733 系过雪地：轮子为什么会滑？
 
-![两格图比较钢轮在干燥钢轨上稳稳滚动，以及在湿滑钢轨上空转](images/principles/adhesion-traction.svg)
+切换“正常滚动”和“轮子空转”，对照轮面小点转了几圈。
+
+<div data-mb-component="wheel-slip">
+
+![带金色标记的轮对在钢轨上，标记的位置用来比较正常滚动和空转](images/principles/animation-stills/wheel-slip.webp)
+
+</div>
 
 干净的钢轨能让车轮稳稳滚。雨水、落叶和冰雪会让它变滑。列车会把力量放小一点，有些机车还会撒一点砂。
 
@@ -53,6 +61,8 @@
 <summary>🔎 给大人再讲一点</summary>
 
 牵引力和制动力都经很小的轮轨接触区传递。防空转、防滑控制会迅速调整每根车轴的力，撒砂则能改善局部接触条件。
+
+[查看原理图](images/principles/adhesion-traction.svg)
 
 </details>
 
@@ -273,6 +283,8 @@ CRH6A于2015年获得国家铁路局颁发的型号合格证和制造许可证�
 ---
 
 <!-- integrated-learning:after-129:start -->
+<a id="bogie-curve"></a>
+
 ### 🔍 车厢下面的小架子，为什么会转？
 
 ![真实铁路转向架，可见两组轮对、弹簧和减振器](images/principles/photos/p003-bogie-suspension.webp)
@@ -281,7 +293,13 @@ CRH6A于2015年获得国家铁路局颁发的型号合格证和制造许可证�
 
 先看真车：两组轮对和好几只弹簧，都装在同一个小架子上。
 
-![长车厢下面的前后转向架顺着弯道转动的图](images/principles/axle-bogie.svg)
+切到“跟车俯视”，看看前后两个小架子是不是朝着同一个方向。
+
+<div data-mb-component="bogie-curve">
+
+![俯看弯道，带金色枢轴的两个转向架各自顺着脚下的轨道，半透明车厢连着它们](images/principles/animation-stills/bogie-curve.webp)
+
+</div>
 
 两组轮对和弹簧装在一个会转的小架子里，它叫转向架。长车厢过弯时，前后转向架会各自顺着钢轨转一点。
 
@@ -289,6 +307,11 @@ CRH6A于2015年获得国家铁路局颁发的型号合格证和制造许可证�
 <summary>🔎 给大人再讲一点</summary>
 
 转向架组织轮对、轴箱、悬挂、减振和制动装置。也有单轴、共享转向架和其他结构，不能只靠外观看见的轮子数量判断。
+
+
+教学客车长 16 米，两副转向架中心相距 10 米。模型沿半径 47 米的圆弧运行，省略悬挂位移和轮轨接触细节。
+
+[查看原理图](images/principles/axle-bogie.svg)
 
 </details>
 

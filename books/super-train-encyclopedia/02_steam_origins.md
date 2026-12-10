@@ -113,16 +113,28 @@
 ---
 
 <!-- integrated-learning:after-004:start -->
+<a id="steam-drive"></a>
+
 ### 🔍 打开火箭号看看：火怎样推动车轮？
 
-![蒸汽机车侧面剖开后，火烧锅炉、蒸汽推动活塞、连杆带动车轮的图](images/principles/steam-power.svg)
+从斜汽缸的近景开始。按播放，看金色活塞来回滑，再顺着连杆找到大轮。选“整车”可以看看汽缸装在车身的哪一边。
 
-火把锅炉里的水烧热。水变成蒸汽，跑进汽缸。蒸汽推着活塞来回走，红色连杆就带着大轮转起来。
+<div data-mb-component="steam-drive">
+
+![火箭号的斜汽缸近景。蓝色表示蒸汽，金色活塞沿汽缸滑动，钢色连杆接到动轮圆心旁的偏心销](images/principles/animation-stills/steam-drive.webp)
+
+</div>
+
+火把锅炉里的水烧热。水变成蒸汽，跑进汽缸。蒸汽推着活塞斜着来回走，连杆就带着大轮转起来。
 
 <details>
 <summary>🔎 给大人再讲一点</summary>
 
-锅炉把燃料的化学能变成蒸汽的内能。配汽机构让蒸汽轮流进入汽缸两侧，活塞往复运动，连杆再把它变成车轮转动。图中省略了很多阀门和管路。
+锅炉把燃料的化学能变成蒸汽的内能。配汽机构让蒸汽轮流进入汽缸两侧，活塞往复运动，连杆再把它变成车轮转动。
+
+模型参考 1829 年火箭号的复原图。动轮直径约 1.44 米，从轮约 0.76 米，汽缸向动轮下倾约 35°。近景切开一侧汽缸，用蓝色标记正在推动活塞的一侧，省略配汽机构和阀门时序。
+
+[查看原理图](images/principles/steam-power.svg)
 
 </details>
 
@@ -157,9 +169,17 @@
 ---
 
 <!-- integrated-learning:after-005:start -->
+<a id="steel-wheel"></a>
+
 ### 🔍 再看脚下：钢轮为什么爱走钢轨？
 
-![侧面看钢轮沿钢轨向前滚动，重量向轨道下方传递的图](images/principles/steel-wheel-rail.svg)
+拖动进度，让钢轮在钢轨上滚。跟着轮面的小点看一整圈。
+
+<div data-mb-component="steel-wheel">
+
+![一副钢轮与车轴在两根钢轨上，靠近镜头的轮面有一颗用来观察转动的小标记](images/principles/animation-stills/steel-wheel.webp)
+
+</div>
 
 钢轮很硬，钢轨也很硬。轮子滚过时，它们只会压扁一点点，所以火车能省力地向前走。轨道还把重重的车身托住。
 
@@ -167,6 +187,8 @@
 <summary>🔎 给大人再讲一点</summary>
 
 钢轮和钢轨接触时变形较小，滚动阻力通常很低。重量会沿“车轮—钢轨—扣件—轨枕或轨道板—道床和路基”逐层分散。
+
+[查看原理图](images/principles/steel-wheel-rail.svg)
 
 </details>
 
@@ -247,6 +269,8 @@
 ---
 
 <!-- integrated-learning:after-008:start -->
+<a id="wheel-flange"></a>
+
 ### 🔍 看真正的车轮：里面那圈凸边是什么？
 
 ![博物馆里落在钢轨上的真实轮对，车轮内侧能看见轮缘](images/principles/photos/p001-wheel-on-rail.webp)
@@ -255,7 +279,13 @@
 
 先看真车轮：两圈凸边都藏在两条钢轨的里侧。
 
-![轮对在轨道中间和偏向一侧时，轮缘位置的对比图](images/principles/wheel-flange.svg)
+选“轮缘特写”，慢慢拖动进度，看铁轨和凸边之间的缝怎样变小。
+
+<div data-mb-component="wheel-flange">
+
+![从钢轨端部看轮组，车轮内侧凸出的轮缘靠近钢轨内边](images/principles/animation-stills/wheel-flange.webp)
+
+</div>
 
 轮缘藏在车轮内侧。火车走在中间时，它常常不用碰钢轨。车轮偏得太多，轮缘才来挡一下。
 
@@ -263,6 +293,8 @@
 <summary>🔎 给大人再讲一点</summary>
 
 轮对的踏面并非简单圆柱。轮对横向移动时，两侧会出现不同的滚动半径，帮助它居中和通过曲线；轮缘主要是最后的限位帮手。
+
+[查看原理图](images/principles/wheel-flange.svg)
 
 </details>
 

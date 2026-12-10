@@ -1,53 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
-  <title id="title">两种供电都先在车内处理，再送给同一个电动机</title>
-  <desc id="desc">左边的交流供电和直流供电各有一条细箭头，两条箭头汇入中间同一个车内先处理盒，再由一条箭头送到右边同一个电动机和车轮。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 406" role="img" aria-labelledby="title desc">
+  <title id="title">Eurostar 的两种架空供电</title>
+  <desc id="desc">轨道从交流供电段连续通到直流供电段，两种电线中间留有无电分界。交流经过变压器，直流绕开变压器，两条供电路线分别接入同一台变流器和牵引电机。</desc>
   <defs>
-    <marker id="flowArrow" viewBox="0 0 18 18" refX="16" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto">
-      <path d="M2 2 16 9 2 16Z" fill="#55788a"/>
+    <marker id="blue" viewBox="0 0 12 12" markerWidth="15" markerHeight="15" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l10 5-10 5z" fill="#17677c"/>
+    </marker>
+    <marker id="amber" viewBox="0 0 12 12" markerWidth="15" markerHeight="15" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l10 5-10 5z" fill="#915728"/>
     </marker>
   </defs>
-  <rect width="1200" height="675" rx="34" fill="#fffaf1"/>
-  <text x="600" y="69" font-family="system-ui, sans-serif" font-size="42" font-weight="800" text-anchor="middle" fill="#26394b">不同的电，先在车里准备好</text>
-
-  <!-- 两个供电入口。 -->
-  <g font-family="system-ui, sans-serif" text-anchor="middle">
-    <g transform="translate(55 127)">
-      <rect width="300" height="165" rx="28" fill="#e3eef2" stroke="#6f91a0" stroke-width="7"/>
-      <path d="M45 48H255" stroke="#55788a" stroke-width="8" stroke-linecap="round"/>
-      <path d="M112 112 151 53 190 112M151 53H196" fill="none" stroke="#26394b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="150" y="147" font-size="37" font-weight="800" fill="#26394b">交流供电 AC</text>
-    </g>
-    <g transform="translate(55 383)">
-      <rect width="300" height="165" rx="28" fill="#f2e7de" stroke="#b58a76" stroke-width="7"/>
-      <path d="M45 48H255" stroke="#a57060" stroke-width="8" stroke-linecap="round"/>
-      <path d="M112 112 151 53 190 112M151 53H196" fill="none" stroke="#26394b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <text x="150" y="147" font-size="37" font-weight="800" fill="#26394b">直流供电 DC</text>
-    </g>
+  <rect width="1040" height="406" fill="#f8fafb"/>
+  <path d="M55 89h369" stroke="#17677c" stroke-width="4"/>
+  <path d="M424 89h192" stroke="#9aa9b3" stroke-width="4" stroke-dasharray="10 7"/>
+  <path d="M616 89h369" stroke="#915728" stroke-width="4"/>
+  <path d="M47 351h946" stroke="#5c6b76" stroke-width="5"/>
+  <path d="M60 363h920" stroke="#c0cbd1" stroke-width="10" stroke-dasharray="15 10"/>
+  <path d="M116 166h641q147 0 185 140H116z" fill="#e1e7eb" stroke="#5c6b76" stroke-width="3"/>
+  <path d="M767 167q146 10 175 139h-77q-15-47-80-66z" fill="#d4ab5d"/>
+  <path d="M772 183q66 17 109 52h-87z" fill="#3e5563"/>
+  <path d="M200 165l49-47h-24m24 0 31 47" stroke="#5c6b76" stroke-width="4" fill="none"/>
+  <g fill="#364952"><circle cx="227" cy="324" r="23"/><circle cx="280" cy="324" r="23"/><circle cx="737" cy="324" r="23"/><circle cx="790" cy="324" r="23"/></g>
+  <g fill="#f4f6f7" stroke="#657782" stroke-width="3">
+    <rect x="371" y="226" width="127" height="54" rx="7"/>
+    <rect x="589" y="226" width="127" height="54" rx="7"/>
   </g>
-
-  <!-- 一截透明车厢轮廓，把处理盒和电机圈在车内。 -->
-  <path d="M458 159H946Q1052 159 1115 245V571H442V191Q442 159 458 159Z" fill="#edf2ef" stroke="#a5b0aa" stroke-width="7" stroke-dasharray="15 13"/>
-  <text x="490" y="207" font-family="system-ui, sans-serif" font-size="30" font-weight="750" fill="#66766e">车里面</text>
-
-  <!-- 两条输入线在同一个盒子前汇合。 -->
-  <g fill="none" stroke="#55788a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M355 210H402Q430 210 430 238V312Q430 337 455 337H494" marker-end="url(#flowArrow)"/>
-    <path d="M355 466H402Q430 466 430 438V362Q430 337 455 337H494" marker-end="url(#flowArrow)"/>
-  </g>
-
-  <rect x="515" y="254" width="316" height="166" rx="30" fill="#fff4d8" stroke="#917d52" stroke-width="8"/>
-  <text x="673" y="324" font-family="system-ui, sans-serif" font-size="38" font-weight="800" text-anchor="middle" fill="#26394b">车内先处理</text>
-  <text x="673" y="374" font-family="system-ui, sans-serif" font-size="29" font-weight="650" text-anchor="middle" fill="#665c47">变成电机能用的电</text>
-
-  <!-- 处理好以后，只去同一个电动机和车轮。 -->
-  <path d="M831 337H941" fill="none" stroke="#55788a" stroke-width="7" stroke-linecap="round" marker-end="url(#flowArrow)"/>
-  <g transform="translate(1012 337)">
-    <circle r="56" fill="#d4b878" stroke="#26394b" stroke-width="8"/>
-    <path d="M-28 0q14-25 28 0t28 0" fill="none" stroke="#715b34" stroke-width="7" stroke-linecap="round"/>
-    <text y="-77" font-family="system-ui, sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#26394b">电动机</text>
-    <path d="M0 58V91" stroke="#26394b" stroke-width="8"/>
-    <circle cy="145" r="53" fill="#647481" stroke="#26394b" stroke-width="8"/>
-    <circle cy="145" r="19" fill="#d8e0e3" stroke="#26394b" stroke-width="6"/>
-    <text y="226" font-family="system-ui, sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#26394b">车轮</text>
+  <path d="M245 164v88h122m134 0h84m135 0h44v54" stroke="#17677c" stroke-width="4" fill="none" stroke-linejoin="round" marker-end="url(#blue)"/>
+  <path d="M253 165v30h399v26" stroke="#915728" stroke-width="4" fill="none" stroke-linejoin="round" marker-end="url(#amber)"/>
+  <g font-family="system-ui, sans-serif" font-size="30" font-weight="650" fill="#263a45" text-anchor="middle">
+    <text x="210" y="64">25 kV 交流</text><text x="520" y="64">无电分界</text><text x="816" y="64">3 kV 直流</text>
+    <text x="434" y="264">变压器</text><text x="652" y="264">变流器</text><text x="759" y="397">牵引电机</text>
   </g>
 </svg>

@@ -1,16 +1,8 @@
-# 超级火车迷百科全书
+# 火车图鉴
 
-<p align="center">
-  <img src="images/cover-super-train-encyclopedia.webp" alt="写着‘超级火车迷百科全书’的儿童封面插画：蒸汽机车、高速列车、通勤电车、跨座单轨和倒挂单轨穿过山谷城市" width="720">
-  <br>
-  <em>从蒸汽机车到倒挂单轨，一起出发！</em>
-</p>
+**作者**　GPT 5.6 Sol, GPT 6.1 Sol, GPT 6.2 Sol
 
-作者：Dr. Stochastic Parrot<br>
-适读年龄：约 4 岁，建议大人陪读<br>
-本册规模：1 张火车部件拆分图 · 24 张 SVG 运行原理图 · 8 张原理实拍 · 2 张写实剖面插图 · 160 张火车明星卡 · 160 张车型图片（以实车照片为主）
-
-这不是一张要求孩子背下来的型号表。第一章先把一辆常见电力动车组轻轻“拆开”，认识驾驶室、车门、受电弓、转向架和车轮。之后再按火车的工作和运行方式出发：城市车站站停，特急去机场和远方，火车头拉客车或货车，工作车照顾铁路，还有列车骑梁、倒挂或爬上高山。每辆车都有一张照片、几句能朗读的话和一个“找找看”。
+160 张车型卡，写给约 4 岁的孩子和陪读的大人。每辆车都有一张图、几句能念出来的话和一个“找找看”。可以从喜欢的火车看起，也可以顺着车型卡看看它怎样跑、怎样转弯。
 
 ## 小朋友，用手指选一张
 
@@ -63,7 +55,20 @@
 继续查名字：[火车词语小字典](GLOSSARY.md)<br>
 陪读者核查：[事实来源](SOURCES.md) · [车型图片来源与许可](IMAGE_CREDITS.md) · [原理实拍来源与许可](PRINCIPLE_PHOTO_CREDITS.md) · [生成剖面图记录](GENERATED_PRINCIPLE_IMAGES.md)
 
-24 张 SVG 运行原理图已经分散到第二至第十二章。看到 **🔍 打开看看**，就可以跟着刚看过的真车拆开一个运行秘密。看得见的零件尽量先给真实照片；看不见的力、电和空气流动，再用简洁 SVG；实拍难以打开的内部结构，才使用明确标注的写实剖面插图。不想看原理时，也可以直接继续翻车型卡。
+## 看火车怎样动
+
+全书 25 处原理图解都配有三维演示。可以先[拆开一辆电力动车组](01_how_trains_move.md)认零件，再看[YC1 怎样把制动能量存进车顶电池](03_power_revolution.md#regenerative-braking)。
+
+- [蒸汽机车的连杆怎样带动车轮](02_steam_origins.md#steam-drive)
+- [Eurostar 怎样跨过两种供电的分界](04_high_speed_pioneers.md#supply-change) · [看气流怎样绕过两种新干线车头](04_high_speed_pioneers.md#aerodynamic-nose)
+- [前车开远后，后车怎样收到行车许可](06_city_trains.md#movement-authority)
+- [先拨道岔，再让车选一条路](06_city_trains.md#turnout)
+- [长车厢过弯时，前后转向架怎样各自转](07_regional_trains.md#bogie-curve)
+- [倒挂单轨把轮子藏在哪里](11_unusual_guideways.md#suspended-monorail) · [跨座单轨用哪些轮子抱住梁](11_unusual_guideways.md#straddle-monorail)
+- [山地火车的齿轮怎样咬住齿条](12_mountain_railways.md#rack-rail)
+- [受电弓怎样抬起来贴住电线](05_high_speed_specialists.md#pantograph) · [地铁怎样用集电靴取电](06_city_trains.md#third-rail)
+- [轨枕和碎石怎样托住钢轨](10_work_trains.md#track-layers) · [刹车信号怎样传到后车](10_work_trains.md#air-brake)
+- [两辆缆车怎样在坡上会车](12_mountain_railways.md#funicular)
 
 ## 今天想看哪一种？
 
@@ -74,7 +79,7 @@
 - 想看黄色“医生”：去第五章找 [053 Doctor Yellow](05_high_speed_specialists.md#train-053)。
 - 想看试验跑到 453 km/h 的中国高速样车：去第五章找 [160 CR450 样车](05_high_speed_specialists.md#train-160)。
 - 想看能睡觉的火车：去第九章找 [083 Sunrise Express](09_sleeper_scenic.md#train-083)。
-- 想看倒挂火车：去第十一章看 [103 湘南单轨](11_unusual_guideways.md#train-103)、[106 千叶都市单轨](11_unusual_guideways.md#train-106) 和 [107 Wuppertal 悬挂铁路](11_unusual_guideways.md#train-107)。
+- 想看倒挂火车：去第十一章看 [103 伍珀塔尔悬挂铁路](11_unusual_guideways.md#train-103)、[106 千叶都市单轨](11_unusual_guideways.md#train-106) 和 [107 湘南单轨](11_unusual_guideways.md#train-107)。
 - 想看没有普通车轮的火车：去第十一章看 [108 Linimo](11_unusual_guideways.md#train-108) 和 [110 L0](11_unusual_guideways.md#train-110)。
 - 想看会修铁路的机器：去 [第十章](10_work_trains.md)。
 - 想看蓄电池、氢能和混合动力：去 [第三章](03_power_revolution.md)。
@@ -89,7 +94,9 @@
 
 ## 图片与许可
 
-封面插画与 25 张原创 SVG（1 张部件图、24 张运行原理图）随仓库正文按 CC0 发布。`images/trains/` 中的车型图片来自 Wikimedia Commons，以实车照片为主，也包含少量没有同期照片可用的历史图；完整信息见[车型图片来源与许可](IMAGE_CREDITS.md)。
+![《火车图鉴》封面。白底上是蓝色平面插画，一列概念火车沿同一条铁轨，从蒸汽机车过渡到电力客车和流线车头。](images/cover-train-atlas.webp)
+
+封面插画、原创图解和三维教学模型随仓库正文按 CC0 发布。`images/trains/` 中的车型图片来自 Wikimedia Commons，以实车照片为主，也包含少量没有同期照片可用的历史图；完整信息见[车型图片来源与许可](IMAGE_CREDITS.md)。
 
 `images/principles/photos/` 中的 8 张原理实拍也来自 Wikimedia Commons。它们各自保留原作者信息及所列许可或公有领域状态，**不适用仓库的统一 CC0**；详见[原理实拍图来源与许可](PRINCIPLE_PHOTO_CREDITS.md)。`images/principles/generated/` 中的 2 张图是 AI 生成的教育剖面插图，不是实拍，也不供工程制造；提示词、文件哈希与用途边界见[生成原理图记录](GENERATED_PRINCIPLE_IMAGES.md)。
 
@@ -97,5 +104,5 @@
 
 - 儿童正文以可观察的外形和一个核心事实为主；更精确的说明放在“给大人”小字里。
 - 速度、编组、运营状态和新车计划会变化；本版资料核对日期为 2026-07-20。
-- SVG 与生成剖面图只用来理解动作和层次，不按真实比例绘制，也不能代替车辆或线路工程资料。
+- 图解、生成剖面图和 3D 动画用于观察动作和结构。它们采用教学比例，并省略了实车和线路的部分构造。
 - 写作与安全约定见 [STYLE_GUIDE.md](STYLE_GUIDE.md)。

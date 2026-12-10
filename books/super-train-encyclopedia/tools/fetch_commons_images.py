@@ -371,10 +371,11 @@ def md_safe(value: str) -> str:
 
 
 def write_credits(records: list[dict[str, Any]], failures: list[dict[str, Any]]) -> None:
-    lines = [
+    heading = "## 车型图片署名表"
+    introduction = [
         "# 图片来源与许可",
         "",
-        "本书正文、`images/cover-super-train-encyclopedia.webp` 封面插画与原创 SVG 原理图按仓库的 CC0 许可发布。",
+        "本书正文、`images/cover-train-atlas.webp` 封面插画、原创图解及 3D 模型按仓库的 CC0 许可发布。",
         "`images/trains/` 中的车型图片**不适用仓库的 CC0**；每张图片保留",
         "下表所列的原作者信息及许可或公有领域状态。需要署名的图片须按其许可署名。",
         "图片只做了等比例缩小与 WebP 格式转换，",
@@ -382,8 +383,17 @@ def write_credits(records: list[dict[str, Any]], failures: list[dict[str, Any]])
         "",
         "重新使用图片前，请打开原文件页核对最新许可说明。Wikimedia Commons",
         "也提醒使用者自行确认文件页中的作者、许可与其他可能适用的权利。",
+    ]
+    if CREDITS_PATH.is_file():
+        frontmatter, separator, _ = CREDITS_PATH.read_text(encoding="utf-8").partition(
+            f"\n{heading}\n"
+        )
+        if separator:
+            introduction = frontmatter.rstrip().splitlines()
+    lines = [
+        *introduction,
         "",
-        "## 车型图片署名表",
+        heading,
         "",
         "| 图号 | 主题 | 作者/来源 | 许可/版权状态 | Commons 原文件页 | 本地文件 |",
         "| --- | --- | --- | --- | --- | --- |",

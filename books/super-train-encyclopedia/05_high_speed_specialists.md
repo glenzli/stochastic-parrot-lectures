@@ -211,6 +211,8 @@ E5系于2011年投入营业，2013年起以320千米/时商业运行；长鼻形
 ---
 
 <!-- integrated-learning:after-056:start -->
+<a id="pantograph"></a>
+
 ### 🔍 抬头看 E5：车顶的“胳膊”碰着什么？
 
 ![E5 系新干线车顶的真实受电弓，顶部滑板接触架空线](images/principles/photos/p002-e5-pantograph.webp)
@@ -219,7 +221,13 @@ E5系于2011年投入营业，2013年起以320千米/时商业运行；长鼻形
 
 先看真车：黑色滑板在最上面，正好顶住头顶的电线。
 
-![受电弓顶着架空接触线，电流进入列车的简图](images/principles/pantograph.svg)
+先看滑板抬起来，再看它怎样顺着头顶的线滑行。
+
+<div data-mb-component="pantograph">
+
+![车顶受电弓的支臂斜着撑高，顶端滑板贴着横过画面的架空线](images/principles/animation-stills/pantograph.webp)
+
+</div>
 
 受电弓像一只会伸缩的胳膊。它的顶端轻轻顶住电线。列车向前跑，滑板就沿着电线滑，把电接进车里。
 
@@ -227,6 +235,8 @@ E5系于2011年投入营业，2013年起以320千米/时商业运行；长鼻形
 <summary>🔎 给大人再讲一点</summary>
 
 弹簧或气动装置给受电弓受控的向上力。高速时受电弓和接触线都会振动，所以接触线张力、受电弓外形和主动控制要一起设计。
+
+[查看原理图](images/principles/pantograph.svg)
 
 </details>
 

@@ -232,9 +232,17 @@ EH500 由 JR 货物开发，是两节永久连接、共 8 根动力车轴的交�
 ---
 
 <!-- integrated-learning:after-100:start -->
+<a id="coupler-force"></a>
+
 ### 🔍 机车一动，后面的车怎样跟上？
 
-![从左到右显示前车先动、车钩拉紧、后车跟上的三步图](images/principles/coupler-force.svg)
+看车钩近景。前车先挪一点，后车什么时候开始跟着动？
+
+<div data-mb-component="coupler-force">
+
+![相邻的两辆车在端部由深色车钩相连，车钩位于两个车身之间](images/principles/animation-stills/coupler-force.webp)
+
+</div>
 
 车钩把一辆车连到下一辆。前车先动，车钩慢慢拉紧。拉力再传到后车，长长的车队就一节一节跟上。
 
@@ -242,6 +250,8 @@ EH500 由 JR 货物开发，是两节永久连接、共 8 根动力车轴的交�
 <summary>🔎 给大人再讲一点</summary>
 
 牵引和制动会在列车中形成纵向拉力或压力。缓冲和弹性元件会吸收部分冲击，司机也要平稳操纵，避免过大的纵向力。
+
+[查看原理图](images/principles/coupler-force.svg)
 
 </details>
 
@@ -274,16 +284,26 @@ M250 系是 16 节电力货运动车组，2004 年投入东京货物总站至安
 ---
 
 <!-- integrated-learning:after-101:start -->
+<a id="air-brake"></a>
+
 ### 🔍 车头要停车，最后一节怎么知道？
 
-![三节货车由一根蓝色空气管贯穿，每节车用自己的空气罐推动刹车块](images/principles/air-brake.svg)
+先看降压信号沿三节车传过去，再切到“制动近景”找贴向车轮的刹车块。
 
-图里的蓝色长管，从车头一直连到最后一节。车头要刹车，每节车都会“听见”。每节车再用自己的小气罐，把刹车推上去。
+<div data-mb-component="air-brake">
+
+![车厢下方的蓝色制动管、圆筒形储气罐和正在贴近车轮的金色制动块](images/principles/animation-stills/air-brake.webp)
+
+</div>
+
+一根蓝色长管从车头一直连到最后一节。车头要刹车，每节车都会“听见”。每节车再用自己的小气罐，把刹车推上去。
 
 <details>
 <summary>🔎 给大人再讲一点</summary>
 
 图中是经典自动空气制动：制动管压力降低时，各车控制阀把副风缸中的空气送入制动缸。现代动车组还可能用电信号指挥电空制动，并和再生制动混合。
+
+[查看原理图](images/principles/air-brake.svg)
 
 </details>
 
@@ -341,6 +361,8 @@ DE15 以 DE10 型柴油机车为基础，配有可拆卸的无动力除雪头；
 ---
 
 <!-- integrated-learning:after-102:start -->
+<a id="track-layers"></a>
+
 ### 🔍 跟着捣固车看地下：钢轨下面藏着什么？
 
 ![有真实材质的轨道剖面，钢轨和混凝土轨枕位于碎石与地基上方](images/principles/generated/track-layers-cutaway.webp)
@@ -349,7 +371,13 @@ DE15 以 DE10 型柴油机车为基础，配有可拆卸的无动力除雪头；
 
 先看大图：两条钢轨下面，还有轨枕、碎石和更厚的地基。
 
-![钢轨、轨枕、道砟和地基逐层托住车轮的简图](images/principles/track-layers.svg)
+拖动进度，把钢轨下面的几层依次分开。
+
+<div data-mb-component="track-layers">
+
+![从上往下分开的车轮与钢轨、木轨枕、带碎石的道砟层、垫层和棕色地基](images/principles/animation-stills/track-layers.webp)
+
+</div>
 
 车轮先压住钢轨。钢轨和轨枕把重量摊开。下面的碎石托住轨枕，还让雨水流走。更下面的地基把整条铁路稳稳撑住。
 
@@ -357,6 +385,8 @@ DE15 以 DE10 型柴油机车为基础，配有可拆卸的无动力除雪头；
 <summary>🔎 给大人再讲一点</summary>
 
 有砟轨道由钢轨、扣件、轨枕、道砟和下部结构共同承载。板式轨道替代大部分道砟，却仍需要可靠基础、弹性部件和排水。生成图只展示一种常见概念层次，并非施工图。
+
+[查看原理图](images/principles/track-layers.svg)
 
 </details>
 

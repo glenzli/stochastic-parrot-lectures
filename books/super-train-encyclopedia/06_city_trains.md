@@ -231,20 +231,28 @@ Waratah A set自2011年起投入悉尼郊区铁路服务，采用固定八辆编
 ---
 
 <!-- integrated-learning:after-159:start -->
+<a id="movement-authority"></a>
+
 ### 🔍 跟着燕房线：前面有车时，它会怎么做？
 
-![两格图显示前方有列车时红灯等待，前方空出后收到绿色前进许可](images/principles/signals.svg)
+<div data-mb-component="movement-authority">
 
-前面的铁轨上还有车，燕房线就停下等。前车开远了，系统才告诉它：“可以继续走啦。”图里的红和绿，讲的是“先等一等”和“可以走了”。
+![同一条轨道上，前车继续开，后车停在许可终点前。收到新的行车许可后，终点向前移，后车再起步。](images/principles/animation-stills/movement-authority.webp)
+
+</div>
+
+后车知道自己暂时能开到哪儿，到那里之前要慢下来。前车往前开，后车等系统发来新的行车许可，才继续走。两辆车中间一直留着距离。
 
 <details>
 <summary>🔎 给大人再讲一点</summary>
 
-轨道电路、计轴器、联锁和列车控制系统会共同工作。图中的红绿只是帮助理解“等候／获准前进”，真实信号含义因线路和规则而异，不能只凭一个灯色下结论。
+城市轨道交通的移动闭塞以车载允许信号为行车凭证。信号系统根据前车位置、进路等条件给出行车许可，列车控制系统据此监督间隔和速度。屏幕里的浅色横线表示许可终点，车间距离和更新时刻均为教学示意。
+
+[查看静态原理图](images/principles/signals.svg)
 
 </details>
 
-**一起找：** 只从车内找一个信号或驾驶室显示，不猜列车下一步一定怎样开。
+**一起找：** 看前车继续开的时候，后车停在浅色横线的哪一边？横线什么时候往前移？
 <!-- integrated-learning:after-159:end -->
 
 ---
@@ -275,6 +283,8 @@ Waratah A set自2011年起投入悉尼郊区铁路服务，采用固定八辆编
 ---
 
 <!-- integrated-learning:after-069:start -->
+<a id="third-rail"></a>
+
 ### 🔍 地铁旁边那只“鞋”在碰什么？
 
 ![真实车辆下方的集电靴接触带保护结构的第三轨](images/principles/photos/p004-third-rail-shoe.webp)
@@ -283,7 +293,13 @@ Waratah A set自2011年起投入悉尼郊区铁路服务，采用固定八辆编
 
 先看真车：车底伸出的黑色集电靴，正贴着旁边有护罩的供电轨。
 
-![车上的集电靴贴着轨旁供电轨滑行的简图](images/principles/third-rail.svg)
+选“集电靴近景”，找黑色集电靴贴着哪一面。
+
+<div data-mb-component="third-rail">
+
+![接触式第三轨近景露出轨底和旁边滑行的集电靴，两根走行轨托着车轮](images/principles/animation-stills/third-rail.webp)
+
+</div>
 
 有些地铁不从头顶取电。车底伸出一只集电靴，贴着旁边的供电轨滑。电就从这里进入列车。供电轨有保护罩，也仍然非常危险。
 
@@ -291,6 +307,8 @@ Waratah A set自2011年起投入悉尼郊区铁路服务，采用固定八辆编
 <summary>🔎 给大人再讲一点</summary>
 
 集电靴可能从供电轨上面、侧面或下面接触，电流通常再经走行轨等回到供电系统。不同地铁的供电办法并不相同。
+
+[查看原理图](images/principles/third-rail.svg)
 
 </details>
 
@@ -417,6 +435,8 @@ PCC 是美国多家公共交通企业组成的“电车总裁会议委员会”�
 ---
 
 <!-- integrated-learning:after-075:start -->
+<a id="turnout"></a>
+
 ### 🔍 真正的道岔：哪一小段钢轨会动？
 
 ![真实铁路道岔近照，两根尖尖的活动钢轨通向分岔](images/principles/photos/p005-switch-points.webp)
@@ -425,7 +445,13 @@ PCC 是美国多家公共交通企业组成的“电车总裁会议委员会”�
 
 先看真道岔：两根尖尖的钢轨很细，它们可以左右摆动。
 
-![尖轨摆向不同位置后，把车轮带向两条路线之一的俯视图](images/principles/points.svg)
+选“直行”或“走岔路”，再播放。先找两根金色尖轨，看看它们什么时候停住。
+
+<div data-mb-component="turnout">
+
+![绿色列车停在岔口前，两根金色尖轨位于直轨和岔轨分开的地方](images/principles/animation-stills/turnout.webp)
+
+</div>
 
 火车没有方向盘。来到岔路前，细长的尖轨会先摆好。车轮贴着选好的钢轨，就走向那一边。
 
@@ -433,6 +459,11 @@ PCC 是美国多家公共交通企业组成的“电车总裁会议委员会”�
 <summary>🔎 给大人再讲一点</summary>
 
 道岔还包括辙叉和护轨。联锁系统会检查位置、锁闭状态和线路占用，防止互相冲突的路线同时开放。
+
+
+动画采用 1,435 毫米标准轨距和缓分岔的教学几何。可以选“尖轨俯视”观察两根尖轨，再用全景看选定的进路。
+
+[查看原理图](images/principles/points.svg)
 
 </details>
 

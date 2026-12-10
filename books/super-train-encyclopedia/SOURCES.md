@@ -21,6 +21,7 @@
 - [JR 东海：SCMAGLEV 常见问题](https://scmaglev.jr-central-global.com/faq/) — 低速时使用橡胶轮、速度升高后收轮并悬浮，以及约 10 厘米悬浮间隙的核查。
 - [UIC：High-Speed Rail History](https://uic.org/passenger/highspeed/article/high-speed-rail-history) — 电气铁路和高速铁路发展的国际时间线。
 - [Network Rail：Track](https://www.networkrail.co.uk/our-work/looking-after-the-railway/track/) — 钢轨、轨枕、道砟和下部结构如何支承轨道并维持几何位置。
+- [Network Rail：Signals and points failure](https://www.networkrail.co.uk/rail-travel/delays-explained/signals-and-points-failure/) — 尖轨、进路和信号的关系。
 - [美国联邦铁路管理局（FRA）：PTC Braking Algorithm，Appendix F](https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/3328/Appendix%20F_%20TO%20242%20PTC%20Braking%20Algorithm_final.pdf) — 制动管、控制阀、储风缸、制动缸及空气制动指令传播的术语依据。
 - [日本制钢所：Draft Gears](https://www.jsw.co.jp/en/product/business/industrial_machinery/im_0850/) — 车钩后的牵引缓冲装置如何减小起步、停车和加减速产生的冲击。
 - [美国联邦铁路管理局（FRA）：Superelevation Guidance](https://railroads.dot.gov/sites/fra.dot.gov/files/2024-10/Superelevation%20Guidance_0.pdf) — 外轨超高、曲线半径、速度和向心力的关系。
@@ -29,12 +30,25 @@
 - [铁道综合技术研究所（RTRI）：高速列车车头形状优化](https://www.rtri.or.jp/eng/rd/seika/2019/03_19.html) — 车头形状与隧道微气压波的关系，说明气动设计不是单看鼻子长度。
 - [铁道综合技术研究所（RTRI）：隧道微气压波](https://www.rtri.or.jp/rd/division/rd51/rd5120/rd51200101.html) — 高速列车进入隧道时的压缩波、传播与洞口微气压波。
 
+## 三维模型的比例依据
+
+- [Friends of the National Railway Museum：Stephenson’s Rocket](https://www.nrmfriends-south.org.uk/filestore/PRJ/files/PRJ_2.pdf#page=4) 与 [The Henry Ford：1829 年火箭号复原件](https://www.thehenryford.org/collections/explore/artifact/33379) — 斜置汽缸、动轮、从轮和整车外廓参考。
+- [The Railway Technical Website：Track Basics](https://www.railway-technical.com/infrastructure/track-basics-v1.pdf#page=9) — 尖轨、基本轨、护轨和辙叉的相对布置。车厢与弯道采用明确标示的教学尺寸。
+- [日立：东京单轨 10000 型开发](https://www.hitachihyoron.com/jp/pdf/2014/09/2014_09_03.pdf#page=2) — 车体长宽、台车间距与 800 毫米梁宽。
+- [三菱重工：千叶都市单轨 Urban Flyer](https://www.mhi.com/jp/technology/review/sites/g/files/jwhtju2326/files/tr/pdf/472/472010.pdf) — 车体尺寸和悬挂式走行布置。
+- [大井川铁道：ED90](https://daitetsu.jp/tcns/library/ed90)、[大井川铁道：井川线阿布特式铁路](https://daitetsu.jp/abt) 和 [Rail Hobidas：ED90 的 MH108 转向架](https://rail.hobidas.com/library/7490/) — 机车外廓、坡度、轮径和轴距。
+- [日本国土交通省：柴油混合动力车辆](https://www.mlit.go.jp/tetudo/content/001610646.pdf#page=8)、[日立：YC1 的主回路控制](https://www.hitachihyoron.com/jp/archive/2020s/2021/01/09/index.html) 与 [《铁道迷》YC1 新车介绍](https://railf.jp/japan_railfan_magazine/2019/695/695-054.html) — 127 YC1 的车身、回生电支路、变流器和车顶蓄电池布置。[JR 车辆技术资料 YC1](https://jrrollingstock.travel.coocan.jp/Urban/YC1-200~en.html) 补充车体宽度、车长与传动参考。
+- [Alstom：Eurostar Class 373 动力车](https://www.alstom.com/sites/alstom.com/files/2025/06/30/20250701_PR_Eurostar_Class_373_EN.pdf)、[Class 373 技术资料](https://mediarail.be/Grande-vitesse/Materiel_roulant/Alstom/TMST-373/Tech.htm) 和[欧盟铁路能源互操作规范](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=consolidation%3A2014R1301%2F20230928_0030010) — 032 动力车外形、可用的交流和直流制式，以及跨供电分界时的受电要求。
+- [Toretabi：500 系新干线](https://www.toretabi.jp/train/vol22/01.html)、[JR 东海：700 系新干线车头](https://jr-central.co.jp/news/release/_pdf/000020076.pdf) 与[日本车辆制造的高速车辆设计专利](https://patents.google.com/patent/JP2006056439A/en) — 048、052 头车轮廓，约 15 米和约 9.2 米的前部形状。演示的流线采用教学近似。
+- [交通运输部：城市轨道交通行车组织管理办法](https://xxgk.mot.gov.cn/xzgfxwj/202504/t20250414_4166929.html) — 159 原理动画中的车载允许信号、行车许可与车间间隔。
+
 ## 卡片 001—014：蒸汽先驱
 
 - [威尔士国家博物馆：Trevithick and the Penydarren Locomotive](https://museum.wales/media/60169/Birth-of-the-Railway-Locomotive--Trevithick-and-the-Penydarren-Locomotive-min_11zon.pdf) — 001 潘尼达伦号。
 - [Science Museum Group：Puffing Billy](https://collection.sciencemuseumgroup.org.uk/objects/co26701) — 002 喷气比利。
 - [英国国家铁路博物馆：Locomotion No. 1 研究报告](https://www.railwaymuseum.org.uk/sites/default/files/2024-06/Pages%20from%20LOCOMOTION%20report%20part%201.pdf) — 003 动力一号。
 - [Science Museum Group：Rocket](https://collection.sciencemuseumgroup.org.uk/objects/co26704/rocket-locomotive) — 004 火箭号。
+- [General Steam Navigation Locomotive Restoration Society：How a steam engine works](https://www.35011gsn.co.uk/Technical%20and%20Education%20Centre/Younger-Engineers-zone/Younger-Engineers-Zone-how-a-steam-engine-works.html) — 通用蒸汽机车中汽缸、活塞、连杆和动轮之间的传动。
 - [美国国家历史博物馆：John Bull Locomotive](https://americanhistory.si.edu/explore/exhibitions/john-bull-locomotive) — 005 约翰牛号。
 - [DB Museum：The Adler](https://dbmuseum.de/en/nuremberg/vehicles/the-adler) — 006 鹰号。
 - [印度铁路年鉴 2023—24](https://nfr.indianrailways.gov.in/railwayboard/uploads/directorate/stat_econ/2025/IR%20Year%20Book%202023-24-English.pdf) — 007 仙后号及印度铁路遗产蒸汽机车的运营状态。
@@ -143,6 +157,7 @@
 
 - [Wuppertaler Schwebebahn：Vehicles](https://schwebebahn.de/en/fahrzeuge) — 103 GTW 15 悬挂铁路车辆及前代车型。
 - [Tokyo Monorail](https://www.tokyo-monorail.co.jp/english/index.html) — 104 东京单轨及 10000 型运营资料入口。
+- [Japan Railway & Transport Review：Monorails in Japan](https://www.ejrcf.or.jp/jrtr/jrtr26/pdf/t58_neh.pdf) — 跨座式单轨的走行轮、导向轮和稳定轮，以及悬挂式单轨的箱梁结构。
 - [Tokyo Disney Resort：Disney Resort Line](https://www.tokyodisneyresort.jp/en/tdr/resortline) — 105 迪士尼度假区线。
 - [Tokyo Disney Resort：列车外观与车内](https://www.tokyodisneyresort.jp/en/tdr/resortline/about) — Type C 车辆设计。
 - [Chiba Urban Monorail：English Guide](https://www.chiba-monorail.co.jp/english/) — 106 千叶悬挂式单轨和 Urban Flyer；该站要求外部介绍优先链接首页。

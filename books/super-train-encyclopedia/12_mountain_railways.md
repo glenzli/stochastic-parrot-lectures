@@ -161,6 +161,8 @@ GRAN天空于2026年4月24日开始运行，使用2000系改造的四辆编组�
 ---
 
 <!-- integrated-learning:after-116:start -->
+<a id="rack-rail"></a>
+
 ### 🔍 真正的齿轨：中间那条“拉链”怎样咬住？
 
 ![真实齿轨铁路的齿轮与中央齿条相互啮合](images/principles/photos/p006-rack-pinion.webp)
@@ -169,7 +171,13 @@ GRAN天空于2026年4月24日开始运行，使用2000系改造的四辆编组�
 
 先看真齿轨：圆齿轮的牙，正好塞进中间齿条的缝里。
 
-![车底齿轮和轨道中央齿条一格一格啮合的图](images/principles/rack-rail.svg)
+拖动进度，看看金色齿轮的哪一颗牙进入齿条的空隙。
+
+<div data-mb-component="rack-rail">
+
+![ED90 比例的机车轮组近景，金色齿轮与中央三排错开的齿条啮合，钢轮压在两边的走行轨上](images/principles/animation-stills/rack-rail.webp)
+
+</div>
 
 山坡太陡时，钢轮可能抓不稳。轨道中间就多了一条带牙齿的“拉链”。车底齿轮一格一格咬住它，帮列车爬山和下坡。
 
@@ -177,6 +185,11 @@ GRAN天空于2026年4月24日开始运行，使用2000系改造的四辆编组�
 <summary>🔎 给大人再讲一点</summary>
 
 普通铁路靠轮轨黏着传力；齿轮和齿条用几何啮合传力，也常参与下坡制动。不同齿轨系统的齿形并不相同。
+
+
+模型参考 ED90 的车身和轮距，去程坡度为 90‰。中央三排齿条彼此错开，每一排都和对应的齿轮啮合。齿廓采用教学示意。
+
+[查看原理图](images/principles/rack-rail.svg)
 
 </details>
 
@@ -211,6 +224,8 @@ GRAN天空于2026年4月24日开始运行，使用2000系改造的四辆编组�
 ---
 
 <!-- integrated-learning:after-117:start -->
+<a id="funicular"></a>
+
 ### 🔍 两辆缆车：为什么总在半路遇见？
 
 ![斯堪森缆车的两辆真实车辆在坡道会车区段交会](images/principles/photos/p007-funicular-passing-loop.webp)
@@ -219,7 +234,13 @@ GRAN天空于2026年4月24日开始运行，使用2000系改造的四辆编组�
 
 先看真缆车：一辆在左边，一辆在右边，它们刚好在半山遇见。
 
-![两辆缆索铁路车由同一套绳索连接，一辆上山一辆下山](images/principles/funicular-cable.svg)
+先看整段坡道，再选“会车段”看看两条轨道在哪里分开。
+
+<div data-mb-component="funicular">
+
+![俯看两辆缆车在两条分开的轨道上会车，远处的两条支路重新汇合](images/principles/animation-stills/funicular.webp)
+
+</div>
 
 两辆车常连在同一套缆索上。一辆上山，另一辆下山。它们在中间的会车区遇见，再继续去两头的车站。
 
@@ -227,6 +248,8 @@ GRAN天空于2026年4月24日开始运行，使用2000系改造的四辆编组�
 <summary>🔎 给大人再讲一点</summary>
 
 两车质量接近时能减少电动机需要克服的差额，但机器仍要克服摩擦、加速车辆并补偿乘客重量差。系统还配有工作制动和安全制动。
+
+[查看原理图](images/principles/funicular-cable.svg)
 
 </details>
 

@@ -67,11 +67,19 @@ GTW 15 是现役车辆的一代；“悬挂”不等于“磁悬浮”，它仍�
 ---
 
 <!-- integrated-learning:after-106:start -->
+<a id="suspended-monorail"></a>
+
 ### 🔍 看千叶单轨：倒挂的车挂在哪里？
 
 刚才那张照片里，车厢在梁的下方，上方的轮子却看不见。
 
-![悬挂式单轨的轮子藏在上方轨道梁内，连接架把车厢吊在下面](images/principles/suspended-monorail.svg)
+选“轮组近景”，顺着车顶的连接架往上找，看看轮子踩在哪里。
+
+<div data-mb-component="suspended-monorail">
+
+![倒挂单轨剖开箱梁近侧，上方轮子在箱梁内，下方两副连接架吊住车厢](images/principles/animation-stills/suspended-monorail.webp)
+
+</div>
 
 千叶单轨把轮子藏在上面的轨道梁里。结实的连接架穿出梁底，把车厢吊住。它看起来飘在空中，其实仍是轮子在滚。
 
@@ -79,6 +87,11 @@ GTW 15 是现役车辆的一代；“悬挂”不等于“磁悬浮”，它仍�
 <summary>🔎 给大人再讲一点</summary>
 
 图中讲的是千叶都市单轨采用的箱形梁内走行结构。悬挂铁路还有其他构造；它们通常都通过上方走行装置和悬吊构件把重量传给轨道。
+
+
+车厢参考 Urban Flyer 的长宽比例。剖开近侧梁壁后可以看到两侧走行面，梁底的开口供悬吊架通过。
+
+[查看原理图](images/principles/suspended-monorail.svg)
 
 </details>
 
@@ -136,11 +149,19 @@ GTW 15 是现役车辆的一代；“悬挂”不等于“磁悬浮”，它仍�
 ---
 
 <!-- integrated-learning:after-104:start -->
+<a id="straddle-monorail"></a>
+
 ### 🔍 看东京单轨：它怎样骑住一根梁？
 
 刚才那张照片里，宽梁钻进了车身下面，像被列车骑住了。
 
-![跨座式单轨剖面，承重轮在梁顶，导向轮贴着梁的两侧](images/principles/straddle-monorail.svg)
+选“轮组近景”，找找梁顶的大轮和贴在梁侧的小轮。
+
+<div data-mb-component="straddle-monorail">
+
+![跨座单轨剖开近侧车裙后，大轮压在梁顶，小轮贴着梁侧](images/principles/animation-stills/straddle-monorail.webp)
+
+</div>
 
 大橡胶轮在梁顶滚，托住车身。侧面的小轮抱住梁，帮列车转弯。乘客坐在更上面的车厢里，轮子藏在地板下面。
 
@@ -148,6 +169,11 @@ GTW 15 是现役车辆的一代；“悬挂”不等于“磁悬浮”，它仍�
 <summary>🔎 给大人再讲一点</summary>
 
 竖向走行轮承担重量，横向导向轮提供侧向导向。换线时通常要移动或弯转一段较大的轨道梁，道岔和普通钢轨很不一样。
+
+
+车体参考东京单轨 10000 型，梁宽 800 毫米。动画突出承重轮和导向轮的位置，省略供电和部分辅助设备。
+
+[查看原理图](images/principles/straddle-monorail.svg)
 
 </details>
 
@@ -274,11 +300,19 @@ L0 系以约 500 千米/小时的未来营业速度为设计目标；它使用�
 ---
 
 <!-- integrated-learning:after-110:start -->
+<a id="maglev"></a>
+
 ### 🔍 L0 什么时候用轮子，什么时候浮起来？
 
 刚才那张照片里，L0 的车身跑在 U 形导轨中间。
 
-![两格图显示 L0 低速时橡胶轮落下，高速时车侧磁铁与导轨侧壁线圈作用并留下空隙](images/principles/maglev.svg)
+选“间隙近景”，观察浮起时轮子怎样离开走行面。
+
+<div data-mb-component="maglev">
+
+![车身浮起后的剖面近景，橡胶轮收在车底，轮子和走行面留有空隙](images/principles/animation-stills/maglev.webp)
+
+</div>
 
 L0 慢慢走时，橡胶轮落下来。跑快以后，轮子收起来。车身两边的磁铁和侧边线圈把车托起，另一组线圈再推着它向前走。
 
@@ -286,6 +320,8 @@ L0 慢慢走时，橡胶轮落下来。跑快以后，轮子收起来。车身�
 <summary>🔎 给大人再讲一点</summary>
 
 JR Central 的 SCMaglev 在约 150 km/h 以上收起低速橡胶轮，悬浮间隙约 10 cm；推进、悬浮和导向线圈均布置在导轨侧壁，导向力让列车保持在中间。Linimo、Transrapid 等磁浮系统的磁铁、间隙与低速支撑方式不同，不能套用这张 L0 图。
+
+[查看原理图](images/principles/maglev.svg)
 
 </details>
 
@@ -412,6 +448,8 @@ MP14于2020年首先在巴黎地铁14号线投入服务，这个家族有不同�
 ---
 
 <!-- integrated-learning:after-138:start -->
+<a id="rubber-guideway"></a>
+
 ### 🔍 把胶轮转向架搬出来：一共有几种轮子？
 
 ![蒙特利尔地铁真实胶轮转向架，可见大承重轮与侧向小导向轮](images/principles/photos/p008-rubber-tyred-bogie.webp)
@@ -420,7 +458,13 @@ MP14于2020年首先在巴黎地铁14号线投入服务，这个家族有不同�
 
 先看真车：大橡胶轮托住车身，旁边还有小一些的导向轮。
 
-![胶轮列车的大轮在平整走行面上滚，侧轮贴着导向面](images/principles/rubber-guideway.svg)
+选“轮组近景”，比较大轮的转动方向和侧轮的转动方向。
+
+<div data-mb-component="rubber-guideway">
+
+![黑色走行胶轮在平面上滚，较小的金色横轮贴着外侧导向面](images/principles/animation-stills/rubber-guideway.webp)
+
+</div>
 
 大橡胶轮在平整路面上滚。侧面的小轮贴着导向面，告诉车辆往哪里走。有的系统还留下钢轮和钢轨当帮手。
 
@@ -428,6 +472,8 @@ MP14于2020年首先在巴黎地铁14号线投入服务，这个家族有不同�
 <summary>🔎 给大人再讲一点</summary>
 
 橡胶轮胎常有较大黏着力，利于频繁加速和制动，但滚动阻力与发热也更大。不同系统的导向、回流和故障支撑办法不相同。
+
+[查看原理图](images/principles/rubber-guideway.svg)
 
 </details>
 

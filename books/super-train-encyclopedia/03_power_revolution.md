@@ -114,9 +114,17 @@
 ---
 
 <!-- integrated-learning:after-020:start -->
+<a id="diesel-drive"></a>
+
 ### 🔍 打开一辆柴电机车：发动机为什么先发电？
 
-![柴油机、发电机、电动机和车轮按顺序连接的简图](images/principles/diesel-paths.svg)
+从剖面里找柴油机、发电机和车轴旁的电动机，再顺着着色点看它们怎样连起来。
+
+<div data-mb-component="diesel-drive">
+
+![柴电机车剖开侧面，柴油机连着发电机，电缆再通向车轴附近的电动机](images/principles/animation-stills/diesel-drive.webp)
+
+</div>
 
 柴油机先让发电机转，发电机再把电送给车轮旁的电动机。
 
@@ -130,6 +138,8 @@
 <summary>🔎 给大人再讲一点</summary>
 
 这是一辆通用柴电机车的教学剖面，不对应某个具体型号。柴油机械车和柴油液力车会用不同办法传力，不能只凭发动机声音判断传动形式。
+
+[查看原理图](images/principles/diesel-paths.svg)
 
 </details>
 
@@ -213,13 +223,13 @@ H100形于2020年开始载客，采用柴油机发电、电动机驱动车轮的
 
 ## 127｜YC1系：刹车也能收集能量
 
-![白色车身配亮黄色车头的 JR 九州 YC1 系列车](images/trains/t127-jr-kyushu-yc1.webp)
+![银色车身、橙色车门和黑色车头的 JR 九州 YC1 系列车](images/trains/t127-jr-kyushu-yc1.webp)
 
 **出生卡：** 2020年｜日本长崎地区｜混合动力柴油电力车
 
-YC1 穿着亮黄和白色外衣。柴油机先发电，电动机再推车轮。刹车时，有些能量还能住进电池里。
+YC1 穿着银色外衣，车门是橙色的。柴油机先发电，电动机再推车轮。刹车时，有些能量还能住进电池里。
 
-**找找看：** 车头哪一块黄色最亮？
+**找找看：** 这节车厢一侧有几扇橙色车门？
 
 <details>
 <summary>🔎 给大人看细节</summary>
@@ -233,20 +243,28 @@ YC1系于2020年开始载客，以柴油机发电并由电动机驱动，同时�
 ---
 
 <!-- integrated-learning:after-127:start -->
+<a id="regenerative-braking"></a>
+
 ### 🔍 YC1 刹车时，电会跑回电池吗？
 
-![从左到右三格显示车轮转动、电动机变成发电机、能量存进电池](images/principles/regenerative-braking.svg)
+<div data-mb-component="regenerative-braking">
 
-刹车时，车轮还在转。车轮带着电动机转，电动机变成发电机。做出的一部分电，就跑回电池里了。
+![YC1 剖视图。车轮带动牵引电机，电经过变流器，沿着亮线充进车顶电池。](images/principles/animation-stills/regenerative-braking.webp)
+
+</div>
+
+刹车时，车轮还在转，带着平时推它的那台电机发电。电池能充电时，亮线就一路通到车顶，把一部分能量存下来。
 
 <details>
 <summary>🔎 给大人再讲一点</summary>
 
-再生制动能否工作，还取决于电网或储能装置能否接收能量。低速、黏着不足或系统不能接收时，列车会混合使用空气制动和摩擦制动等办法。
+牵引电机在制动时进入发电工况，产生反向转矩。回生电经过变流器进入直流侧，可供辅助设备使用，也可为车顶蓄电池充电。低速或回收受限时，空气制动可以补足制动力。图中只显示回到电池的支路，设备外形和布线经过简化。亮条表示这次累计回收的电量，采用示意尺度。
+
+[查看静态原理图](images/principles/regenerative-braking.svg)
 
 </details>
 
-**一起找：** 坐稳扶好，听一听进站减速和出站加速的声音有什么不同。
+**一起找：** 拖动进度，沿着亮线找到车顶电池。再切到「暂停充电」，看看车轮和电池各有什么变化。
 <!-- integrated-learning:after-127:end -->
 
 ---

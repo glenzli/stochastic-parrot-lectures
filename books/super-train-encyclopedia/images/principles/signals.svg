@@ -1,32 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
-  <title id="title">铁路先确认前方线路，再给列车行车许可</title>
-  <desc id="desc">左格里前方区段已有一列车，后车停在红色信号前等待；右格里前方区段已经空出，后车收到允许前进的显示后向前行驶。灯色只表示一种简化例子，真实信号规则随线路而异。</desc>
-  <defs><marker id="goArrow" viewBox="0 0 18 18" refX="15" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 2 16 9 2 16Z" fill="#4d9775"/></marker></defs>
-  <rect width="1200" height="675" rx="34" fill="#fff9ed"/>
-  <rect x="38" y="40" width="542" height="595" rx="30" fill="#f6f0e4" stroke="#d8d0c2" stroke-width="4"/>
-  <rect x="620" y="40" width="542" height="595" rx="30" fill="#f6f0e4" stroke="#d8d0c2" stroke-width="4"/>
-  <g font-family="system-ui, sans-serif" fill="#25364a" text-anchor="middle">
-    <text x="309" y="95" font-size="34" font-weight="800">前面有车：先等一等</text>
-    <text x="891" y="95" font-size="34" font-weight="800">前面空了：收到许可再走</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 316" role="img" aria-labelledby="title desc">
+  <title id="title">两辆列车之间的行车许可</title>
+  <desc id="desc">两辆列车在同一条轨道上向右行驶。后车曾在原许可终点前停车，前车向右开远。收到新许可后，后车可向前开到新终点之前。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="15" markerHeight="15" refX="10" refY="6" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l10 5-10 5z" fill="#17677c"/>
+    </marker>
+    <g id="train">
+      <path d="M0 93h206q55 0 66 48v47H0z" fill="#d8dfe3" stroke="#465760" stroke-width="3"/>
+      <path d="M221 95q46 4 51 46v47h-31v-54z" fill="#253742"/>
+      <path d="M1 160h270" stroke="#ba6c3d" stroke-width="10"/>
+      <path d="M10 115h195" stroke="#546977" stroke-width="22" stroke-dasharray="31 9"/>
+      <path d="M34 102v84m74-84v84m74-84v84" stroke="#80929b" stroke-width="3" fill="none"/>
+      <g fill="#475762"><circle cx="39" cy="196" r="15"/><circle cx="69" cy="196" r="15"/><circle cx="199" cy="196" r="15"/><circle cx="229" cy="196" r="15"/></g>
+    </g>
+  </defs>
+  <rect width="960" height="316" fill="#f8fafb"/>
+  <path d="M30 211h900" stroke="#576875" stroke-width="4"/>
+  <path d="M37 222h886" stroke="#bbc9d0" stroke-width="9" stroke-dasharray="12 12"/>
+  <use href="#train" x="36"/><use href="#train" x="648"/>
+  <path d="M328 86v134" stroke="#6f7e89" stroke-width="3" stroke-dasharray="7 7"/>
+  <path d="M554 86v134" stroke="#ad6c32" stroke-width="4"/>
+  <path d="M315 247h220" stroke="#17677c" stroke-width="4" fill="none" marker-end="url(#arrow)"/>
+  <g font-family="system-ui, sans-serif" font-size="29" font-weight="650" fill="#263a45" text-anchor="middle">
+    <text x="141" y="72">后车</text><text x="794" y="72">前车</text>
+    <text x="328" y="71">原许可终点</text><text x="554" y="71">新许可终点</text>
+    <text x="432" y="286">收到新许可后，后车可继续前进</text>
   </g>
-  <g stroke="#677986" stroke-width="12" stroke-linecap="round"><path d="M75 500H545M657 500H1127"/><path d="M75 552H545M657 552H1127"/></g>
-  <g stroke="#a28366" stroke-width="8">
-    <path d="M105 479v94M170 479v94M235 479v94M300 479v94M365 479v94M430 479v94M495 479v94"/>
-    <path d="M687 479v94M752 479v94M817 479v94M882 479v94M947 479v94M1012 479v94M1077 479v94"/>
-  </g>
-  <g stroke="#25364a" stroke-width="7">
-    <path d="M82 430V343Q82 307 121 307H260Q291 307 309 430Z" fill="#6aa7c2"/>
-    <path d="M387 430V343Q387 307 426 307H518Q537 307 545 430Z" fill="#d78a72"/>
-    <path d="M664 430V343Q664 307 703 307H842Q873 307 891 430Z" fill="#6aa7c2"/>
-  </g>
-  <g fill="#dff2f6" stroke="#25364a" stroke-width="5"><rect x="115" y="334" width="124" height="55" rx="13"/><rect x="420" y="334" width="88" height="55" rx="13"/><rect x="697" y="334" width="124" height="55" rx="13"/></g>
-  <g fill="#43525c"><circle cx="135" cy="447" r="23"/><circle cx="260" cy="447" r="23"/><circle cx="435" cy="447" r="23"/><circle cx="511" cy="447" r="23"/><circle cx="717" cy="447" r="23"/><circle cx="842" cy="447" r="23"/></g>
-  <g stroke="#25364a" stroke-width="7">
-    <path d="M346 462V225"/><rect x="309" y="169" width="74" height="121" rx="30" fill="#465d73"/><circle cx="346" cy="207" r="23" fill="#e2766b"/>
-    <path d="M928 462V225"/><rect x="891" y="169" width="74" height="121" rx="30" fill="#465d73"/><circle cx="928" cy="252" r="23" fill="#66ae82"/>
-  </g>
-  <path d="M350 139H553" stroke="#e2766b" stroke-width="7" stroke-dasharray="14 12"/><path d="M932 139H1134" stroke="#66ae82" stroke-width="7" stroke-dasharray="14 12"/>
-  <text x="452" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="750" fill="#a14f47">这段已经有车</text>
-  <text x="1033" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-size="25" font-weight="750" fill="#37775b">这段已经空出</text>
-  <path d="M902 381H1084" stroke="#4d9775" stroke-width="8" stroke-linecap="round" marker-end="url(#goArrow)"/>
 </svg>

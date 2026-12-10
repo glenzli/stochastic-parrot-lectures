@@ -115,11 +115,19 @@ KiHa 82 是 KiHa 80 系的改进型头车，装有两台柴油机；它让无需
 ---
 
 <!-- integrated-learning:after-080:start -->
+<a id="curve-cant"></a>
+
 ### 🔍 看 381 系过弯：外侧钢轨为什么高一点？
 
 刚才那张照片里，381 系的车身正向弯道里面斜过去。
 
-![弯道外侧钢轨抬高，让列车向弯心倾斜的剖面图](images/principles/curve-cant.svg)
+选“轨面正视”。拖动进度时，比较两根钢轨离地面的高度。
+
+<div data-mb-component="curve-cant">
+
+![从轨道端部看，外侧钢轨比内侧高，车身向另一侧倾一点](images/principles/animation-stills/curve-cant.webp)
+
+</div>
 
 火车转弯时，身体会想往外晃。把外侧钢轨垫高，车身就会向弯里斜一点。381 系还能让车体再多倾一点。
 
@@ -127,6 +135,8 @@ KiHa 82 是 KiHa 80 系的改进型头车，装有两台柴油机；它让无需
 <summary>🔎 给大人再讲一点</summary>
 
 外轨超高让轨道支撑力得到朝向曲线中心的分量。合适的超高和速度、曲线半径有关；摆式车体可以额外内倾，但不会改变钢轨本身的高度差。
+
+[查看原理图](images/principles/curve-cant.svg)
 
 </details>
 
