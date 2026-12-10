@@ -25,14 +25,13 @@
 
 ### 书架
 
-《[摄影成像科学：从光子、CMOS 到镜头与 RAW](https://github.com/glenzli/curio/tree/main/books/photographic-imaging-science)》和《[范畴论：从普通范畴到 ∞-范畴](https://github.com/glenzli/curio/tree/main/books/category-theory)》已移至 [Curio](https://github.com/glenzli/curio)，后续修订在新仓库维护。
+《[摄影成像科学：从光子、CMOS 到镜头与 RAW](https://github.com/glenzli/curio/tree/main/books/photographic-imaging-science)》、《[范畴论：从普通范畴到 ∞-范畴](https://github.com/glenzli/curio/tree/main/books/category-theory)》和《[凝聚数学讲义](https://github.com/glenzli/curio/tree/main/books/condensed-mathematics)》已移至 [Curio](https://github.com/glenzli/curio)，后续修订在新仓库维护。
 
 - [小小发现家：365 天，每天一个为什么](books/little-scientist-365/)：给约 4 岁孩子和陪读大人的全年科普书，以 365 个日常问题连接自然、天气、植物、动物、身体、机械、地理、海洋、宇宙、材料与能源，并配有两层解释、亲子观察和 558 幅插图，其中包括 180 幅原理图。
 - [超级火车迷百科全书](books/super-train-encyclopedia/)：给约 4 岁孩子和陪读大人的轻松图鉴，先用 1 张拆分图认识火车部件，再用 24 张 SVG 原理图、8 张原理实拍、2 张写实剖面插图、160 张车型图片和逐车小卡片，认识蒸汽机车、新干线、通勤电车、工程车、单轨、倒挂铁路、齿轨、缆索与磁悬浮。
 - [随机鹦鹉解剖学](books/stochastic-parrot-anatomy/)：五卷 AI 读本，依次讨论模型与系统、一次生成的执行过程、模型概率、可解释性，以及以第一人称写成的机器自述。
 
 - [相对论讲义](books/relativity/)：中文物理数学教材草稿，尝试以较严格的方式组织从 Minkowski 时空、Lorentz 变换和相对论场论到微分几何、Einstein 方程、Schwarzschild/Kerr 几何、FLRW 宇宙学、宇宙扰动、引力波、后 Newton 近似与整体结构的内容。
-- [凝聚数学讲义](books/condensed-mathematics/)：四卷中文数学教材草稿，尝试以较严格的方式组织从凝聚基础到 solid/analytic/liquid 结构、复几何应用，再到形式化、计算与例子。
 - [同伦类型论与单值基础](books/homotopy-type-theory/)：中文 HoTT 数学教材草稿，尝试以较严格的方式组织从依赖类型论、路径代数、等价与单值性到高阶归纳类型、合成同伦论和形式化库的内容。
 - [Operad Theory](books/operad-theory/)：中文数学教材草稿，尝试以较严格的方式组织从对称序列、代入乘积和 operad 代数到 Koszul 对偶、同伦 operad、dendroidal sets 与 infinity-operads 的内容。
 - [Homological Mirror Symmetry](books/homological-mirror-symmetry/)：中文数学教材草稿，尝试以较严格的方式组织从 dg/$A_\infty$ 增强、导出范畴和 Fukaya 范畴到镜像等价、wrapped 技术和近期研究边界的内容。
@@ -76,14 +75,13 @@ So this repository does not pretend to be an authoritative textbook, nor does it
 
 ### Bookshelf
 
-[Photographic Imaging Science](https://github.com/glenzli/curio/tree/main/books/photographic-imaging-science) and [Category Theory: From Ordinary Categories to ∞-Categories](https://github.com/glenzli/curio/tree/main/books/category-theory) are now maintained in [Curio](https://github.com/glenzli/curio).
+[Photographic Imaging Science](https://github.com/glenzli/curio/tree/main/books/photographic-imaging-science), [Category Theory: From Ordinary Categories to ∞-Categories](https://github.com/glenzli/curio/tree/main/books/category-theory), and [Condensed Mathematics Lectures](https://github.com/glenzli/curio/tree/main/books/condensed-mathematics) are now maintained in [Curio](https://github.com/glenzli/curio).
 
 - [Little Discoverer: 365 Days, One Why a Day](books/little-scientist-365/): a year-long Chinese science book for children around age four and their grown-up readers, connecting 365 everyday questions across nature, weather, plants, animals, the body, machines, geography, oceans, space, materials, and energy through layered explanations, shared observations, and 558 illustrations, including 180 scientific explainer diagrams.
 - [Super Train Fan Encyclopedia](books/super-train-encyclopedia/): a relaxed, picture-rich Chinese guide for children around age four and their grown-up readers, with one train-parts diagram, 24 SVG mechanism diagrams, eight real detail photos, two AI-generated educational cutaways, 160 train images, and individual cards spanning steam, Shinkansen, commuter trains, work trains, monorails, suspended railways, rack railways, funiculars, and maglev.
 - [Anatomy of the Stochastic Parrot](books/stochastic-parrot-anatomy/): a five-volume work on AI models and systems, the execution of a generation request, model probability, interpretability, and machine self-narrative.
 
 - [Relativity Lectures](books/relativity/): a Chinese physics-mathematics textbook draft that organizes special relativity, Minkowski geometry, relativistic field theory, tensor calculus, Einstein equations, Schwarzschild/Kerr geometry, FLRW cosmology, cosmological perturbations, gravitational waves, post-Newtonian methods, and global structure in a relatively rigorous style.
-- [Condensed Mathematics Lectures](books/condensed-mathematics/): a four-volume Chinese textbook draft that attempts to organize, in a relatively rigorous style, condensed foundations, solid/analytic/liquid structures, complex geometry applications, formalization, computations, and examples.
 - [Homotopy Type Theory and Univalent Foundations](books/homotopy-type-theory/): a Chinese HoTT textbook draft that attempts to organize, in a relatively rigorous style, material from dependent type theory, path algebra, equivalences, and univalence to higher inductive types, synthetic homotopy theory, and formalized libraries.
 - [Operad Theory](books/operad-theory/): a Chinese textbook draft that attempts to organize, in a relatively rigorous style, material from symmetric sequences, substitution products, and operad algebras to Koszul duality, homotopical operads, dendroidal sets, and infinity-operads.
 - [Homological Mirror Symmetry](books/homological-mirror-symmetry/): a Chinese textbook draft that attempts to organize, in a relatively rigorous style, material from dg/$A_\infty$ enhancements, derived categories, and Fukaya categories to mirror equivalences, wrapped techniques, and current research boundaries.

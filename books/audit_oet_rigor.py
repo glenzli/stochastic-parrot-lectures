@@ -21,7 +21,6 @@ ROOT = Path(__file__).resolve().parent
 BOOKS = (
     "chromatic-homotopy-theory",
     "computation-types-semantics",
-    "condensed-mathematics",
     "effective-field-theory-smeft",
     "geometric-representation-theory",
     "homological-mirror-symmetry",

@@ -105,8 +105,6 @@ def chapter_paths(book: str, root: Path) -> list[Path]:
         preface = root / "00_preface_and_scope.md"
         chapters = sorted(root.glob("vol-*/ch[0-9][0-9]_*.md"))
         return ([preface] if preface.is_file() else []) + chapters
-    if book == "condensed-mathematics":
-        return sorted(root.rglob("[0-9][0-9]_*.md"))
     return sorted(root.glob("[0-9][0-9]_*.md"))
 
 
