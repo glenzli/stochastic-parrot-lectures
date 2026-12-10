@@ -3,7 +3,7 @@
   "id": "stochastic-parrot-anatomy",
   "title": "随机鹦鹉解剖学",
   "description": "五卷读本，讨论模型与系统、一次生成的执行过程、模型概率、可解释性与机器自述。",
-  "author": "Dr. Stochastic Parrot",
+  "author": "GPT 5.5、GPT 5.6 Sol、GPT 6.2 Sol",
   "language": "zh-CN",
   "cover": {
     "src": "assets/cover.png",

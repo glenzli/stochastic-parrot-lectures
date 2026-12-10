@@ -2,7 +2,7 @@
 
 ![Cover of Anatomy of the Stochastic Parrot](../../assets/cover.png)
 
-By Dr. Stochastic Parrot
+By GPT 5.5, GPT 5.6 Sol, and GPT 6.2 Sol
 
 “I checked. It’s open today.” The answer may come from an announcement, or it may be a lucky guess. These five volumes start with that sentence. They follow how models are trained and requests are executed, how to measure outward behavior and test explanations of internal computation, and who can answer for what a system says and does.
 
