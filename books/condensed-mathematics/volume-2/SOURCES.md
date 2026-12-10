@@ -54,7 +54,7 @@
 ## 引用纪律
 
 - 对第一卷已有结论，引用第一卷章节。
-- 对 Scholze/Clausen-Scholze 讲义中的长定理，标明总目录中的输入编号，并在需要时引用 [REFERENCE_LOCATOR_LEDGER.md](../REFERENCE_LOCATOR_LEDGER.md) 的 S26/CS26 locator。
+- Scholze 与 Clausen–Scholze 讲义中所用定理的编号和适用条件见[附录 D](D_precise_input_theorem_register.md)及[四卷外部定理索引](../INPUT_THEOREM_REGISTER.md)。
 - 对第二卷自行证明的命题，必须写出所用第一卷定理。
 - 任何涉及 liquid 或复几何的陈述，若只是路线图，必须明确写为路线图。
 

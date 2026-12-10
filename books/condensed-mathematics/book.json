@@ -463,11 +463,6 @@
       "title": "卷二　附录 T：Solid、Analytic 与 Liquid 的统一闭包"
     },
     {
-      "id": "volume-2-u-publication-closure-audit",
-      "file": "volume-2/U_publication_closure_audit.md",
-      "title": "卷二　附录 U：第二卷出版级闭包审查"
-    },
-    {
       "id": "volume-2-v-solidification-reflection-proof",
       "file": "volume-2/V_solidification_reflection_proof.md",
       "title": "卷二　附录 V：Solidification 反射存在性的证明模块"
@@ -797,64 +792,12 @@
       "file": "INPUT_THEOREM_REGISTER.md"
     },
     {
-      "id": "reference-locator-ledger",
-      "file": "REFERENCE_LOCATOR_LEDGER.md"
-    },
-    {
       "id": "dependency-graph",
       "file": "DEPENDENCY_GRAPH.md"
     },
     {
       "id": "mainline-architecture",
       "file": "MAINLINE_ARCHITECTURE.md"
-    },
-    {
-      "id": "completion-criteria",
-      "file": "COMPLETION_CRITERIA.md"
-    },
-    {
-      "id": "final-publication-status",
-      "file": "FINAL_PUBLICATION_STATUS.md"
-    },
-    {
-      "id": "textbook-review",
-      "file": "TEXTBOOK_REVIEW.md"
-    },
-    {
-      "id": "publication-proofreading-audit",
-      "file": "PUBLICATION_PROOFREADING_AUDIT.md"
-    },
-    {
-      "id": "volume-1-math-review",
-      "file": "volume-1/MATH_REVIEW.md"
-    },
-    {
-      "id": "volume-1-skill",
-      "file": "volume-1/SKILL.md"
-    },
-    {
-      "id": "volume-2-math-review",
-      "file": "volume-2/MATH_REVIEW.md"
-    },
-    {
-      "id": "volume-2-skill",
-      "file": "volume-2/SKILL.md"
-    },
-    {
-      "id": "volume-3-math-review",
-      "file": "volume-3/MATH_REVIEW.md"
-    },
-    {
-      "id": "volume-3-skill",
-      "file": "volume-3/SKILL.md"
-    },
-    {
-      "id": "volume-4-math-review",
-      "file": "volume-4/MATH_REVIEW.md"
-    },
-    {
-      "id": "volume-4-skill",
-      "file": "volume-4/SKILL.md"
     }
   ]
 }

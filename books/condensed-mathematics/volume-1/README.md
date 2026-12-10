@@ -74,5 +74,4 @@ liquid 向量空间。[Gleason 投射性证明](O_gleason_projectivity_modules.m
 
 符号和文献见
 [NOTATION.md](NOTATION.md) 与 [SOURCES.md](SOURCES.md)。
-编辑约定及审查记录见 [SKILL.md](SKILL.md) 与 [MATH_REVIEW.md](MATH_REVIEW.md)。
 从这里进入[全书总目录](../README.md)或[第二卷](../volume-2/README.md)。

@@ -65,12 +65,10 @@ liquid 向量空间。各章在首次需要时陈述外部输入的适用条件�
   [P 闭值域与上同调比较](P_liquid_frechet_complexes_and_closed_range.md)、
   [S 主定理包](S_liquid_main_theorem_package.md)、
   [Z 经典空间的凝聚化与正合性](Z_liquid_realization_proof_modules.md)。
-- **依赖与审查。** [T 跨卷依赖](T_mainline_closure_theorem.md)、
-  [U 出版审查](U_publication_closure_audit.md)。
+- **跨卷依赖。** [T 主线定理的使用位置](T_mainline_closure_theorem.md)。
 
 ## 资料
 
 正文习题按原题号查阅。[正文题解](SOLUTIONS.md#正文习题)
 
-资料源、符号约定与审查记录分别见 [SOURCES.md](SOURCES.md)、[NOTATION.md](NOTATION.md)
-和 [MATH_REVIEW.md](MATH_REVIEW.md)。
+[资料来源](SOURCES.md) · [符号约定](NOTATION.md)

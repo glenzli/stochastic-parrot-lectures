@@ -113,6 +113,6 @@
 
 ## 资料
 
-资料源见 [SOURCES.md](SOURCES.md)，符号约定见 [NOTATION.md](NOTATION.md)，审查记录见 [MATH_REVIEW.md](MATH_REVIEW.md)，分卷答案见 [SOLUTIONS.md](SOLUTIONS.md)。
+[资料来源](SOURCES.md) · [符号约定](NOTATION.md) · [分卷题解](SOLUTIONS.md)
 
 形式化、更多计算与边界例子见 [第四卷](../volume-4/README.md)。

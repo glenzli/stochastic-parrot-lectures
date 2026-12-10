@@ -98,7 +98,7 @@
 
 - 第三卷的深层复几何定理均标为输入定理，除非正文真的给出完整证明。
 - classical theorem 与 condensed theorem 分开写。
-- 凝聚/analytic 复几何 locator 统一见总目录 [REFERENCE_LOCATOR_LEDGER.md](../REFERENCE_LOCATOR_LEDGER.md) 第 3 节；classical theorem 的定位状态见总目录 [INPUT_THEOREM_REGISTER.md](../INPUT_THEOREM_REGISTER.md) D 类输入和 locator 台账第 4 节。
+- 凝聚解析复几何所用定理见[附录 AR](AR_clausen_scholze_complex_geometry_core_theorem_atlas.md)，经典外部定理的出处见[外部定理索引 D 类](../INPUT_THEOREM_REGISTER.md)。
 - 若某节只是说明范畴语言，必须明确不声称完成证明。
 
 ## 章节依赖映射

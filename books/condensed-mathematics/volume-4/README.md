@@ -40,4 +40,4 @@ Tor。第四至六章分别用卷二的 solid 张量、解析环与 Fréchet 提
 ## 资料
 
 [正文题解](SOLUTIONS.md#正文习题) · [附录 E–G 题解](SOLUTIONS.md#附录-e) ·
-[资料源](SOURCES.md) · [符号约定](NOTATION.md) · [审查记录](MATH_REVIEW.md)
+[资料来源](SOURCES.md) · [符号约定](NOTATION.md)

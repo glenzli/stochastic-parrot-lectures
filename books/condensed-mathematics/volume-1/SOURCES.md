@@ -85,6 +85,6 @@
 
 - 正文不大量转述来源原文；只重写数学内容。
 - 若某个定理来自来源但本书暂不证明，必须标注“来源”和“后续依赖程度”。
-- 外部输入的精确编号统一引用总目录 [INPUT_THEOREM_REGISTER.md](../INPUT_THEOREM_REGISTER.md)，文献定位统一引用 [REFERENCE_LOCATOR_LEDGER.md](../REFERENCE_LOCATOR_LEDGER.md)。
+- 四卷所用外部定理的精确陈述和文献出处见[外部定理与出处](../INPUT_THEOREM_REGISTER.md)。
 - 若本书给出自己的证明，需要检查证明是否只使用本书已建立的引理。
 - 若不同来源采用不同站点口径，例如 compact Hausdorff、profinite、extremally disconnected 或 $\kappa$-small 版本，必须在正文说明口径差异。

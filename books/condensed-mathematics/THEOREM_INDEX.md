@@ -152,4 +152,4 @@
 
 ## 输入定理集中清单
 
-[外部输入登记](INPUT_THEOREM_REGISTER.md) · [原文定理及页码](REFERENCE_LOCATOR_LEDGER.md)
+[外部定理及原文出处](INPUT_THEOREM_REGISTER.md)

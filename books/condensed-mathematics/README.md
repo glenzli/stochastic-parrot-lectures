@@ -58,7 +58,7 @@ liquid 在本书中的共同问题。
 正文给出基础证明及外部输入的形式推论。Gleason 投射性及不可约覆盖的构造可直接
 从卷一的证明查起。Nöbeling、核心解析结构定理和经典复几何的外部输入在使用处注明
 假设与来源。定理索引可跳转到所在章或附录，每章的习题与解答可以往返查阅。
-[定理索引](THEOREM_INDEX.md) · [输入登记](INPUT_THEOREM_REGISTER.md) · [引用定位](REFERENCE_LOCATOR_LEDGER.md)
+[定理索引](THEOREM_INDEX.md) · [外部定理与出处](INPUT_THEOREM_REGISTER.md)
 
 [术语表](GLOSSARY.md) · [四卷习题和附录题解](SOLUTIONS.md) ·
-[主线与附录的分工](MAINLINE_ARCHITECTURE.md) · [教材验收](COMPLETION_CRITERIA.md)
+[主线与附录的分工](MAINLINE_ARCHITECTURE.md)
