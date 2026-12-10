@@ -112,6 +112,8 @@ GAGA 和 Riemann-Roch 的抽象形式必须通过这些低维例子检查。$\ma
 
 ## 练习
 
+[题解见附录 E](../SOLUTIONS.md#附录-e-1)。
+
 **练习 E.1.** 用 Cech 覆盖计算 $H^0(\mathbb P^1,\mathcal O(d))$。
 
 **练习 E.2.** 用 Serre duality 推出 $H^1(\mathbb P^1,\mathcal O(d))$ 的维数。

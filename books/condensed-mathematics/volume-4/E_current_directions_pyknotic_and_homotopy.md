@@ -1,16 +1,15 @@
 # 附录 E：当代方向、pyknotic 对象与凝聚同伦
 
-## E.0 目标
-
-本附录补上凝聚数学当前发展中容易被四卷主线漏掉的方向：pyknotic 对象、凝聚同伦类型、凝聚谱、Galois categories 与 pro-etale/exodromy 接口。本附录的目标不是完整发展这些理论，而是给出严格的定义入口和与前四卷的关系。
+本附录用复仿射直线的凝聚基本群说明 pyknotic 参数在几何里记录了什么。先固定
+与凝聚集合相同的测试站点，再读概形的凝聚同伦类型与 pro-étale 比较。
 
 ## E.1 pyknotic 对象的定义
 
 固定两个 universe，并令 $\mathbf{Comp}$ 为较小层级 compact Hausdorff 空间在较大层级
 中的站点，覆盖为有限 jointly surjective 族。这个层级选择是 pyknotic 定义的一部分，
 不能在“大范畴”上无条件忽略。令 $\mathcal C$ 为可在其中形成 $\mathcal C$-值
-hypersheaf 的 presentable $\infty$-category；集合和阿贝尔群的 1-范畴情形按其离散
-$\infty$-范畴理解。
+hypersheaf 的 presentable $\infty$-category；集合和阿贝尔群的范畴视为映射空间
+离散的 $\infty$-范畴。
 
 **定义 E.1.1（本附录的 hypercomplete 约定）.** $\mathcal C$ 中的 pyknotic object
 是一个满足 hyperdescent 的函子
@@ -28,34 +27,27 @@ anima/spectrum”一词，必须同时声明是否已 hypercomplete。
 
 **命题 E.1.2（0-截断比较）.** 若 pyknotic anima $F:\mathbf{CHaus}^{op}\to\mathcal S$ 的每个值都是 0-截断空间，则 $F$ 等价于一个凝聚集合。反过来，每个凝聚集合给出一个 0-截断的 pyknotic anima。
 
-**证明.** 0-截断空间范畴等价于集合范畴。若 $F(S)$ 对每个 $S$ 都 0-截断，则可把 $F$ 视为集合值函子。空间值 sheaf 条件在 0-截断对象上退化为集合值 sheaf 条件，因为 homotopy limit 在 0-截断对象中等于普通 limit。反向地，把集合看成离散空间，即得到 0-截断空间值 sheaf。两构造互逆。证毕。
-
-因此，pyknotic theory 不是与凝聚集合平行的无关对象，而是把凝聚集合提升到同伦值、谱值和高范畴值的版本。
+**证明.** 0-截断空间范畴等价于集合范畴，且离散空间的极限由集合极限计算。
+因此逐对象取值离散的超完备层给出集合值层。反向，对一个集合值层和任意
+hypercover，第一层覆盖零层覆盖的二重交。由层的分离性，在第一层检验两限制
+相等就等价于在整个二重交检验相等。集合值 totalization 只用零层和第一层的
+等化子，所以这正是零层覆盖的普通粘合。故离散化所得空间值层也满足 hyperdescent，
+两构造互逆。证毕。
 
 ## E.2 sheaf 条件的同伦形式
 
-设 $\mathcal U=\{U_i\to U\}$ 是有限覆盖。对空间值预层 $F$，Čech descent 不是普通
-等化子，而是要求自然映射
+设 $\mathfrak U=\{U_i\to U\}$ 是有限覆盖。对空间值预层 $F$，Čech 下降要求
+$F(U)$ 到余单纯空间
 
 $$
-F(U)\to
-\operatorname*{holim}
-\left(
-\prod_iF(U_i)
-\rightrightarrows
-\prod_{i,j}F(U_i\times_UU_j)
-\rightrightarrows
-\prod_{i,j,k}F(U_i\times_UU_j\times_UU_k)
-\cdots
-\right)
+[r]\longmapsto
+\prod_{(i_0,\ldots,i_r)}
+F(U_{i_0}\times_U\cdots\times_U U_{i_r})
 $$
 
-为等价。右侧是 Čech nerve 的同伦极限。Pyknotic hypersheaf 还要求对任意 hypercover
-满足同类 totalization；只检查单个覆盖的 Čech nerve 一般不能替代 hyperdescent。
-
-**命题 E.2.1.** 若 $F$ 是 0-截断空间值预层，则上述同伦 sheaf 条件等价于第一卷的集合值 sheaf 条件。
-
-**证明.** 0-截断空间构成 $\mathcal S$ 的反射全子范畴，等价于 $\mathbf{Set}$，并且有限极限和相关 Čech 极限在该子范畴内计算。由于所有项 0-截断，Čech 同伦极限也是 0-截断，并由普通极限给出。于是条件正是集合值匹配族唯一粘合。证毕。
+的极限为等价。各项离散时，极限由前两层的等化子给出，见第八章命题 8.1.2。
+本附录采用超完备口径，因此还要检验 hypercover 的 totalization。
+[有限覆盖与超完备比较](08_catalogue_and_open_problems.md)
 
 ## E.3 凝聚谱与稳定化
 
@@ -77,9 +69,8 @@ $$
 **命题 E.3.2.** $\operatorname{CondSp}$ 与
 $\operatorname{CondSp}^{\wedge}$ 都是稳定 $\infty$-范畴。
 
-**证明.** 谱范畴 $\operatorname{Sp}$ 稳定，且 sheaf 条件由极限表达。预层范畴 $\operatorname{Fun}(\mathbf{CHaus}^{op},\operatorname{Sp})$ 逐点稳定。sheaf 全子范畴由满足一族极限条件的对象组成，对有限极限、有限余极限和 suspension/loop 封闭。因此它稳定。证毕。
-
-这给出凝聚同伦论的基本对象。solid/analytic/liquid 理论可看作在凝聚谱或凝聚导出范畴中进一步施加 localization 条件。
+**证明.** 两种情形分别对 Čech 图与 hypercover 图施加极限条件，均满足附录 G 命题
+G.2 的证明。证毕。
 
 ## E.4 pyknotic abelian groups 与凝聚阿贝尔群
 
@@ -90,68 +81,49 @@ groups 的 1-范畴与凝聚阿贝尔群范畴等价。
 
 ## E.5 凝聚同伦类型
 
-凝聚同伦类型可以理解为 pyknotic anima。它把一个“同伦类型随紧 Hausdorff 参数连续变化”的对象记录为 sheaf
+凝聚 anima 是带紧 Hausdorff 参数的同伦对象，记为超完备层
 
 $$
 X:\mathbf{CHaus}^{op}\to\mathcal S.
 $$
 
-典型来源：
+凝聚集合可直接看成取值于离散空间的凝聚 anima。另一个几何来源是概形的凝聚同伦
+类型。Haine、Holzschuh、Lara、Mair、Martini 与 Wolf 在
+《The condensed homotopy type of a scheme》Proposition 3.38 证明，对于拟紧拟分离
+概形 $X$，其凝聚同伦类型 $\Pi_\infty^{\mathrm{cond}}(X)$ 等价于
+$\operatorname{Gal}(X)$ 在凝聚范畴中的群胚化。
 
-1. 拓扑空间 $T$ 的连续映射对象
-   $$
-   S\mapsto\operatorname{Map}_{\operatorname{Top}}(S,T)
-   $$
-   若把右侧取为合适的映射空间，可得到空间值预层。
-2. 凝聚集合 $A$ 作为离散同伦类型。
-3. 凝聚阿贝尔群 $M$ 经 Dold-Kan 或 Eilenberg-Mac Lane 构造给出凝聚谱/凝聚空间。
-
-**风险点.** 若 $T$ 是一般拓扑空间，映射空间拓扑和 sheaf 条件需要额外检查。凝聚集合只需要集合 $\operatorname{Cont}(S,T)$；凝聚同伦类型还需要连续映射空间本身的同伦结构。
-
-## E.6 Galois categories 与 exodromy 的接口
-
-凝聚/pyknotic 语言与 Galois categories 的接口来自同一个思想：用合适的测试对象和 sheaf 条件重建几何对象。
-
-在经典 Galois theory 中，连通空间或 scheme 的有限覆盖范畴常由基本群控制。pro-etale theory 和 exodromy theory 则把这一思想推广到更细的站点和更高范畴：
-
-1. pro-etale site 提供足够多的局部投射对象。
-2. locally constant sheaves 或 constructible sheaves 可由路径/出口路径数据控制。
-3. pyknotic/condensed 对象提供处理非离散拓扑和无限极限的范畴环境。
-
-**外部输入定理 E.6.1（Wolf）.** 若 $X$ 是 coherent scheme，则其 hypercomplete
-pro-étale $\infty$-topos 等价于 Galois category $\operatorname{Gal}(X)$ 在 pyknotic
-spaces 中的连续表示范畴。
-
-因此 pro-étale/pyknotic 接口不是尚未建立的类比；已知定理的精确中介是
-$\operatorname{Gal}(X)$，并带有 coherent 与 hypercomplete 假设。本书当前只证明了
-sheaf、站点比较和投射测试对象的基础部分；Wolf 定理与完整 exodromy 仍作为外部输入，
-后者需要单独教材。
-
-## E.7 与四卷主线的关系
-
-| 方向 | 本书已有基础 | 仍缺内容 |
-| --- | --- | --- |
-| pyknotic sets/anima | 站点、sheaf、凝聚集合 | 空间值 descent 与高范畴语言 |
-| condensed spectra | 派生范畴、Ext/Tor、localization | 稳定 $\infty$-范畴细节 |
-| solid/analytic spectra | solid/analytic localization | 谱值版本的完整张量理论 |
-| Galois/exodromy | Wolf 的 pro-étale--pyknotic 比较、投射测试对象 | 一般 exodromy、constructible sheaves 与出口路径 |
-| formalization | 站点和 sheaf 形式化路线 | 实际 Lean/mathlib 代码 |
-
-## E.8 本附录小结
-
-凝聚数学的现代方向不是只研究集合值 sheaf。更一般的对象是
+**外部算例 E.5.1（复仿射直线的凝聚基本群）。** 取
+$X=\mathbb A^1_{\mathbb C}$ 及几何点 $\bar x$。原文 Corollary 7.8 的证明给出
+$\pi_1^{\mathrm{cond}}(X,\bar x)(*)$ 到下列群的满射
 
 $$
-\operatorname{Shv}(\mathbf{CHaus},\mathcal C)
+\left(\prod_{a\in\mathbb C}\widehat{\mathbb Z}\right)
+\bigg/\left(\bigoplus_{a\in\mathbb C}\widehat{\mathbb Z}\right).
 $$
 
-其中 $\mathcal C$ 可以是集合、阿贝尔群、空间、谱或稳定范畴。前四卷主要处理集合、阿贝尔群、导出范畴、solid/analytic/liquid 模；pyknotic 和凝聚同伦方向则要求把同一站点语言提升到 $\infty$-范畴值 sheaf。
+全 $1$ 元组有无限支撑，所以其商类非零。这已经检测出凝聚基本群非平凡。原文
+Theorem 8.17 进一步证明，若拟紧拟分离概形只有有限多个不可约分量，其凝聚基本群的
+Noohi 完备化恢复 Bhatt–Scholze 的 pro-étale 基本群。前一结果计算凝聚对象在单点的
+值，后一结果对凝聚群施加一个完备化函子。两种计算的输入见[资料表](SOURCES.md)。
+
+## E.6 同一个 Galois category 的两种用法
+
+Haine 等人对 $\operatorname{Gal}(X)$ 取群胚化，得到概形的凝聚同伦类型。Wolf 的
+比较则研究 $\operatorname{Gal}(X)$ 在 pyknotic 空间中的连续表示，借此识别
+$X$ 的超完备 pro-étale $\infty$-topos。比较定理的前提及证明来源见
+[第七章定理 7.6.1](07_pro_etale_and_condensed.md)。要研究线性系数，可接着读
+第八章对这条等价作稳定化。
 
 ## 练习
 
-**练习 E.1.** 证明 0-截断 pyknotic anima 等价于凝聚集合。
+[查看附录 E 解答](SOLUTIONS.md#附录-e)
 
-**练习 E.2.** 写出空间值 sheaf 条件中的 Čech nerve 前四项。
+**练习 E.1.** 固定同一 compact Hausdorff 测试站点与同一 universe。证明逐对象取
+0-截断值的 pyknotic anima 与集合值凝聚层给出等价的范畴。
+
+**练习 E.2.** 对 §E.2 的覆盖写出 Čech nerve 的增广目标和第 $0,1,2,3$ 层。
+再写出取 $F$ 后各层的空间，并指出余面、余退化箭头来自哪些映射。
 
 **练习 E.3.** 说明为什么 $\operatorname{Shv}(\mathbf{CHaus},\operatorname{Sp})$ 是稳定范畴。
 

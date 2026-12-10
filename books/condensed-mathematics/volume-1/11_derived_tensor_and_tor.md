@@ -1,14 +1,9 @@
 # 第十一章：派生张量积与 Tor
 
-相对张量积 $M\otimes_RN$ 只右正合，因此它会抹去短正合列左端的核。这个缺失量正是
-Tor 应记录的内容，但在凝聚语境中不能直接照搬逐点 $R(S)$-模计算：投射对象属于整个
-sheaf 模范畴，张量积也在该范畴中取余等化子。第十章已经构造足够多的投射
-$R[\underline E]$，使标准导出函子方法能够在正确范畴内运行。
-
-我们选择 $M$ 的投射分解 $P_\bullet\to M$，以
-$P_\bullet\otimes_RN$ 的同调定义 $\operatorname{Tor}^R_i(M,N)$，并通过比较定理
-证明选择无关。随后从投射消失、短正合列和 horseshoe 引理推出基本计算规则。更深的
-Tor 公式需要 solid 完备性；这里先把它们将要依赖的定义与长正合列完整建立起来。
+将 $\underline{\mathbb Z}\xrightarrow{2}\underline{\mathbb Z}$ 与
+$\underline{\mathbb Z/2}$ 张量，原来的单射变成零映射。长正合列中，$\operatorname{Tor}_1$
+的连接同态给出新出现的核。先用第十章的投射分解定义这些同调对象，再在第 11.6 节
+算出这个连接同态的像。
 
 ## 11.1 张量积的右正合性
 
@@ -20,17 +15,7 @@ $$
 
 **命题 11.1.** 函子 $-\otimes_R N$ 是右正合函子。
 
-**证明.** 相对张量积 $M\otimes_R N$ 可由余等化子定义：
-
-$$
-M\otimes R\otimes N
-\rightrightarrows
-M\otimes N
-\to
-M\otimes_R N.
-$$
-
-更结构化地说，附录 E 定义了内部 Hom，并给出伴随
+**证明.** 附录 E 的命题 E.8 构造内部 Hom，并给出伴随
 
 $$
 \operatorname{Hom}_R(M\otimes_R N,P)
@@ -38,9 +23,14 @@ $$
 \operatorname{Hom}_R(M,\mathcal Hom_R(N,P)).
 $$
 
-因此 $-\otimes_RN$ 是左伴随。左伴随保持所有余极限，特别保持 cokernel。在阿贝尔范畴中，加性函子保持 cokernel 等价于右正合。故 $-\otimes_RN$ 右正合。证毕。
+因此加性函子 $-\otimes_RN$ 保持余核，故右正合。证毕。
 
-**注 11.2.** 本章只需要右正合性来定义左导出函子。内部 Hom 与闭幺半结构会在后续附录中系统处理。
+**注 11.2.** 内部 Hom 的 $S$-截面给出对每个测试映射 $T\to S$ 的
+$R(T)$-线性映射 $N(T)\to P(T)$，并要求它们和沿 $S$ 上各态射的限制相容。
+这样保留了参数 $S$，在单点上取值才得到通常的 $\operatorname{Hom}_R(N,P)$。
+构造与张量伴随见
+[附录 E.4](E_sheaf_modules_and_internal_hom.md#e4-内部-hom)。
+$R$-模 $F$ 称为平坦，如果 $F\otimes_R-$ 还保持单射，因而是正合函子。
 
 ## 11.2 派生张量积
 
@@ -72,17 +62,18 @@ $$
 \operatorname{Tor}^R_0(M,N)\cong M\otimes_R N.
 $$
 
-投射分解的选择无关性由附录 I 的比较定理和附录 H 的 K-flat 形式给出。
+把恒等映射向两种投射分解的两个方向提升，得到链同伦等价（附录 I 的命题 I.2）。
+加性函子 $-\otimes_RN$ 保留链同伦等式，故取同调与分解的选择无关。
+
+把 $P_\bullet$ 按 $P^{-i}=P_i$ 放在非正上同调次数后，增广成为拟同构
+$P^\bullet\to M[0]$，即在所有同调对象上诱导同构。由
+[附录 E 的推论 E.10A](E_sheaf_modules_and_internal_hom.md#e5-平坦对象与左导出张量)，
+每个投射凝聚 $R$-模平坦，而有界上的平坦复形是 K-flat，意思是用它张量仍保持拟同构。
+于是同一分解可用于[附录 H 的派生张量构造](H_exact_sheafification_and_derived_tools.md#h4-sheaf-模与投射平坦分解)。
+在把拟同构变为同构的范畴 $D(R)$ 中，$P^\bullet\otimes_RN$ 表示
+$M\otimes_R^L N$，故 $\operatorname{Tor}^R_i(M,N)=H^{-i}(M\otimes_R^L N)$。
 
 ## 11.3 对称性
-
-因为 $R$ 是交换凝聚环，张量积 $\otimes_R$ 是对称的。因此存在自然同构
-
-$$
-\operatorname{Tor}^R_i(M,N)
-\cong
-\operatorname{Tor}^R_i(N,M).
-$$
 
 **定理 11.4.** 对 $M,N\in\mathbf{CondMod}_R$，存在自然同构
 
@@ -92,13 +83,14 @@ $$
 \operatorname{Tor}^R_i(N,M).
 $$
 
-**证明.** 取 $M,N$ 的 K-flat 替换
+**证明.** 取 $M,N$ 的投射分解并改用上同调次数，得到 K-flat 替换
 
 $$
 P^\bullet\to M,\qquad Q^\bullet\to N.
 $$
 
-由附录 H 的 K-flat 比较定理，
+用 $P^\bullet$ 张量保持 $Q^\bullet\to N$ 的拟同构，故双复形的直和总复形
+也代表 $M\otimes_R^L N$。交换两者同理，所以有
 
 $$
 M\otimes_R^LN\simeq P^\bullet\otimes_RQ^\bullet,
@@ -106,6 +98,7 @@ M\otimes_R^LN\simeq P^\bullet\otimes_RQ^\bullet,
 N\otimes_R^LM\simeq Q^\bullet\otimes_RP^\bullet.
 $$
 
+这里两个复形的张量在次数 $n$ 取 $\bigoplus_{a+b=n}P^a\otimes_RQ^b$。
 交换凝聚环上的张量积有链级对称同构
 
 $$
@@ -116,7 +109,11 @@ Q^\bullet\otimes_RP^\bullet,
 p\otimes q\mapsto (-1)^{|p||q|}q\otimes p.
 $$
 
-Koszul 符号保证该映射与总微分相容。它是复形同构，故在导出范畴中给出自然同构
+若 $p,q$ 的次数是 $a,b$，则总微分为
+$d(p\otimes q)=dp\otimes q+(-1)^a p\otimes dq$。
+交换后两项的符号分别为 $(-1)^{ab+b}$ 与 $(-1)^{ab}$，正是先交换再取
+微分时 $q\otimes dp$ 与 $dq\otimes p$ 的符号。交换两次给回原复形。
+故在导出范畴中得到自然同构
 
 $$
 M\otimes_R^LN\simeq N\otimes_R^LM.
@@ -141,13 +138,8 @@ $$
 \qquad i>0.
 $$
 
-**证明.** 对 $P$ 可取长度为零的投射分解
-
-$$
-0\to P\to P\to 0
-$$
-
-或者更直接地，投射分解只有第 $0$ 项。代入 $-\otimes_R N$ 后，复形高阶项为零，因此高阶同调为零。证毕。
+**证明.** 取 $P_0=P$、增广为 $\operatorname{id}_P$ 的投射分解，其余项均为零。
+与 $N$ 张量后，复形仍只在零次有项，故正次同调为零。证毕。
 
 **推论 11.6.** 若 $E$ 极不连通，则
 
@@ -188,81 +180,66 @@ $$
 \operatorname{Tor}^R_{i-1}(M',N).
 $$
 
-**证明.** 短正合列在导出范畴中给出 distinguished triangle
-
-$$
-M'\to M\to M''\to M'[1].
-$$
-
-由附录 H，$-\otimes_R^LN$ 是导出范畴上的三角函子；等价地，也可使用附录 I 定理 I.9。于是得到三角
-
-$$
-M'\otimes_R^LN
-\to
-M\otimes_R^LN
-\to
-M''\otimes_R^LN
-\to
-(M'\otimes_R^LN)[1].
-$$
-
-对该三角取同调，得到长正合列
-
-$$
-\cdots\to
-H_i(M'\otimes_R^LN)
-\to
-H_i(M\otimes_R^LN)
-\to
-H_i(M''\otimes_R^LN)
-\to
-H_{i-1}(M'\otimes_R^LN)
-\to\cdots.
-$$
-
-按定义 $H_i(-\otimes_R^LN)=\operatorname{Tor}_i^R(-,N)$。当 $i=0$ 时，$\operatorname{Tor}_0^R(-,N)\cong -\otimes_RN$，于是得到题中列出的尾部
-
-$$
-\operatorname{Tor}^R_1(M'',N)
-\to
-M'\otimes_RN
-\to
-M\otimes_RN
-\to
-M''\otimes_RN
-\to0.
-$$
-
-最后的 $0$ 来自右正合性，即命题 11.1。证毕。
+**证明.** [Horseshoe 引理](I_horseshoe_and_derived_functor_formalism.md#i2-horseshoe-引理)
+把三项同时换成一个逐次分裂的短正合投射复形列。张量这个分裂列仍逐次正合，
+所以同调长正合列给出连接态射
+$\operatorname{Tor}_i^R(M'',N)\to\operatorname{Tor}_{i-1}^R(M',N)$。
+零次同调由定义 11.3 给出普通张量，且各分解在负同调次数为零，因此长正合列
+在 $M''\otimes_RN\to0$ 结束。这个构造的自然性来自投射分解比较与同调连接态射。
+[附录 I 的 Tor 构造](I_horseshoe_and_derived_functor_formalism.md#i5-tor-长正合列) 证毕。
 
 ## 11.6 ED 测试对象与 Tor 的关系
 
-极不连通空间给出大量投射模 $R[\underline E]$，因此实际构造投射分解时，可以从 ED 测试对象出发：
+取 $R=\underline{\mathbb Z}$、$B=\underline{\mathbb Z/2}$。第八章证明离散群
+的凝聚化保持正合，因此有
 
 $$
-\bigoplus_\alpha R[\underline{E_\alpha}]\to M.
+0\to R\xrightarrow{2}R\longrightarrow B\to0.
 $$
 
-这说明凝聚语境中的 Tor 计算不是抽象存在性游戏，而是可以由测试空间上的截面逐步生成。
+两项 $R=R[\underline *]$ 均为投射。这条分解和 $B$ 张量后给出
+$B\xrightarrow{0}B$，所以 $\operatorname{Tor}_1^R(B,B)\cong B$。
+定理 11.7 中的 $\operatorname{Tor}_1^R(R,B)=0$，且
+$R\otimes_R B\xrightarrow{2}R\otimes_R B$ 为零，所以连接态射
+$\operatorname{Tor}_1^R(B,B)\to R\otimes_R B$ 是同构。
 
-但是要注意：即使 $M(E)$ 在每个 ED 空间上容易描述，也不意味着 $\operatorname{Tor}$ 计算自动简单。核、关系和高阶 syzygy 仍然可能复杂。后续 solid 理论的作用之一，正是给某些对象提供更好的完备性与张量行为。
-
-第一卷的基本 Tor 消失和长正合列规则整理在 [附录 G](G_basic_ext_and_tor_calculations.md)。
+还可用 Horseshoe 的中间分解读出它的公式。让中间分解在次数 $1$ 到 $0$ 的微分
+为 $R\to R\oplus R$，$z\mapsto(-z,2z)$，增广为 $(x,y)\mapsto 2x+y$。
+微分的像正是增广的核。左分解 $R[0]$ 包含到次数 $0$ 的第一坐标。到右分解的映射
+在次数 $1$ 是恒等，在次数 $0$ 是第二坐标投影。和 $B$ 张量后，从右分解的次数 $1$ 提升一个截面 $b$，
+它在中间分解中的微分是 $(-b,0)$。连接态射因而把同调类 $[b]$ 送到 $-b=b$。
+同一两项分解对任意循环阶数的计算见[附录 M](M_worked_ext_tor_examples.md)。
 
 ## 11.7 Tor 记录张量失去的核
 
-右正合性给出 $\operatorname{Tor}^R_0(M,N)=M\otimes_RN$，投射分解的比较定理保证
-高阶同调与选择无关，horseshoe 构造则把短正合列送到长正合 Tor 列。ED 自由模让这些
-定义可由测试截面逐层生成，但一般 syzygy 仍可能复杂。下一章引入 solid 条件，目的
-不是改写这套导出机制，而是挑出一类在无限乘积、测度与完成化下具有更好张量行为的
-凝聚对象。
+第 11.6 节中，连接态射的像恰为普通张量后左端映射的核。下一章保留这一导出张量，
+再引入由整值测度确定的反射，供无限乘积和完备模使用。
 
 ## 练习
 
+[查看本章解答](SOLUTIONS.md#第十一章)
+
+<div data-mb-exercise="v1-11-1">
+
 **练习 11.1.** 证明 $\operatorname{Tor}^R_0(M,N)\cong M\otimes_R N$。
+
+</div>
+
+<div data-mb-exercise="v1-11-2">
 
 **练习 11.2.** 设 $E$ 极不连通。用第十章的表示公式证明 $R[\underline E]$ 投射，并据此证明推论 11.6。
 
-**练习 11.3.** 写出定理 11.7 中长正合列的前六项。
+</div>
+
+<div data-mb-exercise="v1-11-3">
+
+**练习 11.3.** 从定理 11.7 的 $\operatorname{Tor}^R_1(M',N)$ 开始，
+连续写出六项，并指出其中的连接同态。
+
+</div>
+
+<div data-mb-exercise="v1-11-4">
 
 **练习 11.4.** 查阅 horseshoe lemma，并说明其证明只使用阿贝尔范畴与足够多投射对象。
+
+</div>

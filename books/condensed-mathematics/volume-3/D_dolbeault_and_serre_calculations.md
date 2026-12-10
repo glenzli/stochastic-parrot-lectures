@@ -90,7 +90,8 @@ $$
 \int_X\langle\alpha,\beta\rangle.
 $$
 
-**命题 D.3.** 该配对与 $\bar\partial$ 相容：
+**命题 D.3.** 设 $X$ 紧且无边界。对 $E$ 值 $(0,i)$-形式 $\alpha$ 与
+$E^\vee\otimes\omega_X$ 值 $(0,n-i-1)$-形式 $\beta$，该配对满足：
 
 $$
 \int_X\langle\bar\partial\alpha,\beta\rangle
@@ -99,7 +100,9 @@ $$
 \int_X\langle\alpha,\bar\partial\beta\rangle.
 $$
 
-**证明.** 由 Leibniz 规则，
+**证明.** 沿用[第五章的配对约定](05_serre_duality.md#51-dolbeault-链级配对)，把
+$\omega_X$ 的全纯顶次形式放在反全纯因子右侧。$\langle\alpha,\beta\rangle$ 是
+$(n,n-1)$ 型形式。由 Leibniz 规则与全纯标架的 $\bar\partial$ 为零，
 
 $$
 \bar\partial\langle\alpha,\beta\rangle
@@ -108,7 +111,8 @@ $$
  +(-1)^i\langle\alpha,\bar\partial\beta\rangle.
 $$
 
-对紧无边界 $X$，Stokes 定理给出
+由于 $(n,n-1)$ 型形式的 $\partial$ 因型为零，外微分在此等于 $\bar\partial$。
+Stokes 定理给出
 
 $$
 \int_X\bar\partial\langle\alpha,\beta\rangle=0.
@@ -175,6 +179,8 @@ $$
 Dolbeault 计算提供相干上同调的具体复形；Serre 配对通过积分和 Stokes 定理与该复形相容。condensed/analytic 语言的额外工作，是把这些拓扑向量空间和连续算子放入 liquid 派生范畴。
 
 ## 练习
+
+[题解见附录 D](../SOLUTIONS.md#附录-d)。
 
 **练习 D.1.** 在 $\mathbb C$ 上直接计算 $\bar\partial^2f=0$。
 

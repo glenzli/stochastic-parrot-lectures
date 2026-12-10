@@ -220,6 +220,8 @@ $$
 
 ## 练习
 
+[题解见附录 U](../SOLUTIONS.md#附录-u)。
+
 1. 直接展开 $n=2$ 时的 Todd class，验证 $H^2$ 系数给出 $\frac{(d+1)(d+2)}2$。
 2. 对 $n=3$，用 residue 方法计算 $\int e^{dH}\operatorname{td}(T_{\mathbb P^3})$。
 3. 解释为什么 Euler sequence 足以计算 $T_{\mathbb P^n}$ 的 Todd class。

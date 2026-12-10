@@ -49,7 +49,9 @@ $$
 
 为同构。
 
-附录 S 计算左侧，并给出解析 Čech 计算的同型模型；该输入要求代数和解析标准覆盖下的 Laurent 单项式描述相容。
+附录 S 计算左侧。解析标准覆盖中的截面允许无穷 Laurent 级数，因此两侧 Čech 复形的
+各项一般不同。对 $\mathbb P^1$，第六章直接证明解析化保持两侧的上同调基。
+[第六章的 Čech 比较](06_gaga.md#65-mathbb-p1-上的-čech-解析化比较)
 
 **命题 Y.4（有限直和比较）.** 若 cohomology comparison 对 $\mathcal O_X(m)$ 成立，则对有限直和
 
@@ -163,13 +165,16 @@ condensed/analytic 版本的 GAGA 需要在上述 classical GAGA 外再检查：
 1. 解析化后的函数空间拓扑与 analytic/liquid 对象相容。
 2. $R\Gamma$ 比较不仅是向量空间 quasi-isomorphism，还在目标派生范畴中成立。
 3. tensor、Hom、trace、dualizing object 与比较函子相容。
-4. properness 保证全局函数和上同调没有无穷远逃逸。
+4. properness 是第六章所用经典比较定理的假设。去掉它时，附录 Q 的仿射直线
+   例子已经使全局截面比较失败。
 
 附录 Q 已给出 non-proper 反例；本附录说明 proper projective 情形中 classical GAGA 的证明模块。
 
 ## 练习
 
+[题解见附录 Y](../SOLUTIONS.md#附录-y)。
+
 1. 用 Y.5 写出短正合列中 five lemma 的具体交换图。
 2. 证明 Y.7 中 $\mathcal Hom$ 相容足以推出 full faithfulness。
 3. 在 $X=\mathbb P^1$ 上，用 $\mathcal O(d)$ 的上同调比较验证 Y.3。
-4. 解释 properness 在 Y.6 的四条边界中分别控制什么问题。
+4. 解释 Y.6 第四条中 properness 的作用。再指出前三条各自要求验证什么。

@@ -64,7 +64,11 @@ $$
  +(-1)^q\langle\alpha,\bar\partial\beta\rangle.
 $$
 
-紧无边界流形上 Stokes 定理给 $\int_X\bar\partial(\cdot)=0$。因此改变任一变量一个 $\bar\partial$-边界不改变积分，闭形式之间的配对只依赖 cohomology 类。证毕。
+若 $\alpha=\bar\partial\gamma$ 且 $\beta$ 闭，就把 Leibniz 规则用在
+$\langle\gamma,\beta\rangle$ 上。它是 $(n,n-1)$-形式 $\eta$，所以
+$\partial\eta=0$，而 $\int_X\bar\partial\eta=\int_X d\eta=0$ 由 Stokes 定理给出。
+若 $\alpha$ 闭而 $\beta$ 是边界，则同样在第二个因子低一次的配对上应用 Leibniz
+规则和 Stokes 定理。故闭形式间的配对只依赖 cohomology 类。证毕。
 
 ## AA.2 Hodge star 输入
 
@@ -147,6 +151,6 @@ $$
 ## 练习
 
 1. 证明命题 AA.1 中边界项积分为零。
-2. 在有限维 Hermitian 向量空间中证明非零向量与其 Hodge dual 配对非零。
+2. 在一点固定体积元，用 AA.2 的楔积与收缩配对证明非零向量与其 Hodge 对偶的配对非零。
 3. 解释 AA.3 中为什么有限维性可把单射提升为同构。
 4. 说明从向量丛 Serre duality 到相干层 Serre duality 需要哪些额外假设。

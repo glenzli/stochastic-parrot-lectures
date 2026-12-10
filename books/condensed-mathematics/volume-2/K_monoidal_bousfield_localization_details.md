@@ -10,7 +10,8 @@ L(M\otimes_A^LN),\qquad
 L^\square(M\otimes^LN).
 $$
 
-这些表达只有在局部化与张量积相容时才有确定含义。本附录把所需的范畴论判别写成独立证明。深层输入不是形式范畴论，而是具体理论中“核为张量理想”或“指定 cone 张量后仍为局部零对象”的验证。
+要让这些表达定义局部范畴里的张量积，必须证明改变代表元后仍得同一局部对象。
+关键是把局部等价与任意对象张量后，仍然得到局部等价。
 
 本附录固定一个可展示稳定对称幺半 $\infty$-范畴 $\mathcal C$，张量积分别保持小余极限。若读者使用模型范畴，可把本附录理解为其同伦范畴和导出映射空间上的陈述。
 
@@ -34,23 +35,27 @@ $$
 
 使 $\mathcal C_{\Sigma\operatorname{-loc}}$ 正是 $\Sigma$-局部对象构成的全子范畴。单位 $M\to iL_\Sigma M$ 是 $\Sigma$-等价。
 
-**命题 K.3.** 若 $\mathcal C$ 稳定，则 $\mathcal C_{\Sigma\operatorname{-loc}}$ 对有限极限、有限余极限和 shift 封闭，且 $L_\Sigma$ 是 exact 函子。
+**命题 K.3.** 若 $\mathcal C$ 稳定，且 $\Sigma$ 包含其中各态射的所有整数移位，
+则 $\mathcal C_{\Sigma\operatorname{-loc}}$ 对有限极限、有限余极限和移位封闭，
+且 $L_\Sigma$ 正合。
 
-**证明.** 对每个 $s:A\to B$，函子
-
-$$
-X\mapsto \operatorname{fib}\bigl(\operatorname{Map}(B,X)\to\operatorname{Map}(A,X)\bigr)
-$$
-
-把有限极限变成有限极限。$\Sigma$-局部对象是这些 fiber 为 contractible 的对象，因此对有限极限封闭。稳定范畴中有限极限与有限余极限互相决定，所以也对有限余极限封闭。shift 封闭由
+**证明.** 映射谱的同伦群由各次移位的映射空间检验。全移位条件把定义 K.1
+等价地写成每个 $s:A\to B$ 都诱导映射谱等价
 
 $$
-\operatorname{Map}(B,X[1])\simeq \operatorname{Map}(B[-1],X)
+\operatorname{map}_{\mathcal C}(B,X)\xrightarrow{\sim}
+\operatorname{map}_{\mathcal C}(A,X).
 $$
 
-和 cofiber/fiber 的稳定性推出。
+这里 $\operatorname{map}_{\mathcal C}$ 表示映射谱。映射谱函子在第二变量正合，
+故该条件对有限极限、有限余极限和移位封闭。反射到稳定全子范畴的左伴随保持有限
+余极限，因此正合。证毕。
 
-反射到稳定全子范畴的左伴随保持有限余极限；稳定范畴中 exact 等价于保持有限余极限和零对象。证毕。
+**例 K.3(a)（只检验原态射）.** 在 $D(\mathbf{Ab})$ 中只取
+$\Sigma=\{0\to\mathbb Z[0]\}$。因为
+$\pi_j\operatorname{Map}(\mathbb Z[0],X)=H^{-j}(X)$（$j\ge0$），局部性约束的是
+$H^i(X)=0$ 对所有 $i\le0$ 成立。于是 $\mathbb Z[-1]$ 为局部对象，其移位
+$\mathbb Z[0]$ 却不满足该条件。以下各节使用命题 K.3 的全移位条件。
 
 ## K.2 核与局部零对象
 
@@ -78,9 +83,17 @@ $$
 
 最后，$f$ 是 $\Sigma$-等价当且仅当 $L_\Sigma f$ 是等价；在稳定范畴中，这等价于 $L_\Sigma\operatorname{cofib}(f)\simeq0$。证毕。
 
-**命题 K.5.** $\mathcal N_\Sigma$ 是包含所有 $K_s$ 的最小 localizing subcategory 的局部化闭包。更精确地，若 $\mathcal T$ 是包含所有 $K_s$ 的 localizing subcategory，且 Verdier 商反射存在并以 $\mathcal T$ 为核，则该反射倒置 $\Sigma$。
+**命题 K.5.** $\mathcal N_\Sigma$ 是由 $\{K_s:s\in\Sigma\}$ 生成的
+localizing 子范畴。
 
-**证明.** 第一部分由命题 K.4 给出包含关系。第二部分中，若 $K_s\in\mathcal T$，则在商中 $s$ 的 cofiber 为零，所以 $s$ 变为等价。因此商反射倒置所有 $\Sigma$。它的局部对象必满足 K.1 中的映射空间判别。证毕。
+**证明.** 在可展示稳定范畴中，以所有 $K_s[n]$（$n\in\mathbb Z$）
+生成一个可访问 $t$-结构。其非负部分由这些生成元经余极限和扩张生成，并对
+双向移位封闭，故正是由 $K_s$ 生成的 localizing 子范畴 $\mathcal T$。
+这里用 *Higher Algebra* Proposition 1.4.4.11，见[资料源](SOURCES.md)。
+该 $t$-结构的 $\mathcal C_{\le-1}$ 为 $\mathcal T$ 的右正交范畴。
+对 $Y\in\mathcal C$，$K_s$ 的映射谱正交条件等价于 $s$ 所诱导的映射谱等价，
+由 K.3 将 $\mathcal T^\perp$ 识别为 $\Sigma$-局部对象。相应的截断
+$\tau_{\le-1}$ 与反射 $L_\Sigma$ 同构，其核为 $\mathcal T$。证毕。
 
 ## K.3 幺半局部化判别
 
@@ -119,14 +132,16 @@ $$
 X\otimes_{\operatorname{loc}}Y=L_\Sigma(X\otimes Y).
 $$
 
-结合律、交换律和单位约束由 $\mathcal C$ 中的相应约束经 $L_\Sigma$ 得到。coherence 图在 $\mathcal C$ 中交换，函子作用后仍交换。单位为 $L_\Sigma(\mathbb 1_{\mathcal C})$。
+*Higher Algebra* Example 2.2.1.7 和 Proposition 2.2.1.9 将上述相容性提升为
+对称幺半结构，包含所有相干性资料。单位为 $L_\Sigma(\mathbb 1_{\mathcal C})$。
+见[资料源](SOURCES.md)。
 
 对任意 $M,N$，自然映射
 
 $$
-L_\Sigma M\otimes_{\operatorname{loc}} L_\Sigma N
-\to
 L_\Sigma(M\otimes N)
+\longrightarrow
+L_\Sigma M\otimes_{\operatorname{loc}}L_\Sigma N
 $$
 
 由单位 $M\to L_\Sigma M$、$N\to L_\Sigma N$ 诱导；前述张量保持局部等价说明它是等价。证毕。
@@ -139,7 +154,9 @@ $$
 
 是 $\Sigma$-等价，则 $\mathcal N_\Sigma$ 是张量理想。
 
-**证明.** 每个 $K_s\otimes X\simeq \operatorname{cofib}(s\otimes X)$ 属于 $\mathcal N_\Sigma$。因为 $-\otimes X$ 保持 shift、cofiber 和小余极限，由 $K_s$ 生成的 localizing subcategory 张量后仍落入 $\mathcal N_\Sigma$。再用命题 K.5 的局部化闭包描述，得到整个核为张量理想。证毕。
+**证明.** 每个 $K_s\otimes X\simeq \operatorname{cofib}(s\otimes X)$ 属于
+$\mathcal N_\Sigma$。由于 $-\otimes X$ 保持小余极限和移位，按命题 K.5，
+由 $K_s$ 生成的整个核与 $X$ 张量后仍落入核中。证毕。
 
 ## K.4 交换代数与模范畴
 
@@ -147,7 +164,8 @@ $$
 
 **命题 K.9.** 在定理 K.7 的假设下，$L_\Sigma A$ 是局部范畴中的交换代数对象。若 $M$ 是 $A$-模，则 $L_\Sigma M$ 是 $L_\Sigma A$-模。
 
-**证明.** 交换代数结构由乘法、单位和有限 coherence 图给出。对称幺半函子 $L_\Sigma$ 把这些数据送入局部范畴，并保持 coherence 图。模结构同理。证毕。
+**证明.** 对称幺半函子作用于交换代数对象及连同其底代数给出的模对象，保留相应
+的乘法、作用及全部相干性资料。证毕。
 
 **定理 K.10（相对张量积与局部化交换）.** 若 $M,N$ 是 $A$-模，则自然等价
 

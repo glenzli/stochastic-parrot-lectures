@@ -2,58 +2,30 @@
 
 ## C.0 目标
 
-第二卷正文多次使用 localization、solidification 和 analyticization。本附录把这些操作的抽象形式写成可引用的定理。这样做的目的不是把 Scholze 的深层定理重新证明一遍，而是把可形式化的范畴论骨架和真正需要输入的数学内容分开。
-
-本附录采用以下约定：
-
-1. 稳定范畴指带有限极限、有限余极限且 pushout 与 pullback 相容的 stable $\infty$-category，或其同伦三角范畴版本。
-2. “可展示稳定范畴”表示 presentable stable category；它有所有小极限、小余极限，并满足可访问性条件。
-3. 若读者只使用三角范畴语言，可把“cofiber”读作“cone”，把“fiber sequence”读作“distinguished triangle”。
+本附录从一组余纤维出发描述局部对象。映射空间记为 $\operatorname{Map}$，映射谱记为
+$\operatorname{map}$。在凝聚模的导出范畴中，后者由全局导出 Hom 复形计算。
 
 ## C.1 由一族对象定义的局部对象
 
-设 $\mathcal C$ 是可展示稳定范畴，$\mathcal K\subset\mathcal C$ 是一个集合的对象族。
+设 $\mathcal C$ 是可展示稳定 $\infty$-范畴，$\mathcal K$ 是其中的一组对象。
 
 **定义 C.1.1.** 对象 $X\in\mathcal C$ 称为 $\mathcal K$-局部，如果对所有 $K\in\mathcal K$，
 
 $$
-\operatorname{Map}_{\mathcal C}(K,X)\simeq *
+\operatorname{map}_{\mathcal C}(K,X)\simeq 0.
 $$
 
-即同伦映射空间可缩。若使用导出范畴符号，这等价于
-
-$$
-R\operatorname{Hom}_{\mathcal C}(K,X)\simeq0.
-$$
-
-记 $\mathcal C_{\mathcal K\text{-loc}}\subset\mathcal C$ 为全子范畴。
+用映射空间表述时，要求 $\operatorname{Map}_{\mathcal C}(K[n],X)$ 对每个整数
+$n$ 都可缩。记 $\mathcal C_{\mathcal K\text{-loc}}\subset\mathcal C$ 为这些
+局部对象构成的全子范畴。
 
 **命题 C.1.2.** $\mathcal C_{\mathcal K\text{-loc}}$ 对小极限、shift 和扩张封闭。
 
-**证明.** 对固定 $K$，函子 $\operatorname{Map}(K,-)$ 保持极限。因此若 $(X_i)$ 都是局部对象，则
+**证明.** 对固定 $K$，$\operatorname{map}(K,-)$ 保持极限，并且正合。零谱的图式
+取极限仍为零谱，零谱的移位仍为零谱，谱的余纤维列有两项为零时第三项也为零。
+因此三种操作都保持局部性。证毕。
 
-$$
-\operatorname{Map}(K,\varprojlim_iX_i)
-\simeq
-\varprojlim_i\operatorname{Map}(K,X_i)
-\simeq *
-$$
-
-所以小极限仍局部。shift 的情形来自稳定范畴中
-
-$$
-\operatorname{Map}(K,X[1])\simeq\operatorname{Map}(K[-1],X)
-$$
-
-以及局部化子范畴对 shift 的封闭性；等价地，$R\operatorname{Hom}(K,X[1])\simeq R\operatorname{Hom}(K,X)[1]$。对 fiber sequence
-
-$$
-X'\to X\to X''
-$$
-
-应用 $\operatorname{Map}(K,-)$ 得到 fiber sequence。若其中两个映射空间可缩，则第三个也可缩。证毕。
-
-**定理 C.1.3（存在性输入，presentable Bousfield localization）.** 在上述假设下，包含函子
+**定理 C.1.3（稳定 Bousfield 局部化）.** 在上述假设下，包含函子
 
 $$
 i:\mathcal C_{\mathcal K\text{-loc}}\hookrightarrow\mathcal C
@@ -67,7 +39,9 @@ $$
 
 并且单位映射 $X\to iL_{\mathcal K}X$ 的 cofiber 属于由 $\mathcal K$ 生成的 localizing subcategory。
 
-**证明边界.** 这是可展示范畴中的 Bousfield localization 定理。本书使用其结论，不在第二卷重证。它依赖 adjoint functor theorem、可访问局部化和由集合生成的 localizing subcategory。
+**证明.** 对 $0\to K[n]$ 的态射族应用附录 K 的输入定理 K.2。命题 K.3 给出
+正合性，命题 K.5 计算核。单位被 $L_{\mathcal K}$ 送成等价，其余纤维因此属于该核。
+证毕。
 
 ## C.2 局部等价与局部化核
 
@@ -92,23 +66,14 @@ $$
 \operatorname{Map}(X,Z)
 $$
 
-是等价。反过来，取 $Z=L_{\mathcal K}X$ 和 $Z=L_{\mathcal K}Y$，由 Yoneda 判别可知 $L_{\mathcal K}f$ 在局部子范畴中诱导所有映射空间等价，因此是等价。证毕。
+是等价。反过来，若 $f$ 局部等价，同一比较给出局部子范畴中对每个 $Z$ 的映射空间
+等价，故 Yoneda 引理推出 $L_{\mathcal K}f$ 为等价。证毕。
 
 **命题 C.2.3.** 若 $f:X\to Y$ 的 cofiber 属于由 $\mathcal K$ 生成的 localizing subcategory，则 $f$ 是 $\mathcal K$-局部等价。
 
-**证明.** 设 $C=\operatorname{cofib}(f)$。对局部对象 $Z$，fiber sequence
-
-$$
-X\to Y\to C
-$$
-
-诱导
-
-$$
-\operatorname{Map}(C,Z)\to\operatorname{Map}(Y,Z)\to\operatorname{Map}(X,Z).
-$$
-
-若 $C$ 属于 $\langle\mathcal K\rangle_{\operatorname{loc}}$，则由局部对象定义和映射空间把余极限转为极限可得 $\operatorname{Map}(C,Z)\simeq *$。于是中间箭头是等价。证毕。
+**证明.** 由命题 K.5，$C=\operatorname{cofib}(f)$ 属于 $L_{\mathcal K}$ 的核。
+正合性给出 $\operatorname{cofib}(L_{\mathcal K}f)\simeq L_{\mathcal K}C\simeq0$。
+应用命题 C.2.2。证毕。
 
 ## C.3 幺半结构的下降
 
@@ -120,7 +85,7 @@ $$
 N\otimes X\in\mathcal N.
 $$
 
-**定理 C.3.2（幺半 Bousfield localization）.** 若 $\mathcal N=\langle\mathcal K\rangle_{\operatorname{loc}}$ 是张量理想，则局部范畴 $\mathcal C_{\mathcal K\text{-loc}}$ 上存在唯一的对称幺半结构，使得 localization
+**定理 C.3.2（幺半 Bousfield localization）.** 若 $\mathcal N=\langle\mathcal K\rangle_{\operatorname{loc}}$ 是张量理想，则局部范畴 $\mathcal C_{\mathcal K\text{-loc}}$ 上存在对称幺半结构，使得 localization
 
 $$
 L_{\mathcal K}:\mathcal C\to\mathcal C_{\mathcal K\text{-loc}}
@@ -134,7 +99,7 @@ X\otimes_{\operatorname{loc}}Y
 L_{\mathcal K}(iX\otimes iY).
 $$
 
-**证明.** 因为 $\mathcal N$ 是张量理想，若 $X\to X'$ 是局部等价，则 $X\otimes Y\to X'\otimes Y$ 仍是局部等价。于是 $\otimes$ 可沿 localization 下降。结合律、交换律和单位约束由 $\mathcal C$ 中相应约束经 $L_{\mathcal K}$ 得到；coherence 条件由原范畴中的 coherence 和 localization 的函子性继承。证毕。
+**证明.** 对 $\{0\to K[n]:K\in\mathcal K,\ n\in\mathbb Z\}$ 应用定理 K.7。证毕。
 
 这一定理是 solid 张量积和 analytic 张量积的抽象来源。真正困难的是验证相应的核 $\mathcal N$ 是张量理想。
 
@@ -146,7 +111,7 @@ $$
 \mathcal C=D(\mathbf{CondAb}).
 $$
 
-对每个 profinite 集合 $S$，有 Dirac 映射
+固定本书的测试宇宙。对其中每个 profinite 集合 $S$，有 Dirac 映射
 
 $$
 \mathbb Z[\underline S]\to\mathbb Z^\square[S].
@@ -172,7 +137,8 @@ $$
 R\operatorname{Hom}(K_S,C)\simeq0.
 $$
 
-**输入定理 C.4.2（Scholze）.** 对上述 $\{K_S\}$，localization 存在，并且其核为张量理想。因此 $D_\square(\mathbb Z)$ 带有对称幺半结构
+**输入定理 C.4.2（Scholze）.** 上述局部化的核为张量理想。由定理 C.1.3 和
+C.3.2，$D_\square(\mathbb Z)$ 带有对称幺半结构
 
 $$
 M\otimes_{\mathbb Z}^{L,\square}N
@@ -184,7 +150,8 @@ $$
 
 ## C.5 analytic ring 的形式定义
 
-设 $A$ 是凝聚交换环，$\mathcal M$ 是在 profinite 或极不连通测试对象上给出的测度对象赋值。对每个测试对象 $S$，有 Dirac 映射
+设 $A$ 是凝聚交换环，$\mathcal M$ 是在一组 profinite 或极不连通测试对象上
+给出的测度对象赋值。对每个测试对象 $S$，有 Dirac 映射
 
 $$
 A[\underline S]\to\mathcal M[S].
@@ -210,21 +177,14 @@ $$
 D(A,\mathcal M)\subset D(A).
 $$
 
-**输入定理 C.5.2（analytic ring 条件）.** 若 $(A,\mathcal M)$ 是 Scholze 意义下的 analytic ring，则：
+**命题 C.5.2.** 对这组 Dirac 态射，定理 C.1.3 给出反射。若 $(A,\mathcal M)$
+满足第三章的解析环公理，定理 3.5 将它识别为解析化
+$L_{(A,\mathcal M)}:D(A)\to D(A,\mathcal M)$，并给出张量比较
 
-1. $D(A,\mathcal M)$ 是 $D(A)$ 的反射局部子范畴。
-2. 反射函子记为
-   $$
-   L_{(A,\mathcal M)}:D(A)\to D(A,\mathcal M).
-   $$
-3. localization 核与 $A$-模张量积相容，因此 $D(A,\mathcal M)$ 继承解析张量积
-   $$
-   M\otimes_{(A,\mathcal M)}^LN
-   =
-   L_{(A,\mathcal M)}(M\otimes_A^LN).
-   $$
-
-**严格性说明.** 若只给出 $A[\underline S]\to\mathcal M[S]$，还不能保证 C.5.2。analytic ring 的技术条件正是为了保证反射存在、局部化核可控、张量积下降和几何局部化相容。
+$$
+M\otimes_{(A,\mathcal M)}^LN
+\simeq L_{(A,\mathcal M)}(M\otimes_A^LN).
+$$
 
 ## C.6 解析化的泛性质
 
@@ -257,28 +217,12 @@ $$
 
 ## C.7 liquid 的位置
 
-$p$-liquid 实向量空间不是 Banach 空间范畴的另一个名字。它是 analytic ring
-
-$$
-(\mathbb R,\mathcal M_{<p})
-$$
-
-给出的解析模范畴中的对象。严格使用时应写明：
-
-1. 参数 $p$ 或 $<p$。
-2. 测试对象 $S$ 的类别。
-3. 测度对象 $\mathcal M_{<p}[S]$。
-4. Hom 判别所在的范畴。
-5. 张量积是否经过 $L_{(\mathbb R,\mathcal M_{<p})}$。
+把 C.5 应用于第五章的解析环 $(\underline{\mathbb R},\mathcal M_{<p})$，得到
+$p$-liquid 的派生范畴。次数零对象的延拓判别见定义 5.2，经典空间的实例从
+第五章第 5.3 节开始。
 
 ## C.8 本附录小结
 
-第二卷中出现的三类操作有同一个形式骨架：
-
-1. 选一族 cone $K_S$。
-2. 定义局部对象为 $R\operatorname{Hom}(K_S,-)=0$。
-3. 使用 Bousfield localization 得到反射函子。
-4. 验证 localization 核是张量理想。
-5. 将普通张量积局部化，得到 solid/analytic/liquid 张量积。
-
-其中第 1、2 步是定义；在本书的 solid、analytic 和 liquid 实例中，第 3、4 步作为输入定理登记；第 5 步是范畴论推论。
+计算自由模的解析化时，还要知道测度模 $\mathcal M[S]$ 已经局部。第四章命题 4.6
+用这一条件从 $A[\underline S]\to\mathcal M[S]$ 推出
+$L_{(A,\mathcal M)}A[\underline S]\simeq\mathcal M[S]$。

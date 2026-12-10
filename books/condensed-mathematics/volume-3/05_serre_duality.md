@@ -1,15 +1,10 @@
 # 第五章：从积分配对到 Serre 对偶
 
-有限维性使对偶向量空间可控，却没有说明应该把 $H^i(X,E)$ 与哪个群配对。对复维数
-$n$ 的紧复流形，$(0,i)$ 型 $E$-值形式与
-$(0,n-i)$ 型 $E^\vee\otimes\omega_X$-值形式楔积后成为顶次 $(n,n)$-形式，可以积分。
-要让这个公式定义上同调配对，必须验证 $\bar\partial$-边界积分为零并处理符号；要让
-配对成为完美对偶，则需要 Hodge/Serre 的深层非退化性。两部分的证明责任不同。
-
-本章先在链级完成符号与良定义性，再把 Serre perfectness 保留为精确外部输入，并完整
-推出 derived duality、有限 resolution 下的 Ext 形式以及
-$f_!\dashv f^!$ 的内部 Hom 公式。$\mathbb P^1$ 上的留数计算给出一张显式配对矩阵，
-使抽象 trace 可以逐项核验。
+第四章在 $H^1(\mathbb P^1,\mathcal O(-3))$ 中留下两个 Laurent 系数。哪些全局截面
+能分别读出这两个系数？答案来自典范丛。在复维数 $n$ 的紧复流形上，$(0,i)$ 型
+$E$-值形式与 $(0,n-i)$ 型 $E^\vee\otimes\omega_X$-值形式作楔积，可以得到一个
+可积分的 $(n,n)$-形式。先用 Stokes 定理使积分下降到上同调，再用 Serre 对偶的
+非退化性得到导出公式。在射影直线，这一步可以直接用留数核验。
 
 ## 5.1 Dolbeault 链级配对
 
@@ -29,7 +24,9 @@ D^{n-i}
 \Gamma(X,\mathcal A_X^{0,n-i}(E^\vee\otimes\omega_X)).
 $$
 
-evaluation 与楔积给出
+收缩 $E$ 与 $E^\vee$ 的系数，再按所写次序作楔积。局部把 $\omega_X$ 的全纯
+$n$-形式放在反全纯因子的右侧，即 $\eta\otimes\theta$ 对应 $\eta\wedge\theta$。
+由此得到
 
 $$
 \langle\alpha,\beta\rangle
@@ -82,7 +79,7 @@ $\alpha$ 改成 $\alpha+\bar\partial a$ 且 $\beta$ 为 cocycle，则命题 5.1 
 $$
 \langle\bar\partial a,\beta\rangle
 =
-\pm\langle a,\bar\partial\beta\rangle=0.
+(-1)^i\langle a,\bar\partial\beta\rangle=0.
 $$
 
 若 $\beta$ 改成 $\beta+\bar\partial b$ 且 $\alpha$ 为 cocycle，再用命题 5.1 把
@@ -90,20 +87,25 @@ $\bar\partial$ 从 $b$ 移到 $\alpha$，便有
 
 $$
 \langle\alpha,\bar\partial b\rangle
-=\pm\langle\bar\partial\alpha,b\rangle=0.
+=(-1)^{i+1}\langle\bar\partial\alpha,b\rangle=0.
 $$
 
 故配对只依赖两个上同调类。证毕。
 
 ## 5.2 Perfectness 与 derived duality
 
-对有限维有界复形 $D^\bullet$，定义线性对偶复形
+对复向量空间复形 $D^\bullet$，逐项取代数线性对偶，定义
 
 $$
 (D^\vee)^k=\operatorname{Hom}_\mathbb C(D^{-k},\mathbb C),
 \qquad
 d_{D^\vee}(\varphi)=(-1)^{k+1}\varphi\circ d_D.
 $$
+
+线性泛函可从子空间延拓到全空间，所以 $\operatorname{Hom}_\mathbb C(-,\mathbb C)$
+是反变正合函子。故 $H^k(D^\vee)\cong H^{-k}(D^\bullet)^\vee$，上述复形计算
+$R\operatorname{Hom}_\mathbb C(D^\bullet,\mathbb C)$，也适用于各项可以无限维的光滑
+截面复形。
 
 命题 5.1 等价于一个复形态射
 
@@ -112,6 +114,9 @@ $$
 \qquad
 \Phi(\alpha)(\beta)=\langle\alpha,\beta\rangle.
 $$
+
+在次数 $i$，移位 $[-n]$ 使目标微分的符号为
+$(-1)^n(-1)^{i-n+1}=(-1)^{i+1}$，恰是命题 5.1 中的符号。
 
 **外部输入定理 5.3（向量丛 Serre perfectness）.** 上述上同调配对对每个 $i$ 都是
 完美配对。其经典证明可由 Hodge star 与椭圆正则性完成；凝聚/解析版本由
@@ -129,9 +134,9 @@ R\Gamma(X,E^\vee\otimes\omega_X),\mathbb C
 \bigr)[-n].
 $$
 
-**证明.** 第三章定理 3.8 把两侧括号内的导出全局截面分别表示为
-$C^\bullet$ 和 $D^\bullet$。第四章有限性说明其 cohomology 有限维；可取有限维
-perfect 代表。态射 $\Phi$ 在第 $i$ 个 cohomology 上正是
+**证明.** [第三章定理 3.8](03_dolbeault_complexes_and_liquid_modules.md#34-fine-resolution-计算-rgamma)
+用 $C^\bullet,D^\bullet$ 分别计算 $E$ 和 $E^\vee\otimes\omega_X$ 的导出全局截面。
+由对偶的正合性，态射 $\Phi$ 在第 $i$ 个上同调上正是
 
 $$
 H^i(X,E)
@@ -139,10 +144,8 @@ H^i(X,E)
 H^{n-i}(X,E^\vee\otimes\omega_X)^\vee.
 $$
 
-输入定理 5.3 说该映射对所有 $i$ 都是同构，所以 $\Phi$ 是 quasi-isomorphism。证毕。
-
-深层输入只负责“配对非退化”；从链级配对到 derived 等价的每一步已在命题 5.1、推论
-5.2 与定理 5.4 中完成。
+输入定理 5.3 说明 $\Phi$ 在各次上同调上均为同构，故给出所述导出等价。第四章的
+有限性还说明两侧均为完美复形。证毕。
 
 ## 5.3 从向量丛到相干层的 Ext 形式
 
@@ -165,11 +168,23 @@ H^i(X,\mathcal F)^\vee
 \operatorname{Ext}^{n-i}_X(\mathcal F,\omega_X).
 $$
 
-**证明.** 定理 5.4 对单项向量丛复形成立。令 $\mathcal T$ 为所有使相应 derived
-duality 成立的有界向量丛复形。$R\Gamma$、$R\mathcal Hom$ 和有限维线性对偶都把
-distinguished triangle 送到 distinguished triangle，故 $\mathcal T$ 对 shift、有限
-直和和 cone 封闭。任一有界 $E^\bullet$ 可由 stupid truncation 从单项复形经有限次
-cone 构造，所以
+**证明.** 先构造适用于任意有界向量丛复形 $P$ 的自然配对。导出截面的杯积和
+求值态射给出
+
+$$
+R\Gamma(X,P)\otimes^L_{\mathbb C}
+ R\Gamma\bigl(X,R\mathcal Hom_X(P,\omega_X)\bigr)
+\longrightarrow R\Gamma(X,\omega_X).
+$$
+
+在右端复形的次数 $n$ 用 §5.1 的积分映到 $\mathbb C$，得到
+$R\Gamma(X,\omega_X)\to\mathbb C[-n]$。Stokes 公式使它在次数 $n$ 的边界上为零。
+对单项向量丛 $P$，Dolbeault 复形的楔积实现上述杯积与求值，因此张量–Hom
+伴随给出的自然映射就是定理 5.4 使用的映射。
+
+自然映射的两侧均为 $P$ 的精确协变函子，右端两次反变抵消。在一个三角中，若
+其中两项的映射为同构，第三项也为同构。按项截断逐个加入 $E^\bullet$ 的向量丛项，
+便得到
 
 $$
 R\Gamma(X,E^\bullet)
@@ -190,13 +205,15 @@ H^i(X,\mathcal F)
 \operatorname{Ext}^{n-i}_X(\mathcal F,\omega_X)^\vee.
 $$
 
-第四章有限性保证两群有限维，再取双对偶即得所述同构。证毕。
+第四章定理 4.4 的同一个谱序列也适用于对偶后的有界向量丛复形，所以两群有限维。
+再取双对偶即得所述同构。证毕。
 
 一般相干层未必有全局有限向量丛 resolution，奇异空间上也应把 $\omega_X[n]$ 替换为
 dualizing complex。
 
 **外部输入定理 5.6（Grothendieck--Serre duality）.** 对 proper 复解析空间 $X$，存在
-$\omega_X^\bullet\in D^b_{\operatorname{coh}}(X)$，使
+$\omega_X^\bullet\in D^b_{\operatorname{coh}}(X)$，使对每个
+$\mathcal F\in D^b_{\operatorname{coh}}(X)$ 都有自然等价
 
 $$
 R\operatorname{Hom}_\mathbb C(R\Gamma(X,\mathcal F),\mathbb C)
@@ -208,12 +225,14 @@ $$
 
 若 $X$ 是光滑 $n$ 维复流形，则
 $\omega_X^\bullet\simeq\omega_X[n]$。结合第四章的 Grauert 有限性，取 cohomology
-便给出任意相干 $\mathcal F$ 的 Ext--Serre 完美配对。附录 AD 保留奇异空间与
-dualizing complex 的精确版本。
+便给出相干复形与对偶复形之间的完美配对。附录 AD 给出端点次数和一般相干层的
+Ext--Serre 形式。本输入的奇异解析空间情形采用
+[Ramis--Ruget 的经典解析对偶](https://www.numdam.org/item/PMIHES_1970__38__77_0/)。
 
 ## 5.4 Trace 是伴随的 counit
 
-令 $f:X\to *$。在闭对称幺半稳定范畴中，假设有
+令 $f:X\to Y$，并记两端的闭对称幺半稳定范畴为 $\mathcal D(X)$ 与
+$\mathcal D(Y)$。假设有
 
 $$
 f^*\dashv f_*,
@@ -234,15 +253,16 @@ $$
 f_!f^!\mathbf1\longrightarrow\mathbf1.
 $$
 
-**命题 5.7（六函子 Hom 公式）.** 对 $F\in D(X)$、$B\in D(*)$，有自然等价
+**命题 5.7（六函子 Hom 公式）.** 对 $F\in\mathcal D(X)$、$B\in\mathcal D(Y)$，
+有自然等价
 
 $$
 f_*R\mathcal Hom_X(F,f^!B)
 \simeq
-R\mathcal Hom_*(f_!F,B).
+R\mathcal Hom_Y(f_!F,B).
 $$
 
-**证明.** 对任意 $A\in D(*)$，连续使用两个伴随、闭结构与投影公式：
+**证明.** 对任意 $A\in\mathcal D(Y)$，连续使用两个伴随、闭结构与投影公式：
 
 $$
 \begin{aligned}
@@ -268,10 +288,13 @@ $$
 
 等价关于 $A$ 自然，由 Yoneda 引理得到结论。证毕。
 
-当 $X$ proper 时，比较 $f_!\simeq f_*$，并取
-$B=\mathbf1$、$f^!\mathbf1\simeq\omega_X[n]$，命题 5.7 正好给出输入定理 5.6 的
-形式。这里 $f^!\mathbf1$ 的几何识别是深层对偶输入；从伴随和投影公式推出 Hom 等价
-则已完整证明。
+令 $f:X\to *$，其中 $X$ 是紧 $n$ 维复流形。在 Clausen--Scholze 的范畴中，
+proper 比较给 $f_!\simeq f_*$，smooth 对偶公式给
+$f^!\mathbf1\simeq\omega_X[n]$。取 $B=\mathbf1$，命题 5.7 得到相应的 liquid 对偶。
+把它限制到相干对象时，还要使用相干实现与经典 $R\Gamma$、$\omega_X[n]$ 的比较。
+相对维数为 $n$ 的 smooth 映射的公式是
+$f^!B\simeq f^*B\otimes_X\Omega^n_{X/Y}[n]$。见
+[CS26 定理 12.15、13.6](https://arxiv.org/pdf/2605.11731v1#page=124)。
 
 ## 5.5 Worked example：$\mathbb P^1$ 上的留数矩阵
 
@@ -291,7 +314,10 @@ H^1(\mathbb P^1,\mathcal O(-d-2))
 \bigoplus_{a=0}^d\mathbb C z^{-a-1}.
 $$
 
-因 $\omega_{\mathbb P^1}\simeq\mathcal O(-2)$，乘法后使用 trace
+在 $z$ 图上用 $dz$ 作典范丛的标架，在 $w$ 图上用 $-dw$。由
+$-dw=z^{-2}dz$，其转移函数是 $z^{-2}$，即 $\omega_{\mathbb P^1}\simeq\mathcal O(-2)$。
+于是 $\mathcal O(-d-2)\otimes\mathcal O(d)=\omega_{\mathbb P^1}$，相乘后的交集截面
+可用 $dz$ 写成 $g(z)\,dz$。用留数归一化 Čech trace，
 
 $$
 \operatorname{Tr}[g(z)\,dz]
@@ -299,7 +325,9 @@ $$
 \operatorname{Res}_{z=0}g(z)\,dz
 $$
 
-得到配对。对基向量，
+来自 $z$ 图的全纯微分只有非负幂，来自 $w$ 图的微分换成 $dz$ 后只有不大于
+$-2$ 的幂。两者的留数都为零，所以该线性泛函在 Čech 余核上良定义。
+先相乘再取留数，便得到配对。对基向量，
 
 $$
 \operatorname{Res}_{z=0}
@@ -308,24 +336,53 @@ z^a z^{-b-1}\,dz
 \delta_{ab}.
 $$
 
-所以配对矩阵为单位矩阵，非退化性不需另引 Hodge 理论。输入是整数 $d$ 与两组 Čech
-基，步骤是相乘并取 $z^{-1}$ 系数，输出是显式 perfect pairing。若换成非 proper 曲线，
-Stokes 边界项和紧支条件会出现，此时应使用 $f_!$ 而非直接把 $f_*$ 当作紧支撑推前。
-高维射影空间的单项式配对见附录 T。
+按上面两个求和式中的次序，留数配对矩阵为单位矩阵。
+
+### 积分与留数的归一化
+
+取 $d=1$。在[第四章的计算](04_finiteness_of_coherent_cohomology.md#从-laurent-代表到凝聚上同调)中，
+$[\alpha_k]$ 对应 Laurent 类 $[z^{-k}]$（$k=1,2$）。记 $e_0$ 为 $z$ 图中
+$\mathcal O(-3)$ 的标架，则 $\beta_j=z^j\,dz\otimes e_0^\vee$（$j=0,1$）
+对应 $\mathcal O(1)$ 的截面 $z^j$。收缩线丛系数得到
+
+$$
+\operatorname{Tr}([z^{j-k}\,dz])
+=\frac{1}{2\pi i}\int_{\mathbb P^1}\beta_j\wedge\alpha_k
+=-\frac{1}{2\pi i}\langle\alpha_k,\beta_j\rangle
+=\delta_{j,k-1}.
+$$
+
+负号来自交换两个总次数为一的形式。行按 $([z^{-2}],[z^{-1}])$ 排列，列按
+$(1,z)$ 排列。首行对应两种乘积 $z^{-2}dz,z^{-1}dz$，第二行对应
+$z^{-1}dz,dz$。故归一化的留数矩阵为
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$。
+更高维的单项式计算见[附录 T](T_projective_space_serre_duality.md)。
 
 ## 5.6 对偶之后的比较问题
 
-Serre 对偶把一个解析对象与其 dualizing transform 联系起来，却仍在同一解析空间内。
-第六章改变问题：给定 proper 代数簇 $X$，解析化 $X^{an}$ 是否产生同一个相干范畴与
-同一个 $R\Gamma$？答案是 GAGA；其深层等价保留为输入，但 exact 等价到 derived
-等价、上同调比较到 Euler characteristic 比较的推导将在正文完成。
+上面的留数只读取两个 Laurent 系数。对于这个例子，下一章可以逐个追踪这些系数如何
+经解析化从代数 Čech 复形映到解析 Čech 复形，再陈述 proper 空间上的一般 GAGA 比较。
 
 ## 练习
+
+[查看本章解答](SOLUTIONS.md#第五章)
+
+<div data-mb-exercise="v3-5-1">
 
 **练习 5.1.** 逐次检查命题 5.1 的符号，说明 $\alpha$ 的总次数为何产生
 $(-1)^i$。
 
+</div>
+
+<div data-mb-exercise="v3-5-2">
+
 **练习 5.2.** 对 $d=2$ 写出例 5.5 的两组基和完整 $3\times3$ 配对矩阵。
+
+</div>
+
+<div data-mb-exercise="v3-5-3">
 
 **练习 5.3.** 在命题 5.7 的证明中标出每一行分别使用
 $f^*\dashv f_*$、tensor--Hom 伴随、$f_!\dashv f^!$ 或投影公式。
+
+</div>

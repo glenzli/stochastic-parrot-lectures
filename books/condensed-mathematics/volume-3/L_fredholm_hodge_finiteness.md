@@ -107,7 +107,8 @@ $$
 \ker d_q=\operatorname{im}d_{q-1}\oplus\mathcal H^q.
 $$
 
-所以每个 cocycle 唯一写成 $d_{q-1}a+h$，其 cohomology 类由 $h$ 表示，映射满射。
+所以每个 cocycle 可写成 $d_{q-1}a+h$，其中边界分量和谐和分量唯一。其
+cohomology 类由 $h$ 表示，故映射满射。
 这个证明不对任意分解向量施加可能未定义的复合无界算子。证毕。
 
 **推论 L.5.** 若 $\mathcal H^q$ 有限维，则 $H^q_{\operatorname{coh}}$ 有限维。
@@ -118,7 +119,7 @@ $$
 
 **定义 L.6.** 闭算子 $T$ 称为 Fredholm，如果 $\ker T$ 有限维，$\operatorname{im}T$ 闭，且 cokernel 有限维。
 
-**输入定理 L.7（椭圆 Fredholm 性）.** 设 \(T:\Gamma(M,E)\to\Gamma(M,F)\) 是紧光滑流形上阶数为 \(m\) 的椭圆微分算子。对任意 Sobolev 阶数 \(s\)，连续延拓
+**输入定理 L.7（椭圆 Fredholm 性）.** 设 $T:\Gamma(M,E)\to\Gamma(M,F)$ 是无边界紧光滑流形上阶数为 $m$ 的椭圆微分算子。对任意 Sobolev 阶数 $s$，连续延拓
 
 $$
 T:H^s(M,E)\to H^{s-m}(M,F)
@@ -140,13 +141,9 @@ $$
 
 有限维。
 
-**证明.** 取 Hermitian 度量，把 Dolbeault 复形放入 $L^2$ Hilbert 复形。椭圆 Fredholm 输入 L.7 给 harmonic space
-
-$$
-\mathcal H^{0,q}(X,E)=\ker\Delta_{\bar\partial,q}
-$$
-
-有限维。Hodge decomposition hypothesis L.3 在 Dolbeault elliptic complex 中由椭圆理论给出。由定理 L.4，Dolbeault cohomology 同构于 harmonic space。故有限维。证毕。
+**证明.** 输入 L.7 给出有限维谐和空间。在从 Hilbert 复形回到光滑复形时，
+用 Green 算子给每个光滑闭形式的边界分量选出光滑原像。第四章命题 4.2
+已经证明相应的光滑上同调与谐和空间同构。证毕。
 
 ## L.4 从向量丛到相干层的边界
 
@@ -169,7 +166,7 @@ $$
 **证明.** resolution 给出有限过滤或 hypercohomology spectral sequence
 
 $$
-E_1^{p,q}=H^q(X,E_p)
+E_1^{p,q}=H^q(X,E_{-p})
 \Rightarrow
 H^{p+q}(X,\mathcal F).
 $$
@@ -190,12 +187,15 @@ $$
 
 ## 练习
 
+[题解见附录 L](../SOLUTIONS.md#附录-l-1)。
+
 **练习 L.1.** 证明引理 L.2 中 $\mathcal H^q=\ker d_q\cap\ker d_{q-1}^\ast$。
 
 **练习 L.2.** 在定理 L.4 中，证明
 $\operatorname{im}d_q^*\perp\ker d_q$，并由强 Hodge 分解直接计算
 $\ker d_q$。
 
-**练习 L.3.** 设有两项向量丛 resolution $0\to E_1\to E_0\to\mathcal F\to0$，写出推出 $\mathcal F$ 上同调有限性的长正合列证明。
+**练习 L.3.** 设紧复流形 $X$ 上有向量丛分解 $0\to E_1\to E_0\to\mathcal F\to0$。用
+推论 L.8 和长正合列证明 $\mathcal F$ 的上同调有限维。
 
 **练习 L.4.** 解释为什么紧性在输入定理 L.7 中不可省略。

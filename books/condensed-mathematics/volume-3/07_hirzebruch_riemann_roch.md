@@ -1,21 +1,16 @@
 # 第七章：Euler characteristic、特征类与 Riemann--Roch
 
-$R\Gamma(X,E)$ 是 perfect 复形时，全部上同调可以压成一个整数
+前面已经从两组 Laurent 系数得到
+$\chi(\mathbb P^1,\mathcal O(-3))=-2$。能否只用线丛与切丛的数据得到这个整数？
+在 $R\Gamma(X,E)$ 是 perfect 复形时，Euler 特征数可定义为
 
 $$
 \chi(X,E)=\sum_i(-1)^i\dim_\mathbb C H^i(X,E).
 $$
 
-这个整数既是有限复形中恒等态射的迹，也是 $K$-理论上的可加函数。
-Hirzebruch--Riemann--Roch 断言它还等于
-$\operatorname{ch}(E)\operatorname{td}(T_X)$ 的顶次积分；Grothendieck 形式则要求该
-恒等式与任意 proper pushforward 相容。特征类和推前相容性是深层几何输入，不能从
-analytic 范畴的存在性形式推出。
-
-本章先用 splitting principle 组织 Chern character 和 Todd class 的形式代数，再把
-GRR 保留为外部输入，并完整推出到点映射的 HRR、$K^0$ 可加性和 categorical trace
-解释。最后将第四章算出的 $\mathbb P^1$ 上同调与特征类积分逐项比较，给出输入、步骤
-和同一个输出 $d+1$。
+Hirzebruch–Riemann–Roch 用 $\operatorname{ch}(E)\operatorname{td}(T_X)$ 的顶次
+积分计算它。Grothendieck 形式将这个过程推广到满足条件的 proper 推前。此时要
+指定 $K$-理论和上同调理论，才能写出两侧的推前。
 
 ## 7.1 $K^0$ 与 Euler characteristic
 
@@ -28,7 +23,11 @@ $$
 
 施加关系 $[E]=[E']+[E'']$。
 
-**命题 7.1.** coherent cohomology finite-dimensional 时，
+在 $K_0(\operatorname{Perf}(X))$ 中，关系由正合三角给出。将向量丛放在次数零得到
+从 $K^0(X)$ 到该群的映射。§7.3 的导出推前使用后者，其中推前完美复形的项可以
+分布在多个次数。
+
+**命题 7.1.** 在上同调各次有限维且只在有限多个次数非零的条件下，
 
 $$
 \chi_X:K^0(X)\longrightarrow\mathbb Z,
@@ -65,8 +64,9 @@ $$
 \prod_{j=1}^r\frac{x_j}{1-e^{-x_j}}.
 $$
 
-这些是 Chern roots 的对称幂级数，且 $X$ 维数有限，故每个 cohomological degree 只含
-有限项；splitting principle 的单射性使它们从 $Y$ 唯一下降到 $X$。
+这些对称幂级数可按 $X$ 的维数截断，并用初等对称多项式表示各齐次部分。
+把初等对称多项式替换为 $c_i(E)$ 便在 $X$ 上得到所定义的类。拉回到 $Y$ 恢复上述
+公式，$\pi^*$ 的单射性保证所得类的唯一性。
 
 **命题 7.4.** 对向量丛 $E,F$，
 
@@ -105,7 +105,9 @@ $$
 
 $\pi^*$ 单射，三式下降到 $X$。证毕。
 
-特别地，$\operatorname{ch}$ 定义环同态
+对短正合列 $0\to E'\to E\to E''\to0$，Whitney 公式给出与 $E'\oplus E''$
+相同的 Chern 类，因而 $\operatorname{ch}(E)=\operatorname{ch}(E')+\operatorname{ch}(E'')$。
+所以 $\operatorname{ch}$ 定义环同态
 
 $$
 \operatorname{ch}:K^0(X)\to H^{\mathrm{even}}(X,\mathbb Q).
@@ -119,32 +121,52 @@ $$
 
 ## 7.3 GRR 输入与到点映射
 
-**外部输入定理 7.5（Grothendieck--Riemann--Roch，光滑绝对形式）.** 设 $X,Y$
-是光滑复代数簇，$f:X\to Y$ proper，且 $E\in K^0(X)$；或处在相应的紧复几何范围，
-并已知 $Rf_*E$ 定义 $K^0(Y)$ 中的类。则
+导出推前先要落在公式所用的 $K$-群里。附录 AC 将 Grauert 的相干性和有界性
+传到光滑目标上的 perfect 性，并给出推前到奇异目标时的闭点反例。
+[附录 AC，推论 AC.4 与例 AC.4.1](AC_grauert_direct_image_and_finiteness.md)
+
+**外部输入定理 7.5（Grothendieck--Riemann--Roch，光滑绝对形式）.** 对下述两种
+情形，设 $a\in K_0(\operatorname{Perf}(X))$，用 $[Rf_*]$ 表示 perfect 复形的导出
+推前所诱导的 $K$-群同态。则
 
 $$
-\operatorname{ch}(Rf_*E)\operatorname{td}(T_Y)
+\operatorname{ch}([Rf_*]a)\operatorname{td}(T_Y)
 =
 f_*\bigl(
-\operatorname{ch}(E)\operatorname{td}(T_X)
+\operatorname{ch}(a)\operatorname{td}(T_X)
 \bigr)
 $$
 
-在 $H^{\mathrm{even}}(Y,\mathbb Q)$ 中成立。若 $X$ 或 $Y$ 奇异，必须改用
-$G$-理论、Chow 群或 perfect complex 的版本，并把绝对切丛公式替换为相应的
-virtual tangent/relative Todd class 陈述；本定理的显示公式不覆盖该情形。
+成立，其中等式右侧的 $f_*$ 为相应上同调理论的推前。
 
-deformation to the normal cone、Chern character 的几何构造和推前相容是该输入的
-深层部分，见附录 AE、AK 与 AP。本书不把下列形式推论冒充为这些构造的证明。
+- $X,Y$ 为光滑复代数簇且 $f$ proper。取代数 GRR 的 cycle class，可在
+  $H^{\mathrm{even}}(Y,\mathbb Q)$ 中得到等式。上同调推前由复取向下的
+  Borel--Moore 同调推前给出。proper 推前保持有界相干上同调，光滑目标的正则性
+  使所得复形完美。在两端，按上同调层取交错和把完美复形的 $K_0$ 识别为相干
+  层的 $G_0$，于是 $[Rf_*]$ 对应相干 $G$-理论的 proper 推前。
+  [Fulton–Gillet，Riemann–Roch Theorem 与推论 1，第 288–289 页](https://www.numdam.org/article/BSMF_1983__111__287_0.pdf#page=3)
+  · [有界相干推前](https://stacks.math.columbia.edu/tag/08E2)
+  · [正则概形上的完美性](https://stacks.math.columbia.edu/tag/0FDC)
+- $X,Y$ 为紧复流形，$f$ 为全纯映射。Clausen--Scholze 用
+  $\bigoplus_i H^i(Y,\Omega_Y^i)$ 中的 Hodge 类陈述等式。其引理 14.8
+  保证推前保持 perfect 复形，定理 14.9 构造从该 $K$-群到 Hodge 上同调的
+  Chern character，Hodge 推前由 Serre 对偶定义。
+  [CS26 定理 14.9、注 14.10](https://arxiv.org/pdf/2605.11731v1#page=131)
 
-**定理 7.6（HRR）.** 若 $X$ 光滑 proper，$E$ 为向量丛，则
+奇异代数簇可使用从相干 $G$-理论到 Chow 同调的 Todd 类变换。对不紧复流形之间的
+proper 全纯映射，第二项的原始证明需要进一步推广。
+
+法锥形变、Chern character 的构造和推前相容的证明步骤可从附录 AE、AK、AP 查找。
+
+**定理 7.6（HRR）.** 若 $X$ 是光滑 proper 复代数簇或紧复流形，$E$ 为向量丛，则
 
 $$
 \chi(X,E)
 =
 \int_X\operatorname{ch}(E)\operatorname{td}(T_X).
 $$
+
+积分取对应的顶次类。在紧复流形上使用 Hodge 类时，积分由 Serre trace 给出。
 
 **证明.** 对结构映射 $f:X\to *$ 应用输入定理 7.5。点的 tangent bundle 为零，
 $\operatorname{td}(T_*)=1$。在
@@ -158,13 +180,19 @@ $$
 \chi(X,E),
 $$
 
-而点上的 Chern character把有限维向量空间送到其维数。因此 GRR 左侧为
+而点上的 Chern character 把有限维向量空间送到其维数。因此 GRR 左侧为
 $\chi(X,E)$，右侧的 $f_*$ 正是取顶次积分，得到公式。证毕。
 
-**命题 7.7.** HRR 两侧都是 $K^0(X)\to\mathbb Q$ 的群同态。
+对紧复流形，用拓扑 Chern 类在奇异上同调中写出的 HRR 也成立，可由 Dolbeault
+复形的指标公式取得。
+[Atiyah--Singer，定理 3](https://doi.org/10.1090/S0002-9904-1963-10957-X)
 
-**证明.** 左侧由命题 7.1。右侧中 $\operatorname{ch}$ 可加，乘以固定类
-$\operatorname{td}(T_X)$ 和积分都是线性映射。因此它也尊重 $K^0$ 关系。证毕。
+**命题 7.7.** HRR 两侧都是 $K^0(X)$ 上的群同态。用奇异上同调时取值于
+$\mathbb Q$，用 Hodge 上同调时取值于 $\mathbb C$。
+
+**证明.** 左侧由命题 7.1，取值可经维数的整数嵌入相应系数域。右侧中
+$\operatorname{ch}$ 可加，乘以固定类 $\operatorname{td}(T_X)$ 和积分都是线性映射。
+因此它也尊重 $K^0$ 关系。证毕。
 
 所以若 $K^0(X)$ 有一组已知生成元，只需在生成元上核验 HRR；这是一条接受特征类输入
 后的完整形式化约。
@@ -185,21 +213,19 @@ $$
 \sum_i(-1)^i\dim H^i(C).
 $$
 
-**证明.** 对次数零有限维向量空间 $V$，evaluation/coevaluation 的基计算给
-$\operatorname{Tr}(\operatorname{id}_V)=\dim V$。对 shift $V[-1]$，对称幺半
-导出范畴的 Koszul 符号使 evaluation 绕过一个奇次数因子，trace 变为
-$-\dim V$；归纳得 $V[-i]$ 的 trace 为 $(-1)^i\dim V$。trace 对有限直和相加，代入
-上述分解即得公式。证毕。
+**证明.** 用上式的有限维零微分模型计算。迹的复合先取余求值，再交换两因子，
+最后求值。对次数 $i$ 的基向量 $v$，其对偶 $v^\vee$ 位于次数 $-i$。交换
+$v\otimes v^\vee$ 时产生 Koszul 符号 $(-1)^{i(-i)}=(-1)^i$，求值给出 $1$。
+按所有同调基向量相加就是所述交错和。证毕。
 
-若第三章的 analytic 实现强幺半且保持 dualizable objects，它保持 evaluation、
-coevaluation 和 trace。因此在 condensed/analytic 范畴中，
-$R\Gamma_{\mathrm{an}}(X,E)$ 的恒等态射之迹仍为 $\chi(X,E)$。输入定理 7.5 的
-进一步内容正是把这个 categorical trace 与 characteristic-class 积分比较；强幺半
-形式本身不能构造 Todd correction。
+若有从 $D(\mathbb C)$ 的 perfect 子范畴出发的 $\mathbb C$-线性强对称幺半实现，
+并且相应比较把 $R\Gamma(X,E)$ 送到 $R\Gamma_{\mathrm{an}}(X,E)$，那么实现保持
+求值、余求值和迹。解析对象的恒等态射之迹于是仍是 $\chi(X,E)$。输入定理 7.5 再
+把这个数与特征类积分比较。
 
 ## 7.5 Worked example：$\mathbb P^1$ 上的两种 $d+1$
 
-令
+以下用奇异上同调和复取向下的顶次积分。令
 
 $$
 H=c_1(\mathcal O(1))\in H^2(\mathbb P^1,\mathbb Q),
@@ -209,6 +235,10 @@ H^2=0,
 \int_{\mathbb P^1}H=1.
 $$
 
+这里 $H^2$ 属于实次数四，因射影直线实维数为二而为零。最后的归一化也可用超平面
+截面看出：$X_1$ 是 $\mathcal O(1)$ 的一个截面，在 $U_0$ 的标架中是函数 $z$，
+只有一个单零点，故第一 Chern 数为 $1$。
+
 对任意整数 $d$，
 
 $$
@@ -216,8 +246,9 @@ $$
 =e^{dH}=1+dH.
 $$
 
-Euler sequence 给
-$c_1(T_{\mathbb P^1})=2H$，所以
+由第五章的转移函数计算，$\omega_{\mathbb P^1}\simeq\mathcal O(-2)$。切丛在
+复维一就是典范丛的对偶，故 $T_{\mathbb P^1}\simeq\mathcal O(2)$，从而
+$c_1(T_{\mathbb P^1})=2H$。这一步也可用 Euler 序列求得，见练习 7.2。因此
 
 $$
 \operatorname{td}(T_{\mathbb P^1})
@@ -239,33 +270,40 @@ $$
 d+1.
 $$
 
-第四章的 Laurent--Čech 计算给
-
-$$
-h^0(\mathcal O(d))-h^1(\mathcal O(d))=d+1
-$$
-
-对所有 $d\in\mathbb Z$ 成立。因此左侧的同调输入、右侧的 Chern/Todd 步骤和输出
-整数完全吻合。计算失败的条件也清楚：若 $X$ 非 proper，上同调可能不有限，积分到点
-和 Euler characteristic 都未必按上述形式定义；若 $X$ 奇异，则 $T_X$ 应替换为适当
-tangent complex，GRR 的陈述也需相应修正。$\mathbb P^n$ 的系数提取见附录 U。
+对 $d=-3$，顶次项的系数是 $-3+1=-2$，与第四章的
+$h^0-h^1=0-2$ 一致。切丛的 Todd 类贡献了 $+1$，而线丛的 Chern 特征单独给出
+$-3$。一般 $d$ 的同调计算也给出 $d+1$。更高维的系数提取见
+[附录 U](U_hrr_for_projective_space_line_bundles.md)。
 
 ## 7.6 从数值公式回到函子关系
 
-HRR 把一个对象的导出迹转成特征数，GRR 则要求这种比较沿 proper pushforward 相容。
-要同时表达 proper 与非 proper 映射、紧支撑、对偶和内部 Hom，需要的不只是一个 trace，
-而是完整的六函子关系。第八章将以开嵌入
-$\mathbb C^\times\hookrightarrow\mathbb C$ 为具体模型区分 $f_!$ 与 $f_*$，再说明
-base change、projection formula 和 duality 之间留下哪些精确开放问题。
+到点的特征数计算使用 proper 推前。下一章转到开嵌入
+$\mathbb C^\times\hookrightarrow\mathbb C$，直接在边界点比较普通推前与紧支撑推前。
 
 ## 练习
+
+[查看本章解答](SOLUTIONS.md#第七章)
+
+<div data-mb-exercise="v3-7-1">
 
 **练习 7.1.** 用 Chern roots 证明
 $\operatorname{ch}(E^\vee)=\sum_ie^{-x_i}$，并写出到 cohomological degree $4$ 的展开。
 
-**练习 7.2.** 从 Euler sequence 推出
-$c_1(T_{\mathbb P^1})=2H$，补全例 7.5 中 Todd class 的计算。
+</div>
+
+<div data-mb-exercise="v3-7-2">
+
+**练习 7.2.** 用 Euler 序列
+$0\to\mathcal O\to\mathcal O(1)^{\oplus2}\to T_{\mathbb P^1}\to0$
+推出 $c_1(T_{\mathbb P^1})=2H$，补全例 7.5 中 Todd 类的计算。
+
+</div>
+
+<div data-mb-exercise="v3-7-3">
 
 **练习 7.3.** 对二项复形
-$0\to\mathbb C^a\xrightarrow{d}\mathbb C^b\to0$，直接比较恒等态射的 supertrace 与
+$0\to\mathbb C^a\xrightarrow{d}\mathbb C^b\to0$，将 $\mathbb C^a$ 放在次数零，
+直接比较恒等态射的 supertrace 与
 cohomology 的交错维数。
+
+</div>

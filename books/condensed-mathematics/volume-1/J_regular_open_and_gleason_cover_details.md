@@ -14,7 +14,8 @@ $$
 p:E_X\to X.
 $$
 
-本附录补齐这个构造中可直接证明的拓扑细节。Gleason 定理中“极不连通紧 Hausdorff 空间等价于 projective compact Hausdorff space”的投射性方向仍作为外部输入；但 Gleason cover 的 regular open 构造本身在这里写成完整证明。
+构造的关键是每个非空 Stone 基开集都含有至少一条完整的纤维。下面用这个性质证明
+$p$ 的不可约性，再用附录 O 的投射性证明覆盖的唯一性。
 
 ## J.1 Regular open subsets
 
@@ -95,7 +96,8 @@ $$
 
 因为 $\overline W\subset X\setminus U$。反向包含对开集成立。证毕。
 
-**引理 J.2.** 若 $X$ 是任意拓扑空间，则 $\operatorname{RO}(X)$ 在上述运算下是 Boolean 代数。若 $X$ 有任意并，则 $\operatorname{RO}(X)$ 是完备 Boolean 代数，任意族 $(U_i)$ 的上确界为
+**引理 J.2.** 对任意拓扑空间 $X$，$\operatorname{RO}(X)$ 在上述运算下是完备
+布尔代数，任意族 $(U_i)$ 的上确界为
 
 $$
 \bigvee_i U_i
@@ -103,13 +105,21 @@ $$
 \operatorname{int}\overline{\bigcup_iU_i}.
 $$
 
-**证明.** 交换律、结合律、吸收律和分配律可由 regular open 算子
+**证明.** 开集的正则化算子 $r(W)=\operatorname{int}\overline W$ 保持有限交。
+事实上，$r(U\cap V)\subseteq r(U)\cap r(V)$ 由单调性得到。
+令 $O=r(U)\cap r(V)$，则 $U\cap O$ 与 $V\cap O$ 都是 $O$ 内的稠密开集。
+它们的交在 $O$ 内稠密，所以这个开集 $O$ 包含于
+$\operatorname{int}\overline{U\cap V}$，得反向包含。
+
+对正则开集，集合交是下确界，$r(\bigcup_i U_i)$ 是上确界。后一式含每个
+$U_i$，而任一正则开上界 $W$ 都满足 $r(\bigcup_i U_i)\subseteq r(W)=W$。
+所以有限格运算有交换律、结合律和吸收律。分配律由
 
 $$
-r(W)=\operatorname{int}\overline W
+U\cap r(V\cup W)=r\!\left((U\cap V)\cup(U\cap W)\right)
 $$
 
-与集合交并的关系逐项验证。补元满足
+得到。补元满足
 
 $$
 U\cap\neg U=\varnothing
@@ -124,7 +134,9 @@ U\vee\neg U
 =X,
 $$
 
-因为 $U\cup\operatorname{int}(X\setminus U)$ 在 $X$ 中稠密。任意上确界公式由定义可知它是包含所有 $U_i$ 的最小 regular open 集；下确界由 De Morgan 公式定义。证毕。
+因为任一与 $U$ 不交的开集都在 $\operatorname{int}(X\setminus U)$ 内。
+双重补回到 $r(U)=U$，所以任意下确界可由对补元取上确界再取补得到。
+证毕。
 
 ## J.2 Stone 空间到 $X$ 的映射
 
@@ -263,38 +275,51 @@ $$
 
 按定义 J.5，$p(\mathfrak u_x)=x$。故 $p$ 满射。证毕。
 
-## J.4 极不连通性
+## J.4 极不连通性与不可约性
 
 **命题 J.8.** $E_X$ 是极不连通紧 Hausdorff 空间。
 
 **证明.** $B=\operatorname{RO}(X)$ 是完备 Boolean 代数。附录 D 命题 D.8 证明完备 Boolean 代数的 Stone 空间极不连通。Stone 空间本身紧 Hausdorff，故结论成立。证毕。
 
-**定理 J.9（Gleason cover 的可证明部分）.** 对任意紧 Hausdorff 空间 $X$，空间
+**定理 J.9（Gleason 覆盖）。** 对任意紧 Hausdorff 空间 $X$，空间
 
 $$
 E_X=\operatorname{Stone}(\operatorname{RO}(X))
 $$
 
-是极不连通紧 Hausdorff 空间，并且存在连续满射
+是极不连通紧 Hausdorff 空间。上述构造给出不可约的连续满射
 
 $$
 p:E_X\to X.
 $$
 
-**证明.** 极不连通性由命题 J.8，连续性由命题 J.6，满射性由命题 J.7。证毕。
+这里的不可约性指 $E_X$ 的每个真闭子集在 $p$ 下的像都是真子集。
 
-## J.5 与 Gleason 投射性定理的边界
+**证明。** 极不连通性、连续性和满射性分别由 J.8、J.6、J.7 给出。对任意
+$U\in\operatorname{RO}(X)$，有 $p^{-1}(U)\subseteq\widehat U$。若超滤子不含
+$U$，就含 $\neg U$，它所对应的点在
+$\overline{\neg U}=X\setminus U$，所以不能位于 $U$。
 
-本附录没有证明以下定理：
+给定真闭子集 $F\subsetneq E_X$，在补集里取非空 Stone 基开集 $\widehat U$。
+由于 $U$ 非空，对任意 $x\in U$，整条纤维 $p^{-1}(x)$ 都包含在 $\widehat U$，
+从而 $x\notin p(F)$。证毕。
 
-> 极不连通紧 Hausdorff 空间在 $\mathbf{CHaus}$ 中关于满射投射。
+## J.5 投射覆盖的唯一性
 
-这仍是 Gleason 定理的核心输入。第一卷使用的逻辑现在分成两层：
+**命题 J.10。** 若 $p:P\to X$、$q:Q\to X$ 都是不可约的紧 Hausdorff 满射，
+且 $P,Q$ 极不连通，则存在唯一的 $X$ 上同胚 $h:P\to Q$。
 
-1. 本附录证明每个 $X\in\mathbf{CHaus}$ 有极不连通满射覆盖 $E_X\to X$。
-2. Gleason 输入定理说明极不连通对象对满射有提升性质。
+**证明。** 由[附录 O 的定理 O.6](O_gleason_projectivity_modules.md)，$P$ 的
+投射性给出 $X$ 上的映射 $h:P\to Q$。其像为闭集且映满 $X$，由 $q$ 的
+不可约性知 $h$ 满射。再用 $Q$ 的投射性给 $h$ 取截面。该截面的像也是闭集并
+映满 $X$，由 $p$ 的不可约性知它覆盖 $P$。故截面为 $h$ 的逆。
 
-这样，第六至第八章中“用 ED 对象检测 sheaf 与正合性”的覆盖存在部分已经在书内闭合；只剩提升性质作为外部输入。
+若两个 $X$ 上的同胚在一点取值不同，给两个值选不交开邻域。沿两个映射分别
+拉回对应邻域并取交，得到 $P$ 的一个非空开集 $W$。由 $p$ 的不可约性，有一条
+纤维整条包含在 $W$。两个同胚都把这条纤维映到 $Q$ 的同一整条纤维，该纤维
+却会同时包含于两个不交开集，矛盾。证毕。
+
+[Stacks Project，极不连通投射覆盖](https://stacks.math.columbia.edu/tag/090D)
 
 ## 练习
 
@@ -304,4 +329,5 @@ $$
 
 **练习 J.3.** 对有限离散 $X$，计算 $\operatorname{RO}(X)$、$E_X$ 和 $p:E_X\to X$。
 
-**练习 J.4.** 说明本附录为什么没有推出 ED 对象的投射性。
+**练习 J.4.** 设 $X$ 非空。验证由两份 $p:E_X\to X$ 诱导的满射
+$E_X\sqcup E_X\to X$ 仍以极不连通空间为源，并找出一个映满 $X$ 的真闭子集。

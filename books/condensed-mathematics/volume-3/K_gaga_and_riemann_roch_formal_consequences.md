@@ -55,9 +55,14 @@ R\Gamma(X,\mathcal F)
 R\Gamma(X^{an},\mathcal F^{an})
 $$
 
-在 $D^b(\mathbf C)$ 中对所有 coherent sheaf 成立，并对 $D^b(\operatorname{Coh}(X))$ 中对象逐三角延拓。
+在 $D^b(\mathbf C)$ 中对所有相干层成立。第六章构造的同一比较态射对
+$D^b_{\operatorname{coh}}(X)$ 中的对象也是同构。
 
-**证明.** 若 $R\Gamma$ 比较同构成立，取上同调即得到 K.2。反过来，对 sheaf $\mathcal F$，两侧是有界复向量空间复形；若所有上同调映射为同构，则该映射是 quasi-isomorphism。对有界复形对象，用 stupid filtration 或同调截断把对象分解为有限个 sheaf 的 shift；比较同构对三角满足二出三性质，因此延拓到整个 $D^b$。证毕。
+**证明.** 若 $R\Gamma$ 比较同构成立，取上同调即得到 K.2。反过来，对相干层
+$\mathcal F$，所有上同调映射为同构，所以比较态射是 quasi-isomorphism。
+对 $D^b_{\operatorname{coh}}(X)$ 中对象，沿上同调截断从有限个相干层的移位构造
+该对象。平坦解析化与两个 $R\Gamma$ 都是三角函子，故可用截断三角上的长正合序列
+逐步传递同构性。证毕。
 
 ## K.2 GAGA 保持 Euler characteristic
 
@@ -210,6 +215,8 @@ $$
 **边界说明.** 本附录没有构造 analytic 派生范畴，也没有证明 Chern character 与 trace 的相容性。这些仍是 Clausen-Scholze 和经典 Riemann-Roch 理论的输入。
 
 ## 练习
+
+[题解见附录 K](../SOLUTIONS.md#附录-k-1)。
 
 **练习 K.1.** 证明 exact equivalence 的 quasi-inverse 也是 exact。
 

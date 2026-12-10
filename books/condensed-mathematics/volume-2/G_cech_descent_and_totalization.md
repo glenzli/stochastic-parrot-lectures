@@ -24,7 +24,8 @@ $$
 
 面映射删除某一个因子，退化映射重复某一个因子。
 
-若覆盖以有限族 $\{U_i\to X\}_{i=1}^r$ 给出，则令
+若覆盖以有限族 $\{U_i\to X\}_{i=1}^r$ 给出，并且 $\mathcal C$ 的有限余积
+在沿态射拉回时保持（例如在紧 Hausdorff 空间范畴中），则令
 
 $$
 U=\coprod_{i=1}^rU_i.
@@ -69,7 +70,10 @@ $$
 (s_n)_{n\ge0},\qquad s_n\in F(U^n_X),
 $$
 
-满足所有余单纯相容条件。由退化映射相容，整个族由 $s_0\in F(U)$ 决定；由两个面映射 $U^1_X\rightrightarrows U$ 的相容性，$s_0$ 是覆盖 $U\to X$ 上的匹配族。
+满足所有余单纯相容条件。任取 $U^n_X\to U$ 的一个坐标投影，
+它由 $\Delta$ 中选择一个顶点的映射 $[0]\to[n]$ 诱导。与该映射的相容性
+要求 $s_n$ 等于 $s_0\in F(U)$ 沿该投影的限制。特别地，两个投影
+$U^1_X\rightrightarrows U$ 给出的一阶条件正是 $s_0$ 在 $U\times_X U$ 上匹配。
 
 sheaf 条件给出唯一 $s\in F(X)$ 使
 
@@ -152,7 +156,7 @@ $$
 \operatorname{Map}_{\mathcal D}(T,F(U^\bullet_X)).
 $$
 
-**证明.** 映射空间函子 $\operatorname{Map}_{\mathcal D}(T,-)$ 作为右伴随保持极限。于是
+**证明.** 由极限的泛性质，可表函子 $\operatorname{Map}_{\mathcal D}(T,-)$ 保持极限。于是
 
 $$
 \operatorname{Map}(T,F(X))
@@ -164,21 +168,18 @@ $$
 
 证毕。
 
-**警告 G.8.** 一般不能从
+**警告 G.8.** 从 $F(X)\simeq\operatorname{Tot}F(U^\bullet_X)$ 出发，
+对第一变量使用 $\operatorname{Map}(-,T)$ 会把余单纯图反转为单纯图。
+极限的投影 $F(X)\to F(U_X^n)$ 给出比较箭头
 
 $$
-F(X)\simeq\operatorname{Tot}F(U^\bullet_X)
+\operatorname*{colim}_{[n]\in\Delta^{op}}\operatorname{Map}(F(U^n_X),T)
+\longrightarrow
+\operatorname{Map}(F(X),T).
 $$
 
-推出
-
-$$
-\operatorname{Map}(F(X),T)
-\simeq
-\operatorname{Tot}\operatorname{Map}(F(U^\bullet_X),T).
-$$
-
-因为 $\operatorname{Map}(-,T)$ 把余极限变成极限，而不是把极限变成极限。若要得到这种方向的公式，需要额外的 dualizability、compactness 或 Cech nerve 给出的余极限陈述。
+仅由 Čech 下降无法判定此箭头是等价。如果另有 $F(X)$ 的余极限表示，
+就可以用 $\operatorname{Map}(-,T)$ 把该余极限变成映射空间的极限。
 
 ## G.4 Rational Cech 下降的输入形式
 
@@ -190,14 +191,16 @@ $$
 
 设 $U_i\subset X$ 是有限 rational 覆盖，$U=\coprod_iU_i$，并令 $U_X^\bullet$ 为 Cech nerve。
 
-**输入定理 G.9（rational Cech descent）.** 对第二卷附录 D.7 的 analytic ring 构造，解析模范畴或其派生范畴满足
+**定理 G.9（rational Čech descent）.** 对第二卷附录 D.7 的 analytic ring 构造，
+解析模的派生稳定 $\infty$-范畴满足
 
 $$
 D(X)\simeq
 \operatorname{Tot}D(U_X^\bullet),
 $$
 
-其中 $D(U_X^n)$ 表示相应 rational localization 后的解析模派生范畴。
+其中 $D(U_X^n)$ 是各 rational 交叠上的解析模派生范畴的乘积。
+见 S26 Theorem 9.8。附录 Y 从 Huber rational 局部化的相容性与联合保守性证明这个等价。
 
 **本书使用的精确部分。** 后续只使用以下后果：
 
@@ -205,7 +208,7 @@ $$
 2. 解析模态射可在 rational cover 上检测。
 3. 解析模态射若在所有 Cech 交叠上为等价，则整体为等价。
 
-这些后果依赖输入定理 G.9；本附录不构造 $D(X)$ 到 totalization 的等价。
+这些后果使用 G.9 的全局限制等价。
 
 ## G.5 形式推论
 
@@ -217,7 +220,7 @@ $$
 
 都是等价，则 $f$ 是等价。
 
-**证明.** 输入定理 G.9 是关于稳定范畴的 totalization 等价
+**证明.** 定理 G.9 是关于稳定范畴的 totalization 等价
 
 $$
 D(X)\simeq\operatorname{Tot}D(U_X^\bullet).
@@ -251,12 +254,13 @@ $$
 
 1. 集合值或阿贝尔群值 sheaf 的 Cech 下降由 sheaf 条件证明，见命题 G.2。
 2. 稳定范畴值 descent 以 totalization 表示，见定义 G.4。
-3. rational analytic 模范畴满足 descent 是 Scholze 输入定理，见 G.9。
-4. 一旦接受 G.9，局部等价、局部零对象和 fiber 判别都是形式推论。
+3. rational 解析模范畴的下降见定理 G.9 与附录 Y。
+4. 局部等价、局部零对象和 fiber 判别由该等价推出。
 
 ## G.7 练习
 
-**练习 G.1.** 对一个二元覆盖 $U_1,U_2\to X$ 写出 $U^0_X$ 和 $U^1_X$ 的分量。
+**练习 G.1.** 在 G.1 的有限余积与拉回相容的条件下，对二元覆盖
+$U_1,U_2\to X$ 写出 $U^0_X$ 和 $U^1_X$ 的分量。
 
 **练习 G.2.** 证明命题 G.2 中 totalization 的高阶相容条件由一阶匹配条件推出。
 

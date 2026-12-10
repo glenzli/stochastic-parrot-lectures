@@ -30,7 +30,9 @@ $$
 
 **输入定理 AD.2（dualizing complex 存在性）.** 对 proper 复解析空间 $X$，存在 dualizing complex $\omega_X^\bullet$。
 
-若 $X$ 是复维数 $n$ 的复流形，则
+以下使用相对于结构映射 $X\to *$ 归一化的 dualizing complex。此归一化包含下文
+AD.3 所用的 trace。仅有 AD.1 的双对偶条件时，平移 dualizing complex 仍满足该条件。
+若 $X$ 是复维数 $n$ 的复流形，则归一化后
 
 $$
 \omega_X^\bullet\simeq\omega_X[n].
@@ -38,7 +40,9 @@ $$
 
 ## AD.2 Global duality
 
-**输入定理 AD.3（Grothendieck-Serre duality, map to point）.** 设 $X$ 是 proper 复解析空间，$\mathcal F\in D^b_{\operatorname{coh}}(X)$。存在自然同构
+**输入定理 AD.3（Grothendieck--Serre duality, map to point）.** 设 $X$ 是 proper
+复解析空间，$\mathcal F\in D^b_{\operatorname{coh}}(X)$。对相对于点归一化的
+$\omega_X^\bullet$，存在自然同构
 
 $$
 R\operatorname{Hom}_{\mathbb C}(R\Gamma(X,\mathcal F),\mathbb C)
@@ -52,7 +56,8 @@ $$
 R\Gamma(X,\omega_X^\bullet)\to\mathbb C
 $$
 
-相容。
+相容。AD.2 与 AD.3 的经典解析来源为
+[Ramis--Ruget，*Complexe dualisant et théorèmes de dualité en géométrie analytique complexe*](https://www.numdam.org/item/PMIHES_1970__38__77_0/)。
 
 ## AD.3 Ext-Serre 配对
 
@@ -80,7 +85,9 @@ H^{-i}R\Gamma(R\mathcal Hom(\mathcal F,\omega_X[n]))
 \operatorname{Ext}^{n-i}_X(\mathcal F,\omega_X).
 $$
 
-左侧是 $R\Gamma(X,\mathcal F)$ 的 derived dual。由 Grauert finite-dimensionality，$H^i(X,\mathcal F)$ 有限维，因此 derived dual 的 cohomology 给出 $H^i(X,\mathcal F)^\vee$。于是得到自然同构
+左侧是 $R\Gamma(X,\mathcal F)$ 的 derived dual。复向量空间的线性对偶为精确反变函子，
+故其第 $-i$ 次上同调为 $H^i(X,\mathcal F)^\vee$。Grauert 有限性给出
+$\dim_{\mathbb C} H^i(X,\mathcal F)<\infty$，因而下式对应完美配对：
 
 $$
 H^i(X,\mathcal F)^\vee
@@ -88,7 +95,7 @@ H^i(X,\mathcal F)^\vee
 \operatorname{Ext}^{n-i}_X(\mathcal F,\omega_X),
 $$
 
-等价于所需完美配对。证毕。
+证毕。
 
 ## AD.4 向量丛情形回收
 
@@ -126,7 +133,9 @@ $$
 f^!\mathbb C\simeq\omega_X^\bullet.
 $$
 
-这正是 condensed/analytic 六函子语言中 $f_!\dashv f^!$ 和 trace/counit 的 classical shadow。
+在凝聚解析六函子中，第五章命题 5.7 用 $f_!\dashv f^!$ 得到相同形状的公式。
+Clausen--Scholze 的 smooth 识别涵盖复流形到点的情形。一般奇异空间上的经典
+dualizing complex 及其 trace 此处按 AD.2--AD.3 使用。
 
 ## 练习
 

@@ -111,6 +111,8 @@ Grauert finiteness 不要求第二条，因此严格强于 X.3 的形式化约�
 
 ## 练习
 
+[题解见附录 X](../SOLUTIONS.md#附录-x)。
+
 1. 写出三项 resolution 情形下证明有限性的两个短正合列步骤。
 2. 证明命题 X.2 中有限过滤的 subquotient 有限维推出整体有限维。
 3. 给出 X.3 不适用于没有全局有限局部自由 resolution 的相干层的原因。

@@ -2,15 +2,9 @@
 
 ## N.0 目标
 
-附录 F 已经把 Dolbeault lemma 作为输入，并说明 Dolbeault resolution 计算上同调。本附录补齐其中的形式层：
-
-1. fine sheaf 的定义。
-2. 光滑形式层为什么是 fine。
-3. fine sheaf 在 paracompact 空间上的高阶上同调为什么消失。
-4. acyclic resolution 为什么计算 derived global sections。
-5. Dolbeault lemma 作为输入时，如何推出 Dolbeault cohomology 计算 sheaf cohomology。
-
-本附录不证明局部 $\bar\partial$-Poincare lemma；那是复分析输入。
+附录 R 证明全纯向量丛的 Dolbeault 复形在层上正合。本附录用 Čech 同伦证明
+光滑形式层无环，再解释如何从这条层解析得到导出全局截面。
+[局部正合的证明](R_dolbeault_local_poincare_details.md)
 
 ## N.1 Fine sheaf
 
@@ -24,7 +18,8 @@ $$
 
 满足：
 
-1. $\operatorname{supp}(\theta_i)\subset U_i$，即若开集 $V$ 与 $U_i$ 不交，则 $\theta_i|_V=0$。
+1. $\operatorname{supp}(\theta_i)\subset U_i$，其中支撑是 $\theta_i$ 茎映射非零
+   的点集的闭包。因此每个 $x\notin U_i$ 都有一个邻域，在其上 $\theta_i$ 为零。
 2. 对每个开集 $V\subset X$ 和 $s\in\mathcal F(V)$，和式
 
    $$
@@ -126,13 +121,16 @@ $$
 
 因此每个 $p>0$ 的 cocycle 都是 coboundary，Cech cohomology 消失。证毕。
 
-**输入定理 N.5（paracompact Cech-sheaf 比较）.** 在 paracompact Hausdorff 空间上，若 sheaf $\mathcal F$ 对每个 locally finite open cover 的 Cech 高阶上同调消失，则
+**输入定理 N.5（paracompact Cech-sheaf 比较）.** 在仿紧 Hausdorff 空间上，沿
+开覆盖细化取 Čech 上同调群的余极限，得到层上同调：
 
 $$
-H^p(X,\mathcal F)=0,\qquad p>0.
+\varinjlim_{\mathfrak U}\check H^p(\mathfrak U,\mathcal F)
+\xrightarrow{\ \sim\ } H^p(X,\mathcal F).
 $$
 
-等价地，fine sheaf 是全局截面函子 $\Gamma(X,-)$ 的 acyclic 对象。
+局部有限开覆盖在这些覆盖中共尾。
+[Demailly，第 IV 章定理 (5.21)，第 211 页](https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf#page=211)
 
 **推论 N.6（fine acyclicity）.** 若 $X$ 是 paracompact Hausdorff 空间，$\mathcal F$ 是 fine sheaf，则
 
@@ -159,10 +157,11 @@ $$
 是 $\mathcal F$ 的 resolution，并且每个 $\mathcal G^q$ 都是 $\Gamma$-acyclic。则自然映射
 
 $$
-R\Gamma(X,\mathcal F)\to\Gamma(X,\mathcal G^\bullet)
+\Gamma(X,\mathcal G^\bullet)\longrightarrow R\Gamma(X,\mathcal G^\bullet)
 $$
 
-是导出范畴中的 quasi-isomorphism。特别地，
+是导出范畴中的同构，且 $R\Gamma(X,\mathcal G^\bullet)\simeq
+R\Gamma(X,\mathcal F)$。特别地，
 
 $$
 H^n(X,\mathcal F)\cong H^n(\Gamma(X,\mathcal G^\bullet)).
@@ -184,7 +183,8 @@ $$
 H^n(\Gamma(X,\mathcal G^\bullet)).
 $$
 
-另一方面，resolution 假设说明 $\mathcal F\to\mathcal G^\bullet$ 是 quasi-isomorphism，因此
+退化后的比较由上面从普通截面到导出截面的自然映射诱导。另一方面，解析
+$\mathcal F\to\mathcal G^\bullet$ 是拟同构，因此
 
 $$
 R\Gamma(X,\mathcal F)
@@ -198,7 +198,7 @@ $$
 
 设 $X$ 是复维数 $n$ 的 paracompact 复流形，$E$ 是全纯向量丛。
 
-**输入定理 N.9（Dolbeault lemma with coefficients）.** 复形
+**定理 N.9（Dolbeault lemma with coefficients）.** 复形
 
 $$
 0\to
@@ -214,7 +214,7 @@ $$
 \to0
 $$
 
-是 $\mathcal O(E)$ 的 resolution。
+是 $\mathcal O(E)$ 的 resolution。见[附录 R 推论 R.5–R.6](R_dolbeault_local_poincare_details.md)。
 
 **定理 N.10（Dolbeault cohomology 计算 sheaf cohomology）.** 在 N.9 的假设下，
 
@@ -224,30 +224,33 @@ H^q(X,\mathcal O(E))
 H^q\left(\Gamma(X,\mathcal A_X^{0,\bullet}(E)),\bar\partial\right).
 $$
 
-**证明.** 由命题 N.3，每个 $\mathcal A_X^{0,q}(E)$ 是 fine sheaf。由推论 N.6，它们是 $\Gamma$-acyclic。输入定理 N.9 给出 $\mathcal O(E)$ 的 resolution。应用定理 N.8，得到结论。证毕。
+**证明.** 由命题 N.3 和推论 N.6，$\mathcal A_X^{0,q}(E)$ 对 $\Gamma$ 无环。
+定理 N.9 给出层解析，故可用定理 N.8。证毕。
 
 ## N.5 与 liquid/analytic 版本的边界
 
-定理 N.10 是经典 sheaf cohomology 结论。第三卷在 condensed/analytic 语境中使用更强陈述：
+**比较 N.11（逐项凝聚化）。** 对紧复流形 $X$ 和全纯向量丛 $E$，记
+$V^\bullet=\Gamma(X,\mathcal A_X^{0,\bullet}(E))$，其各项带光滑 Fréchet 拓扑。
+在第二卷的 Fréchet 实现下，各项的凝聚化是 $p$-liquid。第四章的闭值域定理和
+第二卷的参数提升给出
 
 $$
-R\Gamma(X,\mathcal O(E))
-\simeq
-\Gamma(X,\mathcal A_X^{0,\bullet}(E))
+H^q(\underline{V^\bullet})\simeq\underline{H^q(X,\mathcal O(E))},
 $$
 
-不仅作为复向量空间复形成立，还要作为 liquid 或 analytic 派生范畴中的等价成立。
-
-**输入定理 N.11（condensed/liquid Dolbeault comparison）.** 对第三卷使用的 compact complex manifold 和全纯向量丛，Dolbeault 复形中的 Fréchet 空间及 $\bar\partial$ 算子可提升到 liquid/analytic 范畴，并且 N.10 的 quasi-isomorphism 在该范畴中仍成立。
-
-**边界说明.** 本附录证明 N.10 的 sheaf-theoretic 形式部分；N.11 需要 Clausen-Scholze 的 analytic/liquid 函数空间理论，仍作为外部输入。
+右端取有限维空间的通常拓扑。若解析全局截面由解析结构层另行定义，识别它与该
+Dolbeault 对象还需一条比较等价。
+[第三章比较边界 3.10](03_dolbeault_complexes_and_liquid_modules.md#36-dolbeault-复形凝聚化后的上同调) ·
+[第四章推论 4.7](04_finiteness_of_coherent_cohomology.md#44-有限同调等价于点上的-perfect-复形)
 
 ## N.6 练习
+
+[题解见附录 N](../SOLUTIONS.md#附录-n-2)。
 
 **练习 N.1.** 对实直线上的覆盖 $U_1=(-\infty,1)$、$U_2=(-1,\infty)$，写出 subordinate smooth partition of unity 的构造思路。
 
 **练习 N.2.** 验证命题 N.4 中 $\delta K+K\delta=\operatorname{id}$ 在 $p=1$ 的情形。
 
-**练习 N.3.** 说明为什么 fine sheaf 的直和与直和因子仍是 fine。
+**练习 N.3.** 说明为什么 fine sheaf 的有限直和与直和因子仍是 fine。
 
 **练习 N.4.** 用定理 N.8 证明：若 $0\to\mathcal F\to\mathcal G^0\to\mathcal G^1\to0$ 是 acyclic resolution，则有长正合列截断给出的计算公式。

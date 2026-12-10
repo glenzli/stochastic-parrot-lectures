@@ -9,7 +9,9 @@
 3. 用 Čech 复形计算 $R\Gamma$。
 4. 把计算结果送入 Serre duality、GAGA 或 Riemann-Roch 的公式。
 
-附录 C 已写出 Čech 复形和 acyclic 覆盖的结论，但证明仍过于压缩。本附录给出 Čech-to-derived 谱序列、超上同调和 acyclic 覆盖定理的完整同调代数证明。Cartan B、Dolbeault lemma、椭圆正则性等复几何深层定理仍作为输入；本附录只证明“从局部消失到全局复形计算”的代数部分。
+附录 C 写出 Čech 微分。本附录说明为什么在交集上消去高阶上同调以后，该微分可
+计算导出全局截面。Cartan B 在相干层情形提供交集无环性，附录 R–N 给出全纯
+向量丛的 Dolbeault 解析。
 
 ## I.1 Čech 双复形
 
@@ -72,15 +74,17 @@ $$
 \operatorname{Tot}^\bullet C^{\bullet,\bullet}(\mathfrak U,\mathcal I^\bullet).
 $$
 
-按竖直次数过滤：
+按 Čech 次数，也就是横次数过滤：
 
 $$
-F^q\operatorname{Tot}^n
+F^p\operatorname{Tot}^n
 =
-\bigoplus_{b\ge q}C^{n-b,b}.
+\bigoplus_{a\ge p}C^{a,n-a}.
 $$
 
-在有限覆盖或每个总次数只有有限多个非零项的情形中，这是有界过滤。无限覆盖时需使用乘积总化和收敛条件；第三卷实际使用有限 Stein 覆盖，故本附录采用有限覆盖版本。
+在分级片 $F^p/F^{p+1}$ 上，升高横次数的 $\delta$ 消失，剩下竖直微分
+$(-1)^p d$。因此这条过滤先取竖直上同调。有限覆盖给出有限条 Čech 列，
+每个总次数的过滤有界。
 
 **定理 I.2（Čech-to-derived 谱序列）.** 若 $\mathfrak U$ 是有限开覆盖，则存在第一象限谱序列
 
@@ -115,7 +119,9 @@ $$
 \to\cdots
 $$
 
-正合。于是双复形的水平增广
+正合。[Flasque 层的 Čech 无环性](https://stacks.math.columbia.edu/tag/09SZ)
+
+于是双复形的水平增广
 
 $$
 \Gamma(X,\mathcal I^\bullet)
@@ -200,7 +206,9 @@ $$
 H^q(V,\mathcal H^m(\mathcal K^\bullet))=0,\qquad q>0.
 $$
 
-**定理 I.7（Čech 超上同调计算）.** 若 $\mathfrak U$ 是有限 hyper-acyclic 覆盖，则 Čech 总复形
+**定理 I.7（Čech 超上同调计算）.** 设 $\mathfrak U$ 有限，且对每个有限交
+$V=U_{i_0\cdots i_p}$ 和每个次数 $r$，复形的该项满足
+$H^q(V,\mathcal K^r|_V)=0$ 对 $q>0$ 成立。则逐项取截面的 Čech 总复形
 
 $$
 \operatorname{Tot}^n C^\bullet(\mathfrak U,\mathcal K^\bullet)
@@ -218,16 +226,36 @@ H^n\operatorname{Tot} C^\bullet(\mathfrak U,\mathcal K^\bullet)
 \mathbb H^n(X,\mathcal K^\bullet).
 $$
 
-**证明.** 对双复形先取竖直 cohomology，得到
+**证明.** 对每个 $V$，逐项 $\Gamma(V,-)$ 无环的下有界复形
+$\Gamma(V,\mathcal K^\bullet)$ 计算 $R\Gamma(V,\mathcal K^\bullet)$。这可用
+附录 N 的无环复形比较，按 $\mathcal K^r$ 的次数过滤。取拟同构
+$\mathcal K^\bullet\to\mathcal I^\bullet$，其中 $\mathcal I^\bullet$ 下有界且
+各项内射。开集限制保持内射层，因为它的左伴随零延拓是精确的。于是每个交集上
+的截面复形比较是拟同构。对两边的 Čech 总复形按
+有限个横次数作过滤，逐列使用这些拟同构，得到左侧的比较：
 
 $$
-E_1^{p,m}
-=
-\prod_{i_0<\cdots<i_p}
-\mathcal H^m(\mathcal K^\bullet)(U_{i_0\cdots i_p})
+\operatorname{Tot} C^\bullet(\mathfrak U,\mathcal K^\bullet)
+\xrightarrow{\sim}
+\operatorname{Tot} C^\bullet(\mathfrak U,\mathcal I^\bullet)
+\xleftarrow{\sim}
+\Gamma(X,\mathcal I^\bullet).
 $$
 
-在 hyper-acyclic 假设下，其水平 cohomology 计算 $H^p(X,\mathcal H^m(\mathcal K^\bullet))$。等价地，Čech-to-hyperderived 谱序列在局部高上同调消失后收敛到 $\mathbb H^{p+m}(X,\mathcal K^\bullet)$。由于覆盖有限，过滤有界，谱序列强收敛。总复形即上述 Čech 总复形。证毕。
+右侧是水平增广，由内射层的 Čech 无环性得到拟同构。其左端因此计算超上同调。证毕。
+
+定义 I.6 的条件只涉及上同调层。要看清两种条件的差别，在 $\mathbb P^1$ 上将
+下式的三项放在次数 $0,1,2$：
+
+$$
+\mathcal O(-2)\xrightarrow{(-X_1,X_0)}
+\mathcal O(-1)^{\oplus2}\xrightarrow{(X_0,X_1)}\mathcal O .
+$$
+
+每张标准图上至少有一个坐标非零，故复形在层上正合。于是它的上同调层都为零，
+满足定义 I.6。但取只有 $\mathbb P^1$ 的单开覆盖，逐项截面复形为
+$0\to0\to\mathbb C$，有非零的二次上同调。用定理 I.7 时，应在各交上检查
+每一项的无环性。
 
 ## I.5 Dolbeault 复形的代数后果
 
@@ -237,9 +265,9 @@ $$
 \mathcal A_X^{0,\bullet}(E)
 $$
 
-是 $\mathcal O(E)$ 的 fine resolution，这是第三卷附录 F 的输入定理 F.1。
+是 $\mathcal O(E)$ 的细层解析，局部正合见附录 R，细层性质见附录 N。
 
-**命题 I.8.** 对任意开覆盖 $\mathfrak U$，若每个 $U_{i_0\cdots i_p}$ 上 Dolbeault lemma 成立，则
+**命题 I.8.** 对仿紧 Hausdorff 的复流形 $X$ 及其全纯向量丛 $E$，有
 
 $$
 H^n(X,\mathcal O(E))
@@ -247,7 +275,8 @@ H^n(X,\mathcal O(E))
 H^n\Gamma(X,\mathcal A_X^{0,\bullet}(E)).
 $$
 
-**证明.** fine sheaf 在 paracompact 空间上 acyclic。因此 $\mathcal A_X^{0,\bullet}(E)$ 是 $\mathcal O(E)$ 的 acyclic resolution。sheaf cohomology 可由 acyclic resolution 的全局截面计算。证毕。
+**证明.** 细层在仿紧 Hausdorff 空间上对全局截面无环。因此可用这条解析的全局
+截面复形计算层上同调。证毕。
 
 **命题 I.9.** 若 $\mathfrak U$ 是有限 Stein 覆盖，且所有有限交仍为 Stein，则对相干层 $\mathcal F$，
 
@@ -282,12 +311,14 @@ $$
 1. Čech 双复形的符号和 $D^2=0$。
 2. Čech-to-derived 谱序列。
 3. acyclic 覆盖计算 sheaf cohomology。
-4. hyper-acyclic 覆盖计算超上同调。
+4. 各交上逐项无环时，Čech 总复形计算超上同调。
 5. Stein 覆盖加 Cartan B 推出 Čech 计算。
 
-尚未在本书证明的部分是复几何输入：Cartan A/B、Dolbeault lemma、Grauert finiteness、Serre duality 完美性、GAGA 和 Riemann-Roch。
+一般相干层在 Stein 交集上的无环性使用 Cartan B。
 
 ## 练习
+
+[题解见附录 I](../SOLUTIONS.md#附录-i-1)。
 
 **练习 I.1.** 检查引理 I.1 中总微分符号。如果改用 $D=d+(-1)^q\delta$，写出对应的总复形约定。
 

@@ -44,7 +44,7 @@ $$
 
 ## B.3 解析化的类型检查
 
-设 $(A,\mathcal M)$ 是解析环。公式
+设 $(A,\mathcal M)$ 是交换解析环。公式
 
 $$
 C\otimes_{(A,\mathcal M)}^LD
@@ -69,7 +69,9 @@ $$
 \mathbb Z^\square,
 $$
 
-不是任意选择的 $\underline{\mathbb Z}$。在许多情形下二者容易混淆，因为 $\underline{\mathbb Z}$ 的 solidification 就是 $\mathbb Z^\square$。定义 solid 环时，单位态射应写为
+它是环境范畴中张量单位 $\underline{\mathbb Z}$ 的固化。由于
+$\underline{\mathbb Z}=\mathbb Z^\square[*]$ 已 solid，固化单位给出两者的典范等价。
+定义 solid 环时，单位态射在 solid 范畴内书写为
 
 $$
 \mathbb Z^\square\to R.

@@ -2,6 +2,21 @@
 
 本文件记录第二卷当前数学状态。
 
+## 2026-12-10 修订
+
+- 在第五章证明 Fréchet 满射的 profinite 参数提升，并在附录 P、S、Z 据此
+  由闭值域直接比较上同调。
+- 依 S26 核对 $A^\square=(A,A)^\square$ 与相对解析环的区别，修正 $f_!$
+  的类型，补上仿射直线测度与边界项的计算。
+- 用相容的有限反射局部化与联合零检测重写附录 Y 的 rational 下降证明。
+- 核对 SA26 的 liquid 主定理定位，并收录 RC26 的 light solid 几何参考。
+- 第二轮将解析环的结构定理集中在第三章，第四章用余纤维和伴随计算
+  自由模的解析化。附录 C、E、K、V、X 统一稳定局部化的全移位判别。附录 K
+  补上生成核证明，附录 L 说明已局部的第二变量使原内部 Hom 保持局部。
+- 第五章加入 Cantor 概率测度在各有限商上的质量计算。第八章从紧复流形到点
+  推导对偶公式，再区分伪相干 GAGA 与紧复流形上 Hodge 版 Riemann–Roch 的输入。
+  附录 F 修正 Brown 表示性所作用的源范畴，并给出相对对偶对象公式的取对偶步骤。
+
 ## 当前状态
 
 第二卷已经完成 solid/analytic/liquid 主线输入定理型最终收口版，现有内容包括：
@@ -31,17 +46,18 @@
 23. Fréchet 复形闭值域、局部提升严格性、Fredholm 有限性与 Dolbeault 类型检查。
 24. Solid 主定理包：solid 局部对象、反射局部化、solid 张量、solid 环、solid 模和生成元检验。
 25. Analytic 主定理包：analytic 局部对象、analyticization、analytic 张量、Huber pair、rational localization 和 Čech descent。
-26. Liquid 主定理包：\(p\)-liquid analytic ring、经典空间 membership、严格
+26. Liquid 主定理包：$p$-liquid analytic ring、经典空间 membership、严格
 Fréchet 复形、Fredholm cohomology 和 Dolbeault 类型闭合。
 27. Solid/analytic/liquid 统一闭包定理：四层主线、输入总表、第二卷主线闭包和第三卷接口规则。
 28. 出版级闭包审查：逐项检查 solid、analytic、liquid 主线的定义、输入、证明、边界、接口和练习答案状态。
-29. Solidification 反射存在性证明模块：集合生成局部化、Dirac-to-measure cone 正交、\(K_S\)-局部对象和 Scholze solidification 识别边界。
+29. Solidification 反射存在性证明模块：集合生成局部化、Dirac-to-measure cone 正交、$K_S$-局部对象和 Scholze solidification 识别边界。
 30. Solid 核张量理想性证明模块：张量理想生成元判别、凝聚生成族、profinite 测度张量计算和 Nöbeling 定理的位置。
 31. Analytic localization 证明模块：analytic cone、反射局部化、analyticization 泛性质、analytic tensor 和 solid 特例比较。
-32. Rational descent 证明模块：Čech nerve、mapping space descent、对象 gluing、compact generation descent 和 Huber rational acyclicity 输入。
+32. Rational descent 证明模块：Čech 索引比较、交叠相容的反射局部化、
+有限极限粘合和 Huber rational 联合零检测输入。
 33. 经典空间 liquid 接口模块：拓扑向量空间凝聚化、membership、局部提升
 exactness、Fréchet cohomology 比较、Fredholm perfect 性和 Dolbeault 类型闭合。
-34. Scholze 与 Clausen-Scholze 核心定理图谱：把 condensed、solid、analytic、liquid、\(f_!\)、复几何建模、有限性、对偶、GAGA 和 HRR/GRR 明确列为凝聚数学主线核心。
+34. Scholze 与 Clausen-Scholze 核心定理图谱：把 condensed、solid、analytic、liquid、$f_!$、复几何建模、有限性、对偶、GAGA 和 HRR/GRR 明确列为凝聚数学主线核心。
 
 ## 外部输入定理
 
@@ -68,4 +84,7 @@ exactness、Fréchet cohomology 比较、Fredholm perfect 性和 Dolbeault 类�
 
 ## 当前数学口径
 
-当前版本可作为第二卷 solid/analytic/liquid 主线输入定理型最终收口版使用。solid/analytic/liquid 的核心结构定理以输入定理标注；附录 A 给出证明路线，附录 B 给出类型检查和例子，附录 C-D 进一步补充 Bousfield localization 的形式骨架和输入定理登记表，附录 E-P 把接受输入定理后的范畴论推论、solid 生成核、analytic descent 证明义务、幺半局部化判别、闭结构与内部 Hom、投影公式形式层、Cech descent 形式层、生成元检验、analytic ring 失败模式、presentable localization 正合性和 liquid/Fréchet 分析边界写成完整证明或检查表，附录 Q-T 将三条主线分别收束为主定理包并给出统一闭包，附录 U 完成出版级闭包审查，附录 V-Z 把 Scholze/Clausen-Scholze 核心输入进一步拆成可复核的证明模块，附录 AA 把这些核心定理放入主线图谱：一般范畴论与同调代数部分在书内证明，solid/analytic/liquid 的深层测度、张量、rational acyclicity、realization 和复几何建模仍明确登记为外部输入。本卷不声称替代 Scholze 讲义中的长证明，而是提供定义、范畴语言、基本推论和后续几何应用的接口。
+当前版本按输入定理型教材组织。深层测度构造、solid 张量结构、rational
+局部化的相容性与联合保守性、经典完备空间的 liquid 对象判别及复几何建模见
+附录 D 和 AA 的文献定位。一般局部化、rational 的有限极限粘合与 Fréchet
+闭值域复形的上同调比较在书内证明。

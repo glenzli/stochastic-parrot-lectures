@@ -5,7 +5,7 @@
 第三卷第五章把 Serre duality 标为输入定理，因为配对完美性需要 Hodge theory、椭圆正则性或 Clausen-Scholze 的相干对偶定理。本附录不重证完美性，而是证明以下形式部分：
 
 1. 链级配对与微分相容时，诱导上同调配对。
-2. 有限维复形中的 perfect pairing 等价于导出对偶同构。
+2. 上同调上的完美配对给出导出对偶同构。
 3. $f_!\dashv f^!$ 的 counit 给出 trace map。
 4. 在 $X\to *$ 的情形，Serre duality 可写成 derived Hom 公式。
 
@@ -20,7 +20,7 @@ $$
 C^i\times D^{n-i}\to\mathbb C
 $$
 
-满足相容公式
+要求对 $x\in C^i$、$y\in D^{n-i-1}$ 满足相容公式
 
 $$
 \langle d_Cx,y\rangle^{i+1}
@@ -56,7 +56,7 @@ $$
 
 ## J.2 Perfect pairing 与导出对偶
 
-设 $C^\bullet$ 是有限维有界复形。定义线性对偶复形
+对任意复向量空间复形 $C^\bullet$，定义代数线性对偶复形
 
 $$
 (C^\vee)^k=\operatorname{Hom}_\mathbb C(C^{-k},\mathbb C)
@@ -68,7 +68,7 @@ $$
 d_{C^\vee}(\varphi)=(-1)^{k+1}\varphi\circ d_C
 $$
 
-给出，使得 $H^k(C^\vee)\cong H^{-k}(C)^\vee$。
+给出。线性对偶是反变精确函子，因此 $H^k(C^\vee)\cong H^{-k}(C)^\vee$。
 
 **命题 J.2.** 次数 $n$ 的链级配对等价于复形态射
 
@@ -82,11 +82,16 @@ $$
 \Phi(x)(y)=\langle x,y\rangle
 $$
 
-其中 $x\in C^i$，$y\in D^{n-i}$。配对的符号相容正是 $\Phi$ 与微分交换的条件。反过来，任一复形态射 $\Phi$ 逐次给出 $C^i\to\operatorname{Hom}(D^{n-i},\mathbb C)$，即双线性配对。两种构造互逆。证毕。
+其中 $x\in C^i$，$y\in D^{n-i}$。$\Phi(x)$ 在 $D^\vee$ 中位于 $i-n$ 次。
+在上链约定 $d_{K[-n]}=(-1)^n d_K$ 下，目标微分作用在 $\Phi(x)$ 上的符号是
+$(-1)^n(-1)^{i-n+1}=(-1)^{i+1}$。因此配对的相容式就是 $\Phi$ 与微分交换。
+反过来，任一复形态射 $\Phi$ 逐次给出 $C^i\to\operatorname{Hom}(D^{n-i},\mathbb C)$，
+即双线性配对。两种构造互逆。证毕。
 
-**命题 J.3.** 若 $C^\bullet,D^\bullet$ 有界且各项有限维，则命题 J.2 中的态射为 quasi-isomorphism，当且仅当命题 J.1 的上同调配对对所有 $i$ 都 perfect。
+**命题 J.3.** 若 $C^\bullet,D^\bullet$ 的上同调逐度有限维，则命题 J.2 中的态射
+为拟同构，当且仅当命题 J.1 的上同调配对在每个次数都完美。
 
-**证明.** 对有限维复形，取上同调与线性对偶交换：
+**证明.** 由线性对偶的正合性，
 
 $$
 H^i((D^\bullet)^\vee[-n])
@@ -124,7 +129,8 @@ $$
 
 **命题 J.4.** 该配对满足 J.1 的链级相容公式。
 
-**证明.** 这正是附录 D 命题 D.3。Leibniz 规则给出
+**证明.** 取 $\alpha\in C^i$、$\beta\in D^{n-i-1}$，并沿用命题 D.3 的楔积次序。
+Leibniz 规则给出
 
 $$
 \bar\partial\operatorname{ev}(\alpha\wedge\beta)
@@ -133,7 +139,8 @@ $$
 +(-1)^i\operatorname{ev}(\alpha\wedge\bar\partial\beta).
 $$
 
-在紧无边界 $X$ 上积分 $\bar\partial$-exact 的 $(n,n-1)$ 或相应边界项为零。移项得到符号公式。证毕。
+被求导的形式为 $(n,n-1)$ 型，其 $\partial$ 因型而为零。因此左端是一个
+de Rham 恰当的顶次形式，积分为零。移项得到符号公式。证毕。
 
 **输入定理 J.5（Serre perfectness）.** 上述配对在上同调上 perfect。
 
@@ -154,7 +161,7 @@ $$
 C^\bullet\to(D^\bullet)^\vee[-n].
 $$
 
-由输入定理 J.5 和命题 J.3，该态射是 quasi-isomorphism。证毕。
+第四章给出上同调的有限维性。由输入定理 J.5 和命题 J.3，该态射是拟同构。证毕。
 
 ## J.4 Trace map 与 $f^!$
 
@@ -260,10 +267,14 @@ $$
 
 ## 练习
 
+[题解见附录 J](../SOLUTIONS.md#附录-j-1)。
+
 **练习 J.1.** 检查命题 J.2 中对偶复形微分的符号。
 
-**练习 J.2.** 设 $C^\bullet$ 只在次数 $0$ 非零。说明命题 J.3 退化为普通有限维线性代数中的 perfect pairing。
+**练习 J.2.** 设 $n=0$，且 $C^\bullet,D^\bullet$ 只在次数零非零。说明命题 J.3
+如何变为普通有限维线性代数中的完美配对。
 
-**练习 J.3.** 对 Riemann surface 和线丛 $L$，把推论 J.6 写成 $H^0/H^1$ 的两个对偶同构。
+**练习 J.3.** 对紧 Riemann 曲面及其全纯线丛 $L$，把推论 J.6 写成
+$H^0$ 与 $H^1$ 的两个对偶同构。
 
 **练习 J.4.** 在命题 J.8 的证明中，写出投影公式使用的具体一步。

@@ -1,14 +1,8 @@
 # 第一章：匹配族的机器可检规格
 
-在纸面上，“相容局部截面唯一粘合”只有一句话；在 proof assistant 中，覆盖的索引
-类型、纤维积投影、两条限制映射、空覆盖和 universe 层级都必须显式存在。最合适的
-起点不是列举可以形式化的名词，而是选一个核心命题，把输入数据拆到每个中间对象都有
-确定类型。本章选择有限覆盖的 sheaf 等化子，并用三点集合的二元覆盖完整执行一次。
-
-这些规格不绑定某个 Lean 版本。它们描述的是可直接翻译到范畴论库的数学接口：
-Cover 提供有限态射族，Match 提供相容截面的 subtype，glue 提供逆映射，最终输出一个
-等化子或 limit 证明。紧 Hausdorff 可表 sheaf 的连续性与一般基站点比较则在这个接口
-之上逐层加入。
+设 $\{0,1\}$ 与 $\{1,2\}$ 上各有一个函数，二者在 $\{1\}$ 上相同。要把这个粘合
+写进证明器，可先构造“满足相容条件的函数对”，再给限制与粘合两个互逆映射。
+本章用这个三点例子说明哪些类型与等式需要写明，并指出 Mathlib 中对应的层条件。
 
 ## 1.1 输入数据与大小层级
 
@@ -26,27 +20,28 @@ $p_i:U_i\to U$，以及该族属于给定预拓扑的证明。
 
 $$
 \begin{matrix}
-U_{ij}&\xrightarrow{\pi_j}&U_j\\
-\downarrow\pi_i&&\downarrow p_j\\
+U_{ij}&\xrightarrow{\pi_2}&U_j\\
+\downarrow\pi_1&&\downarrow p_j\\
 U_i&\xrightarrow{p_i}&U .
 \end{matrix}
 $$
 
-机器证明必须记录这不是任意交换方块，而是 pullback；否则后续共同限制没有稳定类型。
+相容性依赖这两条投影，即使 $i=j$ 也仍有两个投影。记录拉回的泛性质后，给定
+两条到 $U$ 复合相同的箭头，就能沿唯一的箭头进入交对象。
 
 空索引 $I=\varnothing$ 也要保留。若空族覆盖初对象 $0$，sheaf 条件将强制
 $F(0)$ 为单点集合，不能用“覆盖非空”的实现悄悄删掉。
 
 ## 1.2 匹配族与 restriction 映射
 
-**定义 1.1.** 覆盖 $\mathcal U=(U_i\to U)_{i\in I}$ 的匹配族集合为
+**定义 1.1.** 覆盖 $\mathfrak U=(U_i\to U)_{i\in I}$ 的匹配族集合为
 
 $$
-\operatorname{Match}_F(\mathcal U)
+\operatorname{Match}_F(\mathfrak U)
 =
 \left\{
 (s_i)\in\prod_iF(U_i):
-F(\pi_i)(s_i)=F(\pi_j)(s_j)
+F(\pi_1)(s_i)=F(\pi_2)(s_j)
 \text{ in }F(U_{ij})\ \forall i,j
 \right\}.
 $$
@@ -54,15 +49,15 @@ $$
 预层函子性给 restriction
 
 $$
-\rho:F(U)\longrightarrow\operatorname{Match}_F(\mathcal U),
+\rho:F(U)\longrightarrow\operatorname{Match}_F(\mathfrak U),
 \qquad
 s\longmapsto(F(p_i)(s))_i.
 $$
 
 它确实落在 matching subtype，因为
-$p_i\pi_i=p_j\pi_j$，施加反变函子后两条复合限制相等。
+$p_i\pi_1=p_j\pi_2$，施加反变函子后两条复合限制相等。
 
-**命题 1.2.** $F$ 在覆盖 $\mathcal U$ 上满足 sheaf 条件，当且仅当 $\rho$ 为双射。
+**命题 1.2.** $F$ 在覆盖 $\mathfrak U$ 上满足 sheaf 条件，当且仅当 $\rho$ 为双射。
 
 **证明.** 若满足 sheaf 条件，每个匹配族有唯一粘合 $s\in F(U)$；令
 $\operatorname{glue}$ 把匹配族送到该 $s$。粘合的限制条件给
@@ -77,7 +72,7 @@ $\operatorname{glue}\circ\rho=\operatorname{id}$，所以 $\rho$ 双射。
 恒等、restriction 后再 glue 为恒等。最后两项比直接操作“唯一存在”更容易被后续
 等化子证明复用。
 
-## 1.3 Worked example：三点集合的二元覆盖
+## 1.3 三点集合上的限制与粘合
 
 在有限集合范畴中取
 
@@ -87,7 +82,7 @@ U_0=\{0,1\},\qquad
 U_1=\{1,2\},
 $$
 
-覆盖态射为包含。对固定集合 $T$，取可表预层
+覆盖态射为包含。对固定有限集合 $T$，取可表预层
 
 $$
 h_T(A)=\operatorname{Map}(A,T).
@@ -117,13 +112,16 @@ T^3
 T^2\times_TT^2.
 $$
 
-若输入在交点不相容，即 $f_0(1)\ne f_1(1)$，则它不属于
-$\operatorname{Match}$，粘合函数不存在。这一失败不是程序异常，而是等化子排除的
-数学分支。
+左边一份 $T$ 对应 $U$ 中的一个点。右边的纤维积比较第一个函数的第二坐标与
+第二个函数的第一坐标，因为它们都记录点 $1$ 的取值。
+
+若 $f_0(1)\ne f_1(1)$，便无法构造匹配族所需的相等证明。第二章将检查含非单态射的
+覆盖，此时同一个覆盖项上的函数还需要在自己的二重纤维积上相容。
 
 ## 1.4 等化子的范畴表述
 
-若目标范畴 $\mathcal E$ 有有限极限，集合乘积可替换为 $\mathcal E$ 中乘积。两条箭头
+若目标是有有限极限的普通范畴 $\mathcal E$，集合乘积可替换为 $\mathcal E$ 中的乘积。
+两条箭头
 
 $$
 \prod_iF(U_i)
@@ -131,41 +129,22 @@ $$
 \prod_{i,j}F(U_{ij})
 $$
 
-分别由 $\pi_i$ 和 $\pi_j$ 的限制诱导。命题 1.2 的输出可表成：
-$F(U)$ 连同 $\rho$ 是这对箭头的 equalizer cone，亦即一个 limit 的普遍性证明。
-
-这个版本需要目标范畴的有限乘积和等化子。若只假设集合值，标准范畴结构自动提供；
-若目标是阿贝尔群、链复形或谱，则必须在相应范畴中实例化 limit，并决定使用严格等化子
-还是 homotopy limit。第八章解释谱值时为何需后者。
+分别由两个投影的限制诱导。限制映射 $F(U)\to\prod_iF(U_i)$ 给出一个锥。
+层条件要求这个锥是极限锥。对谱值对象应使用整条 Čech 图的极限，
+见[第八章](08_catalogue_and_open_problems.md)。
 
 ## 1.5 紧 Hausdorff 可表对象的新增义务
 
-把例 1.3 从有限集合换成 $\mathbf{CHaus}$ 后，逐点粘合仍给集合映射，但连续性需要
-额外证明。对有限联合满射覆盖 $S_i\to S$，令
-
-$$
-q:\coprod_iS_i\to S.
-$$
-
-源紧、目标 Hausdorff，所以 $q$ 是闭满射，因而为 quotient map。匹配族
-$f_i:S_i\to T$ 合成连续映射
-$g:\coprod_iS_i\to T$；匹配条件说明 $g$ 在 $q$ 的纤维上常值，故唯一因子化为集合
-映射 $f:S\to T$。由 quotient map 的定义，$g=fq$ 连续推出 $f$ 连续。输出即
-
-$$
-h_T(S)\xrightarrow{\sim}\operatorname{Match}_{h_T}(\mathcal U).
-$$
-
-这里需分别形式化有限余并紧、紧集在 Hausdorff 空间中闭、闭满射为 quotient，以及
-matching 等价于纤维上常值。任何一项缺失，都只能得到集合值粘合，不能得到
-$\mathbf{CHaus}$ 中态射。
+对紧 Hausdorff 空间的有限联合满射族 $S_i\to S$，令
+$q:\coprod_iS_i\to S$。[第二章命题 2.3.1](02_site_and_sheaf_computations.md#23-可表-sheaf-的检查)
+的证明可拆成四项。先证明有限余并紧，再证明 $q$ 由紧性和 Hausdorff 性而闭，
+从而是商映射。把匹配族合成余并上的连续函数并检验它在 $q$ 的纤维上常值，
+最后沿商映射得到唯一连续函数 $S\to T$。其中第三项只需在底层集合上检验相等。
 
 ## 1.6 基站点比较的可复用分解
 
-对全忠实 $i:\mathcal D\hookrightarrow\mathcal C$，restriction 要成为 sheaf 范畴
-等价，至少需要：$\mathcal D$-对象覆盖每个 $\mathcal C$-对象；覆盖拉回和交对象仍可
-由 $\mathcal D$ 覆盖；任意两个选择有共同细化。机器证明可用切片范畴上的右 Kan
-延拓组织：
+在[第一卷附录 B](../volume-1/B_site_comparison_theorem.md)的覆盖稠密判据中，
+全子站点 $\mathcal D\hookrightarrow\mathcal C$ 的延拓由切片范畴上的极限给定
 
 $$
 \widetilde H(U)
@@ -173,31 +152,48 @@ $$
 \varprojlim_{(D\to U)\in(\mathcal D/U)^{op}}H(D).
 $$
 
-稳定基与共同细化使这个极限可由任一 $\mathcal D$-覆盖上的 matching equalizer
-计算。先证明切片索引的大小合法，再由复合函子
-$\mathcal D/V\to\mathcal D/U$ 定义 restriction，继而证明复合覆盖上的 matching
-同时计算 $\widetilde H(U)$ 和各 $\widetilde H(U_a)$ 的粘合。最后构造 restriction 与
-延拓的 unit/counit。第二章给出有限稳定基版本的数学证明，附录 A 与 F 保留逐引理规格。
+形式化时先固定切片索引的 universe，再由复合函子 $\mathcal D/V\to\mathcal D/U$
+给出限制。对于不在 $\mathcal D$ 中的交对象，匹配由交对象上的 $\mathcal D$-覆盖
+检测。此时直接写 $H(D_i\times_U D_j)$ 会越出 $H$ 的定义域。
 
-大小失败会首先出现在切片范畴 $\mathcal D/U$：若站点不是小范畴，以上极限未必落在当前
-universe。对 $\mathbf{CHaus}$ 必须先固定 universe 和小骨架。Gleason、Nöbeling 及
-solid 张量等深层定理则应作为具有完整类型的外部参数接入，不能用未证明公理混在
-等化子基础层中。
+## 1.7 Mathlib 中已有的构件
 
-## 1.7 从规格到下一次计算
+以 2026 年 12 月可查的 Mathlib 文档为准。`Mathlib.Condensed.Basic` 在
+`CompHaus` 的 coherent topology 上定义 `Condensed`，并通过 Lean 的 universe
+层级管理对象大小。`Mathlib.Condensed.Equivalence` 已给出 `CompHaus`、
+`Profinite` 与 `Stonean` 上 coherent 层的比较，目标范畴需要相应索引形状的
+极限。[卷一命题 3.2A](../volume-1/03_condensed_sets.md#把覆盖族合成一个满射)
+证明了有限不交并和单个满射这两项检验足以验证紧 Hausdorff 测试站点的层条件。
+对应的 Mathlib 构造是 `Condensed.ofSheafCompHaus`。Nöbeling 定理可在
+`LocallyConstant.freeOfProfinite` 查到。
 
-匹配族 subtype、restriction、glue 与两个逆律构成最小可复用单元。第二章会把它用于
-集合值和阿贝尔群值 sheaf、Čech 微分、可表凝聚对象及基子站点比较；第三章再把同样的
-“输入分解、构造复形、取同调”结构用于 Ext 与 Tor。形式化的价值由这些中间对象能否
-独立复用决定，而不是由名词覆盖数量决定。
+`LightCondensed` 使用另一测试站点 `LightProfinite`。当前
+`Mathlib.Condensed.Solid` 文档说明 `CondensedMod.IsSolid` 的谓词对一般系数
+环仍有定义问题。在复用这些声明前，应核对站点、系数与定理假设。上面列的是已有库的
+构件，本章对具体涵盖范围的核对依据是[资料表](SOURCES.md)中的公开声明文档。
 
 ## 练习
 
-**练习 1.1.** 对例 1.3 写出 $\rho$ 和 $\operatorname{glue}$ 的两个复合，逐点验证
+[查看本章解答](SOLUTIONS.md#第一章)
+
+<div data-mb-exercise="v4-1-1">
+
+**练习 1.1.** 对[三点集合的算例](#13-三点集合上的限制与粘合)写出 $\rho$ 和
+$\operatorname{glue}$ 的两个复合，逐点验证
 它们为恒等映射。
+
+</div>
+
+<div data-mb-exercise="v4-1-2">
 
 **练习 1.2.** 在空族覆盖初对象 $0$ 的情形计算
 $\operatorname{Match}_F(\varnothing)$，推出 sheaf 必须满足 $F(0)\cong *$。
 
-**练习 1.3.** 把第 1.5 节证明拆成四个引理，并为每个引理列出定义域、值域和唯一使用
-的拓扑假设。
+</div>
+
+<div data-mb-exercise="v4-1-3">
+
+**练习 1.3.** 按第 1.5 节的四步写出各步的输入和输出，指出有限性、紧性、
+Hausdorff 性和商拓扑分别用在哪一步。
+
+</div>

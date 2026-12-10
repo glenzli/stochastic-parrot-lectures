@@ -2,15 +2,10 @@
 
 ## E.0 目标
 
-正文第九至第十一章使用了 sheaf of modules 的标准代数：张量积、内部 Hom、右正合性以及派生张量。本附录把这些事实集中列出，避免正文中每次都重新建立一般理论。
-
-本附录的环境是一个 Grothendieck topos $\mathcal E$。在本书中主要取
-
-$$
-\mathcal E=\mathbf{CondSet}
-$$
-
-或某个站点上的 sheaf topos。
+本附录在有纤维积的小站点 $(\mathcal C,J)$ 上工作，记
+$\mathcal E=\operatorname{Sh}(\mathcal C,J)$。正文使用的例子是
+$\mathcal E=\mathbf{CondSet}$。从模态射在切片上的取值构造内部 Hom，再由其
+张量伴随证明右正合性。
 
 ## E.1 环对象与模对象
 
@@ -40,29 +35,11 @@ $$
 
 **定理 E.3.** $R\text{-}\mathbf{Mod}(\mathcal E)$ 是 Grothendieck 阿贝尔范畴。特别地，它有所有小极限和小余极限、filtered colimits 正合，并有生成元。
 
-**证明.** 先在预层 $R$-模范畴中逐对象构造 kernel、cokernel、极限和余极限。预层模范畴是函子范畴，因此是 Grothendieck 阿贝尔范畴。
-
-令 $a$ 表示 sheafification。对 sheaf 模态射 $f:M\to N$，kernel 已经是 sheaf，且逐对象计算：
-
-$$
-(\ker f)(U)=\ker(M(U)\to N(U)).
-$$
-
-cokernel 则是预层 cokernel 的 sheafification：
-
-$$
-\operatorname{coker}_{\operatorname{Sh}}(f)=a(\operatorname{coker}_{\operatorname{PSh}}(f)).
-$$
-
-sheafification 是左伴随，所以保持余极限；同时在阿贝尔群值 sheaf 情形中它是正合函子。于是 cokernel、image、coimage 的通常比较同构从预层模范畴传到 sheaf 模范畴，得到阿贝尔性。
-
-filtered colimits 在预层中逐对象计算且正合；sheafification 保持 colimit 并正合，因此 sheaf 模范畴中 filtered colimits 正合。生成元可取站点对象 $U$ 对应的自由模
-
-$$
-R[h_U]
-$$
-
-的集合族：若 $M\ne0$，则存在 $U$ 和 $s\in M(U)$ 非零，$s$ 对应一个非零态射 $R[h_U]\to M$。故 $R\text{-}\mathbf{Mod}(\mathcal E)$ 是 Grothendieck 阿贝尔范畴。证毕。
+**证明.** 命题 H.11 从预层模和层化构造该范畴。核及小极限逐对象计算，
+因为它们直接满足层条件。余核和小余极限先在预层模中计算再层化。
+证明还说明底层阿贝尔群层反映短正合列。生成元由表示各测试对象取值的自由层模
+取直和得到。[模范畴构造](H_exact_sheafification_and_derived_tools.md#h4-sheaf-模与投射平坦分解)
+证毕。
 
 **命题 E.4.** 一个 $R$-模态射
 
@@ -70,9 +47,13 @@ $$
 M\to N
 $$
 
-是单射、满射或同构，当且仅当在站点的覆盖意义下局部满足相应性质。若站点有足够多的投射测试对象，例如极不连通对象，则可在这些对象上检测。
+是单射、满射或同构，当且仅当在站点的覆盖意义下局部满足相应性质。
+在凝聚站点的情形，可以在极不连通测试对象上取值检测这三种性质。
 
-**证明.** 单射由 kernel 为零检测，满射由 cokernel 为零检测。同构等价于 kernel 与 cokernel 同时为零。若 sheaf $K$ 为零，则任意对象上截面为零；反过来，若每个截面在某个覆盖上局部为零，则由 sheaf 的 separated 性可知该截面为零。因此零对象、kernel 和 cokernel 都可局部检测。若站点有覆盖基，只需在覆盖基对象上检测。证毕。
+**证明.** 单射等价于逐对象的核为零。对满射，预层余核中 $n\in N(U)$ 的类
+在余核层中为零，当且仅当该类在某个覆盖上为零，见引理 H.5。这正是局部提升。
+同构同时要求这两个条件。在凝聚站点上可取极不连通覆盖，并利用分裂把局部提升
+变成在极不连通对象上的全局提升。分离性沿这类覆盖检测核。证毕。
 
 ## E.3 张量积
 
@@ -108,34 +89,21 @@ $$
 
 是左伴随，因此保持所有余极限。特别地，它右正合。
 
-**证明.** 由定义，$M\otimes_R-$ 左伴随于内部 Hom 函子 $\mathcal Hom_R(M,-)$。左伴随保持余极限；在阿贝尔范畴中保持 cokernel 等价于右正合。证毕。
+**证明.** 下节命题 E.8 构造右伴随 $\mathcal Hom_R(M,-)$。左伴随保持余核，
+于是这个加性函子右正合。证毕。
 
 ## E.4 内部 Hom
 
-**定义 E.7.** 对 $R$-模 $M,N$，内部 Hom
-
-$$
-\mathcal Hom_R(M,N)
-$$
-
-是满足
-
-$$
-\operatorname{Hom}_R(P,\mathcal Hom_R(M,N))
-\cong
-\operatorname{Hom}_R(P\otimes_R M,N)
-$$
-
-的 $R$-模。
-
-在站点语言中，它可描述为
+**定义 E.7.** 对 $R$-模 $M,N$，内部 Hom 预层定义为
 
 $$
 U\mapsto
 \operatorname{Hom}_{R|_U}(M|_U,N|_U),
 $$
 
-并带有自然 sheaf 结构。
+这里 $R|_U,M|_U,N|_U$ 是在切片站点 $\mathcal C/U$ 上的限制。
+沿 $V\to U$ 的限制进一步限制到 $\mathcal C/V$。每个 $R(U)$ 的元素通过
+在切片对象 $W\to U$ 上限制来作用于相应的模态射。
 
 **命题 E.8.** 对任意 $M,N,P$，有自然伴随同构
 
@@ -147,18 +115,16 @@ $$
 
 因此 $R\text{-}\mathbf{Mod}(\mathcal E)$ 是闭对称幺半范畴。
 
-**证明.** 由定义，
+**证明.** 先检查 $\mathcal Hom_R(M,N)$ 是层。给定覆盖 $\{U_i\to U\}$ 和相容的
+局部模态射，任取 $V\to U$ 与 $m\in M(V)$。在每个 $V\times_UU_i$ 上作用于
+限制后的 $m$，所得 $N$-截面彼此相容，因而唯一粘合。对 $m$ 的线性和对 $V$
+的自然性都可用粘合唯一性检验。这样得到从 $M|_U$ 到 $N|_U$ 的唯一模态射。
+
+给定 $\alpha:P\otimes_R M\to N$，对每个 $U$ 和 $s\in P(U)$ 得到 $R|_U$-线性映射
 
 $$
-\mathcal Hom_R(M,N)(U)
-=
-\operatorname{Hom}_{R|_U}(M|_U,N|_U).
-$$
-
-给定 $\alpha:P\otimes_R M\to N$，对每个 $U$ 和 $s\in P(U)$，得到 $R|_U$-线性映射
-
-$$
-M|_U\to N|_U,\qquad m\mapsto \alpha(s\otimes m).
+M|_U\to N|_U,\qquad m\in M(V)\longmapsto\alpha_V(s|_V\otimes m)
+\quad(V\to U).
 $$
 
 这定义了 $P\to\mathcal Hom_R(M,N)$。反向地，给定 $\beta:P\to\mathcal Hom_R(M,N)$，用 evaluation
@@ -179,15 +145,41 @@ $$
 
 是正合函子。
 
-**命题 E.10.** 若 $F$ 是形如 $R[\underline S]$ 的自由 $R$-模，且 $\underline S$ 是投射测试对象生成的自由凝聚集合，则 $F$ 是平坦的。
+**命题 E.10.** 若 $X$ 是集合值 sheaf，则自由 $R$-模 $R[X]$ 平坦。
 
-**证明.** 自由模上的张量积满足
+**证明.** 令 $P(U)=R(U)^{(X(U))}$ 为以 $X(U)$ 为基的自由 $R(U)$-模。
+逐对象的自由模泛性质表明，$P$ 的 sheafification 正是 $R[X]$。
+张量积与 sheafification 相容，所以 $R[X]\otimes_R M$ 是预层
 
 $$
-R[\underline S]\otimes_R M\simeq M[\underline S],
+U\longmapsto P(U)\otimes_{R(U)}M(U)
+\cong M(U)^{(X(U))}
 $$
 
-即按 $\underline S$ 取自由扩张。若 $\underline S$ 来自投射测试对象，则 $M[\underline S]$ 可由在该测试对象上取截面描述；取值函子正合，故该函子保持 kernel 和 cokernel。于是 $R[\underline S]\otimes_R-$ 正合，$R[\underline S]$ 平坦。证毕。
+的 sheafification。这里用到双线性映射的局部粘合。取任意 sheaf $N$，
+给定自然的 $R(U)$-双线性映射族 $P(U)\times M(U)\to N(U)$。把第一变量的
+sheaf 截面局部写成 $P$ 的截面。两个局部表示在交叠上经细化相等，所以它们的
+双线性像唯一粘合。这就得到扩张后的双线性映射及所需的张量泛性质，
+参见 [Stacks Lemma 18.26.1](https://stacks.math.columbia.edu/tag/0GMW)。
+
+若 $M\to N$ 是单射，则每个 $M(U)\to N(U)$ 单射，取直和后仍单射。
+正合 sheafification 保持此单射。因此 $R[X]\otimes_R-$ 保持单射，再用右正合性
+得平坦性。证毕。
+
+**推论 E.10A（平坦分解）.** 每个 $R$-模都有由自由 $R$-模组成的分解，且投射
+$R$-模平坦。任意有界上平坦复形都是 K-flat。
+
+**证明.** 对 $M$ 取其底层集合值 sheaf $X$，则
+$R[X]\to M$ 在每个 $U$ 上将生成元 $[m]$ 送到 $m$，故为满射。
+对核反复作此构造得到自由分解。若 $M$ 投射，该满射分裂，$M$ 是平坦对象的直和
+因子，故也平坦。
+
+对一个有界平坦复形 $F^\bullet$，用保留次数 $n\ge a$ 的子复形
+逐次降低 $a$，每一步的商是置于单个次数的平坦模。
+这些短正合列逐次分裂，和无同调复形张量后仍给出短正合列。由于单个平坦模保持
+无同调性，长正合列给出有界复形的 K-flat 性。有界上平坦复形是这些有界子复形的
+滤过并。张量与总复形中的直和保持余极限，而滤过余极限正合，所以整个复形也
+K-flat。证毕。
 
 **定理 E.11.** 导出范畴
 
@@ -207,7 +199,7 @@ $$
 H^0(M\otimes_R^L N)=M\otimes_R N
 $$
 
-当 $M,N$ 置于次数 $0$ 且没有高 Tor 贡献时。
+当 $M,N$ 均置于次数 $0$ 时成立。
 
 **证明.** 附录 H 命题 H.11 说明 $R\text{-}\mathbf{Mod}(\mathcal E)$ 是 Grothendieck 阿贝尔范畴。由附录 H 输入定理 H.13，每个复形有 K-flat 替换。对 $M^\bullet,N^\bullet$，取 K-flat 替换 $P^\bullet\to M^\bullet$，定义
 
@@ -215,7 +207,10 @@ $$
 M^\bullet\otimes_R^LN^\bullet=P^\bullet\otimes_RN^\bullet.
 $$
 
-附录 H 命题 H.15 证明该定义与替换选择无关。因此得到导出范畴上的双函子 $-\otimes_R^L-$。若 $M,N$ 集中在次数 $0$，则第零同调是右正合函子 $-\otimes_RN$ 的第零左导出，等于普通张量积；高同调正是相应 Tor 项。证毕。
+附录 H 命题 H.15 及其后的态射构造证明 $-\otimes_R^L-$ 在导出范畴上
+给出双函子。若 $M,N$ 集中在次数 $0$，由推论 E.10A 可用非正次数的
+自由分解计算。其第零上同调是 $P^{-1}\otimes_RN\to P^0\otimes_RN$ 的余核，
+由右正合性等于 $M\otimes_R N$。证毕。
 
 ## E.6 Tor 群
 

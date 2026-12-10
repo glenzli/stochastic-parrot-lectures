@@ -30,7 +30,8 @@ $$
 
 是 Stein 开集的覆盖，且 $U_{12}$ Stein。
 
-**输入定理 AG.4（二开加性 Cousin 分裂）.** 对 Stein 空间上相干层 $\mathcal F$，若 $c\in\Gamma(U_{12},\mathcal F)$ 是交叠截面，则在可允许的 Stein 细化后，存在
+**输入定理 AG.4（二开加性 Cousin 分裂）.** 对上述固定的二开 Stein 覆盖，若
+$\mathcal F$ 是 Stein 空间 $U$ 上的相干层，$c\in\Gamma(U_{12},\mathcal F)$ 是交叠截面，则存在
 
 $$
 b_1\in\Gamma(U_1,\mathcal F),\qquad b_2\in\Gamma(U_2,\mathcal F)
@@ -48,7 +49,8 @@ $$
 
 ## AG.3 高阶消没
 
-**输入定理 AG.6（Leray-Cartan covering refinement）.** Stein 空间存在 Stein 开覆盖基，使每个有限交 Stein，并且每个高阶 Čech cocycle 可通过有限次二开 Cousin 分裂和细化降为 coboundary。
+**输入定理 AG.6（Leray-Cartan covering refinement）.** 在 Stein 空间上，对相干层
+的每个正次 Čech cocycle，存在一个 Stein 开细化，使该 cocycle 拉回后成为边界。
 
 **定理 AG.7（Cartan B 机制）.** 若 $U$ 是 Stein 空间，$\mathcal F$ 相干，则
 
@@ -57,7 +59,9 @@ H^q(U,\mathcal F)=0
 \qquad(q>0).
 $$
 
-**证明.** 取 Stein Leray 覆盖基。任意 sheaf cohomology 类可由某个 Stein 覆盖上的 Čech cocycle 表示。由 AG.6，经过 Stein 细化，该 cocycle 成为 coboundary。因此它在细化 direct limit 中为零。证毕。
+**证明.** 仿紧 Hausdorff 空间的层上同调等于开覆盖的 Čech 上同调沿细化的余极限。
+Stein 开覆盖在所有开覆盖中共尾，故任一类可用某个 Stein 覆盖上的 Čech cocycle
+表示。由 AG.6，在某个细化上它成为边界，因而在余极限中为零。证毕。
 
 ## AG.4 Cartan A 的推导接口
 
@@ -79,7 +83,8 @@ $$
 \Gamma(U,\mathcal F)\to\Gamma(U,\mathcal Q)
 $$
 
-满射。取提升即可得到全局截面在 $x$ 处实现给定 germ。
+满射。取提升可在 $x$ 处实现给定的有限 jet。特别地，选取一组剩余类的零阶 jet
+并提升，由 Nakayama 引理得到茎的生成元，见 AB.8。
 
 ## AG.5 与 Dolbeault 方法的关系
 

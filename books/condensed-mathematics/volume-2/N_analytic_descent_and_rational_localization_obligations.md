@@ -111,25 +111,23 @@ $$
    $$
    M_i|_{U_{ij}}\simeq M_j|_{U_{ij}};
    $$
-3. 三重交叠上的 cocycle 条件。
+3. 三重及更高交叠上的相容同伦。
 
-**证明.** totalization 的 $0$ 层是各 $U_i$ 上对象，$1$ 层记录交叠相容，$2$ 层记录 cocycle。N.5 断言全局范畴等价于该 cosimplicial diagram 的 totalization。证毕。
+**证明.** totalization 的 $0$ 层是各 $U_i$ 上对象，$1$ 层记录交叠等价，
+其余层记录高阶相容。N.5 把全局范畴等同于全部这些数据组成的极限。证毕。
 
-**命题 N.9（态射 descent）.** 在 N.5 下，态射空间满足 equalizer 公式
+**命题 N.9（态射 descent）.** 在 N.5 下，态射空间满足
 
 $$
 \operatorname{Map}(M,N)
 \simeq
-\operatorname{Eq}\left(
-\prod_i\operatorname{Map}(M_i,N_i)
-\rightrightarrows
-\prod_{i,j}\operatorname{Map}(M_{ij},N_{ij})
-\right)
+\operatorname{Tot}\operatorname{Map}_{D(U_\bullet)}
+(M|_{U_\bullet},N|_{U_\bullet}).
 $$
 
-在二截断相容已足以描述映射空间的情形成立；一般情形由全 cosimplicial totalization 给出。
-
-**证明.** 映射空间由 totalization 中 mapping object 的 limit 计算。写出 cosimplicial limit 的前两级即得 equalizer 公式；高阶相容由完整 totalization 保证。证毕。
+**证明.** 在一个极限范畴中，相容对象之间的映射空间由所有分量的映射空间取极限。
+对 Čech 图表应用即得。有限覆盖也可按附录 Y 命题 Y.1a 改写为有限交叠的极限。
+证毕。
 
 ## N.5 Huber pair 使用边界
 
@@ -137,14 +135,14 @@ $$
 
 1. rational subset 诱导 analytic ring localization；
 2. finite rational cover 满足 descent；
-3. coherent 或 perfect 对象可由 rational cover 检查；
-4. $f_!$、投影公式和对偶构造与 rational descent 相容。
+3. 若限制保持紧性，则有限 rational 覆盖可检测紧性，见命题 R.16。
 
-其中 1-2 是 N.4-N.5 的实质输入；3-4 是在稳定范畴、紧生成和投影公式输入下的形式后果。
+相干对象的检测和 $f_!$ 的几何构造需引用对应定理。离散 Huber pair 的
+下降论证见附录 Y，有限型仿射的 $f_!$ 见第七章。
 
 ## 练习
 
 1. 证明 N.6 中 associativity 约束来自普通张量积的 associativity。
 2. 写出二开 rational cover 的对象粘合数据。
 3. 说明 N.9 中为什么一般要保留高阶 totalization。
-4. 解释 analytic ring descent 与普通 sheaf descent 的差别。
+4. 解释 rational cover 上解析模范畴的下降与普通 sheaf descent 的差别。

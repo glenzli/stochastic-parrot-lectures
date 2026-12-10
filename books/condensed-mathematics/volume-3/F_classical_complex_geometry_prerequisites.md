@@ -32,7 +32,8 @@ $$
 
 是 $\mathcal O(E)$ 的 resolution。换言之，该复形在正次数处 exact，零次 kernel 为全纯截面。
 
-**本书不证明的部分.** 局部 $\bar\partial$-Poincaré lemma 所需的一变量 Cauchy-Green 基本解估计。其 sheaf 正合推导和 polydisc 同伦骨架见附录 R。
+第三章使用的局部结论可由一变量 Cauchy–Green 公式和逐变量消元证明。
+[附录 R](R_dolbeault_local_poincare_details.md)
 
 **本书证明的推论 F.2.** 若 $X$ 是 paracompact 复流形，则
 
@@ -56,7 +57,7 @@ $$
 \mathcal F_x
 $$
 
-的像生成 $\mathcal F_x$。
+是满射。
 
 **输入定理 F.4（Cartan B）.** 若 $U$ 是 Stein 空间，$\mathcal F$ 是相干解析层，则
 

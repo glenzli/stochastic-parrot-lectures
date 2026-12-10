@@ -1,15 +1,8 @@
 # 第十三章：固体张量积
 
-两个 solid 对象在 $\mathbf{CondAb}$ 中取普通张量后，不必仍满足测度延拓条件；换言之，
-solid 子范畴对旧张量并非先验闭合。若希望在其中谈环、模和派生代数，乘法必须先使用
-第九、十一章的普通或派生张量，再施加第十二章的固化反射。这个“张量后局部化”的
-次序由泛性质决定，不能用逐点无限乘积的张量公式替代。
-
-我们据此定义 $M\otimes^\square N$ 与
-$M\otimes^{L,\square}_{\mathbb Z}N$，并精确标出对称幺半结构和自由 solid 对象乘法
-公式所依赖的 Scholze 输入定理。有限离散空间提供可直接核对的模型，固体环与固体模
-则展示该结构的代数用途；实分析为何仍超出 solid 完成化，将成为第十四章引入 analytic
-ring 的动机。
+将两个可数整数乘积作普通张量，一个截面只能给出有限个秩一矩阵的和。
+固化后的张量还含有无限单位矩阵。第 13.3 节用这一算例说明为何定义固体张量时要
+先在凝聚范畴作张量，再作固化。
 
 ## 13.1 完备张量积
 
@@ -33,15 +26,17 @@ M\otimes_{\mathbb Z}^{L,\square}N
 (M\otimes_{\mathbb Z}^{L}N)^{L\square},
 $$
 
-其中 $(-)^{L\square}$ 是固化函子的左导出函子。
+其中 $(-)^{L\square}$ 是派生固化函子，即
+$D(\mathbf{Solid})\hookrightarrow D(\mathbf{CondAb})$ 的左伴随。
+该反射的存在及其与普通固化的比较使用 S26 Theorem 5.8(ii)。
 
 **注 13.2.** 这个定义表达了“先张量，再完备化”的思想。普通张量积可能离开固体范畴，因此需要再固化。
 
 ## 13.2 对称幺半结构
 
-**定理 13.3（Scholze）.** $\mathbf{Solid}$ 上的 $\otimes^\square$ 使其成为对称幺半范畴。派生范畴 $D(\mathbf{Solid})$ 上有相应的派生对称幺半结构。
+**输入定理 13.3（Scholze）.** $\mathbf{Solid}$ 上的 $\otimes^\square$ 使其成为对称幺半范畴。派生范畴 $D(\mathbf{Solid})$ 上有相应的派生对称幺半结构。
 
-**证明说明.** 关键是固化函子与张量积相容，即自然映射
+S26 Theorem 6.2 的结论是普通固化与派生固化分别为对称幺半函子。因此自然映射
 
 $$
 (M\otimes N)^\square
@@ -49,11 +44,11 @@ $$
 (M^\square\otimes N^\square)^\square
 $$
 
-为同构。Scholze 通过把问题化到自由凝聚对象 $\mathbb Z[\underline S]$ 和 $\mathbb Z[\underline T]$，再使用固体对象的定义与派生判别证明该结论。
+为同构。[Scholze，Lecture VI](https://arxiv.org/html/2605.03658v1)
 
 ## 13.3 自由固体对象上的计算
 
-Scholze 讲义给出如下自然同构：若 $S,T$ 是 profinite 集合，则
+若 $S,T$ 是 profinite 集合，则有自然同构
 
 $$
 \mathbb Z^\square[S]\otimes^{L,\square}\mathbb Z^\square[T]
@@ -61,9 +56,18 @@ $$
 \mathbb Z^\square[S\times T].
 $$
 
-当 $S,T$ 极不连通时，这个同构尤其像“测度的外积”。
+由命题 9.4 和自由对象的泛性质，
+$\mathbb Z[\underline S]\otimes\mathbb Z[\underline T]\cong\mathbb Z[\underline{S\times T}]$，
+其中生成元对 $(s,t)$ 来自两支生成元的张量。附录 E 的命题 E.10 给出自由凝聚群
+平坦性，所以这条普通张量公式也计算派生张量。输入定理 12.9 给出
+$\mathbb Z^\square[S]$ 的固体性，S26 Theorem 5.8(ii) 保证其零次复形是固体复形。
+对任意固体复形 $C$，定义 12.5 给出
+从 $\mathbb Z^\square[S]$ 与从 $\mathbb Z[\underline S]$ 到 $C$ 的派生 Hom
+等价。由派生反射的泛性质，$\mathbb Z[\underline S]^{L\square}$ 正是放在
+零次的 $\mathbb Z^\square[S]$。因此应用定理 13.3 的派生幺半性即可得到所示同构。
 
-**定理 13.4（Scholze）.** 在本卷固定的宇宙中，对任意集合 $I,J$，有
+**输入定理 13.4（Scholze）.** 在本卷固定的 $\kappa$ 层级中，对基数均小于
+$\kappa$ 的集合 $I,J$，有
 
 $$
 \left(\prod_I\underline{\mathbb Z}\right)
@@ -73,12 +77,22 @@ $$
 \prod_{I\times J}\underline{\mathbb Z}.
 $$
 
-**证明说明.** Scholze 的乘积公式直接给出这一结论。其证明不是把
-$\prod_I\underline{\mathbb Z}$ 与某个自由 solid 对象含混地等同，而是先把所需乘积
-写成适当自由 solid 对象的 retract，再利用
-$\mathbb Z^\square[S]\otimes^{L,\square}\mathbb Z^\square[T]
-\simeq\mathbb Z^\square[S\times T]$，最后令 retract 在张量下分裂。固定宇宙（或等价地
-固定基数界）保证这里的集合、profinite 测试对象和生成族都落在同一大小约定中。
+**来源.** S26 Proposition 6.3。该公式应用于 solid 派生张量，且说明左侧的高阶同调消失。
+它对照了由有限商测度自然诱导的外积映射；本书所用的大小和函子性条件见
+[第二卷的输入定理 D.3](../volume-2/D_precise_input_theorem_register.md)。
+
+**例 13.4A（普通张量可能离开固体范畴）.** 令
+$P=\prod_{n\ge1}\underline{\mathbb Z}$。输入定理 12.9 给出 $P$ 的固体性。
+第九章的张量积先逐对象取张量再层化。任一单点的有限联合满射覆盖有一个非空覆盖源，
+从它选一点，就得到恒等覆盖的细化。由第四章的局部表示和局部零判据，层化前后的
+单点截面相同，故 $(P\otimes P)(*)=\mathbb Z^{\mathbb N}\otimes_{\mathbb Z}\mathbb Z^{\mathbb N}$。
+由 S26 Theorem 6.2 的派生相容性，$(P\otimes P)^\square$ 是
+$P\otimes^{L,\square}P$ 的零次上同调，所以输入定理 13.4 给出
+$(P\otimes P)^\square(*)\cong\mathbb Z^{\mathbb N\times\mathbb N}$。沿固化单位，
+纯张量 $a\otimes b$ 的第 $(i,j)$ 项为 $a_i b_j$，由两个坐标投影诱导。
+所以任一像元素都是有限个这种矩阵的和，它的各列在 $\mathbb Q^{\mathbb N}$ 中张成
+有限维子空间。无限单位矩阵的列是线性无关的，因而不在像中。固化单位在单点上的
+截面映射未满，故 $P\otimes P$ 不是固体对象。
 
 ## 13.4 固体环与固体模
 
@@ -90,7 +104,9 @@ R\otimes^\square R\to R,
 \mathbb Z^\square\to R.
 $$
 
-这里 $\mathbb Z^\square$ 表示 $\underline{\mathbb Z}$ 的固化；它是固体张量结构的单位对象。
+这里 $\mathbb Z^\square$ 表示 $\underline{\mathbb Z}$ 的固化，是固体张量结构的单位。
+由 $\underline{\mathbb Z}\cong\mathbb Z[\underline *]$ 和输入定理 12.9，这个固化是
+$\mathbb Z^\square[*]\cong\underline{\mathbb Z}$。符号 $\mathbb Z^\square$ 强调此处的张量结构。
 
 **定义 13.6.** 若 $R$ 是固体环，固体 $R$-模是 $\mathbf{Solid}$ 中的 $R$-模对象。
 
@@ -104,28 +120,34 @@ $$
 
 ## 13.5 固体化与完成
 
-若 $M$ 是凝聚阿贝尔群，$M^\square$ 可看作 $M$ 的非阿基米德型完备化。这个说法需要谨慎：它不是普通拓扑群的 Hausdorff 完备化，也不是 Banach 空间完备化。
-
-例如，在 Scholze 的讲义中，这种固体完备化对实数方向并不合适；处理实分析需要 analytic rings 和 liquid/analytic 结构。
-
-因此，本书采用如下原则：
-
-- 对非阿基米德或代数型完备对象，solid 结构是自然的。
-- 对实数和泛函分析对象，solid 只是入口，后续需要 analytic ring。
+通常拓扑的实数群是完备的拓扑群，且 $\underline{\mathbb R}(*)=\mathbb R$。
+S26 Corollary 6.1(iii) 却给出 $(\underline{\mathbb R})^{L\square}\simeq0$。
+因此指定的测度会改变参与张量的对象。要给实分析建立保留实数的完备性条件，
+下一章改用解析环指定测度。[Scholze，Lecture VI](https://arxiv.org/html/2605.03658v1)
 
 ## 13.6 张量后再固化
 
-公式 $M\otimes^\square N=(M\otimes N)^\square$ 保证乘积重新落回 solid 范畴；在
-派生层，输入定理进一步给出自由对象的乘法
-$\mathbb Z^\square[S]\otimes^{L,\square}\mathbb Z^\square[T]
-\simeq\mathbb Z^\square[S\times T]$。因此 solid 环和模可以作为该幺半范畴中的
-内部代数对象处理。这个反射只编码特定整值测度条件，并不等同于 Hausdorff 或 Banach
-完备化；要改变允许的测度，就必须扩大到下一章的 analytic ring 数据。
+固化后的张量使测度对象在取外积时仍留在固体范畴中。后续将保留这种张量与反射
+的相容性，并把作为输入的整值测度替换为依赖系数环的测度。
 
 ## 练习
 
+[查看本章解答](SOLUTIONS.md#第十三章)
+
+<div data-mb-exercise="v1-13-1">
+
 **练习 13.1.** 说明为什么 $M\otimes N$ 对固体 $M,N$ 不必先验固体，因此定义中需要固化。
+
+</div>
+
+<div data-mb-exercise="v1-13-2">
 
 **练习 13.2.** 假设 $\mathbb Z^\square[S]\otimes^{L,\square}\mathbb Z^\square[T]\simeq\mathbb Z^\square[S\times T]$，证明有限离散 $S,T$ 情形与普通自由阿贝尔群张量积一致。
 
+</div>
+
+<div data-mb-exercise="v1-13-3">
+
 **练习 13.3.** 写出固体环定义中的结合律、交换律和单位律。
+
+</div>

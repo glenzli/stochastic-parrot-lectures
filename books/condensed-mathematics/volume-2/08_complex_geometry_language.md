@@ -1,110 +1,130 @@
 # 第八章：复几何应用的范畴语言
 
-复流形上的全纯截面天然组成 Fréchet 空间，Dolbeault 微分连接这些空间，而相干层的
-上同调与对偶又要求核、商和紧支撑推前相互兼容。仅把每个拓扑向量空间忘成代数向量
-空间会丢失分析结构；仅说它们“是 liquid”又不足以保证复形的 cokernel 与上同调比较。
-第五章的 liquid 实现和局部提升条件正好给出对象层与正合层之间的区分。
+取紧的 $n$ 维复流形 $X$，记 $f:X\to *$。Serre 对偶先要求取全局截面再取对偶，
+而一个对偶公式会先在 $X$ 上取局部 Hom，再取全局截面。第七章的伴随与投影公式
+解释这两个顺序为何相容。计算时须指定所用的系数范畴，以及 $f^!$ 对单位对象的值。
 
-另一方面，第七章的 $f_!\dashv f^!$ 把紧支撑与对偶组织成伴随。我们据此逐项翻译
-相干有限性、Serre 对偶、GAGA 和 Riemann-Roch 所需的范畴对象与态射，说明哪些来自
-本卷形式，哪些仍是 Clausen-Scholze 或经典复几何的深层外部输入。第三卷将把这些接口
-连回具体 Dolbeault、Čech 和射影空间计算，而不是把四个定理只列成未来目标。
+## 8.1 复形进入 liquid 范畴
 
-## 8.1 复几何中的分析对象
+取全纯向量丛 $E$。把光滑的 $E$ 值 $(0,q)$-形式记为 $\mathcal A^{0,q}(E)$。
+全局截面及 $\bar\partial$ 组成 Fréchet 复形。局部 Dolbeault 引理和光滑形式层
+的无高阶上同调使这个复形计算经典的 $R\Gamma(X,\mathcal O(E))$。
+逐项凝聚化后，第五章给出 $p$-liquid 结构，复线性的微分保留逐项乘 $i$ 的复结构。
+要比较第 $q$ 次上同调，先验证 $B^q=\operatorname{im}\bar\partial^{q-1}$ 闭，
+再对到 $B^q$ 和 $Z^q/B^q$ 的两张满射使用参数提升，其中
+$Z^q=\ker\bar\partial^q$。第三卷在 $\mathbb P^1$ 的 $\mathcal O(-3)$ 上把
+两个 Čech 类写成光滑代表，并用积分验证闭性。
+[Dolbeault 模型](../volume-3/03_dolbeault_complexes_and_liquid_modules.md#36-dolbeault-复形凝聚化后的上同调) ·
+[射影直线的计算](../volume-3/04_finiteness_of_coherent_cohomology.md#从-laurent-代表到凝聚上同调)
 
-经典复几何使用：
+经典 $R\Gamma(X,\mathcal F)$ 的逐次有限性来自 Grauert 的直接像定理。再有上同调
+有界性时，选取各次代表可得一个有限维有界复形到它的拟同构。与解析范畴中
+$f_*\mathcal F$ 的识别须使用对应的比较定理。
+[有限性与有界性](../volume-3/04_finiteness_of_coherent_cohomology.md) ·
+[解析比较的范围](../volume-3/AR_clausen_scholze_complex_geometry_core_theorem_atlas.md)
 
-1. 复流形上的全纯函数。
-2. coherent analytic sheaves。
-3. Dolbeault 复形和 $\bar\partial$ 算子。
-4. Fréchet、nuclear、Banach 等拓扑向量空间。
+## 8.2 从紧支撑推前到 Serre 对偶
 
-这些对象天然带有拓扑和分析结构。凝聚数学的目标不是抛弃这些结构，而是把它们放入适合做同调代数的范畴中。
+**外部输入 8.1（紧复流形到点）.** 记 $\mathcal C_X$ 为 CS26 的 liquid
+拟相干复形范畴，$\mathcal C_*$ 为点上的复系数范畴，$\mathbf 1_*$ 为其单位。
+在上述 $f$ 上，proper 比较给出 $f_!\simeq f_*$，相对对偶公式给出
+$f^!\mathbf1_*\simeq\omega_X[n]$。投影公式也在这些范畴中成立。
+[CS26 Theorems 12.15、13.6](https://arxiv.org/abs/2605.11731v1)
 
-## 8.2 condensed/analytic 替换
-
-在本卷语言中，替换步骤如下：
-
-1. 拓扑向量空间替换为凝聚或 liquid 向量空间。
-2. 函数空间替换为某个 analytic ring 上的模。
-3. sheaf cohomology 替换为 analytic/solid 派生范畴中的 derived global sections。
-4. 对偶性通过 $f_!$ 和 $f^!$ 组织。
-
-## 8.3 四项经典比较问题
-
-Clausen-Scholze 的复几何讲义以 compact complex manifolds 为核心，重新证明若干经典定理。
-
-**输入定理 8.1（Clausen-Scholze，路线图）.** 在 condensed/analytic 框架中，可重新证明 compact complex manifolds 上的：
-
-1. coherent cohomology finite-dimensionality。
-2. Serre duality。
-3. GAGA。
-4. Grothendieck-Hirzebruch-Riemann-Roch。
-
-本书第二卷不把这些定理作为已经完成的证明，而是把它们列为后续几何卷的目标。
-
-## 8.4 Serre duality 的形式
-
-对紧复流形 $X$，经典 Serre duality 形如
+取 $F\in\mathcal C_X$，用任意 $P\in\mathcal C_*$ 检验 $f_*F$ 的内部对偶。
+写 $\operatorname{Map}_*$ 和 $\operatorname{Map}_X$ 分别表示两处的映射空间。
+由外部输入 8.1，
 
 $$
-H^i(X,\mathcal F)
-\times
-H^{n-i}(X,\mathcal F^\vee\otimes\omega_X)
-\to
-\mathbb C.
+\begin{aligned}
+\operatorname{Map}_*(P\otimes f_*F,\mathbf1_*)
+&\simeq\operatorname{Map}_*(f_!(f^*P\otimes F),\mathbf1_*)\\
+&\simeq\operatorname{Map}_X(f^*P\otimes F,\omega_X[n])\\
+&\simeq\operatorname{Map}_*(P,f_*R\underline{\operatorname{Hom}}_{\mathcal C_X}(F,\omega_X[n])).
+\end{aligned}
 $$
 
-在六函子语言中，它应来自
+第一步用 proper 比较和投影公式，后两步用两组伴随与内部 Hom 的定义。
+由 Yoneda 引理得到 $\mathcal C_*$ 中的等价
 
 $$
-R\operatorname{Hom}(R\Gamma(X,\mathcal F),\mathbb C)
+R\underline{\operatorname{Hom}}_{\mathcal C_*}(f_*F,\mathbf1_*)
 \simeq
-R\Gamma_c(X,R\mathcal Hom(\mathcal F,\omega_X[n])).
+f_*R\underline{\operatorname{Hom}}_{\mathcal C_X}(F,\omega_X[n]).
 $$
 
-凝聚数学把右侧的紧支撑和对偶对象放入 analytic 派生范畴中处理。
-
-## 8.5 GAGA 的形式
-
-GAGA 比较 algebraic coherent sheaves 与 analytic coherent sheaves。凝聚数学中的比较应通过同一个 analytic/solid 派生范畴解释：
+对经典相干层 $\mathcal F$，令 $F$ 为它在 $\mathcal C_X$ 中的实现。
+相干实现与经典导出运算的比较把 $f_*F$ 识别为经典导出截面的实现，并把
+右侧的内部 Hom 比较为经典的导出层 Hom。由此在 $D(\mathbb C)$ 中得到
 
 $$
-D_{\operatorname{coh}}(X_{\operatorname{alg}})
-\longrightarrow
-D_{\operatorname{coh}}(X_{\operatorname{an}})
+R\operatorname{Hom}_{\mathbb C}(R\Gamma(X,\mathcal F),\mathbb C)
+\simeq R\Gamma\bigl(X,R\mathcal Hom_X(\mathcal F,\omega_X)[n]\bigr).
 $$
 
-在 proper 条件下成为等价，并保持 cohomology。
+取 $-i$ 次上同调，得到
 
-这需要：
+$$
+H^i(X,\mathcal F)^\vee
+\cong
+\operatorname{Ext}_X^{n-i}(\mathcal F,\omega_X).
+$$
 
-1. analytic rings 对 complex analytic spaces 的建模。
-2. coherent objects 的定义。
-3. proper pushforward 或 $f_!$ 的有限性。
-4. 对偶性和 trace map。
+当 $\mathcal F$ 局部自由时，这条公式中的导出层 Hom 由
+$\mathcal F^\vee\otimes\omega_X$ 计算。
+[第三卷 Serre 对偶](../volume-3/05_serre_duality.md)
 
-## 8.6 范畴接口还缺少的几何输入
+**例 8.2（曲线上的点支撑层）.** 取紧复曲线 $X$ 与一点 $x\in X$，
+令 $\mathbb C_x$ 是点支撑相干层。第三卷第 2.3 节的局部分解表明，
+$R\mathcal Hom_X(\mathbb C_x,\omega_X)$ 只有次数 $1$ 的同调，该同调是支撑在
+$x$ 的一维层。点支撑层的所有限制映射都满，故取导出全局截面后，
+$\operatorname{Ext}_X^1(\mathbb C_x,\omega_X)$ 为一维，与
+$H^0(X,\mathbb C_x)^\vee$ 相合。普通对偶层
+$\mathcal Hom_X(\mathbb C_x,\mathcal O_X)$ 为零。
+[第三卷第 2.3 节](../volume-3/02_coherent_sheaves_and_derived_categories.md)
 
-solid 与 analytic localization 已经提供派生代数，liquid 实现提供函数空间对象，
-Huber pair 和 $f_!\dashv f^!$ 则提供局部化与对偶接口。要从这些形式得到紧复流形上的
-有限维性、Serre 对偶、GAGA 和 Riemann-Roch，仍需 Dolbeault 局部正合、椭圆有限性、
-相干解析层理论和特征类推前等深层几何输入。第三卷会精确登记这些输入，并把接受输入后
-的 Čech、谱序列、对偶与特征类形式后果写回主线正文。
+## 8.3 GAGA 与 Riemann–Roch 的对象
 
-## 8.7 通往复几何主线的接口
+GAGA 的输入是 proper 有限型 $\mathbb C$-概形 $X_{\mathrm{alg}}$ 及其解析化
+$X_{\mathrm{alg}}^{\mathrm{an}}$。CS26 Theorem 13.10 比较两侧的伪相干复形范畴
+$D_{\mathrm{pc}}$。这里的全忠实性已经比较上同调，因为
+$H^i(X_{\mathrm{alg}},\mathcal F)$ 可写成从结构层到 $\mathcal F[i]$ 的
+导出态射群，解析化把这两个对象分别送到 $\mathcal O_{X^{\mathrm{an}}}$ 和
+$\mathcal F^{\mathrm{an}}[i]$。经典的有界相干上同调比较另见
+[第三卷 GAGA](../volume-3/06_gaga.md)。
 
-拓扑函数空间经 liquid 实现进入可做导出运算的范畴，解析 sheaf 的上同调可由局部化与
-totalization 组织，紧支撑和对偶则由 $f_!\dashv f^!$ 连接。这些接口解释了凝聚语言
-能承载哪些经典构造，却不替代有限性、对偶或 GAGA 的深层证明。第三卷将从复解析空间
-和相干层本身开始，把这里的类型翻译落实为可计算例子与严格的输入后推论。
+CS26 Theorem 14.9 从紧复流形间的态射与 perfect 复形出发，在 Hodge 上同调中比较
+推前与乘 Todd 类后的 Chern 特征。取目标为单点得到 Hirzebruch–Riemann–Roch。
+这条主线直接使用复流形上的几何对象。[第三卷 Riemann–Roch](../volume-3/07_hirzebruch_riemann_roch.md)
 
 ## 练习
 
-**练习 8.1.** 写出经典 Serre duality 的陈述，并指出其中哪个部分对应 $f^!$。
+[查看本章解答](SOLUTIONS.md#第八章)
 
-**练习 8.2.** 解释为什么 coherent cohomology finite-dimensionality 是范畴紧性问题。
+<div data-mb-exercise="v2-8-1">
 
-**练习 8.3.** 比较 GAGA 中 algebraic 与 analytic 两侧的对象。
+**练习 8.1.** 在第 8.2 节的公式里取 $-i$ 次上同调，核对右边为何是
+$\operatorname{Ext}_X^{n-i}(\mathcal F,\omega_X)$。
 
-**练习 8.4.** 说明为什么本章只给范畴语言而不直接证明 Riemann-Roch。
+</div>
+
+<div data-mb-exercise="v2-8-2">
+
+**练习 8.2.** 举一个 $D(\mathbb C)$ 中各次上同调有限维、但上同调无界的对象，
+并说明它为何不是 perfect。
+
+</div>
+
+<div data-mb-exercise="v2-8-3">
+
+**练习 8.3.** 在曲线的局部坐标 $z$ 下，用第三卷第 2.3 节的两项分解计算
+$R\mathcal Hom_X(\mathbb C_x,\omega_X)$ 的次数 $0$ 和 $1$ 同调，验证例 8.2。
+
+</div>
+
+<div data-mb-exercise="v2-8-4">
+
+**练习 8.4.** 分别列出 CS26 GAGA 和 Hodge 上同调版本 Riemann–Roch 的来源对象，
+指出哪一条需要从代数概形先作解析化。
+
+</div>

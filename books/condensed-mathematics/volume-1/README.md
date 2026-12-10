@@ -1,24 +1,40 @@
 # 凝聚数学讲义：第一卷
 
 作者：Dr. Stochastic Parrot  
-状态：严格教材草稿，第一卷基本完本草稿
-主资料源：Peter Scholze, *Lectures on Condensed Mathematics*；Asgeirsson 等，*Categorical Foundations of Formalized Condensed Mathematics*
 
-这是《凝聚数学讲义》的第一卷。目标不是写一篇“什么是凝聚数学”的介绍文章，而是按严格教材方式，从站点、sheaf、紧 Hausdorff 空间、profinite 空间、凝聚集合、凝聚阿贝尔群、solid 对象和 analytic rings 逐步建立理论。
+本卷从一条收敛列开始，建立凝聚集合与凝聚阿贝尔群，再用极不连通测试空间构造
+投射分解。序章至第六章使用紧空间、Hausdorff 分离性、商拓扑、反变函子和
+有限极限。第七至十一章需要熟悉自由阿贝尔群、核与余核、链复形和普通张量积。
+第十二至十五章使用派生范畴及伴随的基本语言，首次出现时附有使用位置和证明依赖。
 
-## 写作约束
+## 正文阅读路线
 
-本书的写作约束见 [SKILL.md](SKILL.md)。后续扩写必须遵守：
+先在序章用 $n\mapsto1/n$ 看连续参数能记录什么，再在第一章算一个有限覆盖，
+检验同一覆盖项的截面能否在纤维上粘合。读第三章时，用显式层条件把有限覆盖族
+打包成一个满射。第四章再用收敛列检验 $\mathbb R_{\rm disc}\to\mathbb R$ 的局部提升。
+[收敛列](00_preface_and_plan.md#01-用紧参数空间记录收敛) ·
+[自身交叠](01_sites_and_sheaves.md#非单射覆盖的自身交叠) ·
+[显式层条件](03_condensed_sets.md#把覆盖族合成一个满射) ·
+[局部提升](04_condensed_abelian_groups.md#45-满射的局部性质)
 
-- 以正式资料为依据。
-- 定义、命题、证明、例子、练习齐全。
-- 不用直觉类比替代数学定义。
-- 不跳过关键公式和等化子条件。
-- 不把尚未证明的高级结果当作基础事实使用。
+接着看第六章为什么不能给奇偶支覆盖选连续截面。到第七章，用其中两个极限点的差
+把局部截面粘成线性截面，再做练习 7.5 算出核。最后回到极不连通空间的取值正合性，
+看它怎样把一次提升变成投射对象的普遍性质。[奇偶支覆盖](06_extremally_disconnected_spaces.md) · [线性截面](07_free_objects_and_projectives.md#奇偶支覆盖的线性截面)
 
-资料源见 [SOURCES.md](SOURCES.md)，符号约定见 [NOTATION.md](NOTATION.md)，数学审查记录见 [MATH_REVIEW.md](MATH_REVIEW.md)。
+授课时可将正文安排为三个单元。
 
-## 建议阅读顺序
+1. **层与测试站点（序章至第六章）。** 用习题 1.5 检查空覆盖，用习题 5.2 重建
+   一个测试值。说清覆盖与极不连通对象之间的关系时，可同读附录 B 的比较证明和
+   附录 O 的 Gleason 提升证明。
+2. **投射分解与导出运算（第七至十一章）。** 先算奇偶支覆盖的自由群，再用
+   第八章的实数扩张检查单点取值的局限。第九章的两点张量例引出层化张量，
+   第十一章计算模 $2$ 的 Tor 连接同态。若首次接触分解比较或 Horseshoe 引理，
+   随这两章读附录 I。附录 E.4 证明张量的右伴随。[比较定理与 Horseshoe](I_horseshoe_and_derived_functor_formalism.md) · [内部 Hom](E_sheaf_modules_and_internal_hom.md#e4-内部-hom)
+3. **整值测度与解析结构（第十二至十五章）。** 从有限商的相容权重进入固体化，
+   用无限单位矩阵辨认普通与固体张量的差别，再算一个有理开集和 $f_!$ 的边界项。
+   第十四、十五章的结构定理为续卷使用的输入。
+
+## 章节目录
 
 1. [序章：为什么需要凝聚数学](00_preface_and_plan.md)
 2. [第一章：站点、覆盖与 sheaf 条件](01_sites_and_sheaves.md)
@@ -36,60 +52,27 @@
 14. [第十三章：固体张量积](13_solid_tensor_products.md)
 15. [第十四章：解析环](14_analytic_rings.md)
 16. [第十五章：全局化与相干对偶纲要](15_globalization_and_duality.md)
-17. [附录 A：集合论宇宙与小性约定](A_universes_and_size.md)
-18. [附录 B：站点比较定理](B_site_comparison_theorem.md)
-19. [附录 C：阿贝尔群值 sheaf 的范畴性质](C_sheaves_of_abelian_groups.md)
-20. [附录 D：Stone 对偶与 Gleason cover](D_stone_gleason.md)
-21. [附录 E：sheaf 模、内部 Hom 与派生张量](E_sheaf_modules_and_internal_hom.md)
-22. [附录 F：Nöbeling 定理与 solid 计算](F_nobeling_and_solid_calculations.md)
-23. [附录 G：基本 Ext 与 Tor 计算](G_basic_ext_and_tor_calculations.md)
-24. [附录 H：正合 sheafification 与派生工具](H_exact_sheafification_and_derived_tools.md)
-25. [附录 I：Horseshoe 引理与导出函子形式](I_horseshoe_and_derived_functor_formalism.md)
-26. [附录 J：Regular open 代数与 Gleason cover 细节](J_regular_open_and_gleason_cover_details.md)
-27. [附录 K：ED 覆盖检测与有效满射](K_ed_cover_detection_and_effective_epimorphisms.md)
-28. [附录 L：边界例子与反例](L_boundary_examples_and_counterexamples.md)
-29. [附录 M：Ext 与 Tor 工作例题](M_worked_ext_tor_examples.md)
-30. [附录 N：Stone 对偶的完整证明链](N_stone_duality_full_proof.md)
-31. [附录 O：Gleason 投射性定理的证明模块](O_gleason_projectivity_modules.md)
-32. [附录 P：Nöbeling 定理的证明模块](P_nobeling_proof_modules.md)
 
-## 第一卷结构
+## 按主题查阅证明附录
 
-- 第 0 章：问题背景、资料源和全书路线。
-- 第 1 章：站点、覆盖族、预层、sheaf 条件、可表 sheaf。
-- 第 2 章：紧 Hausdorff 空间、profinite 空间、有限联合满射覆盖。
-- 第 3 章：凝聚集合的定义与基本例子。
-- 第 4 章：凝聚阿贝尔群与阿贝尔范畴性质。
-- 第 5 章：测试站点的比较。
-- 第 6 章：极不连通空间与计算 sheaf 的简化。
-- 第 7 章：自由对象与投射生成元。
-- 第 8 章：正合性检测与第一层 Ext。
-- 第 9 章：张量积与凝聚环。
-- 第 10 章：凝聚模。
-- 第 11 章：派生张量积与 Tor。
-- 第 12 章：固体阿贝尔群。
-- 第 13 章：固体张量积。
-- 第 14 章：解析环。
-- 第 15 章：全局化与相干对偶纲要。
-- 附录 A：集合论宇宙与小性问题。
-- 附录 B：站点比较定理。
-- 附录 C：阿贝尔群值 sheaf 的范畴性质。
-- 附录 D：Stone 对偶与 Gleason cover。
-- 附录 E：sheaf 模、内部 Hom 与派生张量。
-- 附录 F：Nöbeling 定理与 solid 计算。
-- 附录 G：基本 Ext 与 Tor 计算。
-- 附录 H：正合 sheafification、Grothendieck 阿贝尔范畴和 K-flat 派生工具。
-- 附录 I：Horseshoe 引理、投射分解比较、长正合列和维数平移。
-- 附录 J：regular open 代数、Stone 空间到紧 Hausdorff 空间的 Gleason cover 映射。
-- 附录 K：ED 覆盖检测 sheaf 单射、满射、同构和阿贝尔 sheaf 正合性。
-- 附录 L：sheaf 满射、separated presheaf、站点比较、无限乘积张量和拓扑阿贝尔群的边界例子。
-- 附录 M：有限离散自由对象、两项投射分解、乘以 $n$ 的 Ext/Tor 工作例题。
-- 附录 N：滤子、超滤子、Stone 空间紧性、开闭代数同构和 profinite 逆极限表示。
-- 附录 O：regular open 完备 Boolean algebra、Sikorski extension、Gleason lifting 的证明模块。
-- 附录 P：Nöbeling 定理的有限、可数与超限过滤证明模块。
+初读时可以沿正文中的链接查阅对应证明。每一组附录也可单独用于复核定义或计算。
 
-## 当前范围
+- 站点、大小与 sheafification。[A 集合论宇宙](A_universes_and_size.md)、[B 站点比较](B_site_comparison_theorem.md)、[C 阿贝尔群值 sheaf](C_sheaves_of_abelian_groups.md)、[H 正合 sheafification 与派生工具](H_exact_sheafification_and_derived_tools.md)。
+- Stone 对偶、极不连通与反例。[D Stone 对偶与 Gleason cover](D_stone_gleason.md)、[J Gleason cover 的构造](J_regular_open_and_gleason_cover_details.md)、[K 极不连通覆盖检测](K_ed_cover_detection_and_effective_epimorphisms.md)、[L 边界例子](L_boundary_examples_and_counterexamples.md)、[N Stone 对偶的完整证明](N_stone_duality_full_proof.md)、[O Gleason 投射性的证明模块](O_gleason_projectivity_modules.md)。
+- 模、张量与导出函子计算。[E sheaf 模与内部 Hom](E_sheaf_modules_and_internal_hom.md)、[G 基本 Ext 与 Tor](G_basic_ext_and_tor_calculations.md)、[I Horseshoe 引理与导出函子](I_horseshoe_and_derived_functor_formalism.md)、[M Ext 与 Tor 工作例题](M_worked_ext_tor_examples.md)。
+- 整值测度与 Nöbeling 定理。[F Solid 计算](F_nobeling_and_solid_calculations.md)、[P Nöbeling 定理的证明模块](P_nobeling_proof_modules.md)。
 
-当前版本完成第一卷：基础部分给出书内证明，新增附录 H 将 sheafification 正合性和派生张量的同调代数基础补齐，附录 I-K 补投射分解、Gleason cover 形式细节和 ED 覆盖检测正合性的证明链，附录 L 补关键假设的边界例子，附录 M 补 Ext/Tor 工作例题，附录 N 补 Stone 对偶的完整证明链，附录 O-P 补 Gleason 投射性和 Nöbeling 定理的证明模块；solid、analytic rings 和相干对偶部分给出严格定义、核心定理、输入定理和引用边界。Gleason lifting、Nöbeling 一般情形和 Scholze 的 solid/analytic 结构定理仍作为外部输入定理使用；第二卷继续展开这些高阶结构。
+## 证明范围
 
-分卷答案见 [SOLUTIONS.md](SOLUTIONS.md)。总目录见 [凝聚数学讲义](../)。续卷见 [凝聚数学讲义：第二卷](../volume-2/)。
+本卷证明站点比较、拓扑空间凝聚化、Gleason 投射性、正合 sheafification、紧投射
+生成元和基本同调计算。任意 profinite 空间上的 Nöbeling 定理、无界替换存在性和
+solid、analytic 的核心结构定理按外部输入使用。第二卷从这些结构进入解析局部化与
+liquid 向量空间。[Gleason 投射性证明](O_gleason_projectivity_modules.md#o4-紧-hausdorff-空间的提升)
+
+正文各章及常用证明附录的答案按题号编排。
+[正文习题解答](SOLUTIONS.md#正文习题) · [附录习题解答](SOLUTIONS.md#附录习题)
+
+符号和文献见
+[NOTATION.md](NOTATION.md) 与 [SOURCES.md](SOURCES.md)。
+编辑约定及审查记录见 [SKILL.md](SKILL.md) 与 [MATH_REVIEW.md](MATH_REVIEW.md)。
+从这里进入[全书总目录](../README.md)或[第二卷](../volume-2/README.md)。

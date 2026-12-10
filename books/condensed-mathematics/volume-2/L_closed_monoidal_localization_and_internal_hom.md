@@ -24,11 +24,12 @@ $$
 \operatorname{Map}_{\mathcal C}(A,\mathcal Hom_{\mathcal C}(B,C)).
 $$
 
-设 $L:\mathcal C\to\mathcal C_{\operatorname{loc}}$ 是附录 K 中的幺半局部化，包含函子记为 $i$。
+设 $L:\mathcal C\to\mathcal C_{\operatorname{loc}}$ 是幺半反射局部化，
+包含函子记为 $i$。附录 K 给出了按核的张量理想性检验这个条件的方法。
 
 ## L.1 局部对象的内部 Hom
 
-**命题 L.1.** 若 $X,Y$ 是局部对象，则
+**命题 L.1.** 若 $X\in\mathcal C$ 且 $Y$ 是局部对象，则
 
 $$
 \mathcal Hom_{\mathcal C}(X,Y)
@@ -36,7 +37,7 @@ $$
 
 也是局部对象。
 
-**证明.** 设 $s:A\to B$ 是被局部化倒置的生成态射。需要证明
+**证明.** 取任意局部等价 $s:A\to B$。由命题 O.10 后的判别，只需证明
 
 $$
 \operatorname{Map}(B,\mathcal Hom(X,Y))
@@ -92,7 +93,7 @@ L\mathcal Hom_{\mathcal C}(M,N)
 \mathcal Hom_{\operatorname{loc}}(LM,LN).
 $$
 
-**构造 L.3.** 单位 $M\to iLM$ 和 $N\to iLN$ 给出映射
+**构造 L.3.** 单位 $M\to iLM$ 诱导
 
 $$
 \mathcal Hom_{\mathcal C}(iLM,iLN)
@@ -100,14 +101,17 @@ $$
 \mathcal Hom_{\mathcal C}(M,iLN).
 $$
 
-同时 $N\to iLN$ 给出
+该映射为等价。对任意 $P$ 取映射空间后，它等同于沿局部等价
+$P\otimes M\to P\otimes iLM$ 向局部对象 $iLN$ 的预合成。用此等价和
+单位 $N\to iLN$，得到比较态射
 
 $$
-\mathcal Hom_{\mathcal C}(M,N)\to
-\mathcal Hom_{\mathcal C}(M,iLN).
+L\mathcal Hom_{\mathcal C}(M,N)
+\longrightarrow L\mathcal Hom_{\mathcal C}(M,iLN)
+\simeq\mathcal Hom_{\operatorname{loc}}(LM,LN).
 $$
 
-经局部化并使用推论 L.2，可得到比较态射。该态射不总是等价；等价需要 $M$ 满足紧性、dualizability 或局部化相容条件。
+当 $N$ 已局部时，这是等价。一般的 $N$ 可用下面的对偶性条件处理。
 
 **命题 L.4（dualizable 情形）.** 若 $M$ 是 dualizable 对象，则自然态射
 
@@ -218,7 +222,8 @@ $$
 
 ## 练习
 
-1. 证明命题 L.1 中只需检查生成态射 $s\in\Sigma$。
+1. 若 $L$ 的核由态射组 $\Sigma$ 的余纤维生成，证明命题 L.1 中只需检查
+   这些态射的所有整数移位。
 2. 在有理化局部化中计算 $\mathcal Hom_{\mathbb Q}(M\otimes\mathbb Q,N\otimes\mathbb Q)$。
 3. 给出一个非 dualizable 对象 $M$，说明 $\mathcal Hom(M,-)$ 不一定与小余极限相容。
 4. 解释为什么 perfect complex 在许多几何范畴中满足命题 L.4 的假设。

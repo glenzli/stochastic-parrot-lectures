@@ -53,7 +53,8 @@ H^q(U,\mathcal F)=0
 \qquad(q>0).
 $$
 
-**证明.** 取 Stein acyclic 基覆盖，并用 sheaf cohomology 的 Čech 细化描述：
+**证明.** 在底层仿紧 Hausdorff 空间上，使用层上同调的 Čech 细化描述。Stein 开集
+组成拓扑基，因此可在取遍所有开覆盖的余极限中只用 Stein 开覆盖。
 
 $$
 H^q(U,\mathcal F)
@@ -69,15 +70,16 @@ $$
 
 **定理 AB.8（Cartan A，由 Cartan B 与 Oka coherence 推出）.** 若 $U$ 是 Stein 空间，$\mathcal F$ 是相干解析层，则 $\mathcal F$ 由全局截面生成。
 
-**证明.** 固定 $x\in U$。由相干性，存在邻域 $V$ 和有限个局部截面 $s_1,\ldots,s_r\in\mathcal F(V)$ 生成 $\mathcal F|_V$。取闭解析子空间或相干商 sheaf 记录“在 $x$ 附近给定 jet 的局部截面能否由全局截面实现”的障碍。
-
-具体地，对足够小的 Stein 邻域 $V$，考虑短正合列
+**证明.** 固定 $x\in U$，令 $\mathcal I_x$ 为闭点 $x$ 的理想层。它在 $x$ 附近由
+局部嵌入的坐标与它们在 $x$ 的值之差生成，在其余点附近等于 $\mathcal O_U$。
+因此点层 $\mathcal O_U/\mathcal I_x$ 相干。令 $\mathcal K=\mathcal I_x\mathcal F$，考虑
 
 $$
 0\to\mathcal K\to\mathcal F\to\mathcal F/\mathcal K\to0
 $$
 
-其中 $\mathcal F/\mathcal K$ 支撑在 $x$ 的有限阶邻域上，并携带给定 germ 的有限 jet。由 AB.3，$\mathcal K$ 相干；由 Cartan B，
+其中 $\mathcal F/\mathcal K$ 是支撑在 $x$ 的相干点层，茎为
+$\mathcal F_x/\mathfrak m_x\mathcal F_x$。由 AB.3，$\mathcal K$ 相干。Cartan B 给
 
 $$
 H^1(U,\mathcal K)=0.
@@ -89,9 +91,13 @@ $$
 \Gamma(U,\mathcal F)\to\Gamma(U,\mathcal F/\mathcal K)
 $$
 
-满射。选择映到给定局部生成 germ 的全局截面，即得 $\mathcal F_x$ 由全局截面生成。证毕。
+满射。选取映到 $\mathcal F_x/\mathfrak m_x\mathcal F_x$ 一组基的全局截面，
+由 Nakayama 引理，这些截面的茎生成有限 $\mathcal O_{U,x}$-模 $\mathcal F_x$。
+对每个 $x$ 都可这样做，故 $\mathcal F$ 由全局截面生成。证毕。
+[Nakayama 引理](https://stacks.math.columbia.edu/tag/00DV)
 
-**注 AB.9.** 上述证明压缩了经典证明中的 jet interpolation 和局部嵌入步骤。AB.7 与 AB.1-AB.2 保证这些有限 jet quotient 是相干对象，Cartan B 负责消除提升障碍。
+**注 AB.9.** 用 $\mathcal I_x^{m+1}\mathcal F$ 可同样提升 $m$ 阶 jet。生成茎只用
+零阶 jet。提升给出的是与原 germ 有相同 jet 的全局截面。
 
 ## AB.5 教材使用边界
 
@@ -106,6 +112,6 @@ $$
 ## 练习
 
 1. 说明 Oka coherence 为什么是 kernel 保持相干的关键。
-2. 用 Cartan B 证明短正合列全局截面右端满射。
+2. 设 $0\to\mathcal F'\to\mathcal F\to\mathcal F''\to0$ 是 Stein 空间上的相干解析层短正合列。用 Cartan B 证明其全局截面序列右端满射。
 3. 解释 Cartan A 的证明中为什么要引入有限 jet quotient。
 4. 指出 AB.6 中 direct limit over refinements 的作用。

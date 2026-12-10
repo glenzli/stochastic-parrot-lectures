@@ -5,7 +5,7 @@
 第六章把 GAGA 作为输入定理。本附录补充三个形式层内容：
 
 1. properness 为什么不可省略。
-2. abelian coherent equivalence 如何扩展到 bounded derived coherent category。
+2. abelian coherent equivalence 如何扩展到相干层范畴的有界导出范畴。
 3. 上同调比较如何等价于 $R\Gamma$ 比较。
 
 Serre GAGA 本身仍是输入定理；本附录证明接受它之后的形式推论，并给出非 proper 反例。
@@ -44,7 +44,8 @@ $$
 
 **证明.** 函数 $e^z$ 是整函数。若 $e^z$ 是多项式，则它在无穷远有多项式增长；但沿实轴 $e^x$ 增长快于任意多项式。故 $e^z\notin\mathbb C[z]$。证毕。
 
-**推论 Q.2.** 非 proper 情形下，代数相干层与解析相干层的全局截面比较失败。
+**推论 Q.2.** 在 $X=\mathbb A^1_\mathbb C$ 上，代数相干层与解析相干层的全局
+截面比较可以失败。
 
 **证明.** 对结构层 $\mathcal O$，全局截面比较已经不是同构。证毕。
 
@@ -86,11 +87,13 @@ $$
 
 **证明.** 两侧是有界复向量空间复形。一个复形态射是 quasi-isomorphism 当且仅当它在所有 cohomology 上诱导同构。假设正是该条件。证毕。
 
-**命题 Q.5.** 命题 Q.4 的比较同构唯一延拓到所有
+**命题 Q.5.** 第六章命题 6.4 构造的自然比较态射对所有
 
 $$
-E\in D^b(\operatorname{Coh}(X)).
+E\in D^b(\operatorname{Coh}(X))
 $$
+
+都是同构。
 
 **证明.** 令 $\mathcal T$ 为使
 
@@ -112,16 +115,18 @@ $$
 
 ## Q.5 与 condensed/analytic 比较的边界
 
-condensed/analytic 版本的 GAGA 不只是 Q.3-Q.6 的形式推论。它还需要：
+命题 Q.3 对相干层范畴内的有界复形取导出。$D^b_{\operatorname{coh}}(X)$ 则是
+全部 $\mathcal O_X$-模的导出范畴中具有有界相干上同调的全子范畴。第六章推论
+6.7 用 Ext 比较和截断三角给出后一种比较。输入定理 6.6 则另行登记 liquid 范畴中
+的伪相干等价。
 
-1. 代数侧与解析侧对象进入共同的 analytic 派生范畴。
-2. properness 或相应紧性条件保证无穷远不产生额外解析函数。
-3. rational/analytic descent 能粘合局部比较。
-4. $R\Gamma$、trace 和相干对象紧性与 classical GAGA 比较相容。
-
-这些属于 Clausen-Scholze 输入。Q.1-Q.6 只解释 classical GAGA 接受后的形式后果和 properness 的必要性。
+输入定理 6.6 同时登记了 Clausen--Scholze 对 proper 复代数概形的
+liquid 拟相干等价。经典全局截面比较由 Q.4--Q.5 给出，更强的相对 trace 或
+对偶比较须使用第五章和第八章的条件。
 
 ## Q.6 练习
+
+[题解见附录 Q](../SOLUTIONS.md#附录-q)。
 
 **练习 Q.1.** 证明 $\sin z$ 也是 $\mathbb C$ 上非多项式整函数。
 
@@ -129,4 +134,4 @@ condensed/analytic 版本的 GAGA 不只是 Q.3-Q.6 的形式推论。它还需�
 
 **练习 Q.3.** 用 stupid filtration 证明任意 bounded complex 可由其各项的 shift 经有限 cone 构造。
 
-**练习 Q.4.** 说明命题 Q.6 为什么需要 coherent finiteness。
+**练习 Q.4.** 说明推论 Q.6 为什么需要相干上同调的有限维性与有界性。

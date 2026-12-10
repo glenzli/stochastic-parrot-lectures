@@ -31,16 +31,79 @@
    链接：<https://www.math.ias.edu/~lurie/papers/highertopoi.pdf>
    用途：hypersheaf、hypercompletion、几何态射与高阶下降。
 
+9. Ko Aoki, *Tensor triangular geometry of filtered objects and sheaves*, *Math. Z.* 303 (2023), 62。
+   Corollary A.7 是第八章超完备站点比较的输入。
+   [论文](https://arxiv.org/abs/2001.00319)
+
+10. Peter J. Haine、Tim Holzschuh、Marcin Lara、Catrin Mair、Louis Martini 与 Sebastian Wolf，
+    *The condensed homotopy type of a scheme*，附录作者 Bogdan Zavyalov。
+    §2.1 给出极不连通基的超完备表示，Proposition 3.38、Corollary 7.8 与 Theorem 8.17
+    用于附录 E 的凝聚同伦类型与基本群比较。
+    [预印本](https://arxiv.org/abs/2510.07443)
+
+11. Dustin Clausen 与 Peter Scholze，*Condensed Mathematics and Complex Geometry*，2026。
+    液态空间用 Theorem 2.14、Lemma 2.16 与 Theorem 3.11，复解析六函子用 Theorem 12.15。
+    编号据 v1 PDF。
+    [讲义](https://arxiv.org/abs/2605.11731v1)
+
+12. Peter Scholze，*Six-Functor Formalisms*，2025 年 10 月更新。
+    Lecture IX 讨论 solid 模的六函子结构。
+    [讲义](https://arxiv.org/abs/2510.26269)
+
+13. Juan Esteban Rodríguez Camargo，*Notes on Solid Geometry*，2026 年 3 月。
+    §2 给出 light 测试站点，Theorem 5.6.8 是离散 Huber pair 的有理覆盖下降，
+    §6.3 给出 affinoid analytic stacks 上的构造和延拓范围。
+    [讲义](https://arxiv.org/abs/2603.03012v1)
+
+14. Yuan Gao，*Solid categorical completion and Serre duality*，2026 年 11 月。
+    Theorems 1.1–1.3 分别用于定位形式邻域的 perfect 复形、solid puncture 的 Serre 对偶与
+    过 $\mathbb F_p$ 的部分几何 puncture 比较。
+    [预印本](https://arxiv.org/abs/2611.39426v1)
+
+15. Hans-Joachim Baues 与 Martin Frankland，*The DG-category of secondary cohomology
+    operations*，§1。引言将稳定模 $2$ 上同调运算表示为 Eilenberg–Mac Lane 谱的映射。
+    [论文](https://arxiv.org/abs/1811.08077v3)
+
+16. The Stacks Project，Lemma 61.7.6。滤过余极限表示的 ind-étale 环映射是 weakly étale，
+    用于命题 7.5.1。
+    [Tag 097N](https://stacks.math.columbia.edu/tag/097N)
+
+17. Yutaro Mikami，*Fppf-descent for condensed animated rings*，*Nagoya Math. J.*
+    261 (2026), e52。Theorems 1.5–1.6 给出两类 solid 模的忠实平坦下降。
+    [期刊版](https://doi.org/10.1017/nmj.2026.10124)
+
+18. Yutaro Mikami，*Finiteness and duality of cohomology of $(\varphi,\Gamma)$-modules
+    and the 6-functor formalism of locally analytic representations*，2026 年 12 月
+    4 日接收稿。§2.2、§3.3 把局部解析表示中的六函子用于 $(\varphi,\Gamma)$-模族。
+    [接收稿](https://arxiv.org/abs/2504.01780v3)
+
+## 形式化资料
+
+- 第 1 章引用 Mathlib 的公开 API 文档。站点比较和等化子表述可查
+  [Condensed.Equivalence](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Equivalence.html)
+  和 [Condensed.Explicit](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Explicit.html)。
+- 站点、universe 与 solid 谓词的当前用法见
+  [Condensed.Basic](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Basic.html)、
+  [Condensed.Light.Basic](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Basic.html)
+  和 [Condensed.Solid](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Solid.html)。
+- Nöbeling 定理的 Lean 4 声明可查
+  [LocallyConstant.freeOfProfinite](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Nobeling/Induction.html#LocallyConstant.freeOfProfinite)，
+  论文见 [ITP 2024](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2024.6)。
+
 ## 章节依赖映射
 
 - 第 1 章依赖 ABKMT24 的 coherent topology 与 condensed set equivalence locator，并引用第一卷固定 universe 下的站点比较口径。
 - 第 2-4 章依赖第一、二卷中的站点、同调和输入 B.1-B.4 的 solid 结构；solid 计算只在 Scholze/A23 输入允许范围内使用。
-- 第 5-6 章依赖第二卷输入 C.1-C.5 的 analytic/liquid 内容。Banach/Fréchet 的
-  liquid membership 精确引用 CS26 Theorem 0.2.14、Lemma 0.2.16 与 Theorem 0.3.11；
-  连续满射和 cohomology 的 exactness 则使用第二卷命题 5.9 的局部提升判据，不归入
-  membership 输入。
-- 第 7 章依赖 Bhatt--Scholze Definition 1.2 的 weakly étale/fpqc 站点口径与 Theorem 1.5 的 w-contractible 覆盖输入；有限 étale 分支的 sheaf 等化子、覆盖检测和分裂 Čech 收缩在正文证明，不把 pro-etale 对象与紧 Hausdorff 测试对象直接等同。Wolf 的 Theorem 3.11 作为 hypercomplete pro-étale--pyknotic 比较输入。
-- 第 8 章依赖 *Higher Algebra* 的稳定范畴、$t$-结构和导出范畴语言，依赖 *Higher Topos Theory* 与 Barwick--Haine 的 hypersheaf/hypercompletion 口径，并采用谱值 solid/analytic Bousfield localization 作为外部输入；循环凝聚谱的 Ext/Tor homotopy groups 和 Dirac cone 的 mapping-spectrum 后果在正文计算，monoidal localization 与六函子相容性保留为明确开放条件。
+- 第 5–6 章使用第二卷 C.1–C.5 的 analytic/liquid 内容。Banach/Fréchet 的 liquid
+  归属用 CS26 Theorem 2.14、Lemma 2.16 与 Theorem 3.11。凝聚严格性使用第二卷
+  第五章的局部提升判据和 Fréchet 满射的参数提升证明。
+- 第 7 章使用 Bhatt–Scholze Definition 4.1.1、Theorem 2.3.4、Lemma 4.1.7、
+  Example 4.1.10 与 Lemma 4.2.7。例 7.5.2 使用可表层的 fpqc 下降，
+  见 [Stacks Lemma 35.13.7](https://stacks.math.columbia.edu/tag/023Q)。
+  Wolf Theorem 3.11 给出超完备 pro-étale 与 pyknotic 连续表示的比较。
+- 第 8 章使用 Aoki Corollary A.7 的超完备比较与 *Higher Algebra* 的稳定范畴、
+  模谱和 $t$-结构。正合幺半解析局部化见 S26 Proposition 7.5。例 8.3.1 使用稳定
+  Steenrod 运算；复解析与 light solid 六函子分别定位到 CS26 和 Rodríguez Camargo。
 - 附录 A 依赖形式化基础论文、第一卷站点比较和一般同调代数。
 - 附录 B 依赖第二、三章的证明与第四至七章的例子。
 - 附录 C 依赖第二卷 solid/analytic/liquid 资料。

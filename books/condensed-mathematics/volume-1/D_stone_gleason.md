@@ -2,7 +2,9 @@
 
 ## D.0 目标
 
-正文中多次使用 profinite 空间、极不连通紧 Hausdorff 空间和 Gleason cover。本附录给出这些事实在本书所需范围内的证明路线。Gleason 投射性定理本身作为经典拓扑输入使用；本附录把它与 Stone 对偶、regular open 代数和正文中的 sheaf 计算连接起来。Stone 对偶的完整证明链见附录 N，Gleason cover 的 regular open 构造细节见附录 J。
+从 Boolean 代数的超滤子构造 Stone 空间，再用正则开集代数构造任意紧 Hausdorff
+空间的投射覆盖。附录 N 给出 Stone 对偶的完整证明，附录 J 检查覆盖及不可约性，
+附录 O 证明极不连通空间的投射性。
 
 ## D.1 Boolean 代数
 
@@ -159,7 +161,7 @@ $$
 
 下，$\operatorname{RO}(X)$ 是完备 Boolean 代数。
 
-**定理 D.9（Gleason cover）.** 对任意紧 Hausdorff 空间 $X$，存在极不连通紧 Hausdorff 空间 $E_X$ 和满射
+**定理 D.9（Gleason 覆盖）。** 对任意紧 Hausdorff 空间 $X$，存在极不连通紧 Hausdorff 空间 $E_X$ 和不可约连续满射
 
 $$
 p:E_X\to X.
@@ -171,7 +173,8 @@ $$
 E_X=\operatorname{Stone}(\operatorname{RO}(X)).
 $$
 
-**证明.** 见附录 J 定理 J.9。该定理证明 $\operatorname{RO}(X)$ 是完备 Boolean 代数，$E_X$ 极不连通，并且由超滤子闭包交定义的映射 $p:E_X\to X$ 连续且满射。证毕。
+**证明。** 附录 J 定理 J.9 验证 $E_X$ 极不连通，且用超滤子中开集的闭包交定义的
+$p$ 是不可约连续满射。证毕。
 
 ## D.6 极不连通对象的投射性
 
@@ -183,7 +186,7 @@ $$
 q\circ\tilde f=f.
 $$
 
-**证明说明.** 若 $E$ 极不连通，可把 $Y\to X$ 的闭图关系拉回到 $E$，再用极不连通性在闭包和开集之间选择连续截面。这是 Gleason 原定理的核心内容，本书把它作为经典拓扑输入。反向地，若 $E$ 对满射投射，把 Gleason cover $p:E_E\to E$ 提升出截面 $E\to E_E$；极不连通性作为 retract 性质从 $E_E$ 传给 $E$。
+**证明。** 极不连通推出提升由[附录 O 定理 O.6](O_gleason_projectivity_modules.md#o4-紧-hausdorff-空间的提升)证明，反向由定理 O.7 证明。证毕。
 
 本书后续只使用这个定理的提升性质，不使用其证明内部的选择构造。因此第一卷的逻辑依赖是：
 

@@ -1,20 +1,8 @@
 # 第十章：凝聚模
 
-一个凝聚环 $R$ 只有在其作用态射也留在 sheaf 范畴中时才能支撑模论。把普通
-$R(S)$-模逐点拼在一起并不够，因为相对张量积和余等化子仍须满足粘合。正确的对象是
-$\mathbf{CondAb}$ 内部的 $R$-模；正确的自由模则应由一个泛性质表示测试空间上的
-截面，而不是由未经 sheafification 的逐点自由构造给出。
-
-第九章的对称幺半结构提供作用态射与相对张量积，第七章的自由凝聚群以及第六章的 ED
-正合取值给出投射性机制。对任意测试空间 $S$，对象
-
-$$
-R[\underline E]
-$$
-
-的同类构造 $R[\underline S]$ 将表示 $M\mapsto M(S)$；当 $S=E$ 极不连通时它
-投射，并且这些对象足以逐步覆盖任意凝聚 $R$-模。这为下一章的派生张量提供实际可用的
-投射分解。
+给定一个凝聚 $R$-模 $M$ 和截面 $m\in M(S)$，怎样把 $m$ 当作生成元？
+先把第七章的自由凝聚阿贝尔群扩标量，得到表示取值 $M\mapsto M(S)$ 的
+$R[\underline S]$。当 $S$ 极不连通时，这个自由模是投射的，可以逐步用它覆盖核。
 
 ## 10.1 凝聚模的定义
 
@@ -44,7 +32,10 @@ $$
 \mathbf{CondMod}_R.
 $$
 
-**注 10.2.** 若 $R$ 是环值 sheaf，则凝聚 $R$-模也可理解为 $R$-模值 sheaf。但张量积定义提醒我们：模结构应放在 sheaf 范畴的张量结构中理解。
+**注 10.2.** 由命题 9.4，作用等价于逐对象的 $R(S)$-模结构，且沿 $S'\to S$
+的限制满足 $(rm)|_{S'}=r|_{S'}\,m|_{S'}$。底层阿贝尔群满足层条件。核和余核
+的正合性可在底层凝聚阿贝尔群中判断，见
+[附录 H 的模范畴构造](H_exact_sheafification_and_derived_tools.md#h4-sheaf-模与投射平坦分解)。
 
 ## 10.2 拓扑模给出的例子
 
@@ -74,7 +65,8 @@ $$
 S\xrightarrow{(\rho,m)}R\times M\to M
 $$
 
-连续。模公理逐点成立。证毕。
+连续。预合成与该逐点作用相容，所以它给出自然双加性映射，进而诱导作用态射。
+模公理逐点成立。证毕。
 
 ## 10.3 自由凝聚 $R$-模
 
@@ -85,6 +77,8 @@ R[X]=R\otimes \mathbb Z[X].
 $$
 
 其中 $\mathbb Z[X]$ 是第七章的自由凝聚阿贝尔群。
+作用态射由 $r'\otimes(r\otimes x)\mapsto(r'r)\otimes x$ 给出。命题 9.4
+及定理 9.8 的多加性泛性质使这条公式在层中定义良好。结合律和单位律由 $R$ 的公理给出。
 
 **命题 10.5.** $R[X]$ 是由凝聚集合 $X$ 生成的自由凝聚 $R$-模。即对任意 $M\in\mathbf{CondMod}_R$，有自然双射
 
@@ -102,7 +96,10 @@ $$
 R\otimes -:\mathbf{CondAb}\to\mathbf{CondMod}_R
 $$
 
-左伴随于忘却函子 $\mathbf{CondMod}_R\to\mathbf{CondAb}$。因此
+左伴随于忘却函子 $\mathbf{CondMod}_R\to\mathbf{CondAb}$。具体地，若
+$g:L\to U_{\mathbf{Ab}}(M)$，则 $r\otimes x\mapsto r\,g(x)$ 定义从
+$R\otimes L$ 到 $M$ 的线性态射。反向从线性态射取 $1\otimes x$ 的像。
+$R$-线性使两构造互逆。因此
 
 $$
 \operatorname{Hom}_{\mathbf{CondMod}_R}(R\otimes \mathbb Z[X],M)
@@ -205,9 +202,16 @@ M\otimes N
 M\otimes_R N.
 $$
 
-两条箭头分别由 $R$ 对 $M$ 的作用和 $R$ 对 $N$ 的作用给出。
-
-若 $R$ 是交换凝聚环，则 $M\otimes_R N$ 自然也是凝聚 $R$-模。
+两条箭头把 $m\otimes r\otimes n$ 分别送到 $(rm)\otimes n$ 和
+$m\otimes(rn)$。给定任一凝聚阿贝尔群 $P$，从余等化子到 $P$ 的态射
+等价于满足 $b(rm,n)=b(m,rn)$ 的自然双加性映射 $b:M\times N\to P$。
+逐对象的普通相对张量 $M(S)\otimes_{R(S)}N(S)$ 也表示这一平衡条件，
+对它所成的预层取层化有同一个泛性质，故得到上述余等化子。
+交换性使 $r(m\otimes n)=(rm)\otimes n=m\otimes(rn)$ 在逐对象的相对张量上
+给出相容的 $R(S)$-作用，经层化得到凝聚 $R$-模结构。要求到模 $P$ 的态射
+$R$-线性时，相应地要求 $b(rm,n)=r b(m,n)$。
+[张量的双线性泛性质](E_sheaf_modules_and_internal_hom.md#e3-张量积) ·
+[层化模的构造](H_exact_sheafification_and_derived_tools.md#h4-sheaf-模与投射平坦分解)
 
 **注 10.9.** 相对张量积一般不是逐点相对张量积。预层层面的逐点构造仍需 sheafification 或等价地在 sheaf 范畴中取余等化子。
 
@@ -225,7 +229,15 @@ $-\otimes_RN$ 已有定义域、值域与投射分解，下一章可以严格取
 
 ## 练习
 
+[查看本章解答](SOLUTIONS.md#第十章)
+
+<div data-mb-exercise="v1-10-1">
+
 **练习 10.1.** 写出凝聚 $R$-模定义中的结合律和单位律交换图。
+
+</div>
+
+<div data-mb-exercise="v1-10-2">
 
 **练习 10.2.** 设 $R$ 是离散环，$M$ 是离散 $R$-模，$S$ 是有限离散空间。证明
 
@@ -235,8 +247,22 @@ $$
 
 作为 $\underline R(S)$-模成立。
 
+</div>
+
+<div data-mb-exercise="v1-10-3">
+
 **练习 10.3.** 证明命题 10.6 的同构关于 $M$ 自然。
+
+</div>
+
+<div data-mb-exercise="v1-10-4">
 
 **练习 10.4.** 证明定理 10.8 中构造的 $\Phi$ 是 sheaf 意义下的满射。
 
+</div>
+
+<div data-mb-exercise="v1-10-5">
+
 **练习 10.5.** 写出相对张量积 $M\otimes_R N$ 的泛性质。
+
+</div>

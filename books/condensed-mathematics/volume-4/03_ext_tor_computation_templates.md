@@ -5,11 +5,14 @@ Ext 与 Tor 都不是从对象名称直接读出的数值。计算 Ext 要选择
 高阶消失和连接同态分别由比较定理、投射性与 horseshoe/snake 机制保证。只有这些步骤
 齐全，两项复形的 kernel 与 cokernel 才是合法输出。
 
-以下接受第一卷已经建立的输入：$\mathbf{CondAb}$ 是有足够投射对象的 Grothendieck
-阿贝尔范畴；对凝聚交换环 $R$，$\mathbf{CondMod}_R$ 有足够投射对象，且相对张量为
-右正合双函子；用于计算 Tor 的投射 $R$-模为平坦对象。各节先证明一般规则，随后以
+第一卷构造了 $\mathbf{CondAb}$ 和 $\mathbf{CondMod}_R$ 中的投射生成元。对凝聚交换环
+$R$，相对张量右正合；投射 $R$-模为平坦对象，因而可用投射分解计算 Tor。
+[投射分解](../volume-1/07_free_objects_and_projectives.md#76-投射分解) ·
+[凝聚模](../volume-1/10_condensed_modules.md) · [导出张量](../volume-1/11_derived_tensor_and_tor.md)
+
+各节先证明一般规则，随后在 $n\ne0$ 时用
 $0\to\underline{\mathbb Z}\xrightarrow{n}\underline{\mathbb Z}
-\to\underline{\mathbb Z/n}\to0$ 完整计算 Ext、Tor 及 $n=0$ 时的失败。
+\to\underline{\mathbb Z/n}\to0$ 计算 Ext 与 Tor，并说明 $n=0$ 时该怎样换一个分解。
 
 ## 3.1 Ext 的定义和合法性
 
@@ -36,13 +39,19 @@ $$
 
 **命题 3.1.1（定义与分解无关）。** 上述群在自然同构意义下不依赖投射分解的选择。
 
-**证明。** 在任意有足够投射对象的阿贝尔范畴中，两个投射分解 $P_\bullet\to M$ 与 $Q_\bullet\to M$ 之间存在提升恒等映射的链映射
+**证明。** 给定两个投射分解 $P_\bullet\to M$ 与 $Q_\bullet\to M$，记
+$P_{-1}=Q_{-1}=M$，并把从次数零到次数 $-1$ 的箭头记为增广。
+先构造提升 $\operatorname{id}_M$ 的链映射
 
 $$
-P_\bullet\to Q_\bullet,\qquad Q_\bullet\to P_\bullet,
+P_\bullet\to Q_\bullet,\qquad Q_\bullet\to P_\bullet.
 $$
 
-且任意两个这样的链映射链同伦。证明使用投射性逐阶提升：在第 $0$ 阶，由 $Q_0\to M$ 是满射且 $P_0$ 投射，$P_0\to M$ 提升到 $P_0\to Q_0$；假设已构造到第 $n$ 阶，则边界相容性把问题化为从 $P_{n+1}$ 到某个核对象的提升，仍由投射性解决。
+先用 $P_0$ 的投射性把 $P_0\to M$ 沿 $Q_0\twoheadrightarrow M$ 提升为
+$f_0:P_0\to Q_0$。已构造到 $f_n$ 时，$f_n d_P$ 落在 $Q_n$ 的循环中，因为
+$d_Q f_n d_P=f_{n-1}d_P^2=0$（$n=0$ 时用增广等式）。正合性给满射
+$Q_{n+1}\twoheadrightarrow \ker(d_Q:Q_n\to Q_{n-1})$，于是 $P_{n+1}$ 的投射性
+给出所需的 $f_{n+1}$。交换两套分解得到反向的链映射。
 
 再设 $f,g:P_\bullet\to Q_\bullet$ 是两个这样的提升。令 $h_{-1}=0$，并假设
 $h_0,\ldots,h_{n-1}$ 已使
@@ -52,11 +61,20 @@ $$
 r_n=f_n-g_n-h_{n-1}d_P:P_n\longrightarrow Q_n
 $$
 
-满足 $d_Qr_n=0$。由于 $Q_\bullet\to M$ 正合，$r_n$ 的像落在
-$\ker d_Q=\operatorname{im}(Q_{n+1}\to Q_n)$；又因 $P_n$ 投射，可把 $r_n$
-提升为 $h_n:P_n\to Q_{n+1}$，使 $d_Qh_n=r_n$。归纳便给出
-$f-g=d_Qh+hd_P$。对 $\operatorname{Hom}(-,A)$ 后，链同伦等价的复形映射诱导
-相同同调映射，于是得到自然同构。证毕。
+在 $n=0$ 时，两张映射在增广后相同，所以 $r_0$ 落在增广的核中。对 $n\ge1$，
+链映射条件和上一阶的同伦公式给出
+
+$$
+d_Qr_n
+=(f_{n-1}-g_{n-1}-d_Qh_{n-1})d_P
+=h_{n-2}d_P^2=0 .
+$$
+
+所以 $r_n$ 可沿 $Q_{n+1}$ 到该核的满射提升为 $h_n$。归纳给出
+$f-g=d_Qh+hd_P$。两个方向的比较映射复合后都提升 $\operatorname{id}_M$，
+因而分别与相应的恒等链映射同伦。施加 $\operatorname{Hom}(-,A)$ 再取上同调，
+两者诱导互逆同构，改变提升也给出同一个同构。提升一般的对象态射时，同一归纳
+说明该同构与 $M$ 的态射相容。证毕。
 
 ## 3.2 投射对象的 Ext 消失
 
@@ -126,7 +144,8 @@ $$
 \operatorname{Ext}^i(M,A)=0\qquad(i\ge2).
 $$
 
-**证明。** 对短正合列应用左正合函子 $\operatorname{Hom}(-,A)$，得到复形
+**证明。** $P_1\to P_0$ 是投射分解。对它逐项施加 $\operatorname{Hom}(-,A)$，
+得到计算全局 $\operatorname{RHom}(M,A)$ 的上链复形
 
 $$
 0\to\operatorname{Hom}(P_0,A)
@@ -134,7 +153,8 @@ $$
 \operatorname{Hom}(P_1,A)\to0
 $$
 
-计算 $\operatorname{RHom}(M,A)$。第 $0$ 个同调是 $\ker d^\vee$，这正是经过 $P_0\to M$ 因子化的映射 $P_0\to A$，即 $\operatorname{Hom}(M,A)$。第 $1$ 个同调是余核，高阶没有项。证毕。
+第 $0$ 个上同调是 $\ker d^\vee$，这正是经 $P_0\to M$ 因子化的映射 $P_0\to A$，
+即 $\operatorname{Hom}(M,A)$。第 $1$ 个上同调是余核，高阶无项。证毕。
 
 这个公式是手算 $\operatorname{Ext}^1$ 的基本入口：找到短投射分解后，问题变成显式计算两个 Hom 群之间的余核。
 
@@ -165,7 +185,9 @@ $$
 
 由命题 3.2.1，$\operatorname{Ext}^m(P,A)=0$ 对 $m>0$ 成立。代入后，中间箭头成为同构。证毕。
 
-Ext 长正合列本身来自右导出函子的一般理论；若需要完全初等地写出连接同态，可取三个对象的相容投射分解，用 snake lemma 作用到 Hom 复形的短正合列。
+要计算连接同态，可以用 horseshoe 引理选逐次分裂的投射分解短正合列。
+$\operatorname{Hom}(-,A)$ 将它变成反向的上链复形短正合列，再取上同调连接同态。
+[附录 I 的链级构造](../volume-1/I_horseshoe_and_derived_functor_formalism.md)
 
 ## 3.5 Tor 的定义和消失判别
 
@@ -224,8 +246,9 @@ $$
 ## 3.6 Worked example：$\underline{\mathbb Z/n}$
 
 固定 $n\ne0$。单点 $*$ 极不连通，所以
-$\underline{\mathbb Z}=\mathbb Z[\underline *]$ 在 $\mathbf{CondAb}$ 中投射。输入
-投射分解
+$\underline{\mathbb Z}=\mathbb Z[\underline *]$ 在 $\mathbf{CondAb}$ 中投射。
+[离散群凝聚化的正合性](../volume-1/08_exactness_and_first_ext.md#85-与普通阿贝尔群的差异)
+把普通阿贝尔群的乘 $n$ 分解送到投射分解
 
 $$
 0\to\underline{\mathbb Z}
@@ -272,10 +295,11 @@ $$
 \operatorname{Tor}_i=0\quad(i\ge2).
 $$
 
-若 $A=N=\underline{\mathbb Z/m}$ 且 $g=\gcd(m,n)$，kernel 与 cokernel 都同构于
+若 $A=N=\underline{\mathbb Z/m}$、$m\ge1$ 且 $g=\gcd(m,n)$，核与余核都同构于
 $\underline{\mathbb Z/g}$ 在相应类型中的版本；Ext 输出其全局截面
-$\mathbb Z/g$，Tor 输出凝聚群 $\underline{\mathbb Z/g}$。当 $n=0$ 时第一支箭头不
-单射，所写序列不再是投射分解，以上两项公式不能从它推出；这就是计算的明确失败条件。
+$\mathbb Z/g$，Tor 输出凝聚群 $\underline{\mathbb Z/g}$。当 $n=0$ 时，乘零的箭头
+无法作为投射分解的首个单射。此时 $\underline{\mathbb Z/0}=\underline{\mathbb Z}$
+本身投射且平坦，集中在零次的分解给出所有正次 Ext 和 Tor 均为零。
 
 ## 3.7 分解所在范畴决定答案
 
@@ -287,8 +311,23 @@ $\mathbb Z/g$，Tor 输出凝聚群 $\underline{\mathbb Z/g}$。当 $n=0$ 时第
 
 ## 练习
 
+[查看本章解答](SOLUTIONS.md#第三章)
+
+<div data-mb-exercise="v4-3-1">
+
 **练习 3.1.** 设 $S$ 为有限集合，证明 $\operatorname{Ext}^i(\mathbb Z[\underline S],A)=0$ 对 $i>0$ 成立。
 
-**练习 3.2.** 对两项投射分解写出 $\operatorname{Ext}^1(M,A)$ 中一个元素对应的短正合扩张。
+</div>
+
+<div data-mb-exercise="v4-3-2">
+
+**练习 3.2.** 对两项投射分解写出 $\operatorname{Ext}^1(M,A)$ 中一个元素对应的
+短正合扩张，并验证改变余核中的代表会给出等价的扩张。
+
+</div>
+
+<div data-mb-exercise="v4-3-3">
 
 **练习 3.3.** 设 $M$ 有长度为 $n$ 的投射分解，证明 $\operatorname{Ext}^i(M,A)=0$ 对 $i>n$ 成立。
+
+</div>

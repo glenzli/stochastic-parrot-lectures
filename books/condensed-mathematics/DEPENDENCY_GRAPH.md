@@ -88,18 +88,18 @@ flowchart TD
 | Solid localization 生成核 | solid 对象为 $K_S$-局部对象、核由 cones 生成、solidification 泛性质 | solid 反射存在性 / 核张量理想 |
 | Analytic rational descent | analytic 张量、rational localization、对象和态射 gluing | rational Čech descent 输入 |
 | 可展示稳定局部化 | 幂等性、local/acyclic 正交、kernel localizing、局部等价判别 | 可访问反射局部化存在性 |
-| Liquid-Fréchet 严格比较 | 闭像推出 Hausdorff cohomology、局部提升推出凝聚 cohomology 比较 | 经典空间 membership / 连续 Hodge-Fredholm splitting |
+| Liquid-Fréchet 严格比较 | 闭像使边界与上同调商成为 Fréchet 空间，开映射定理与完备性给出 profinite 参数提升及凝聚上同调比较 | 经典空间 membership；具体椭圆复形的闭像与有限性使用 Hodge/Fredholm |
 | Solid 主定理包 | solid 局部对象、solid 张量、solid 环与模、生成元检验的统一闭包 | solid 反射局部化 / 核张量理想 / profinite 测度张量 |
 | Analytic 主定理包 | analyticization 泛性质、analytic 张量、Huber pair localization、descent 后果 | analytic 反射局部化 / rational Čech descent |
-| Liquid 主定理包 | 凝聚严格复形的 cohomology、Fredholm perfect 性、Dolbeault 类型闭合 | \(p\)-liquid analytic ring / classical-space membership / Fredholm-Hodge |
+| Liquid 主定理包 | 凝聚严格复形的 cohomology、Fredholm perfect 性、Dolbeault 类型闭合 | $p$-liquid analytic ring / classical-space membership / Fredholm-Hodge |
 | 第二卷统一闭包 | solid 与 liquid 作为不同 analytic rings 的接口和第三卷使用规则 | Solid/Analytic/Liquid 主定理包 |
 | 第二卷出版级闭包审查 | 定义、输入、证明、边界、接口和练习答案状态矩阵 | 第二卷附录 Q-AA 与全书输入登记 |
-| Solidification 反射存在性 | 集合生成局部化、局部对象判别、kernel localizing、Dirac-to-measure 正交 | \(D(\mathbf{CondAb})\) 可展示性 / Scholze solidification 识别 |
-| Solid kernel 张量理想性 | 张量理想生成元判别、自由凝聚对象张量泛性质、归约到测度张量计算 | profinite 测度张量公式 / \(\ker L^\square=\mathcal N_\square\) |
+| Solidification 反射存在性 | 集合生成局部化、局部对象判别、kernel localizing、Dirac-to-measure 正交 | $D(\mathbf{CondAb})$ 可展示性 / Scholze solidification 识别 |
+| Solid kernel 张量理想性 | 张量理想生成元判别、自由凝聚对象张量泛性质、归约到测度张量计算 | profinite 测度张量公式 / $\ker L^\square=\mathcal N_\square$ |
 | Analytic localization | analytic cone 局部对象、analyticization 泛性质、张量下降的形式后果、solid 特例 | analytic ring 公理推出 localization 与 kernel 张量理想 |
-| Rational Čech descent | Čech nerve、mapping-space descent 推全忠实、对象 gluing 推本质满、生成元 descent 形式 | Huber rational acyclicity / rational localization compatibility |
+| Rational Čech descent | Čech nerve、映射空间下降、交叠相容的反射局部化、联合零检测与有限极限粘合 | Huber 有理局部化相容性和覆盖的联合零检测输入 |
 | 经典空间的 liquid 接口 | 拓扑向量空间凝聚化、membership/strictness 分离、cohomology 比较、Fredholm perfect 性 | classical-space membership / Dolbeault-Fredholm-Hodge |
-| Scholze/Clausen-Scholze 核心图谱 | 将 condensed、solid、analytic、liquid、\(f_!\) 与复几何建模组织为主线核心 | 本表所有 Scholze/Clausen-Scholze 输入 |
+| Scholze/Clausen-Scholze 核心图谱 | 将 condensed、solid、analytic、liquid、$f_!$ 与复几何建模组织为主线核心 | 本表所有 Scholze/Clausen-Scholze 输入 |
 
 ## 卷三关键依赖
 
@@ -143,7 +143,7 @@ flowchart TD
 | Hörmander 闭值域步骤 | 基本估计到解算子的 Hahn-Banach 证明、Hilbert 复形闭值域 | Bochner-Kodaira-Nakano / 椭圆正则性 |
 | Grauert Banach 复形 | 有限自由复形上同调相干、半连续性、base change 判别 | privileged covering / finite generation step |
 | 形式 GAGA | 形式函数到 Hom 比较、Grothendieck existence 的 full faithfulness/essential surjectivity 后果 | theorem on formal functions / 解析形式代数化 |
-| GRR 局部化 | 局部误差拼接、proper pushforward 复合、基本因子复合 | \(K\)-theory localization / localized Chern character |
+| GRR 局部化 | 局部误差拼接、proper pushforward 复合、基本因子复合 | $K$-theory localization / localized Chern character |
 | 复几何主定理包 | 有限性、Serre duality、GAGA、HRR/GRR 和 condensed/analytic 建模的统一闭包 | 本表全部复几何深层输入 |
 | Clausen-Scholze 复几何核心图谱 | 建模、Dolbeault-liquid、有限性、对偶、GAGA、HRR/GRR 和 six functor 接口的主线组织 | Clausen-Scholze 建模与 classical 深层复几何输入 |
 
@@ -155,10 +155,11 @@ flowchart TD
 2. Ext/Tor 模板依赖卷一第七至十一章、附录 G/H。
 3. solid 张量例子依赖卷一第十二至十三章和卷二附录 E。
 4. analytic/liquid 例子依赖卷二第三至五章。
-5. pro-etale 比较依赖 Bhatt-Scholze，且不回推证明前三卷定理。
-6. pyknotic/凝聚同伦入口依赖 Barwick-Haine，作为后续方向，不作为前三卷证明前提。
+5. pro-étale 比较使用 Bhatt–Scholze 的 weakly étale/覆盖理论和 Wolf 的超完备比较。
+6. pyknotic/凝聚同伦入口使用 Barwick–Haine 的基础定义与 Haine 等人的凝聚基本群计算。
 7. 凝聚基础形式化证明义务依赖卷一的 sheafification、ED 投射和 Ext/Tor 证明链。
-8. 凝聚谱接口依赖谱值 sheaf、pyknotic objects 和第二卷的 Bousfield localization 语言。
+8. 凝聚谱接口使用极不连通基的超完备比较、线性模谱和第二卷的 Bousfield localization。
+   复解析与 light solid 六函子分别使用 CS26 与 RC26 的几何输入。
 
 ## 使用规则
 

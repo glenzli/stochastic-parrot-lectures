@@ -2,63 +2,63 @@
 
 作者：Dr. Stochastic Parrot
 
-状态：四卷主线输入定理型收口稿
+把拓扑空间 $X$ 送到它在紧 Hausdorff 测试空间 $S$ 上的连续映射集合
+$\operatorname{Cont}(S,X)$，就能用参数族及其限制研究 $X$。有限联合满射给出粘合规则。
+当这些参数族取值于阿贝尔群时，可以在凝聚阿贝尔群范畴中使用正合列、投射分解和
+导出张量。进入分析与几何后，还需要指定哪些测度可用于定义完备模。这是 solid 与
+liquid 在本书中的共同问题。
 
-总题：从凝聚基础到 solid/analytic/liquid、复几何与计算例子
+## 四卷各自回答的问题
 
-这是一套中文凝聚数学严格教材草稿。全书采用四卷结构：第一卷建立
-condensed 对象和基础同调代数，第二卷进入 solid、analytic 与 liquid
-结构，第三卷把这些语言用于复几何和相干对偶，第四卷收集形式化义务、
-计算模板和边界例子。
+| 分卷 | 正文中的问题 |
+| --- | --- |
+| [卷一　凝聚数学基础](volume-1/README.md) | 怎样粘合连续参数族？为什么极不连通空间能检测满射、给出投射对象？如何由此计算 Ext 与 Tor？ |
+| [卷二　Solid、Analytic 与 Liquid 结构](volume-2/README.md) | 有限 Dirac 组合怎样扩充为测度？哪些模对这些测度完备？如何定义相应的张量、解析换底与局部化？ |
+| [卷三　复几何与相干对偶](volume-3/README.md) | 如何计算相干上同调、构造 Serre 配对，并比较代数与解析的结果？这些计算怎样进入 Riemann–Roch？ |
+| [卷四　形式化、计算与例子](volume-4/README.md) | 如何亲自算出匹配条件、循环群的导出运算和非 Dirac 测度？改用谱值或 pro-étale 语言时，哪些计算仍适用？ |
 
-本书的目标不是替代 Scholze、Clausen-Scholze 或经典复几何文献，也不把
-Gleason、Nöbeling、Cartan、Grauert、GAGA、GRR 等深层定理伪装成书内
-已证结论。它采用输入定理型教材标准：基础构造和接受输入后的形式推论
-在书内证明；外部深定理明确登记其使用形式、依赖位置和引用来源。这样读者
-可以连续阅读主线，同时知道每一步究竟是书内证明、输入定理还是后续出版维护。
+## 先修与课程顺序
 
-## 阅读路线
+开读卷一需了解紧 Hausdorff 空间、函子和有限极限。第八章起会用到阿贝尔群的
+正合列与复形。卷二的派生范畴和稳定范畴记号在使用处列出。选读卷三需有复流形、
+全纯向量丛和层上同调的基础，GAGA、Riemann–Roch 两章还用到概形、相干层与特征类。
+选读卷四第七、八章前分别准备 étale 态射和谱。
 
-建议第一次阅读按卷一至卷三顺序进行，遇到计算、形式化或反例时再查卷四。
-已经熟悉 sheaf 和同调代数的读者也不宜完全跳过卷一，因为本书的 universe、
-测试站点、极不连通空间和凝聚阿贝尔群约定都在卷一固定。
+| 课程单元 | 正文顺序 | 随堂计算 |
+| --- | --- | --- |
+| 测试空间与凝聚集合 | 卷一序章至第五章 | 从收敛列读出拓扑，用有限覆盖检查匹配族。[初读卷一](volume-1/README.md#正文阅读路线) |
+| 投射生成元与导出运算 | 卷一第六至十一章 | 用极不连通测试对象做提升，再用乘法的两项分解计算 Ext 与 Tor。[卷四第三章](volume-4/03_ext_tor_computation_templates.md) |
+| 测度、完备模与解析化 | 卷一第十二至十四章，接卷二第一至五章 | 比较普通与 solid 张量，验证一个 Fréchet 参数族能否提升。[卷二阅读路线](volume-2/README.md#阅读路线) |
+| 几何与同伦选读 | 非阿基米德几何读卷二第六、七章。复几何按卷三章次阅读。谱值与 pro-étale 可在卷四选读。 | [卷三的射影直线算例](volume-3/README.md#贯穿计算mathbb-p1-上的-mathcal-o-3) · [卷四计算路线](volume-4/README.md#计算与形式化) |
 
-1. [卷一：凝聚数学基础](volume-1/)  
-   站点、sheaf、紧 Hausdorff/profinite 空间、凝聚集合、凝聚阿贝尔群、
-   基本同调代数，以及 solid 与 analytic 的入口。
+以本目录的书籍清单打开 Markdown Book，可按卷连续阅读，在每道编号正文习题和解答
+之间直接跳转。章末也有分卷题解入口，供普通 Markdown 阅读器使用。
 
-2. [卷二：Solid、Analytic 与 Liquid 结构](volume-2/)  
-   solid 派生范畴、solid 环与模、解析环、解析化、liquid 向量空间、
-   Huber pair、$f_!$ 和相干对偶入口。solid、analytic 和 liquid 在本书中是主线，
-   不是应用附录。
+## 按问题选读
 
-3. [卷三：复几何与相干对偶](volume-3/)  
-   复解析空间、相干层、Dolbeault、有限性、Serre 对偶、GAGA、
-   Riemann-Roch 和六函子展望。经典深定理按输入定理使用，书内证明其形式后果。
+已有层论背景的读者可从显式层条件进入投射对象，再看离散源的 Ext 公式和单点取值
+会丢失扩张类的例子。
+[显式层条件](volume-1/03_condensed_sets.md#把覆盖族合成一个满射) ·
+[Ext 比较](volume-1/08_exactness_and_first_ext.md#85-与普通阿贝尔群的差异)
 
-4. [卷四：形式化、计算与例子](volume-4/)  
-   形式化路线、站点与 sheaf 计算、Ext/Tor 模板、solid/analytic/liquid 例子、
-   pro-etale 背景和当前方向。
+- **非阿基米德几何。** 从卷一的整值测度例子进入卷二的 solid 模与解析环，再读
+  离散 Huber pair、有理下降和 $f_!$。可在卷四先算一个有理开集，看看改变的是
+  底层环还是有界元素子环。[卷二第六章](volume-2/06_discrete_huber_pairs_and_analytic_rings.md) · [卷四第五章](volume-4/05_analytic_ring_examples.md)
+- **泛函分析与复几何。** 在卷二先看 Fréchet 空间之间的连续满射如何提升连续
+  参数族。到了卷三，用同一提升命题分别处理微分到其像、闭形式到上同调的满射。
+  可跟着 $\mathcal O_{\mathbb P^1}(-3)$ 的 Čech 代表构造光滑形式，再计算
+  凝聚上同调、对偶配对与 Euler 特征数。
+  [Fréchet 参数提升](volume-2/05_liquid_vector_spaces.md#55-exactness-的局部提升边界) · [从 Laurent 代表到凝聚上同调](volume-3/04_finiteness_of_coherent_cohomology.md#从-laurent-代表到凝聚上同调) · [卷三贯穿计算](volume-3/README.md#贯穿计算mathbb-p1-上的-mathcal-o-3)
+- **计算与同伦。** 卷四先算有限覆盖与循环凝聚群。进入凝聚谱时，可先算两点到
+  一点的覆盖，看看同伦等化子与整个 Čech 图的极限有何差别。凝聚基本群从
+  pro-étale 与 pyknotic 的比较进入。[卷四阅读顺序](volume-4/README.md) · [两点覆盖的算例](volume-4/08_catalogue_and_open_problems.md#81-从等化子到-hyperdescent)
 
-## 使用方式
+## 证明和习题
 
-- 若目标是学习主线概念，按卷一到卷三阅读，并把卷四当作工具卷。
-- 若目标是核对证明身份，使用 [INPUT_THEOREM_REGISTER.md](INPUT_THEOREM_REGISTER.md)
-  和 [THEOREM_INDEX.md](THEOREM_INDEX.md) 区分书内定理、输入定理和形式推论。
-- 若目标是追踪符号、术语和答案，查 [GLOSSARY.md](GLOSSARY.md) 与
-  [SOLUTIONS.md](SOLUTIONS.md)。
-- 若目标是维护或出版校对，再查 [FINAL_PUBLICATION_STATUS.md](FINAL_PUBLICATION_STATUS.md)、
-  [TEXTBOOK_REVIEW.md](TEXTBOOK_REVIEW.md)、[REFERENCE_LOCATOR_LEDGER.md](REFERENCE_LOCATOR_LEDGER.md)
-  和 [PUBLICATION_PROOFREADING_AUDIT.md](PUBLICATION_PROOFREADING_AUDIT.md)。
+正文给出基础证明及外部输入的形式推论。Gleason 投射性及不可约覆盖的构造可直接
+从卷一的证明查起。Nöbeling、核心解析结构定理和经典复几何的外部输入在使用处注明
+假设与来源。定理索引可跳转到所在章或附录，每章的习题与解答可以往返查阅。
+[定理索引](THEOREM_INDEX.md) · [输入登记](INPUT_THEOREM_REGISTER.md) · [引用定位](REFERENCE_LOCATOR_LEDGER.md)
 
-## 数学边界
-
-当前版本已经完成凝聚基础、站点比较、sheaf 与同调代数基础的书内证明链；
-solid、analytic、liquid 的定义、输入定理、证明模块、类型检查和主定理包；
-以及复几何应用中 Dolbeault、有限性、Serre duality、GAGA、HRR/GRR 的输入定理拆分、
-形式推论、边界例子和计算模型。
-
-这仍不是完全自足证明版教材。深层外部定理以输入定理或证明路线标注；若读者需要
-完整重证这些结果，应把本书与原始论文、经典教材或专门预备卷配合使用。核心资料源
-记录在各卷的 `SOURCES.md` 中，跨卷依赖见 [DEPENDENCY_GRAPH.md](DEPENDENCY_GRAPH.md)，
-主线架构见 [MAINLINE_ARCHITECTURE.md](MAINLINE_ARCHITECTURE.md)。
+[术语表](GLOSSARY.md) · [四卷习题和附录题解](SOLUTIONS.md) ·
+[主线与附录的分工](MAINLINE_ARCHITECTURE.md) · [教材验收](COMPLETION_CRITERIA.md)

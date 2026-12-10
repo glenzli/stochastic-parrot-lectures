@@ -44,7 +44,7 @@ $$
 
 ## Z.2 椭圆输入
 
-**输入定理 Z.2（椭圆 Fredholm-Hodge 输入）.** 设 $X$ 是紧光滑流形，$E^\bullet$ 是有限秩光滑向量丛复形，
+**输入定理 Z.2（椭圆 Fredholm-Hodge 输入）.** 设 $X$ 是无边界的紧光滑流形，$E^\bullet$ 是有限秩光滑向量丛复形，
 
 $$
 \Gamma(E^0)\xrightarrow{D_0}\Gamma(E^1)\to\cdots\to\Gamma(E^m),
@@ -93,28 +93,10 @@ $$
 
 故 $h=0$。
 
-满射：取 $u\in\ker D_q$。由 Z.2 的正交分解写
-
-$$
-u=D_{q-1}a+h+D_q^\ast b.
-$$
-
-对该式施加 $D_q$，得
-
-$$
-0=D_qD_q^\ast b
-$$
-
-因为 $D_qD_{q-1}=0$ 且 $D_qh=0$。于是
-
-$$
-\|D_q^\ast b\|^2
-=
-\langle D_qD_q^\ast b,b\rangle
-=0.
-$$
-
-故 $D_q^\ast b=0$，于是 $u$ 与 $h$ 相差 $D_{q-1}a$。证毕。
+满射：对 $u\in\ker D_q$ 和 $b\in\operatorname{Dom}D_q^\ast$，由伴随关系有
+$\langle u,D_q^\ast b\rangle=\langle D_qu,b\rangle=0$。
+所以在 Z.2 的正交分解中，$u$ 沿 $\operatorname{im}D_q^\ast$ 的分量为零，只剩
+$u=D_{q-1}a+h$。这就用 $h$ 给出了其商类的代表。证毕。
 
 ## Z.4 Dolbeault 复形情形
 
@@ -149,7 +131,10 @@ $$
 
 且左侧有限维。
 
-**证明.** Dolbeault resolution 把 sheaf cohomology 识别为 Dolbeault cohomology。再用 Z.3。证毕。
+**证明.** Dolbeault 分解把层上同调识别为光滑 Dolbeault 上同调。第四章命题 4.2 的
+Green 算子证明给出光滑谐和代表：对光滑闭形式 $\alpha$，有
+$\alpha-P_q\alpha=\bar\partial(\bar\partial^\ast G_q\alpha)$，括号内是光滑原像。
+由 Z.2 与 Z.4，谐和空间有限维，且 Sobolev 谐和向量都是光滑截面。证毕。
 
 ## Z.5 condensed/analytic 边界
 
@@ -164,6 +149,8 @@ Z.5 是经典有限维向量空间结论。进入 condensed/analytic 语境时�
 这些验证不是椭圆复形形式论的自动结论。
 
 ## 练习
+
+[题解见附录 Z](../SOLUTIONS.md#附录-z)。
 
 1. 证明引理 Z.1 中反向包含。
 2. 在有限维 Hilbert 复形中直接证明 Z.3。

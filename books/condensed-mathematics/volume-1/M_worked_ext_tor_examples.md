@@ -139,7 +139,9 @@ $$
 
 而 $d^\vee$ 为乘以 $n$。高阶 Ext 因分解长度为 $1$ 而消失。证毕。
 
-**边界 M.6.** 这个计算只涉及 $\mathbb Z[\underline *]$ 和其 cokernel，不代表所有离散阿贝尔群凝聚化的 Ext 都退化为普通阿贝尔群 Ext。一般对象需要在 $\mathbf{CondAb}$ 中取投射分解。
+**注 M.6.** 对任意离散阿贝尔群作源，Ext 与普通阿贝尔群 Ext 的比较见
+[正文命题 8.6](08_exactness_and_first_ext.md#85-与普通阿贝尔群的差异)。
+这里额外写出了循环群由乘 $n$ 给出的两项分解，可在取 Ext 或 Tor 时直接代入。
 
 ## M.4 Tor 的两项计算
 
@@ -222,4 +224,6 @@ $$
 
 **练习 M.3.** 若 $N$ 没有 $n$-torsion，计算 $\operatorname{Tor}_1(\mathbb Z_{\operatorname{cond}}/n,N)$。
 
-**练习 M.4.** 说明为什么例 M.8 不能直接替代 solid tensor product 的计算。
+**练习 M.4.** 对例 M.8 的两项复形施加派生 solidification，写出
+$\mathbb Z_{\operatorname{cond}}/n$ 与 $N$ 的派生 solid 张量。若 $N$ 已经 solid，
+说明能否直接使用例 M.8 的同调公式。

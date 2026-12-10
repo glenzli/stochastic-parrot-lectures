@@ -13,7 +13,8 @@ Scholze 理论真正输入的是：具体几何情形下 $f_!$ 的构造、它�
 
 ## F.1 可展示稳定范畴中的右伴随
 
-**定义 F.1.** 稳定 $\infty$-category $\mathcal C$ 称为可展示（presentable），如果它可由小集合对象在小余极限和可访问 colimit 下生成，并且有所有小极限和小余极限。
+**定义 F.1.** 稳定 $\infty$-范畴 $\mathcal C$ 称为可展示（presentable），
+若它可访问并且具有所有小余极限。
 
 **定理 F.2（presentable adjoint functor theorem）.** 设
 
@@ -51,13 +52,15 @@ $$
 
 对所有 $G\in\mathcal G$ 和 $n\in\mathbb Z$ 成立。
 
-**定理 F.5（Brown representability 形式）.** 设 $\mathcal T,\mathcal U$ 是紧生成三角范畴，且
+**定理 F.5（Brown representability 形式）.** 设 $\mathcal T,\mathcal U$ 是带小直和的
+三角范畴，且
 
 $$
 F:\mathcal T\to\mathcal U
 $$
 
-是精确函子并保持所有小直和。若 $\mathcal U$ 满足 Brown representability，则 $F$ 有右伴随。
+是精确函子并保持所有小直和。若源范畴 $\mathcal T$ 满足 Brown representability，
+例如 $\mathcal T$ 紧生成，则 $F$ 有右伴随。
 
 **证明边界.** 对固定 $Y\in\mathcal U$，函子
 
@@ -114,7 +117,9 @@ f_!(f^*M\otimes_{\mathcal D}N)
 M\otimes_{\mathcal C}f_!N.
 $$
 
-**命题 F.7（由生成元检验投影公式）.** 假设两边关于 $M$ 和 $N$ 都保持小余极限，并且 $\mathcal C,\mathcal D$ 分别由紧生成集 $\mathcal G_\mathcal C,\mathcal G_\mathcal D$ 在小余极限下生成。若 $\pi_{M,N}$ 对
+**命题 F.7（由生成元检验投影公式）.** 假设两边关于 $M$ 和 $N$ 都保持小余极限，
+并且 $\mathcal C,\mathcal D$ 分别由对象族 $\mathcal G_\mathcal C,\mathcal G_\mathcal D$
+生成，即最小的包含该族、对移位和小余极限封闭的全子范畴是整个范畴。若 $\pi_{M,N}$ 对
 
 $$
 M\in\mathcal G_\mathcal C,\qquad N\in\mathcal G_\mathcal D
@@ -122,7 +127,10 @@ $$
 
 为等价，则 $\pi_{M,N}$ 对所有 $M,N$ 为等价。
 
-**证明.** 固定 $N$，令 $\mathcal A_N$ 为使 $\pi_{M,N}$ 为等价的 $M$ 的全子范畴。由于两边关于 $M$ 保持小余极限，$\mathcal A_N$ 对小余极限封闭；又包含生成集 $\mathcal G_\mathcal C$，故 $\mathcal A_N=\mathcal C$。再令 $\mathcal B$ 为使所有 $M$ 下 $\pi_{M,N}$ 为等价的 $N$ 的全子范畴。同理 $\mathcal B$ 对小余极限封闭并包含 $\mathcal G_\mathcal D$，故 $\mathcal B=\mathcal D$。证毕。
+**证明.** 先固定 $N\in\mathcal G_\mathcal D$。使 $\pi_{M,N}$ 为等价的
+$M$ 对小余极限封闭，并因两个函子在稳定范畴之间正合而对移位封闭。这些 $M$
+包含 $\mathcal G_\mathcal C$，因此包含所有 $M$。再固定任意 $M$，同样论证
+使 $\pi_{M,N}$ 为等价的 $N$ 包含整个 $\mathcal D$。证毕。
 
 **注 F.8.** Scholze 情形中的困难正是构造合适的生成元并验证 $\pi$ 在生成元上为等价；一旦完成，命题 F.7 给出形式推广。
 
@@ -180,21 +188,23 @@ $$
 \omega_f=f^!\mathbf 1_\mathcal C.
 $$
 
-若 $M=\mathbf 1_\mathcal C$，则定理 F.9 退化为恒等式。若 $f^*$ 保持双对偶对象，并且 $M$ dualizable，则
+若 $M$ 可对偶，则
 
 $$
 f^!M\simeq f^*M\otimes\omega_f.
 $$
 
-**证明.** dualizable 对象满足
+**证明.** 在定理 F.9 中把第一变量取为 $M^\vee$，第二变量取为
+$\mathbf 1_\mathcal C$。对称幺半函子 $f^*$ 保持对偶，故
 
 $$
-\mathcal Hom_\mathcal D(f^*M,\omega_f)
-\simeq
-(f^*M)^\vee\otimes\omega_f.
+f^!M
+\simeq f^!\mathcal Hom_\mathcal C(M^\vee,\mathbf 1_\mathcal C)
+\simeq \mathcal Hom_\mathcal D(f^*(M^\vee),\omega_f)
+\simeq f^*M\otimes\omega_f.
 $$
 
-若 $f^*(M^\vee)\simeq(f^*M)^\vee$，则由定理 F.9 代入 $Y=\mathbf 1$ 并对偶化，得到常见的相对 dualizing object 公式。证毕。
+证毕。
 
 ## F.5 对第二卷第七章的回填
 
@@ -207,7 +217,7 @@ $$
 
 **练习 F.1.** 在推论 F.3 中，把伴随单位和余单位写成映射空间自然等价对应的态射。
 
-**练习 F.2.** 证明命题 F.7 中“包含生成集且对小余极限封闭”的全子范畴等于全范畴。
+**练习 F.2.** 证明命题 F.7 中“包含生成集且对移位与小余极限封闭”的全子范畴等于全范畴。
 
 **练习 F.3.** 在定理 F.9 的证明中逐行标出使用的是哪一个伴随。
 

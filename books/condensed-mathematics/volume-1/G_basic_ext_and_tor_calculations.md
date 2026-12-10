@@ -12,13 +12,8 @@ $$
 \operatorname{Ext}^i_{\mathbf{CondAb}}(P,A)=0,\qquad i>0.
 $$
 
-**证明.** $\operatorname{Ext}^i(P,A)$ 是左正合函子
-
-$$
-\operatorname{Hom}(P,-)
-$$
-
-的右导出函子。若 $P$ 投射，则 $\operatorname{Hom}(P,-)$ 正合，因此高阶右导出函子为零。证毕。
+**证明.** 用 $P$ 自身作为投射分解的零次项。取 $\operatorname{Hom}(-,A)$ 后，
+上链复形仍集中在零次，所以高阶上同调为零。证毕。
 
 **推论 G.2.** 若 $E$ 是极不连通紧 Hausdorff 空间，则
 
@@ -94,24 +89,41 @@ $$
 \cdots\rightrightarrows E^{[2]}\rightrightarrows E^{[1]}\rightrightarrows E\to S.
 $$
 
-**命题 G.4.** 若每个 $E^{[n]}$ 可由极不连通空间覆盖并取相应自由分解，则可得到 $\mathbb Z[\underline S]$ 的投射分解。
+**命题 G.4.** 令 $C_n=\mathbb Z[\underline{E^{[n]}}]$。交替加总忘掉一个坐标的
+映射给出增广链复形 $C_\bullet\to\mathbb Z[\underline S]$。此复形正合。
+若每个 $E^{[n]}$ 都极不连通，它就是投射分解。
 
-**证明.** sheaf 条件说明
+**证明.** 在自由预层层化之前，对每个极不连通测试对象 $T$ 取值。
+Gleason 提升定理使 $\operatorname{Cont}(T,E)\to\operatorname{Cont}(T,S)$ 满射。
+选择这张集合满射的一个截面 $\sigma$。第 $n$ 项的生成元是
+$(e_0,\ldots,e_n)$，其中各 $e_i:T\to E$ 在 $S$ 上的像是同一条映射 $b$。
+在最前面添加 $\sigma(b)$，并线性延拓，得到收缩 $h$。忘掉首坐标给出恒等，
+忘掉其他坐标给出 $-h\,d$，所以 $dh+hd=\operatorname{id}$。
+增广项的收缩把 $b$ 送到 $\sigma(b)$。
+
+因此自由预层复形的各次同调在所有极不连通 $T$ 上为零。任意测试对象有
+极不连通覆盖，同调预层的每个截面便在某个覆盖上为零。由引理 H.5，其层化
+为零。定理 H.6 说明层化与取同调交换，于是 $C_\bullet$ 增广后正合。
+若各 $E^{[n]}$ 极不连通，定理 7.5 给出每一项的投射性。证毕。
+
+在投射分解的情形，$\operatorname{Hom}(C_\bullet,A)$ 就是
+$A(E^{[\bullet]})$ 组成的 Čech 上链复形。一般的纤维积 $E^{[n]}$ 仍需检测，
+逐项选取极不连通覆盖不会自动给出相容的微分。一个一般计算方法是取 $A$ 的
+注入分解 $A\to I^\bullet$，用第一象限双复形
+$\operatorname{Hom}(C_p,I^q)$。按 $p$ 先取上同调，各 $I^q$ 的注入性使它
+集中在 $p=0$，所得复形为 $\operatorname{Hom}(\mathbb Z[\underline S],I^\bullet)$。
+此复形计算 Ext，与定义 8.3 一致。用一个投射分解代替 $C_\bullet$ 再作同样的
+双复形，即可通过两个方向的退化核对这一点。改为先按 $q$ 取上同调，得到
 
 $$
-\underline S\to
-\operatorname{Eq}\left(\underline E\rightrightarrows \underline{E\times_S E}\right)
+E_1^{p,q}=
+\operatorname{Ext}^q_{\mathbf{CondAb}}(\mathbb Z[\underline{E^{[p]}}],A)
+\Longrightarrow
+\operatorname{Ext}^{p+q}_{\mathbf{CondAb}}(\mathbb Z[\underline S],A).
 $$
 
-在凝聚集合中为同构。对自由阿贝尔群函子取增广链复形，得到解析 $S$ 的 Cech 复形。若各层进一步用极不连通覆盖替换，则每一项变成投射对象的直和。增广复形的正合性来自 sheaf 的 descent 条件。证毕。
-
-这给出计算原则：
-
-$$
-\operatorname{Ext}^i(\mathbb Z[\underline S],A)
-$$
-
-可以通过把 $S$ 的极不连通覆盖代入 $A$ 后形成的 Cech 型上同调来计算。
+每条总次数对角线有限，故双复形谱序列收敛。
+[双复形谱序列与收敛](https://stacks.math.columbia.edu/tag/012X)
 
 ## G.4 Tor 的基本消失
 
@@ -184,15 +196,9 @@ $$
 
 ## G.6 第一卷计算边界
 
-第一卷到此为止能系统处理：
-
-1. 投射对象的 Ext 消失。
-2. 极不连通自由对象的 Ext 消失。
-3. 由 Cech 型投射分解得到的 Ext 计算原则。
-4. 平坦对象的高阶 Tor 消失。
-5. 长正合列和维数平移。
-
-Scholze 讲义中的更深 Ext 计算、solid 生成元的派生 Hom 分析、以及 analytic rings 中的 Bousfield localization 计算，放入第二卷。
+对 $\mathbb Z[\underline S]$，命题 G.4 给出覆盖分解与其逐项 Ext 的计算条件。
+对离散循环群，[附录 M](M_worked_ext_tor_examples.md)使用乘整数的两项分解，
+可直接读出 Ext 和 Tor。第二卷将把张量和 Ext 计算放进 solid 与解析模范畴。
 
 ## 练习
 
@@ -203,7 +209,7 @@ Scholze 讲义中的更深 Ext 计算、solid 生成元的派生 Hom 分析、�
 **练习 G.3.** 写出两项投射分解
 
 $$
-P_1\to P_0\to M\to0
+0\to P_1\to P_0\to M\to0
 $$
 
 给出的 $\operatorname{Ext}^1(M,A)$ 的 cokernel 表达式。

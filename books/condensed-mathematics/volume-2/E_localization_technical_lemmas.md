@@ -2,13 +2,14 @@
 
 ## E.0 目标
 
-附录 C 给出了 Bousfield localization 的形式骨架。本附录继续把第二卷反复使用的局部化论证写成可直接引用的引理。重点不是重证 Scholze 的 solid/analytic 深层定理，而是在接受“局部化存在”和“核为张量理想”后，把后续推论做成完整证明。
+附录 C 用余纤维描述局部对象。这里改用态射族，并用局部等价说明相对张量积
+如何下降。
 
 本附录固定一个可展示稳定范畴 $\mathcal C$。映射空间记为 $\operatorname{Map}_{\mathcal C}(-,-)$。若读者采用三角范畴语言，可把 fiber/cofiber sequence 分别读作 distinguished triangle 的旋转。
 
 ## E.1 由态射族定义的局部对象
 
-设 $\Sigma$ 是 $\mathcal C$ 中的一组态射。
+设 $\Sigma$ 是 $\mathcal C$ 中的一组态射，包含其中各态射的全部整数移位。
 
 **定义 E.1.** 对象 $X$ 称为 $\Sigma$-局部，如果对每个 $f:A\to B$ 属于 $\Sigma$，诱导映射
 
@@ -28,13 +29,14 @@ $$
 
 是等价。
 
-若 $\Sigma$ 中每个 $f$ 的 cofiber 组成对象族 $\mathcal K$，则 $\Sigma$-局部等价于 $\mathcal K$-局部：
+用附录 K 的全移位判别，$X$ 为 $\Sigma$-局部对象等价于对每个 $f\in\Sigma$，
 
 $$
-\operatorname{Map}(\operatorname{cofib}(f),X)\simeq *
+\operatorname{map}(\operatorname{cofib}(f),X)\simeq0.
 $$
 
-对所有 $f\in\Sigma$ 成立。
+这里 $\operatorname{map}$ 是映射谱。也就是说，$X$ 对由这些余纤维组成的对象族
+$\mathcal K$ 满足定义 C.1.1 的局部性。
 
 **命题 E.2.** $\Sigma$-等价满足二出三性质，并对 retract 封闭。
 
@@ -57,6 +59,9 @@ $$
 是等价。反过来，若 $g$ 对所有局部对象诱导等价，则在局部子范畴中 $Lg$ 对所有对象诱导映射空间等价。由 Yoneda 引理，$Lg$ 是等价。证毕。
 
 ## E.2 核、像和局部化三角
+
+以下取输入定理 K.2 和命题 K.3 给出的稳定反射
+$L:\mathcal C\to\mathcal C_{\Sigma\text{-loc}}$。
 
 记
 
@@ -140,7 +145,7 @@ $$
 
 **推论 E.8.** 若 $A$ 是 $\mathcal C$ 中的交换代数对象，则 $LA$ 是局部范畴中的交换代数对象。若 $M$ 是 $A$-模，则 $LM$ 是 $LA$-模。
 
-**证明.** 交换代数对象由乘法、单位和有限 coherence 图给出。幺半函子 $L$ 把这些结构图送到局部范畴。模对象同理。证毕。
+**证明.** 应用对称幺半函子对交换代数和模对象的函子性，见命题 K.9。证毕。
 
 ## E.4 相对张量积的局部化
 
@@ -184,12 +189,12 @@ $$
 
 ## E.5 Solid 与 analytic 的使用模板
 
-**模板 E.10（solid）.** 取
+**模板 E.10（solid）.** 取 $\mathcal C=D(\mathbf{CondAb})$，令 $\Sigma$ 由
+下列态射及其全部整数移位组成。
 
 $$
-\mathcal C=D(\mathbf{CondAb}),
-\qquad
-\Sigma=\{\mathbb Z[\underline S]\to\mathbb Z^\square[S]\}_{S\in\mathbf{ProFin}}.
+\mathbb Z[\underline S]\longrightarrow\mathbb Z^\square[S]
+\qquad (S\in\mathbf{ProFin}_\kappa).
 $$
 
 若接受 Scholze 输入定理：由 $\Sigma$ 生成的核是张量理想，则：
@@ -204,12 +209,11 @@ $$
 3. solid 环和 solid 模分别是局部幺半范畴中的代数对象和模对象。
 4. 相对 solid 张量积由命题 E.9 给出。
 
-**模板 E.11（analytic）.** 取凝聚环 $A$ 和测度对象赋值 $\mathcal M$，令
+**模板 E.11（analytic）.** 取凝聚交换环 $A$ 和测度对象赋值 $\mathcal M$，令
+$\Sigma_{\mathcal M}$ 由下列态射及其全部整数移位组成。
 
 $$
-\Sigma_{\mathcal M}
-=
-\{A[\underline S]\to\mathcal M[S]\}_{S}.
+A[\underline S]\longrightarrow\mathcal M[S].
 $$
 
 若 $(A,\mathcal M)$ 满足 analytic ring 条件，使得 $\Sigma_{\mathcal M}$ 的局部对象形成幺半反射子范畴，则：
@@ -248,14 +252,14 @@ $$
 
 第二卷中“形式上正确”的推理链是：
 
-1. 给出态射族 $\Sigma$。
-2. 引用输入定理确认局部化 $L$ 存在。
-3. 引用输入定理确认 $\ker L$ 是张量理想。
+1. 给出态射族 $\Sigma$，取全部整数移位。
+2. 由附录 K 的一般局部化定理构造 $L$。
+3. 对具体理论确认 $\ker L$ 是张量理想。
 4. 用定理 E.7 下降幺半结构。
 5. 用命题 E.9 处理相对张量积。
 6. 用模板 E.10 或 E.11 回到 solid/analytic 具体对象。
 
-其中 4、5 是本书证明的范畴论步骤；2、3 是 Scholze 理论的核心输入。
+第 3 步使用 solid 或解析环的外部定理，随后即可推导第 4、5 步。
 
 ## 练习
 
@@ -263,7 +267,8 @@ $$
 
 **练习 E.2.** 在命题 E.5 中写出 cofiber sequence 经 $L$ 后仍为 cofiber sequence 的理由。
 
-**练习 E.3.** 用命题 E.9 推导 solid 交换环 $A$ 上的公式
+**练习 E.3.** 设 $A$ 是 solid 交换环，$M,N$ 是 $A$ 上的派生 solid 模。
+用命题 E.9 推导公式
 
 $$
 M\otimes_A^{L,\square}N

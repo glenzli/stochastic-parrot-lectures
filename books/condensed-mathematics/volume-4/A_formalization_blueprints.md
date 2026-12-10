@@ -1,140 +1,35 @@
-# 附录 A：形式化蓝图
+# 附录 A：凝聚计算的形式化路线
 
-## A.1 状态分级
+第一章在集合值层上构造匹配族及其限制与粘合映射。本附录给出迁移到范畴论库时
+需要核对的对象、假设和输出。[第四卷资料表](SOURCES.md)
 
-本附录把第四卷中适合形式化的命题拆成可实施的 lemma。为避免夸大现有形式化程度，采用三级标签：
+## A.1 站点、匹配族与等化子
 
-1. **已形式化型**：主要依赖范畴、预层、sheaf、有限极限和等化子。
-2. **可形式化路线**：数学证明清楚，但需要补齐拓扑、compact Hausdorff 或 derived category 库。
-3. **输入定理型**：应作为外部数学定理接入，例如 Gleason 定理、Nöbeling 定理、solid tensor 的核心定理。
+1. 固定 $\mathcal C$ 的 universe 和 Grothendieck 拓扑。由覆盖族出发时，先说明它
+   生成的筛如何覆盖，空族也按预拓扑处理。
+2. 对单个覆盖族，构造两条从局部截面乘积到交叠截面乘积的箭头。对同一下标的交，
+   仍须保留两个投影。集合值证明可逐点比较。在具有有限极限的目标范畴中，用锥
+   的泛性质检验限制映射。
+3. 在紧 Hausdorff 例子中，先把有限联合满射的余并映射识别为商映射，给定匹配族后
+   用商映射得到连续粘合。[第二章](02_site_and_sheaf_computations.md)
 
-第四卷多数内容属于第二类；solid、analytic、liquid 的深层结构属于第三类。
+## A.2 站点比较
 
-## A.2 站点和覆盖的数据
+第一卷附录 B 从子站点的相容截面族出发，在 $\mathcal D/U$ 的相反范畴上取极限。
+形式化需要把切片索引的大小与覆盖细化分别写出。选两组细化时，沿共同细化比较
+截面，再用分离性证明它们给出同一粘合。对极不连通子站点，二重交可先由极不连通
+对象覆盖，匹配条件仍在子站点上陈述。[覆盖稠密比较](../volume-1/B_site_comparison_theorem.md)
 
-形式化一个站点可拆成以下数据：
+Mathlib 已有 coherent 拓扑下的相应比较。使用其声明时，检查目标范畴的极限假设、
+站点的 universe 和所采用的覆盖口径。[第一章的库入口](01_formalized_condensed_mathematics.md)
 
-1. 一个小范畴 $\mathcal C$。
-2. 对每个 $U\in\mathcal C$，给定覆盖筛或覆盖族集合 $J(U)$。
-3. 最大筛覆盖。
-4. 覆盖对拉回稳定。
-5. 覆盖的传递性。
+## A.3 同调计算
 
-若采用覆盖族而非覆盖筛，还需要证明覆盖族生成的筛满足 Grothendieck topology 公理。对凝聚数学的有限覆盖站点，形式化时常把 covering family 先写成有限索引族
+从两项投射分解 $0\to P_1\to P_0\to M\to 0$ 开始。取 Hom 时分别检验链同伦比较
+与推出所给的扩张类。取张量时还须检验投射项的平坦性，或直接给出 K-flat 替换。
+凝聚阿贝尔群的投射性可从 ED 上取值保持满射推出，计算步骤见第三章。
+[Ext 与 Tor 的两项分解](03_ext_tor_computation_templates.md)
 
-$$
-(U_i\to U)_{i\in I}
-$$
-
-再证明它生成覆盖筛。
-
-## A.3 匹配族与等化子
-
-给定覆盖 $\mathcal U=\{U_i\to U\}$，定义
-
-$$
-\operatorname{Match}_F(\mathcal U)
-=
-\operatorname{Eq}
-\left(
-\prod_iF(U_i)
-\rightrightarrows
-\prod_{i,j}F(U_i\times_UU_j)
-\right).
-$$
-
-形式化目标：
-
-**Lemma A.3.1.** 对取值于具有有限极限范畴 $\mathcal E$ 的预层 $F$，覆盖 $\mathcal U$ 上的 sheaf 条件等价于自然映射
-
-$$
-F(U)\to\operatorname{Match}_F(\mathcal U)
-$$
-
-为同构。
-
-证明拆分：
-
-1. 构造限制映射 $F(U)\to\prod_iF(U_i)$。
-2. 证明它落在等化子中。
-3. 把等化子元素解释为相容截面族。
-4. sheaf 的存在性给出满性。
-5. sheaf 的唯一性给出单性。
-
-在 Lean 风格中，关键不是计算公式，而是让 $U_i\times_UU_j$ 的投影和限制映射的复合保持 definitional 或可重写相等。
-
-## A.4 可表 sheaf 的形式化路线
-
-对于 compact Hausdorff 站点中的可表预层，证明目标是：
-
-**Theorem A.4.1.** 若 $T\in\mathbf{CHaus}$，则 $h_T(S)=\operatorname{Hom}(S,T)$ 是 sheaf。
-
-依赖 lemma：
-
-1. 有限余并 $\coprod_iS_i$ 在 $\mathbf{CHaus}$ 中存在。
-2. 若 $q:X\to Y$ 是 compact Hausdorff 空间之间的连续满射，则 $q$ 是商映射。
-3. 对商映射 $q:X\to Y$，映射 $f:Y\to T$ 连续当且仅当 $f\circ q$ 连续。
-4. 覆盖匹配条件等价于 $\coprod_iS_i$ 上的映射对等价关系常值。
-
-其中第 2 条的证明为：compact 到 Hausdorff 的连续映射把闭集送到紧集，紧集在 Hausdorff 空间中闭，因此 $q$ 为闭满射，闭满射是商映射。
-
-## A.5 基子站点比较
-
-基子站点比较的形式化应避免一次性证明巨大定理。建议拆为：
-
-**Lemma A.5.1（共同细化范畴非空）。** 对任意 $U\in\mathcal C$，$\mathcal D$-覆盖组成的范畴非空。
-
-**Lemma A.5.2（共同细化范畴滤过）。** 任意两个 $\mathcal D$-覆盖存在共同细化。
-
-**Lemma A.5.3（扩张对象定义良好）。** 对 $\mathcal D$-sheaf $H$，用
-
-$$
-\widetilde H(U)=
-\varprojlim_{\mathcal U}
-\operatorname{Match}_H(\mathcal U)
-$$
-
-定义的对象不依赖覆盖选择。
-
-**Lemma A.5.4（扩张满足 sheaf 条件）。** $\widetilde H$ 是 $\mathcal C$ 上 sheaf。
-
-**Theorem A.5.5。** 限制函子
-
-$$
-\operatorname{Sh}(\mathcal C)\to\operatorname{Sh}(\mathcal D)
-$$
-
-是范畴等价。
-
-形式化风险点在于“覆盖的范畴”本身有 size 问题。教材正文把它隐藏在小站点假设下；机器证明应明确 universe 层级。
-
-## A.6 Ext 和 Tor 的形式化边界
-
-Ext/Tor 的基本代数形式化路线：
-
-1. 在一般阿贝尔范畴中定义 chain complex。
-2. 定义 projective object 和 projective resolution。
-3. 证明 projective resolution 的同伦唯一性。
-4. 定义 $\operatorname{Ext}^i$ 为 Hom 复形的同调。
-5. 定义右正合双函子的左导出，得到 Tor。
-
-凝聚数学特有输入：
-
-1. $\mathbf{CondAb}$ 是 Grothendieck 阿贝尔范畴。
-2. $\mathbf{CondAb}$ 有足够投射对象。
-3. 对极不连通 $E$，$\mathbb Z[\underline E]$ 投射。
-4. solid/analytic/liquid 局部化与导出张量的相容性。
-
-前三条之外的 Ext/Tor 形式化基本是同调代数；第四条开始进入 condensed mathematics 的专门定理。
-
-## A.7 推荐的最小形式化项目
-
-一个可实际完成的最小项目可以只包含：
-
-1. 小站点上的 sheaf 条件。
-2. 有限覆盖的等化子形式。
-3. Čech 微分 $d^2=0$。
-4. 基子站点比较的抽象版本。
-5. 一般阿贝尔范畴中的两项投射分解 Ext 公式。
-
-这些内容已经足以覆盖第四卷多数“计算模板”的形式核心；深层 condensed 输入可先作为 axiom 或 theorem 参数引入。
+若项目先验证一个具体算例，可从 $\underline{\mathbb Z/n}$ 的乘 $n$ 分解开始。
+solid 或解析张量的计算还需要在目标范畴证明相应张量及局部化公式，所用输入见第二卷。
+[证明义务](F_formal_proof_obligations_for_condensed_basics.md)

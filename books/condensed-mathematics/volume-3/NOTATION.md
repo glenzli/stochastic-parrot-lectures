@@ -10,6 +10,8 @@
 - $\omega_X$：典范层，光滑 $n$ 维时为 $\Omega_X^n$。
 - $D_{\operatorname{coh}}(X)$：相干导出范畴。
 - $D^b_{\operatorname{coh}}(X)$：有界相干导出范畴。
+- $D^b(\operatorname{Coh}(X))$：相干层阿贝尔范畴的有界导出范畴。
+- $C_X$、$D_{\mathrm{pc}}(X)$：Clausen--Scholze 的导出 liquid 拟相干范畴及其伪相干子范畴。
 - $\operatorname{Perf}(X)$：perfect 复形范畴，即局部拟同构于有界有限秩局部自由复形的对象。
 - $R\Gamma(X,-)$：导出全局截面。
 - $R\Gamma_c(X,-)$：紧支撑导出全局截面。
@@ -18,7 +20,9 @@
 - $\mathcal H^{p,q}(X)$：相应 Dolbeault Laplacian 的 harmonic space。
 - $f_!$：紧支撑推前。
 - $f^!$：$f_!$ 的右伴随。
-- $K^0(X)$：向量丛或 perfect 复形的 Grothendieck 群，按正文适用范围解释。
+- $K^0(X)$：向量丛的 Grothendieck 群。
+- $K_0(\operatorname{Perf}(X))$：perfect 复形的 Grothendieck 群，以三角给出可加关系。
+- $[Rf_*]$：在推前保持 perfect 复形的条件下，由 $Rf_*$ 诱导的 $K$-群同态。
 - $\chi(X,E)$：$E$ 的上同调 Euler characteristic。
 - $\operatorname{ch}$：Chern character。
 - $\operatorname{td}$：Todd class。

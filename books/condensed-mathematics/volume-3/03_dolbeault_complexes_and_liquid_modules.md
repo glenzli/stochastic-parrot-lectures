@@ -1,20 +1,14 @@
 # 第三章：Dolbeault resolution 与 liquid 复形
 
-全纯层 $\mathcal O(E)$ 很难直接取导出全局截面，光滑 $(0,q)$-形式层却有 partition of
-unity，因而是全局截面函子的 acyclic 对象。Dolbeault 方法用 $\bar\partial$ 把前者
-嵌入后者组成的有限复形；真正需要核对的不是一句“Dolbeault 定理”，而是局部正合、
-fine acyclicity 和全局截面计算三步如何衔接。进入凝聚语言后还多出第四步：每个
-Fréchet 空间及 $\bar\partial$ 必须在 liquid 范畴中有正确实现，且 cokernel 不能由
-普通拓扑商想当然地替代。
-
-本章把前三步的形式证明写在正文，并展示 Cauchy--Green 算子的实际输入与输出。局部
-积分估计保留为外部输入；第二卷的 liquid 主定理只负责把 Fréchet 项送入 liquid
-范畴。经典 Dolbeault 复形的 liquid 实现可以由连续 Hodge--Green 分裂控制，但它与
-Clausen--Scholze 解析结构层的比较是另一项义务，不能由“每一项 liquid”自动推出。
+在射影直线的交集上，Čech 计算要求判断一个函数能否分解成来自两张图的截面差。
+一般复流形上，可以把全纯向量丛的截面层嵌入光滑形式复形，把这种全局问题转成
+$\bar\partial$ 方程。局部解方程给出层复形的正合性，单位分解使它能计算全局上同调。
+若再逐项凝聚化，还须检查微分的像与商怎样保留其 Fréchet 拓扑。
 
 ## 3.1 $(0,q)$-形式与微分
 
-设 $X$ 是复维数 $n$ 的复流形，$E\to X$ 是全纯向量丛。记
+设 $X$ 是复维数 $n$ 的复流形，本章取通常的 Hausdorff、第二可数公理。
+令 $E\to X$ 为全纯向量丛。记
 $\mathcal A_X^{0,q}(E)$ 为光滑 $E$-值 $(0,q)$-形式 sheaf。在局部全纯坐标
 $z_1,\ldots,z_n$ 和 $E$ 的全纯标架中，截面唯一写成
 
@@ -78,28 +72,26 @@ $$
 d\zeta\wedge d\bar\zeta.
 $$
 
-**外部输入定理 3.2（Cauchy--Green 公式与估计）.** 在 $D'$ 上有
+**定理 3.2（Cauchy–Green 公式与估计）.** 在 $D$ 上有
 
 $$
 \frac{\partial}{\partial\bar z}Tf=f,
 $$
 
-且 $T:C_c^\infty(D)\to C^\infty(D')$ 对相应 Fréchet 拓扑连续。
+对固定的紧支撑集 $K\Subset D$，$T$ 在支撑含于 $K$ 的光滑函数上连续，值域
+$C^\infty(D')$ 使用紧集上的各阶导数半范数。证明在环带上用 Stokes 公式，把
+导数计算化成趋向一个点的圆周积分。
+[附录 R.1 的证明](R_dolbeault_local_poincare_details.md#r1-一变量-cauchygreen-算子)
 
-从这个一变量输入可以逐变量消去多圆盘上的 $d\bar z_j$ 分量。具体地，在第 $j$ 个变量
-应用 $T_j$，并令 $H_j=T_j\iota_j$，其中 $\iota_j$ 对含 $d\bar z_j$ 的项作收缩。
-Cauchy--Green 公式给出同伦恒等式
+在多圆盘上，先把闭形式写成 $d\bar z_j\wedge\gamma+\eta$，使 $\gamma,\eta$ 中
+都没有因子 $d\bar z_j$。对 $\gamma$ 的系数只在变量 $z_j$ 上作截断并积分，得到
+$\beta_j$。在截断函数恒为一的小圆盘上，
+$\bar\partial_j\beta_j=d\bar z_j\wedge\gamma$。因此原形式减去
+$\bar\partial\beta_j$ 后仍闭，且剔除了 $d\bar z_j$ 分量。闭性于是迫使剩余系数
+关于 $z_j$ 全纯。后续积分只作用在其他变量，保留这项全纯性。逐变量证明与参数
+估计见[附录 R](R_dolbeault_local_poincare_details.md#r3-逐变量消元)。
 
-$$
-\bar\partial_jH_j+H_j\bar\partial_j=\Pi_j,
-$$
-
-$\Pi_j$ 是含 $d\bar z_j$ 的分量投影。依次从 $j=n$ 到 $1$ 应用该恒等式，每一步都
-把一个方向的分量写成 $\bar\partial$-边界；缩小多圆盘和 cutoff 保证积分核只在内部
-使用。全部符号与参数连续性见
-[附录 R.2--R.3](R_dolbeault_local_poincare_details.md)。
-
-**外部输入定理 3.3（带系数 Dolbeault 局部引理）.** 对 $q>0$ 和
+**定理 3.3（带系数 Dolbeault 局部引理）.** 对 $q>0$ 和
 $x\in X$，若 $\alpha\in\mathcal A_X^{0,q}(E)(U)$ 满足
 $\bar\partial\alpha=0$，则存在 $x$ 的邻域 $V\subset U$ 和
 $\beta\in\mathcal A_X^{0,q-1}(E)(V)$，使
@@ -108,8 +100,9 @@ $$
 \bar\partial\beta=\alpha|_V.
 $$
 
-这里保留为外部输入的是奇核积分的光滑性与连续估计；从一变量公式到逐变量同伦的
-代数步骤已由上式和附录 R 展开。定理 3.3 连同次数零 kernel 给出 sheaf 正合列
+取 $E$ 的局部全纯标架后，附录 R 的标量证明可逐系数使用。Demailly 还给出
+Bochner–Martinelli 核的证明。局部引理与次数零的核一起给出层的正合列。
+[Demailly，第 I 章 §3.E，引理 (3.29)，第 28 页](https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf#page=28)
 
 $$
 0\to\mathcal O(E)
@@ -192,7 +185,7 @@ $$
 使用 paracompact Hausdorff 空间上的 Čech--sheaf cohomology 比较定理这一标准外部
 输入，引理 3.7 推出 fine sheaf 对 $\Gamma(X,-)$ acyclic。
 
-**定理 3.8（Dolbeault 计算）.** 对复流形 $X$ 和全纯向量丛 $E$，有自然
+**定理 3.8（Dolbeault 计算）.** 对仿紧 Hausdorff 复流形 $X$ 和全纯向量丛 $E$，有自然
 quasi-isomorphism
 
 $$
@@ -211,20 +204,10 @@ H^q\bigl(
 \bigr).
 $$
 
-**证明.** 定理 3.3 给出 $\mathcal O(E)$ 的 resolution；命题 3.6 与引理 3.7 说明其中
-每个 $\mathcal A_X^{0,q}(E)$ 都是 $\Gamma$-acyclic。对该 resolution 使用
-hypercohomology 谱序列
-
-$$
-E_1^{p,q}=H^q(X,\mathcal A_X^{0,p}(E))
-\Longrightarrow
-\mathbb H^{p+q}(X,\mathcal A_X^{0,\bullet}(E)).
-$$
-
-$q>0$ 各行均为零，所以谱序列退化，abutment 等于全局截面复形的同调。resolution
-又是 quasi-isomorphism
-$\mathcal O(E)\simeq\mathcal A_X^{0,\bullet}(E)$，故 abutment 等于
-$H^*(X,\mathcal O(E))$。证毕。
+**证明.** 定理 3.3 给出从 $\mathcal O(E)$ 到有界形式层复形的拟同构。命题 3.6
+和引理 3.7 说明每一项均对 $\Gamma(X,-)$ 无环。有界无环复形计算其自身的
+导出全局截面，所以 $\Gamma(X,\mathcal A_X^{0,\bullet}(E))$ 自然代表
+$R\Gamma(X,\mathcal O(E))$。取上同调得到所述同构。证毕。
 
 附录 N 保留 fine Čech 同伦、acyclic resolution 和 hypercohomology 的更完整版本；
 附录 I 处理有限 Stein 覆盖与 Čech-to-derived 谱序列。
@@ -242,23 +225,40 @@ u(z)=
 d\zeta\wedge d\bar\zeta.
 $$
 
-输入定理 3.2 给出输出
+把 $f$ 零延拓到 $\mathbb C$ 后，$u$ 是光滑函数，在 $D$ 内满足
 
 $$
 \bar\partial u=f(z)\,d\bar z=\alpha
 $$
 
-在较小圆盘 $D'\Subset D$ 上成立。因此 $\alpha|_{D'}$ 的局部 Dolbeault 上同调类为
-零。计算的失败条件也很具体：若不缩小圆盘且 $f$ 不紧支撑，积分会遇到边界项，不能
-直接沿用同一公式；局部引理通过 cutoff 与缩小邻域处理这一点。
+所以 $\alpha$ 在这个圆盘上的 Dolbeault 类为零。对只在 $D$ 内光滑的任意 $f$，
+它在边缘附近可能增长到使积分不收敛。若只求 $D'\Subset D$ 上的解，可在 $D'$
+附近取一、在 $D$ 内紧支撑的截断函数，再对截断后的右端使用同一公式。
 
-## 3.6 Liquid 提升需要额外的正合输入
+## 3.6 Dolbeault 复形凝聚化后的上同调
 
-$\Gamma(U,\mathcal A_X^{0,q}(E))$ 在紧集上的 $C^\infty$ 半范数所定义的拓扑下是
-Fréchet 空间，
-$\bar\partial$ 是连续线性映射。第二卷第五章的外部输入把每一项实现为 $p$-liquid
-对象。然而“每一项 liquid”并不自动说明其 cohomology 等于经典拓扑商；还必须控制
-$\operatorname{im}\bar\partial$ 的闭性或凝聚局部提升。
+以下取紧复流形 $X$。写 $V^q=\Gamma(X,\mathcal A_X^{0,q}(E))$，赋予光滑
+$C^\infty$ 半范数定义的 Fréchet 拓扑，次数范围外置零。第二卷推论 5.6 保证
+$\underline{V^q}$ 为 $p$-liquid，连续线性的 $\bar\partial_q$ 给出微分。还要计算
+这个凝聚复形的边界和上同调。
+
+设 $Z^q=\ker\bar\partial_q$、$B^q=\operatorname{im}\bar\partial_{q-1}$，两者
+取子空间拓扑。$Z^q$ 总是闭的。若 $B^q$ 也闭，则下列两条短正合列的所有项
+都是 Fréchet 空间，商取商拓扑：
+
+$$
+0\to Z^{q-1}\to V^{q-1}\to B^q\to0,
+\qquad
+0\to B^q\to Z^q\to Z^q/B^q\to0 .
+$$
+
+在一个 profinite 测试空间 $S$ 上，闭族恰是连续映射 $S\to Z^q$。对取值于
+$B^q$ 的族，应用第一条满射的参数提升，得到连续原像 $S\to V^{q-1}$，所以
+它是边界族。再应用第二条满射的参数提升，把闭族模边界族识别为
+$\operatorname{Cont}(S,Z^q/B^q)$。两条短正合列经凝聚化后在 liquid 范畴中仍正合，
+因此这也计算 liquid 上同调。
+[第二卷推论 5.6、5.11](../volume-2/05_liquid_vector_spaces.md) ·
+[闭值域复形的通用计算](../volume-2/P_liquid_frechet_complexes_and_closed_range.md)
 
 **定义 3.9（liquid Dolbeault 模型）.** 固定 $0<p\le1$。对紧复流形 $X$ 和全纯
 向量丛 $E$，逐项凝聚化定义 $p$-liquid 复形
@@ -269,43 +269,37 @@ R\Gamma_{\mathrm{Dol},p}(X,E)
 \underline{\Gamma(X,\mathcal A_X^{0,\bullet}(E))}.
 $$
 
-每一项是 $p$-liquid 由第二卷定理 5.5--5.6 保证，连续线性算子 $\bar\partial$
-给出 liquid 态射。若选定 Hermitian 度量后存在连续 Hodge--Green 分裂，则该复形在
-liquid 范畴中连续同伦等价于零微分 harmonic 复形，因而
-
-$$
-H^q\bigl(R\Gamma_{\mathrm{Dol},p}(X,E)\bigr)
-\cong
-\underline{\mathcal H^{0,q}(X,E)}
-\cong
-\underline{H^q(X,\mathcal O(E))}.
-$$
-
-这里有限维空间均取通常的欧氏拓扑；它们是有限自由
-$\underline{\mathbb C}$-模，而不是把底层向量空间离散化所得的凝聚对象。连续
-Hodge--Green 分裂及其范畴后果在第四章和附录 L、AR.2 中展开。
+第四章用 Hodge–Fredholm 定理验证闭像，并把商识别为带通常拓扑的有限维谐和空间。
+对 $\mathcal O(-3)$，也可以用两个明确的光滑代表与积分直接算出这个闭子空间。
+[闭像与凝聚上同调的算例](04_finiteness_of_coherent_cohomology.md#从-laurent-代表到凝聚上同调)
 
 **比较边界 3.10.** 若另有一种由 analytic ring 或解析结构层定义的对象
 $R\Gamma_{\mathrm{an}}(X,\mathcal O(E))$，要把它与
-$R\Gamma_{\mathrm{Dol},p}(X,E)$ 识别，必须构造比较态射并证明它是等价。本书不把这项
-比较误称为 Clausen--Scholze 的具名“Dolbeault 建模定理”；他们的复几何理论采用
-nuclear/Fredholm 的范畴路线，逐项 liquid membership 本身也不足以给出该比较。
-第四章将加入椭圆 Fredholm 输入，解释这个各项无限维的复形为何有有限维同调。
-
-## 3.7 从 resolution 到有限性问题
-
-Dolbeault resolution 已经把相干向量丛上同调变成一个明确复形，却没有证明该复形的
-像闭或同调有限维。有限 Stein 覆盖也有同样边界：它能计算上同调，但各交集上的全纯
-截面通常无限维。下一章将把 Hodge 分解的解析输入与有限 resolution 的谱序列传播
-分开处理，并以 $\mathbb P^1$ 上 $\mathcal O(d)$ 的 Čech 复形给出完全可算的输出。
+$R\Gamma_{\mathrm{Dol},p}(X,E)$ 识别，必须构造比较态射并证明它是等价。第四章的
+Hodge 分解处理上述逐项凝聚化的模型。Clausen–Scholze 另用 nuclear/Fredholm
+方法处理解析范畴中的对象。[附录 AR.2](AR_clausen_scholze_complex_geometry_core_theorem_atlas.md)
 
 ## 练习
+
+[查看本章解答](SOLUTIONS.md#第三章)
+
+<div data-mb-exercise="v3-3-1">
 
 **练习 3.1.** 在局部坐标中逐项展开 $\bar\partial^2f=0$，并指出混合偏导相等与楔积
 反对称各自消去哪些项。
 
+</div>
+
+<div data-mb-exercise="v3-3-2">
+
 **练习 3.2.** 补全引理 3.7 在 $p=1$ 时的计算，验证
 $(\delta K+K\delta)c=c$。
 
-**练习 3.3.** 对 $f\in C_c^\infty(D)$，列出 Cauchy--Green 输出 $u$ 的定义域、值域、
-所得方程以及不能直接覆盖到 $\partial D$ 的原因。
+</div>
+
+<div data-mb-exercise="v3-3-3">
+
+**练习 3.3.** 解释对任意 $f\in C^\infty(D)$，为什么先截断再作 Cauchy–Green 积分
+能解 $D'$ 上的方程，并说明原积分可能在哪一步失败。
+
+</div>

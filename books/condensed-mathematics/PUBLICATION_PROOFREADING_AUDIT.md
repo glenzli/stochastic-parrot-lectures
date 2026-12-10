@@ -2,17 +2,16 @@
 
 作者：Dr. Stochastic Parrot
 
-## 0. 当前结论
+## 0. 2026 年 6 月校对结论
 
-本书已经达到“主线输入定理型最终收口版”标准。出版级校对的阻塞项已经处理完毕；后续不应继续大量新增章节，而应只做非阻塞维护：
+以下记录 2026 年 6 月的校对结果与当时列出的维护项。2026 年 12 月的修订涉及
+书内证明、定理适用范围、阅读路线和近期文献，见[当前状态说明](FINAL_PUBLICATION_STATUS.md)。
 
 1. 引用定位；
 2. 软表述替换；
 3. 输入定理编号回填；
 4. 练习答案扩成教师手册；
 5. 术语和符号一致性检查。
-
-最终状态说明见 [FINAL_PUBLICATION_STATUS.md](FINAL_PUBLICATION_STATUS.md)。
 
 ## 1. 已完成的校对动作
 
@@ -27,7 +26,7 @@
 9. 已把凝聚主线引用从单纯 arXiv 号提升到讲次、章节和 TeX label 级 locator；当前凝聚主线 L1 条目已清零。
 10. 已在 [INPUT_THEOREM_REGISTER.md](INPUT_THEOREM_REGISTER.md) 为 A-D 类输入回填来源定位，明确区分 Scholze/Clausen-Scholze 主线输入与经典拓扑、复几何输入。
 11. 已将各卷 `SOURCES.md` 中的粗粒度“主要依赖”口径改为输入编号、文献代号和 locator 台账口径。
-12. 已清理定理级软表述：solid 模范畴、liquid realization、\(p\)-liquid 范围和 Fredholm-Sobolev 输入均改为明确假设或输入子范畴。
+12. 已清理定理级软表述：solid 模范畴、liquid realization、$p$-liquid 范围和 Fredholm-Sobolev 输入均改为明确假设或输入子范畴。
 13. 已补第二轮经典输入 locator：Gleason、Serre duality、GAGA 升到 L3；Dolbeault、Cartan A/B、Grauert、Hodge-Fredholm、GRR 升到 L2；Boolean prime ideal theorem 与 Sikorski extension theorem 暂为 L1。
 14. 已在第三卷 `SOURCES.md` 增补 Cartan、Grauert、Serre、Borel-Serre/SGA 6、Wells 与 Huybrechts 等经典复几何来源。
 15. 已新增 [FINAL_PUBLICATION_STATUS.md](FINAL_PUBLICATION_STATUS.md)，将最终收口范围与非阻塞维护项分开。
@@ -57,7 +56,7 @@ $$
 | volume-1 `14_analytic_rings.md` | “良好范畴”“可视为解析化” | 已处理：改为 D.4 和 analytic kernel 张量理想性表述 |
 | volume-2 `01_solid_derived_categories.md` | “可视为使所有映射...” | 已处理：改为反射局部化泛性质 |
 | volume-2 `03_analytic_rings_formal_conditions.md` | “良好的派生范畴环境” | 已处理：改为反射稳定子范畴 |
-| volume-2 `05_liquid_vector_spaces.md` | “合适的 \(p\)” | 已处理：改为 D.5 指定范围内的 \(p\) |
+| volume-2 `05_liquid_vector_spaces.md` | “合适的 $p$” | 已处理：改为 D.5 指定范围内的 $p$ |
 | volume-3 `01_complex_analytic_spaces_condensed_language.md` | “适当的复解析空间” | 已处理：改为 Clausen-Scholze 建模输入适用范围 |
 | volume-3 `03_dolbeault_complexes_and_liquid_modules.md` | “合适的 condensed/analytic 派生范畴” | 已处理：改成第二卷 D.6 和第三卷 AR.2 的接口 |
 

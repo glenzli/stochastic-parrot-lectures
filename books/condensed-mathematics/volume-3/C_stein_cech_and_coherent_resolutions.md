@@ -10,7 +10,8 @@ Cartan A/B 本身的证明模块，包括 Oka coherence、Cousin 消没和 jet l
 
 ## C.1 Stein 开集
 
-**定义 C.1.** 复解析空间 $U$ 称为 Stein，如果它满足全纯凸性、全纯函数分离点，并有足够多全纯函数给出局部坐标。对本书而言，最重要的是 Stein 空间上的相干层上同调消失。
+**定义 C.1.** Stein 空间要求全纯凸、全纯函数分点，并且各点附近可用有限个全局
+全纯函数给出局部嵌入。[附录 V，定义 V.1](V_stein_cartan_and_coherent_sheaf_tools.md)
 
 **输入定理 C.2（Cartan 定理 B）.** 若 $U$ 是 Stein 空间，$\mathcal F$ 是相干解析层，则
 
@@ -49,18 +50,9 @@ $$
 
 **命题 C.4.** $d^2=0$。
 
-**证明.** 对 $c\in C^p$，$(d^2c)_{i_0\cdots i_{p+2}}$ 是双和
-
-$$
-\sum_{a<b}(-1)^{a+b}
-c_{i_0\cdots\widehat{i_a}\cdots\widehat{i_b}\cdots i_{p+2}}
-
-+
-\sum_{b<a}(-1)^{a+b-1}
-c_{i_0\cdots\widehat{i_b}\cdots\widehat{i_a}\cdots i_{p+2}}.
-$$
-
-同一个删去两个指标的项出现两次，符号相反，因此相消。证毕。
+**证明.** 固定 $a<b$。先删去 $i_a$ 时，$i_b$ 在余下序列中的位置变成 $b-1$，
+因而两次删去的总符号是 $(-1)^{a+b-1}$。先删去 $i_b$ 时，$i_a$ 仍在位置 $a$，
+总符号为 $(-1)^{a+b}$。两个截面限制到同一交集后相消。证毕。
 
 ## C.3 Acyclic 覆盖
 
@@ -70,7 +62,7 @@ $$
 H^q(U_{i_0\cdots i_p},\mathcal F)=0,\qquad q>0.
 $$
 
-**命题 C.6.** 若 $\mathfrak U$ 对 $\mathcal F$ acyclic，则 Cech 复形计算 sheaf cohomology：
+**命题 C.6.** 若有限覆盖 $\mathfrak U$ 对 $\mathcal F$ acyclic，则 Cech 复形计算 sheaf cohomology：
 
 $$
 H^n(C^\bullet(\mathfrak U,\mathcal F))
@@ -107,19 +99,23 @@ $$
 
 ## C.4 Stein 覆盖的作用
 
-**输入定理 C.8（Stein Leray 覆盖）.** 对紧复流形 $X$ 和相干解析层 $\mathcal F$，可取有限开覆盖 $\mathfrak U=\{U_i\}$，使每个有限交
+**命题 C.8（Stein Leray 覆盖）.** 对紧复流形 $X$，可取有限开覆盖
+$\mathfrak U=\{U_i\}$，使每个有限交
 
 $$
 U_{i_0\cdots i_p}
 $$
 
-是 Stein，或者至少对 $\mathcal F$ 是 acyclic：
+是 Stein，因而对每个相干解析层 $\mathcal F$ 有
 
 $$
 H^q(U_{i_0\cdots i_p},\mathcal F)=0,\qquad q>0.
 $$
 
-在该输入下，Cartan B 给出有限交上的高上同调消失，因此 Cech 复形可用于计算 $R\Gamma(X,\mathcal F)$。
+**证明.** 用局部坐标多圆盘覆盖 $X$，由紧性取有限子覆盖。两个 Stein 开集
+$U,V\subset X$ 的交等于 $(U\times V)\cap\Delta_X$，其中 $\Delta_X$ 因
+Hausdorff 性为闭解析对角线。附录 V 的乘积与闭解析子空间性质说明两开集的交仍
+Stein，由归纳得到所有有限交。再用 Cartan B 与命题 C.6。证毕。
 
 condensed/analytic 版本中，每个
 
@@ -139,20 +135,38 @@ $$
 \mathcal O_U^m\to\mathcal O_U^n\to\mathcal F|_U\to0.
 $$
 
-因此很多证明可先对 $\mathcal O_U$ 或有限自由层处理，再通过 exact sequence 推广到一般相干层。
+要通过短正合列沿自由层推广性质，还需控制上述表示开头的核。
 
-**命题 C.10.** 若某性质 $P(\mathcal F)$ 对短正合列满足 two-out-of-three，并且对 $\mathcal O_U$ 成立，则在局部有限分解允许的范围内，$P$ 可推广到相干层。
+**命题 C.10.** 设相干层的性质 $P$ 在同构下不变，对短正合列满足二推三，且
+$P(\mathcal O_U)$ 成立。若 $\mathcal F$ 在 $U$ 上有有限自由分解
 
-**证明.** 使用有限表示给出的 exact sequence。若 $P$ 对 $\mathcal O_U^m$ 和 $\mathcal O_U^n$ 成立，则由 two-out-of-three 推得对 cokernel $\mathcal F$ 成立。对更长分解用归纳。证毕。
+$$
+0\to E^{-m}\to\cdots\to E^0\to\mathcal F\to0,
+$$
+
+则 $P(\mathcal F)$ 成立。
+
+**证明.** 由 $0\to\mathcal O_U\xrightarrow{\mathrm{id}}\mathcal O_U\to0\to0$
+得 $P(0)$。逐次用分裂短正合列
+$0\to\mathcal O_U^{r-1}\to\mathcal O_U^r\to\mathcal O_U\to0$，
+得 $P$ 对任意有限秩自由层成立。记 $K_0=\mathcal F$、$K_{m+1}=0$，并在
+$1\le j\le m$ 时令 $K_j=\operatorname{im}(E^{-j}\to E^{-j+1})$。
+分解的正合性给出 $0\to K_{j+1}\to E^{-j}\to K_j\to0$。从 $j=m$ 逐步
+降到 $0$，反复用二推三得 $P(K_0)$。证毕。
 
 ## C.6 教材级证明边界
 
-本附录完整写出了 Cech 复形和 acyclic 覆盖的代数部分。Cartan A/B、Stein 覆盖存在性和复解析空间的深层局部理论作为经典复几何输入使用。
+本附录用 Cartan A/B 及相干性输入处理 Stein 覆盖。对一般相干层，有限自由分解的
+存在性需要另查所在空间的正则性和分解范围。
+[附录 W 的局部结论](W_regular_local_rings_and_coherent_resolutions.md)
 
 ## 练习
 
+[题解见附录 C](../SOLUTIONS.md#附录-c)。
+
 **练习 C.1.** 直接验证 Cech 微分满足 $d^2=0$。
 
-**练习 C.2.** 说明为什么 Stein 覆盖对相干层是 acyclic 覆盖。
+**练习 C.2.** 说明为什么每个非空有限交都是 Stein 的开覆盖对相干解析层是无环覆盖。
 
-**练习 C.3.** 用两项自由分解说明如何把一个对自由层成立的有限性命题推广到相干层。
+**练习 C.3.** 设 $0\to\mathcal O_U^m\to\mathcal O_U^n\to\mathcal F\to0$
+正合。在命题 C.10 的假设下，逐次说明如何得到 $P(\mathcal F)$。

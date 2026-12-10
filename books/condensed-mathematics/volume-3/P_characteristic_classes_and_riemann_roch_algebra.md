@@ -242,11 +242,13 @@ $$
 
 ## P.8 练习
 
+[题解见附录 P](../SOLUTIONS.md#附录-p-2)。
+
 **练习 P.1.** 若 $L,M$ 是线丛，证明 $\operatorname{ch}(L\otimes M)=\operatorname{ch}(L)\operatorname{ch}(M)$。
 
 **练习 P.2.** 用 Chern roots 证明 $\operatorname{td}(E\oplus F)=\operatorname{td}(E)\operatorname{td}(F)$。
 
-**练习 P.3.** 对复曲线 $X$ 和线丛 $L$，把 HRR 右侧化为
+**练习 P.3.** 设 $X$ 是亏格为 $g$ 的紧连通光滑复曲线，$L$ 为线丛。把 HRR 右侧化为
 
 $$
 \deg L+1-g.

@@ -2,6 +2,23 @@
 
 ## 当前状态
 
+### 2026-12-10 校勘
+
+- 终审按第 0 至 8 章顺序核对证明、输入和 28 道正文题。第三章与附录 R 从 Stokes
+  公式证明一变量 Cauchy–Green 方程并完成带系数的局部 Dolbeault 解析。附录 N 保留
+  独立解析结构层模型所需的比较条件。
+- 第五章把相干层 Serre 公式的有限分解化约建立在自然杯积和积分配对之上。第六章的
+  截断论证适用于有界相干上同调复形。附录 AC 写出高阶推前次数界的拓扑依据。
+- 第三至五章核对 Fréchet 闭值域、有限性和对偶的假设。附录 AC、AN 补足
+  Grauert 纤维上同调半连续性与换基的条件，给出换基失败的两项复形。
+- 第六章补从 Ext 层比较到有界相干上同调导出等价的证明，并标明经典射影、
+  proper 概形和 Clausen--Scholze liquid 三种 GAGA 输入的出处。
+- 第七、八章核对代数和解析 GRR 的系数及推前。第八章引入 Hausdorff 复解析
+  $f_!$ 的已知范围，并用对角函子例子检查 $f^!$ 的换基。附录 AJ 用解析双点
+  说明任意 proper 映射的 $f^!$ 可能不保持有界相干复形。
+- [资料表](SOURCES.md) 使用 CS26 的 arXiv v1 PDF 定理号，并列出经典解析
+  对偶、proper GAGA 和 GRR 的来源。
+
 第三卷已经完成输入定理型严格教材草稿，并达到基本完本草稿状态，内容包括：
 
 1. 复几何应用的目标和边界。
@@ -54,7 +71,7 @@
 48. Hörmander 方法的基本估计到闭值域步骤：Bochner-Kodaira 正性、Hahn-Banach 解算子和 Stein 消没分析核心。
 49. Grauert direct image theorem 的 Banach 复形证明模块：privileged covering、有限 presentation、半连续性和 base change 判别。
 50. GAGA 的形式函数路线：theorem on formal functions、Grothendieck existence、解析形式邻域比较和代数化。
-51. GRR 的局部化与推前相容：\(K\)-理论局部化、Chern character 边界相容、proper pushforward 复合和基本因子分解。
+51. GRR 的局部化与推前相容：$K$-理论局部化、Chern character 边界相容、proper pushforward 复合和基本因子分解。
 52. 复几何主定理包：有限性、Serre duality、GAGA、HRR/GRR 和 condensed/analytic 建模的统一闭包。
 53. Clausen-Scholze 复几何核心定理图谱：把建模、Dolbeault-liquid、相干有限性、Serre/Grothendieck duality、GAGA、HRR/GRR 和 six functor 接口列为复几何主线核心。
 
@@ -82,7 +99,7 @@
 3. Serre duality 在线丛射影空间模型、向量丛 Hodge 模型和 dualizing complex 一般形式中已拆清；dualizing complex 存在性和 Grothendieck duality 定理本身仍作为输入。
 4. GAGA 中 graded module 路线和形式函数/Grothendieck existence 路线均已拆开；Serre analytic finite generation 与解析相干层形式代数化仍作为输入。
 5. Riemann-Roch 在线丛射影空间模型中已完整证明；一般 GRR 已精确陈述并证明形式后果，局部化与推前相容证明组织已补。Chern character、Todd class、deformation specialization 和 GRR 基本因子定理仍作为输入。
-6. 每章练习的完整解答；目前总答案见 [../SOLUTIONS.md](../SOLUTIONS.md)。
+6. 逐题教学提示与备选解法可继续扩展。正文 28 题的解答见[本卷题解](SOLUTIONS.md#正文习题)。
 
 ## 本轮严格化进展
 

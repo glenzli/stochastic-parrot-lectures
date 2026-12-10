@@ -43,29 +43,24 @@ $$
 
 ## AE.2 GRR statement
 
-**输入定理 AE.3（Grothendieck-Riemann-Roch）.** 设
+**输入定理 AE.3（Grothendieck--Riemann--Roch）.** 使用第七章输入定理 7.5 的
+两种情形之一。对
 
 $$
 f:X\to Y
 $$
 
-是 proper morphism，$X,Y$ 光滑。对任意 $E\in K^0(X)$，
+和任意 $a\in K_0(\operatorname{Perf}(X))$，
 
 $$
-\operatorname{ch}(Rf_\ast E)\operatorname{td}(T_Y)
+\operatorname{ch}([Rf_\ast]a)\operatorname{td}(T_Y)
 =
-f_\ast\bigl(\operatorname{ch}(E)\operatorname{td}(T_X)\bigr)
+f_\ast\bigl(\operatorname{ch}(a)\operatorname{td}(T_X)\bigr)
 $$
 
-在 $H^{2\ast}(Y,\mathbb Q)$ 中成立。
-
-这里
-
-$$
-Rf_\ast E=\sum_i(-1)^i[R^if_\ast E]
-$$
-
-作为 $K^0(Y)$ 中的类理解；在需要完备一般性时，应使用 coherent $G$-theory 或 perfect complexes。
+在相应的奇异或 Hodge 上同调中成立。左侧先在 perfect 复形范畴中推前再取
+$K$-群的类。若 $E$ 是向量丛，$[Rf_\ast E]=\sum_i(-1)^i[R^if_\ast E]$
+可以在相干 $G$-群中写出，因为各高阶直接像为相干层。
 
 ## AE.3 HRR 作为到点映射
 
@@ -80,9 +75,9 @@ $$
 **证明.** 取 $f:X\to *$。点的 Todd class 为 $1$，且
 
 $$
-Rf_\ast E
+[Rf_\ast E]
 =
-\sum_i(-1)^iH^i(X,E)
+\sum_i(-1)^i[H^i(X,E)]
 $$
 
 在 $K^0(*)\cong\mathbb Z$ 中对应整数 $\chi(X,E)$。AE.3 变为
@@ -106,21 +101,24 @@ $$
 
 是群同态。
 
-**证明.** Chern character 对直和可加，积分线性，Todd class 固定。因此
+**证明.** 命题 7.4 及其 Whitney 公式推论给出 Chern character 对短正合列可加。
+积分线性，Todd class 固定。因此对来自短正合列的关系 $[E]=[E']+[E'']$，
 
 $$
-\int_X\operatorname{ch}(E\oplus F)\operatorname{td}(T_X)
+\int_X\operatorname{ch}(E)\operatorname{td}(T_X)
 =
-\int_X(\operatorname{ch}(E)+\operatorname{ch}(F))\operatorname{td}(T_X).
+\int_X(\operatorname{ch}(E')+\operatorname{ch}(E''))\operatorname{td}(T_X).
 $$
 
 证毕。
 
 ## AE.5 复合映射的相容
 
-**命题 AE.6.** 若 $X\xrightarrow fY\xrightarrow gZ$ 都 proper 且光滑条件满足，则 GRR 与复合相容。
+**命题 AE.6.** 若 $X\xrightarrow fY\xrightarrow gZ$ 与其复合同属 AE.3 的一种
+情形，则 GRR 与复合相容。
 
-**证明.** 对 $f$ 应用 GRR：
+**证明.** 令 $E$ 是 $X$ 上的 perfect 复形，下列公式中 $\operatorname{ch}$ 作用于
+复形所代表的类。对 $f$ 应用 GRR：
 
 $$
 \operatorname{ch}(Rf_\ast E)\operatorname{td}(T_Y)

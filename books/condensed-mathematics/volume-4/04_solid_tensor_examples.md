@@ -12,12 +12,12 @@ $\otimes^{L,\square}$ 的结构定理。若误用普通张量，无限乘积和�
 
 ## 4.1 有限集合
 
-若 $S,T$ 有限，则
+若 $S,T$ 有限，则在 solid 派生范畴中
 
 $$
-\mathbb Z^\square[S]=\mathbb Z[S],
+\mathbb Z^\square[S]\simeq\underline{\mathbb Z[S]},
 \qquad
-\mathbb Z^\square[T]=\mathbb Z[T].
+\mathbb Z^\square[T]\simeq\underline{\mathbb Z[T]}.
 $$
 
 因此
@@ -26,12 +26,12 @@ $$
 \mathbb Z^\square[S]\otimes^{L,\square}
 \mathbb Z^\square[T]
 \simeq
-\mathbb Z[S\times T].
+\underline{\mathbb Z[S\times T]}.
 $$
 
-**证明。** 有限离散集合同时是 compact Hausdorff 和 profinite。此时自由凝聚阿贝尔群
-$\mathbb Z[\underline S]$ 已经是 solid 对象，solidification 不改变它；对有限离散集
-$T$ 应用同一事实，也有 $\mathbb Z^\square[T]=\mathbb Z[T]$。普通自由阿贝尔群满足
+**证明。** 每个有限集合可取自身作为最细有限商，所以其测度对象是按点指标取
+$\underline{\mathbb Z}$ 的有限直和。每一份 $\underline{\mathbb Z}$ 是 solid 张量的
+单位，张量保持有限直和。因此张量对应于以下有限自由群的基双射：
 
 $$
 \mathbb Z[S]\otimes_{\mathbb Z}\mathbb Z[T]
@@ -41,11 +41,12 @@ $$
 [s]\otimes[t]\mapsto[(s,t)].
 $$
 
-因为两边都由基元素生成，且该映射把基双射到基，所以是同构。有限情形无高阶导出项，故导出 solid 张量积与普通张量积一致。证毕。
+张量的各个分量仍为次数零的单位，所以结果集中在次数零。证毕。
 
 ## 4.2 profinite 集合
 
-若 $S,T$ profinite，则输入定理给出
+若 $S,T$ profinite，则[第二卷输入定理 D.3](../volume-2/D_precise_input_theorem_register.md#d3-profinite-solid-tensor-公式)
+给出
 
 $$
 \mathbb Z^\square[S]\otimes^{L,\square}
@@ -133,7 +134,8 @@ $\mathbb Z^\square[S](*)$ 的元素，外积计算也没有合法输入。对象
 
 ## 4.4 乘积型对象
 
-若
+设 $S,T$ 是 profinite 空间，并分别给 $C(S,\mathbb Z)$ 与 $C(T,\mathbb Z)$
+选取以 $I,J$ 为下标的自由基。则
 
 $$
 \mathbb Z^\square[S]\cong\prod_I\underline{\mathbb Z},
@@ -141,7 +143,7 @@ $$
 \mathbb Z^\square[T]\cong\prod_J\underline{\mathbb Z},
 $$
 
-则
+在稳定 solid 模范畴中有
 
 $$
 \prod_I\underline{\mathbb Z}
@@ -151,7 +153,23 @@ $$
 \prod_{I\times J}\underline{\mathbb Z}.
 $$
 
-这是上一节在 Stone 对偶视角下的一个常见计算：若 profinite 集合由布尔代数的极限给出，对应的 solid 自由对象表现为乘积型对象。该公式应读作 solid 范畴中的公式，而不是 $\mathbf{Ab}$ 中的公式。
+两个测度对象的乘积分解来自 Nöbeling 定理和[卷一附录 F 的测度对偶公式](../volume-1/F_nobeling_and_solid_calculations.md)。
+要看乘积的指标从哪里来，考虑普通阿贝尔群中的映射
+
+$$
+C(S,\mathbb Z)\otimes_{\mathbb Z}C(T,\mathbb Z)
+\longrightarrow C(S\times T,\mathbb Z),
+\qquad
+f\otimes g\longmapsto ((s,t)\mapsto f(s)g(t)).
+$$
+
+连续整值函数在每点附近的开闭矩形上常值。取有限个这样的矩形覆盖 $S\times T$，
+分别用所有横边和纵边细分 $S$ 与 $T$。这样函数便经过一个有限商 $S_i\times T_j$。
+在每对有限商上，上式把两个示性函数的张量送到乘积点的示性函数，因此是同构。
+取两方向的滤过余极限，并用普通张量在每个变量中保持余极限，即得上式为同构。
+所以两组基函数的乘积给出 $C(S\times T,\mathbb Z)$ 的一组基，指标集为
+$I\times J$。将 4.2 节的 solid 张量公式与这组基对应的测度对偶分解合用，
+便得到上面的乘积公式。
 
 **普通张量积反例。** 自然映射
 
@@ -187,10 +205,31 @@ $$
 
 ## 练习
 
+[查看本章解答](SOLUTIONS.md#第四章)
+
+<div data-mb-exercise="v4-4-1">
+
 **练习 4.1.** 对有限集合验证张量公式。
+
+</div>
+
+<div data-mb-exercise="v4-4-2">
 
 **练习 4.2.** 解释为什么 profinite 情形可理解为测度外积。
 
-**练习 4.3.** 举例说明普通张量积不保持无限乘积。
+</div>
+
+<div data-mb-exercise="v4-4-3">
+
+**练习 4.3.** 沿用 4.3 节的 Cantor 系统，令两份测度的根柱质量都为 $1$。
+第一份把质量为 $a$ 的柱集分为质量 $a+1,-1$ 的左右子柱，第二份把质量为 $b$
+的柱集分为 $0,b$。算出 $S_1\times S_1$ 上的外积矩阵，并推前到 $S_0\times S_1$。
+说明第一份测度为何不能写成有限 Dirac 组合。
+
+</div>
+
+<div data-mb-exercise="v4-4-4">
 
 **练习 4.4.** 证明上面的 $\left(1,\frac12,\frac13,\ldots\right)$ 不在 $\left(\prod_n\mathbb Z\right)\otimes\mathbb Q$ 的像中。
+
+</div>

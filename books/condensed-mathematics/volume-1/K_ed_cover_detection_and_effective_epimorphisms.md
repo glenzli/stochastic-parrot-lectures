@@ -12,7 +12,7 @@
 2. ED 空间关于紧 Hausdorff 满射是投射的。
 3. sheaf 的 separated 条件和局部粘合条件。
 
-Gleason 投射性本身仍是外部输入；本附录证明接受该输入后的形式后果。
+第一、二项分别由第一卷第六章和附录 O 证明。以下把这两项用于层的截面。
 
 ## K.1 ED 覆盖
 
@@ -30,20 +30,21 @@ $$
 
 仍是紧 Hausdorff 空间，且诱导映射 $Y\to X$ 是满射。因此可把有限覆盖等价地写成一个满射覆盖。
 
-**输入定理 K.2（ED 覆盖存在性）.** 对任意紧 Hausdorff 空间 $X$，存在极不连通紧 Hausdorff 空间 $E$ 和连续满射
+**定理 K.2（ED 覆盖存在性）。** 对任意紧 Hausdorff 空间 $X$，存在极不连通紧 Hausdorff 空间 $E$ 和连续满射
 
 $$
 p:E\to X.
 $$
 
-第一卷附录 J 构造了 $E_X=\operatorname{Stone}(\operatorname{RO}(X))$ 到 $X$ 的连续满射；$E_X$ 的投射性和一般 Gleason 定理仍作为输入。
+第六章定理 6.9 给出一个这样的覆盖。附录 J 构造了其中的不可约覆盖。
 
-**输入定理 K.3（ED 投射性）.** 若 $E$ 是 ED 紧 Hausdorff 空间，$q:Y\to Z$ 是紧 Hausdorff 满射，且 $f:E\to Z$ 连续，则存在连续映射 $\widetilde f:E\to Y$ 使
+**定理 K.3（ED 投射性）。** 若 $E$ 是 ED 紧 Hausdorff 空间，$q:Y\to Z$ 是紧 Hausdorff 满射，且 $f:E\to Z$ 连续，则存在连续映射 $\widetilde f:E\to Y$ 使
 
 $$
 q\circ\widetilde f=f.
 $$
 
+证明见[附录 O 定理 O.6](O_gleason_projectivity_modules.md#o4-紧-hausdorff-空间的提升)。
 特别地，任意满射 $q:Y\to E$ 都有截面 $\sigma:E\to Y$。
 
 ## K.2 分离性检测
@@ -82,7 +83,8 @@ $$
 
 **证明.** 取 $y\in G(E)$。因为 $f$ 是 sheaf 满射，存在覆盖族 $\{Y_i\to E\}_{i=1}^n$，使每个 $y|_{Y_i}$ 都提升到某个 $x_i\in F(Y_i)$。
 
-令 $Y=\coprod_iY_i$。则 $q:Y\to E$ 是紧 Hausdorff 满射。截面 $x_i$ 合成一个 $x_Y\in F(Y)$，满足
+令 $Y=\coprod_iY_i$。则 $q:Y\to E$ 是紧 Hausdorff 满射。用命题 3.2A 的
+不交并乘积条件把截面 $x_i$ 组成 $x_Y\in F(Y)$，它满足
 
 $$
 f(x_Y)=q^\ast y.
@@ -197,13 +199,8 @@ $$
 \alpha(E)(a_E)=p^\ast b.
 $$
 
-这说明 $b$ 在覆盖 $E\to X$ 上局部属于 $\alpha$ 的像。因此 $b$ 给出 $\ker\beta\to\operatorname{coker}(\operatorname{im}\alpha\to\ker\beta)$ 的零截面。等价地，商 sheaf
-
-$$
-Q=\ker\beta/\operatorname{im}\alpha
-$$
-
-满足 $Q(E)=0$ 对所有 ED 空间成立。由推论 K.5，$Q=0$，于是 $\operatorname{im}\alpha=\ker\beta$。证毕。
+这说明 $\alpha:A\to\ker\beta$ 满足局部提升判据，对 $\ker\beta$ 是层满射。
+因此 $\operatorname{im}\alpha=\ker\beta$。证毕。
 
 **推论 K.13（短正合列检测）.** 阿贝尔群值 sheaf 列
 

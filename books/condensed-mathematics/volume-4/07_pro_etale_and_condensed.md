@@ -1,18 +1,9 @@
 # 第七章：两个站点上的投射局部对象
 
-pro-etale topology 与凝聚数学都会用到 profinite 极限、sheaf 下降和能够分裂覆盖的局部
-对象，但相同的证明形状并不等于相同的对象。若没有一个保持覆盖与纤维积的明确函子，
-$X_{\mathrm{proet}}$ 上的值 $G(U)$ 与紧 Hausdorff 站点上的值 $F(S)$ 甚至不在同一个
-比较问题中。真正可靠的接口必须先写出两个站点，再说明哪一步只是形式类比，哪一步
-来自几何输入。
-
-本章在 $X=\operatorname{Spec}k$、$k$ 代数闭的有限层上完成一个 worked example：有限
-集合 $I$ 分别给出离散紧空间 $I$ 与有限 étale 对象
-$\coprod_I X$，两边的 sheaf 等化子都化为按分支取乘积。随后证明好测试对象检测零
-sheaf、分裂覆盖使 Čech 复形收缩这两个共同机制。无限 profinite 层、w-contractible
-基的存在以及由此计算全部导出同调，均在需要的准确位置标为外部输入。最后还会登记
-Wolf 的已知比较定理；它通过 Galois category 与 pyknotic spaces 建立接口，而不是把
-两个原始站点直接等同。
+把有限集合 $I$ 看成离散紧空间，或看成域上有限 étale 对象
+$\coprod_I\operatorname{Spec}k$ 的分支，两边的层条件都化为有限乘积。本章先算这个
+等化子，再用分裂覆盖构造 Čech 收缩。对无限 profinite 参数，将连续 $k$-值函数组成的
+环取谱，就能构造实际的比较函子。最后通过 Wolf 的定理进入一般概形上的高阶比较。
 
 ## 7.1 先固定两个不同的站点
 
@@ -32,11 +23,11 @@ X_{\operatorname{proet}}.
 $$
 
 按 Bhatt--Scholze 的原始口径，对象是 weakly étale 态射 $U\to X$：该态射平坦，且
-对角态射 $U\to U\times_XU$ 也平坦；覆盖取这些对象之间的 fpqc covering。带 affine
-转移的 étale 态射逆极限给 pro-etale 描述，而 weakly étale 与 pro-etale 口径定义
-同一 Grothendieck topology 的比较、大小约定及站点基定理均采用 Bhatt--Scholze 的
-外部输入。正文只使用有限 étale 态射平坦且对角仍 étale，因而属于该站点，以及
-sheaf 对覆盖满足下降。
+对角态射 $U\to U\times_XU$ 也平坦；覆盖取这些对象之间的 fpqc 覆盖。之所以能在
+仿射图中使用 étale 代数的滤过余极限，是因为 weakly étale 的环映射
+$A\to B$ 有忠实平坦的 ind-étale 延拓 $B\to C$，使 $A\to C$ 也是 ind-étale。
+定义、小性约定和这项细化分别见 Bhatt–Scholze Definition 4.1.1、
+Remark 4.1.2 与 Theorem 2.3.4。[原文](https://arxiv.org/abs/1309.1198)
 
 两个函子类别分别是
 
@@ -125,11 +116,10 @@ $$
 
 右侧为零，故 $F(U)=0$。由于 $U$ 任意，$F$ 为零 sheaf。证毕。
 
-在凝聚站点中，极不连通紧 Hausdorff 空间对连续满射具有投射提升性质，并形成足够多
-的测试对象；这是第一卷使用的外部拓扑输入及其站点比较后果。在 pro-etale 理论中，
-相应工作由 w-contractible 局部对象承担；“存在足够多这类对象”以及其几何构造采用
-Bhatt--Scholze 的外部输入。命题 7.3.1 说明，一旦各自的存在定理给出，零对象检测
-这部分后果已经在书内完整证明。
+凝聚站点中的投射提升与覆盖存在性见[卷一第六章](../volume-1/06_extremally_disconnected_spaces.md#62-投射性)。
+在几何侧用 w-contractible 仿射对象。它们上的忠实平坦 weakly étale 态射有截面，
+而每个仿射概形都有这类对象给出的覆盖。这里使用 Bhatt–Scholze
+Definition 1.4、Theorem 1.5 及 Lemma 4.2.7。[原文](https://arxiv.org/abs/1309.1198)
 
 ## 7.4 分裂覆盖为什么杀死 Čech 障碍
 
@@ -146,48 +136,103 @@ V
 \longrightarrow P.
 $$
 
-**命题 7.4.1（分裂 Čech 收缩）。** 对任意阿贝尔群值 sheaf $F$，上述覆盖的增广
-Čech 上链复形在正次数正合。
+**命题 7.4.1（分裂 Čech 收缩）。** 设 $p:V\to P$ 有截面，且各重纤维积存在。
+对任意阿贝尔群值预层 $F$，这个增广 Čech 上链复形可缩。
 
-**证明。** 截面 $s$ 给增广 simplicial 对象一个额外退化：在一个纤维积元组前插入
-$s$ 所选的分支。对 $F$ 反变取值后，得到 Čech 上链复形的同伦算子 $h$。simplicial
-恒等式给
+**证明。** 写 $V_q=V^{\times_P(q+1)}$、$V_{-1}=P$，并令
+$a_q:V_q\to V_{q+1}$ 在已有坐标前插入它们在共同底点处的截面值，令 $a_{-1}=s$。
+记删去第 $i$ 个坐标的面映射为 $\partial_i$。对 $q\ge0$，有
+$\partial_0a_q=\operatorname{id}$，而 $i\ge1$ 时
+$\partial_i a_q=a_{q-1}\partial_{i-1}$。记 $h^{q+1}=F(a_q)$，
+并令 $d^q=\sum_{i=0}^{q+1}(-1)^i F(\partial_i)$。反变性给出
 
 $$
-dh+hd=\operatorname{id}
+h^{q+1}d^q
+=\operatorname{id}-d^{q-1}h^q.
 $$
 
-于正次数；在次数零，增广映射识别其核。因此正次数 cohomology 为零。证毕。
+$q=-1$ 时，$h^0d^{-1}=F(p\circ s)=\operatorname{id}$。这就给出整个增广复形的
+链收缩。证毕。
 
-极不连通对象和 w-contractible 对象的共同技术角色正在这里：它们让适当覆盖分裂，
-于是相同的形式收缩可用。由“这些对象上的 Čech 复形正合”进一步推出全部 sheaf
-导出同调消失，还需要 Čech-to-derived 比较、足够基与 acyclicity 条件；这些条件不能
-从上面的三行同伦公式自动得到。
+卷一在极不连通测试对象 $T$ 上计算自由群值复形时，逐个为
+$\operatorname{Cont}(T,E)\twoheadrightarrow\operatorname{Cont}(T,S)$
+选取集合截面。逐个 $T$ 得到正合性，就足以检验层化后的复形。本节的截面是站点中的
+态射 $s:P\to V$，因此插入截面给出的收缩对任意反变预层 $F$ 都适用。极不连通对象和
+w-contractible 对象的共同作用，是为适当的覆盖提供这种截面。
+[卷一附录 G §G.3](../volume-1/G_basic_ext_and_tor_calculations.md#g3-cech-型分解)
+
+收缩的结论只涉及选定的覆盖。比如在圆周 $S^1$ 的通常开集站点上，恒等覆盖有截面，
+它的正次 Čech 上同调全为零。但指数映射给出层的短正合列
+
+$$
+0\longrightarrow \mathbb Z_{S^1}\longrightarrow\mathcal C^0_\mathbb R
+\xrightarrow{\exp(2\pi i-)}\mathcal C^0_{S^1}\longrightarrow0,
+$$
+
+其中 $\mathbb Z_{S^1}$ 是局部常值整系数层。恒等函数 $S^1\to S^1$ 没有连续的全局
+对数。按全局截面的长正合列，它经连接同态给出
+$H^1(S^1,\mathbb Z_{S^1})$ 的一个非零元。下一章回到凝聚站点，把导出截面写为
+截面谱的负次同伦群。[指数映射的局部提升](../volume-1/L_boundary_examples_and_counterexamples.md#l1-sheaf-满射不是逐对象满射) · [§8.2](08_catalogue_and_open_problems.md#82-eilenberg--mac-lane-对象与导出截面)
 
 ## 7.5 无限 profinite 层需要真正的比较函子
 
-在 $X=\operatorname{Spec}k$ 的特殊情形，profinite 集合
-$S=\varprojlim_iS_i$ 可提示一个几何对象
+固定域 $k$ 与 $X=\operatorname{Spec}k$。把 $k$ 视为离散空间，并在需要比较大小
+截断时取 $\kappa>|k|$。
+
+**命题 7.5.1（域上的 profinite 参数）。** 对 profinite 集合
+$S=\varprojlim_iS_i$，其中 $S_i$ 取有限开闭商，令
 
 $$
-U_S=\varprojlim_i\coprod_{S_i}X.
+U_S=\varprojlim_i\coprod_{s\in S_i}X
+\cong\operatorname{Spec}C(S,k),
+\qquad C(S,k)=\varinjlim_i k^{S_i}.
 $$
 
-若 $k$ 取离散拓扑，其坐标环可写为 locally constant 函数环
+$S\mapsto U_S$ 定义到 $X_{\mathrm{proet}}$ 的函子，保持纤维积，并把有限联合满射族
+送到覆盖。因此若 $G$ 是 $X_{\mathrm{proet}}$ 上的集合值层，则 $S\mapsto G(U_S)$
+是 profinite 站点上的层。
+
+**证明。** 每个连续函数 $S\to k$ 由其有限多个非空开闭纤维构成的商分解，因此
+$C(S,k)=\varinjlim_i k^{S_i}$。右边是有限 étale $k$-代数的滤过余极限，故
+$U_S\to X$ 为 weakly étale（Stacks Project，Tag 097N）。
+
+对任意 $X$-概形 $Y$，到 $\coprod_{s\in S_i}X$ 的 $X$-态射等价于给出由 $S_i$
+作下标的开闭分解（允许空部分），也就是给出连续映射 $|Y|\to S_i$。取极限得到自然双射
 
 $$
-C(S,k)=\varinjlim_i k^{S_i}.
+\operatorname{Hom}_X(Y,U_S)\cong\operatorname{Cont}(|Y|,S).
 $$
 
-把 $U_S\to X$ 识别为所选 pro-etale 站点中的对象，是 pro-etale 几何输入。即便有了
-$S\mapsto U_S$，若想令 $F_G(S)=G(U_S)$ 成为凝聚 sheaf，还必须逐项验证：连续映射的
-函子性、有限 jointly surjective 覆盖被送到有效覆盖、纤维积相容性，以及无限极限与
-$G$ 的下降是否相容。
+右边对 $S$ 函子化，并把空间的纤维积送到集合的纤维积，故由 Yoneda 得到所需
+函子和纤维积比较。对任意扩域 $K/k$，$\operatorname{Spec}K$ 代入上式给出同一个
+集合 $S$，且从 $k$ 的有理点扩域对应恒等。因此 $U_S$ 的每个点都来自一个 $k$-有理点
+（可取该点的剩余域代入），其对应的标签 $s$ 唯一。连续映射 $P_i\to S$ 诱导的
+$U_{P_i}\to U_S$ 在点上给原映射。基本开集 $D(f)$ 对应 $\{s:f(s)\ne0\}$，而每个
+开闭集都可取其特征函数作 $f$。因此该点集双射是同胚。
 
-有限层的 7.2 节只使用有限 coproduct，因此没有这些问题。无限层若缺少上述验证，
-$G(U_S)$ 与任意凝聚值 $F(S)$ 只是两个长得相似的表达式；把它们直接等同，就是失败
-条件。对一般 base scheme $X$，还要处理几何连通分支、剩余域和 base change，不能把
-$C(S,k)$ 的点情形公式原样搬过去。
+任意两个 $X_{\mathrm{proet}}$ 对象之间的态射都是 weakly étale（Bhatt–Scholze
+Lemma 4.1.7）。所以对于有限联合满射族 $P_i\to S$，源和目标均仿射，
+$\coprod_i U_{P_i}\to U_S$ 是平坦拟紧满射，给出 fpqc 覆盖。覆盖和二重交相容性
+将 $G$ 的等化子条件拉回到 profinite 站点。证毕。
+
+当 $S=\mathbb N\cup\{\infty\}$ 时，$C(S,k)$ 是最终常值序列环。
+
+**例 7.5.2（有限层截面的余极限）。** 取无限 profinite 空间 $S$，令 $G=h_{U_S}$。
+可表预层满足 fpqc 下降，所以它是 pro-étale 层。[Stacks Project，Lemma 35.13.7](https://stacks.math.columbia.edu/tag/023Q)
+由上面的同胚与态射公式，
+$G(U_{S_i})$ 给出从有限商 $S_i$ 到 $S$ 的映射，沿 $U_S\to U_{S_i}$ 拉回就得到
+经过该有限商的连续映射 $S\to S$。因此
+
+$$
+\varinjlim_i G(U_{S_i})\longrightarrow G(U_S)
+$$
+
+的像都对应有限像的连续映射。恒等态射对应 $\operatorname{id}_S$，它不在像中。
+
+若 $k$ 可分闭，Bhatt–Scholze Example 4.1.10 还把 $\operatorname{Spec}k$ 的
+拟紧拟分离 pro-étale 对象用 $U_S$ 完整刻画，覆盖对应有有限联合满射子族。
+这给出了域上将 profinite 测试站点识别为几何站点中一组覆盖基的情形。
+[原文](https://arxiv.org/abs/1309.1198)
 
 ## 7.6 已知的 pro-étale--pyknotic 比较
 
@@ -196,11 +241,10 @@ $\operatorname{Gal}(X)$ 为 Barwick--Glasman--Haine 意义的 Galois category。
 的 hypercomplete pro-étale $\infty$-topos 等价于
 $\operatorname{Gal}(X)$ 在 pyknotic spaces 中的连续表示范畴。
 
-这个定理说明 pro-étale 与 pyknotic 的高阶接口已经存在，但它没有断言
-$X_{\operatorname{proet}}$ 与 compact Hausdorff 测试站点相同，也不把任意
-$G(U_S)$ 自动变成凝聚 sheaf。比较经过 $\operatorname{Gal}(X)$，并且 coherent 与
-hypercomplete 两项假设都属于定理陈述。把该等价稳定化可以得到谱值接口；进一步要求
-它保持 solid 或 analytic localization，则还须检查相应 Dirac--测度 cone 和幺半结构。
+定理中的比较经过 $\operatorname{Gal}(X)$，并使用 $X$ 的 coherent 假设和左侧的
+超完备性。上一节的 $S\mapsto G(U_S)$ 则由域上的显式比较函子定义，经 profinite
+站点比较给出凝聚集合。将 Wolf 的等价稳定化可得到谱值接口；沿它比较 solid 或
+analytic 局部化时，还须识别相应 Dirac–测度余纤维与幺半结构。
 
 ## 7.7 共同机制停在何处
 
@@ -212,21 +256,48 @@ pro-etale 逆极限的合法性以及可能的站点比较函子。附录 D 保�
 
 ## 练习
 
+[查看本章解答](SOLUTIONS.md#第七章)
+
+<div data-mb-exercise="v4-7-1">
+
 **练习 7.1.** 对 $I=\{0,1,2\}$ 写出 7.2 节等化子的每一个非空交项，并直接构造
 $G(U_I)\to G(X)^3$ 的逆映射。
+
+</div>
+
+<div data-mb-exercise="v4-7-2">
 
 **练习 7.2.** 把命题 7.3.1 推广为：若 sheaf 态射在所有 $P\in\mathcal P$ 上为单射，
 则它在所有对象上为单射。
 
-**练习 7.3.** 对带截面覆盖写出 Čech 复形前四项，并验证额外退化给出的
-$dh+hd=\operatorname{id}$。
+</div>
+
+<div data-mb-exercise="v4-7-3">
+
+**练习 7.3.** 对带截面覆盖写出增广 Čech 复形前四项，并分别在 $F(V)$ 和
+$F(V\times_P V)$ 上展开 $dh+hd=\operatorname{id}$。
+
+</div>
+
+<div data-mb-exercise="v4-7-4">
 
 **练习 7.4.** 令 $S=\mathbb N\cup\{\infty\}$。证明
 $C(S,k)$ 是最终常值的 $k$-值序列环，并写出它作为有限函数环 $k^{S_i}$ 的滤过余极限。
 
-**练习 7.5.** 说明从 $G(U_S)$ 定义凝聚 sheaf 至少需要验证哪四项结构，并为每一项
-指出只检查有限集合为何不够。
+</div>
+
+<div data-mb-exercise="v4-7-5">
+
+**练习 7.5.** 取命题 7.5.1 的 $S$ 和一个二元联合满射覆盖 $P_0,P_1\to S$。
+写出 $F_G(S)=G(U_S)$ 的粘合等化子，并指出哪一步用到 $U_{P_i\times_SP_j}$
+与 $U_{P_i}\times_{U_S}U_{P_j}$ 的比较。
+
+</div>
+
+<div data-mb-exercise="v4-7-6">
 
 **练习 7.6.** 逐项说明定理 7.6.1 为什么不是
 $\operatorname{Shv}(X_{\operatorname{proet}})\simeq
 \operatorname{Shv}(\mathbf{CHaus})$ 的断言。
+
+</div>

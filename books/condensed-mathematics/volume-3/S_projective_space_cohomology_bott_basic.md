@@ -8,7 +8,8 @@ $$
 H^q(\mathbb P^n,\mathcal O(d))
 $$
 
-只在 $q=0$ 或 $q=n$ 可能非零。证明使用标准仿射覆盖和 Laurent 单项式分解，不调用 Borel-Weil-Bott。
+只在 $q=0$ 或 $q=n$ 可能非零。证明在 $n\ge1$ 的代数射影空间上使用标准仿射覆盖和 Laurent 单项式分解。
+$n=0$ 时射影空间是一个点，所有 $\mathcal O(d)$ 都有一维零次上同调，其余上同调为零。
 
 ## S.1 标准覆盖与 Čech 复形
 
@@ -48,7 +49,12 @@ $$
 \prod_{|I|=p+1}\Gamma(U_I,\mathcal O(d)).
 $$
 
-由于所有 $U_I$ 都是仿射空间与 torus 的乘积，且为 Stein，Cartan B 给出该 Čech 复形计算 sheaf cohomology。
+若 $|I|=p+1$，每个 $U_I$ 是仿射概形 $\mathbb A^{n-p}_\mathbb C\times\mathbb G_m^p$。
+仿射概形上的拟相干层高阶上同调消失，因此此 Čech 复形计算代数层上同调。
+解析标准覆盖的交是 Stein，其全纯截面一般可含无穷 Laurent 级数。解析和代数上同调的
+比较见[第六章](06_gaga.md#65-mathbb-p1-上的-čech-解析化比较)。
+[仿射上同调消失，Stacks Lemma 30.2.2](https://stacks.math.columbia.edu/tag/01XB) ·
+[Čech 比较，Stacks Lemma 30.2.6](https://stacks.math.columbia.edu/tag/01XD)
 
 ## S.2 单项式分解
 
@@ -108,27 +114,34 @@ $$
 2. 若 $N(a)=\{0,\ldots,n\}$，则 $H^n(C_a^\bullet)\cong\mathbb C$，其余同调为零。
 3. 若 $N(a)$ 是非空真子集，则 $C_a^\bullet$ acyclic。
 
-**证明.** 令 $\Delta$ 为顶点集 $\{0,\ldots,n\}$ 上的 $n$-单形。$C_a^p$ 的基由包含 $N(a)$ 的 $p$-面给出。
-
-若 $N(a)=\varnothing$，则 $C_a^\bullet$ 是 $\Delta$ 的普通增广前 cochain 复形。单形可收缩，所以只有 $H^0\cong\mathbb C$。
-
-若 $N(a)$ 是非空真子集，则包含 $N(a)$ 的所有面构成 $\Delta$ 中以 $N(a)$ 为最小面的 star。这个 star 是可收缩的，并且它在 Čech 复形中的起始次数为 $|N(a)|-1$。交错微分给出的复形是该可收缩 star 的相对 cochain 复形，带有初始项的同伦由选择一个顶点 $j\notin N(a)$ 后的锥算子给出：
+**证明.** 先设 $N(a)$ 是非空真子集，并选 $j\notin N(a)$。记
+$\epsilon(I,j)=\#\{i\in I:i<j\}$。上链微分向 $I$ 添加一个顶点，添加 $k$ 的
+符号为 $(-1)^{\epsilon(I,k)}$。定义降一次的同伦
 
 $$
 h(e_I)=
 \begin{cases}
-(-1)^{\epsilon(I,j)}e_{I\cup\{j\}},&j\notin I,\\
-0,&j\in I.
+(-1)^{\epsilon(I,j)}e_{I\setminus\{j\}},&j\in I,\\
+0,&j\notin I.
 \end{cases}
 $$
 
-直接代入交错微分得
+因为 $j\notin N(a)$，删去它之后仍包含所需的全部负指标。若 $j\notin I$，
+$h\delta(e_I)$ 只保留添加 $j$ 的一项，两个符号相同，结果为 $e_I$。
+若 $j\in I$，$\delta h(e_I)$ 中重新加入 $j$ 的项为 $e_I$。任何其它可添加
+的顶点 $k$ 对应两项，分别先删 $j$ 再加 $k$ 和反过来。若 $k<j$，加入 $k$
+会改变删去 $j$ 的位置；若 $j<k$，删去 $j$ 会改变加入 $k$ 的位置。两种情形
+的符号均相反，所以
 
 $$
 \delta h+h\delta=\operatorname{id}.
 $$
 
-故同调为零。
+故该上链复形上同调为零。
+
+若 $N(a)=\varnothing$，添加次数 $-1$ 的 $e_\varnothing$，其微分是各个单点基
+向量之和。同一删顶点算子收缩增广复形。因此原复形只有 $H^0\cong\mathbb C$，
+由这条增广映射的像生成。
 
 若 $N(a)$ 是全顶点集，则只有 $I=\{0,\ldots,n\}$ 贡献，位于次数 $n$，微分前后都为零，所以 $H^n\cong\mathbb C$。证毕。
 
@@ -273,7 +286,9 @@ $$
 
 ## 练习
 
+[题解见附录 S](../SOLUTIONS.md#附录-s)。
+
 1. 对 $\mathbb P^2$，列出 $\mathcal O(-3)$ 的 $H^2$ 的一个 Čech 单项式基。
-2. 用引理 S.1 的锥同伦证明 $N(a)=\{0\}$ 时 $C_a^\bullet$ acyclic。
+2. 设 $n\ge1$，用引理 S.1 的锥同伦证明 $N(a)=\{0\}$ 时 $C_a^\bullet$ acyclic。
 3. 计算 $\chi(\mathbb P^3,\mathcal O(d))$，并验证它等于 $\binom{d+3}{3}$。
 4. 写出 $\mathbb P^2$ 上 $\mathcal O(1)$ 与 $\mathcal O(-4)$ 的 Serre 对偶单项式配对。

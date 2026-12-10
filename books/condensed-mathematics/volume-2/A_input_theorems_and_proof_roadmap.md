@@ -101,8 +101,9 @@ $$
 
 1. 构造满足 $p$-型可求和条件的测度对象 $\mathcal M_p[S]$。
 2. 对 $q<p$ 取 filtered colimit 得到 $\mathcal M_{<p}[S]$。
-3. 验证 finite disjoint union、Dirac map 和张量相容性。
-4. 验证 analytic condition，即对应 Hom 判别和 Bousfield localization。
+3. 用 SA26 Theorem 6.9 把实数测度问题连接到整数 Laurent 级数测度。
+4. SA26 Theorems 6.11、9.1 给出所需的导出 Hom 比较。据此验证解析环条件，
+   再由解析环结构定理得到范畴与张量结论。
 
 **风险点.** 不能把 liquid 当作 Banach completion；关键是测度对象的解析环条件。
 
@@ -117,8 +118,8 @@ $$
 1. 对有限生成子 Huber pair 构造解析测度对象。
 2. 通过 filtered colimit 扩展到一般离散 Huber pair。
 3. 对 rational subset 构造局部化 Huber pair。
-4. 验证解析化与局部化交换。
-5. 建立 rational Cech 下降。
+4. 证明局部化在交叠上相容，并在有限 rational 覆盖上联合检测零对象。
+5. 按附录 Y 的有限交叠证明得到 Čech 下降。
 
 **风险点.** 这一步是从代数式解析环进入几何空间的关键；不能只用普通环局部化替代。
 
@@ -133,10 +134,11 @@ $$
 存在
 
 $$
-f_!:D(A^\square)\to D(\mathbb Z^\square)
+f_!:D(A^\square)\xrightarrow{j_!}
+D((A,A_{\mathbb Z}^+)^\square)\longrightarrow D(\mathbb Z^\square)
 $$
 
-并满足投影公式和右伴随 $f^!$ 的存在性。
+其中 $A^\square=(A,A)^\square$。它满足投影公式，并有右伴随 $f^!$。
 
 **本卷使用位置.** 第七章。
 

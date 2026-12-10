@@ -1,69 +1,76 @@
 # 凝聚数学讲义：第二卷
 
 作者：Dr. Stochastic Parrot
-状态：solid/analytic/liquid 主线输入定理型最终收口版
-副题：Solid、Analytic 与 Liquid 结构
 
-本卷接续 [第一卷](../volume-1/)。第一卷建立站点、凝聚集合、凝聚阿贝尔群、投射生成元、基本同调代数、solid 与 analytic 的入口；第二卷把这些入口发展成 solid、analytic 与 liquid 主线。本卷不是应用附录，而是全书的核心理论卷之一。
+本卷讨论如何把 Dirac 组合延拓到测度对象，以及这个延拓条件怎样决定张量、换底与推前。
+整值测度得到 solid 模。给凝聚底环指定测度，可以得到解析模。实系数的受控测度给出
+liquid 向量空间。各章在首次需要时陈述外部输入的适用条件，形式推论与算例在书内展开。
+[外部输入表](D_precise_input_theorem_register.md)
 
 ## 写作边界
 
-第二卷不重新证明第一卷已经完成的基础事实。默认读者已经熟悉：
+共同先修是凝聚阿贝尔群、极不连通测试空间上的局部提升、投射分解与派生张量，以及
+自由 solid 对象的 Dirac 映射。可在第一卷按下列位置补齐。
 
-- $\mathbf{CondSet}$ 与 $\mathbf{CondAb}$。
-- 极不连通紧 Hausdorff 空间作为投射测试对象。
-- $\mathbb Z^\square[S]$、solidification 和 solid tensor product 的定义。
-- 基本 $\operatorname{Ext}$、$\operatorname{Tor}$ 和派生张量。
+- 局部满射和投射生成元见第一卷[第四章](../volume-1/04_condensed_abelian_groups.md)及[第七章](../volume-1/07_free_objects_and_projectives.md)。
+- 投射分解和 Tor 的计算见第一卷[第十一章](../volume-1/11_derived_tensor_and_tor.md)。Dirac 判别见[第十二章](../volume-1/12_solid_abelian_groups.md)。
+- 余纤维、映射谱和稳定局部化的记号在本卷第一章与[附录 C](C_bousfield_localization_formalism.md)给出。涉及幺半局部化时可随第四章参照[附录 E](E_localization_technical_lemmas.md)。
 
-本卷的目标是把 Scholze 讲义后半部分写成中文教材：定义要完整，定理要标清输入来源，证明能展开的就展开，不能在本卷完全展开的深定理必须说明依赖位置。solid、analytic 和 liquid 的分工见 [../MAINLINE_ARCHITECTURE.md](../MAINLINE_ARCHITECTURE.md)。
+## 阅读路线
 
-## 建议阅读顺序
+| 授课路线 | 正文顺序 | 最小专题先修与随读附录 |
+| --- | --- | --- |
+| 泛函分析与复几何 | 序章 → 第 1 章 §1.1–1.4 → 第 3–5 章 → 第 7 章 §7.4–7.5 → 第 8 章 | 会使用 Banach 完备性、Fréchet 闭子空间商和开映射定理。随第 5 章读[附录 P](P_liquid_frechet_complexes_and_closed_range.md)并做 5.4、P.1，随对偶读[附录 F](F_adjoint_functor_and_projection_formula.md)及 F.3。复流形上的计算在[卷三](../volume-3/README.md)接续。 |
+| Solid 与非阿基米德几何 | 序章 → 第 1–4 章 → 第 6–7 章 | 熟悉环的局部化和整闭包。赋值的定义在第 6 章给出。随第 4 章读[附录 E](E_localization_technical_lemmas.md)并做 E.3、E.4。随第 6 章读[附录 G](G_cech_descent_and_totalization.md)、[附录 Y](Y_rational_descent_proof_modules.md)并做 6.4、Y.3。 |
 
-1. [序章：第二卷的主题和边界](00_preface_and_scope.md)
-2. [第一章：solid 派生范畴](01_solid_derived_categories.md)
-3. [第二章：solid 环与 solid 模](02_solid_rings_and_modules.md)
-4. [第三章：解析环的正式条件](03_analytic_rings_formal_conditions.md)
-5. [第四章：解析化与 Bousfield localization](04_analyticization_and_bousfield_localization.md)
-6. [第五章：liquid 向量空间入口](05_liquid_vector_spaces.md)
-7. [第六章：离散 Huber pair 与解析环](06_discrete_huber_pairs_and_analytic_rings.md)
-8. [第七章：$f_!$、投影公式与相干对偶](07_coherent_duality_and_f_shriek.md)
-9. [第八章：复几何应用的范畴语言](08_complex_geometry_language.md)
-10. [附录 A：输入定理与证明路线](A_input_theorems_and_proof_roadmap.md)
-11. [附录 B：例子与类型检查](B_worked_examples_and_type_checks.md)
-12. [附录 C：Bousfield localization 与解析化的形式定理](C_bousfield_localization_formalism.md)
-13. [附录 D：第二卷输入定理登记表](D_precise_input_theorem_register.md)
-14. [附录 E：局部化技术引理](E_localization_technical_lemmas.md)
-15. [附录 F：伴随函子与投影公式的形式骨架](F_adjoint_functor_and_projection_formula.md)
-16. [附录 G：Cech 下降与 totalization](G_cech_descent_and_totalization.md)
-17. [附录 H：紧生成、局部化子范畴与生成元检验](H_compact_generation_and_generator_tests.md)
-18. [附录 I：解析环公理检查表与失败模式](I_analytic_ring_axioms_and_failure_modes.md)
-19. [附录 J：Liquid、Banach 与 Fréchet 的边界](J_liquid_banach_frechet_boundaries.md)
-20. [附录 K：幺半 Bousfield 局部化细节](K_monoidal_bousfield_localization_details.md)
-21. [附录 L：闭幺半局部化与内部 Hom](L_closed_monoidal_localization_and_internal_hom.md)
-22. [附录 M：Solid localization 的生成、反射与完备化口径](M_solid_localization_generation_and_completion.md)
-23. [附录 N：Analytic descent 与 rational localization 的证明义务](N_analytic_descent_and_rational_localization_obligations.md)
-24. [附录 O：可展示稳定局部化与正合性](O_presentable_localization_and_exactness.md)
-25. [附录 P：Liquid、Fréchet 复形与闭值域](P_liquid_frechet_complexes_and_closed_range.md)
-26. [附录 Q：Solid 主定理包](Q_solid_main_theorem_package.md)
-27. [附录 R：Analytic 主定理包](R_analytic_main_theorem_package.md)
-28. [附录 S：Liquid 主定理包](S_liquid_main_theorem_package.md)
-29. [附录 T：Solid、Analytic 与 Liquid 的统一闭包](T_mainline_closure_theorem.md)
-30. [附录 U：第二卷出版级闭包审查](U_publication_closure_audit.md)
-31. [附录 V：Solidification 反射存在性的证明模块](V_solidification_reflection_proof.md)
-32. [附录 W：Solid 核张量理想性的证明模块](W_solid_tensor_ideal_proof_modules.md)
-33. [附录 X：Analytic localization 的证明模块](X_analytic_localization_proof_modules.md)
-34. [附录 Y：Rational descent 的证明模块](Y_rational_descent_proof_modules.md)
-35. [附录 Z：Liquid realization 的证明模块](Z_liquid_realization_proof_modules.md)
-36. [附录 AA：Scholze 与 Clausen-Scholze 核心定理图谱](AA_scholze_clausen_scholze_core_theorem_atlas.md)
+首次授课可把章末题用于课后核对。直接查附录答案可用[基础附录题解](SOLUTIONS.md#基础附录习题)。
+各深层输入的证明模块和选读题可在完成对应章节后读。
 
-## 当前范围
+## 正文
 
-当前版本完成第二卷主线输入定理型最终收口：它给出 solid 派生范畴、solid 环与模、解析环、解析化、liquid 入口、离散 Huber pair、$f_!$ 与复几何应用的范畴语言。Scholze 和 Clausen-Scholze 的深层结构定理以输入定理形式标注；附录 A 记录证明路线，附录 B 做类型检查，附录 C-D 把 localization 形式定理和输入定理颗粒度写清，附录 E 证明局部等价、局部化核、张量理想、幺半下降和相对张量积的技术引理，附录 F 证明伴随函子、投影公式和内部 Hom 相容的形式骨架，附录 G 补 Cech nerve、totalization、稳定范畴值 descent 和 rational Cech 下降的形式推论，附录 H 补紧生成、localizing subcategory 和生成元检验的形式证明，附录 I 补 analytic ring 公理检查表、cone 判别和失败模式，附录 J 补 liquid 与 Banach/Fréchet 的边界，附录 K 补幺半 Bousfield 局部化和相对张量积的下降判别，附录 L 补闭幺半局部化与内部 Hom 的类型边界，附录 M-N 补 solid localization 的生成核口径和 analytic/rational descent 的证明义务，附录 O-P 补可展示稳定局部化的正合形式和 Fréchet/liquid 闭值域类型检查，附录 Q-T 把 solid、analytic、liquid 和三者统一接口整理成主定理包，附录 U 给出出版级闭包审查，附录 V-Z 进一步把 solidification 反射存在性、solid 核张量理想性、analytic localization、rational descent 和 liquid realization 拆成教材内部证明模块，附录 AA 把 Scholze 与 Clausen-Scholze 的核心定理作为主线图谱集中列出。真正证明 compact complex manifolds 的 finiteness、Serre duality、GAGA 和 Riemann-Roch 留给第三卷。
+- [序章](00_preface_and_scope.md)
+- [第 1 章 Solid 派生范畴](01_solid_derived_categories.md)
+- [第 2 章 Solid 环与模](02_solid_rings_and_modules.md)
+- [第 3 章 解析环的公理](03_analytic_rings_formal_conditions.md)
+- [第 4 章 解析化与 Bousfield 局部化](04_analyticization_and_bousfield_localization.md)
+- [第 5 章 Liquid 向量空间与 Fréchet 正合列](05_liquid_vector_spaces.md)
+- [第 6 章 离散 Huber pair 与 rational 下降](06_discrete_huber_pairs_and_analytic_rings.md)
+- [第 7 章 紧支撑推前、投影公式与相干对偶](07_coherent_duality_and_f_shriek.md)
+- [第 8 章 复几何应用的范畴语言](08_complex_geometry_language.md)
 
-若后续扩写到出版级篇幅，第二卷是最自然的拆分对象：solid 可独立成卷，analytic 与 liquid 可独立成卷。当前仓库暂不移动文件。
+## 查阅附录
 
-续卷见 [凝聚数学讲义：第三卷](../volume-3/)。
+- **外部定理与例子。** [A 证明路线](A_input_theorems_and_proof_roadmap.md)、
+  [B 例子与类型检查](B_worked_examples_and_type_checks.md)、
+  [D 输入定理登记](D_precise_input_theorem_register.md)、
+  [AA 核心定理图谱](AA_scholze_clausen_scholze_core_theorem_atlas.md)。
+- **通用范畴工具。** [C 局部化](C_bousfield_localization_formalism.md)、
+  [E 局部化技术](E_localization_technical_lemmas.md)、
+  [F 伴随与投影公式](F_adjoint_functor_and_projection_formula.md)、
+  [G Čech nerve](G_cech_descent_and_totalization.md)、
+  [H 紧生成](H_compact_generation_and_generator_tests.md)、
+  [K 幺半局部化](K_monoidal_bousfield_localization_details.md)、
+  [L 内部 Hom](L_closed_monoidal_localization_and_internal_hom.md)、
+  [O 可展示稳定局部化](O_presentable_localization_and_exactness.md)。
+- **Solid。** [M 生成核与反射](M_solid_localization_generation_and_completion.md)、
+  [Q 主定理包](Q_solid_main_theorem_package.md)、
+  [V 反射存在性的证明](V_solidification_reflection_proof.md)、
+  [W 张量理想性](W_solid_tensor_ideal_proof_modules.md)。
+- **Analytic。** [I 公理与反例](I_analytic_ring_axioms_and_failure_modes.md)、
+  [N 解析下降与有理局部化](N_analytic_descent_and_rational_localization_obligations.md)、
+  [R 主定理包](R_analytic_main_theorem_package.md)、
+  [X 解析局部化](X_analytic_localization_proof_modules.md)、
+  [Y Rational 下降证明](Y_rational_descent_proof_modules.md)。
+- **Liquid。** [J Banach–Fréchet 对象](J_liquid_banach_frechet_boundaries.md)、
+  [P 闭值域与上同调比较](P_liquid_frechet_complexes_and_closed_range.md)、
+  [S 主定理包](S_liquid_main_theorem_package.md)、
+  [Z 经典空间的凝聚化与正合性](Z_liquid_realization_proof_modules.md)。
+- **依赖与审查。** [T 跨卷依赖](T_mainline_closure_theorem.md)、
+  [U 出版审查](U_publication_closure_audit.md)。
 
 ## 资料
 
-资料源见 [SOURCES.md](SOURCES.md)，符号约定见 [NOTATION.md](NOTATION.md)，审查记录见 [MATH_REVIEW.md](MATH_REVIEW.md)，分卷答案见 [SOLUTIONS.md](SOLUTIONS.md)。
+正文习题按原题号查阅。[正文题解](SOLUTIONS.md#正文习题)
+
+资料源、符号约定与审查记录分别见 [SOURCES.md](SOURCES.md)、[NOTATION.md](NOTATION.md)
+和 [MATH_REVIEW.md](MATH_REVIEW.md)。

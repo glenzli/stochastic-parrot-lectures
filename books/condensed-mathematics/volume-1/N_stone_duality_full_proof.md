@@ -249,13 +249,16 @@ $$
 1. profinite 空间等价于 Boolean 代数的 Stone 空间；
 2. profinite 空间有开闭基，且可由有限离散商逆极限恢复；
 3. Boolean 代数计算可转化为 profinite 空间的开闭集计算；
-4. ED 空间与完备 Boolean 代数之间的关系仍需附录 D/J 的 regular open 构造和 Gleason 输入。
+4. 完备 Boolean 代数和极不连通空间的对应见附录 D。投射覆盖的构造及提升性质分别见附录 J 和 O。
 
 Gleason cover 的投射性不是 Stone 对偶的形式后果；它需要额外拓扑定理。
 
 ## 练习
 
 1. 证明若 $B$ 有限，则 $\operatorname{Stone}(B)$ 是有限离散空间。
-2. 对集合 $S$，计算 $\operatorname{Stone}(\mathcal P(S))$。说明当 $S$ 无限时它不等于离散空间 $S$，而是其 Stone-Cech 紧化的离散版本。
+2. 视 $S$ 为离散空间，计算 $\operatorname{Stone}(\mathcal P(S))$，说明它给出 $S$ 的
+   Stone–Čech 紧化。若 $S$ 无限，证明主超滤子的像为真子集。
 3. 证明 Boolean 同态 $f:B\to C$ 单射当且仅当 $\operatorname{Stone}(f)$ 的像稠密。
-4. 用命题 N.13 证明 profinite 空间的连续映射由所有有限离散商上的相容映射决定。
+4. 设 $X,Y$ 是 profinite 空间。对 $Y$ 的每个有限开闭划分 $\mathcal P$，说明
+   连续映射 $X\to Y_{\mathcal P}$ 如何经过 $X$ 的某个有限离散商。用命题 N.13
+   证明，对所有 $\mathcal P$ 相容的这类映射恰好恢复连续映射 $X\to Y$。

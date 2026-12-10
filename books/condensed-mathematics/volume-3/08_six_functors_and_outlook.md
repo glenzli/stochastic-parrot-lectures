@@ -1,15 +1,9 @@
-# 第八章：六函子关系与开放问题
+# 第八章：紧支撑推前、换基与对偶
 
-开嵌入 $j:U\hookrightarrow X$ 已经迫使我们区分两种推前：$j_*$ 允许截面在边界附近
-继续存在，$j_!$ 则只保留相对 $X$ 具有适当支撑的截面。proper 映射上二者相合，Serre
-对偶中的 trace 才能同时写成普通全局截面与紧支撑推前。六函子形式的内容不是列出六个
-符号，而是规定两组伴随、张量闭结构、base change、projection formula 和支撑条件如何
-相容。
-
-本章以 $\mathbb C^\times\hookrightarrow\mathbb C$ 的 stalk 计算展示
-$f_!\ne f_*$，再从伴随唯一性证明复合与对偶的形式关系，并把前章的 Serre trace 和
-GRR 放回同一函子框架。由此自然出现这些相容式在复解析、凝聚与谱化范围内的存在性、
-base change、对偶对象和特征类比较问题。
+在穿孔圆盘上，一个非零常值截面沿开嵌入可以推到原点附近。若要求按零延拓，
+它在原点的茎却是零。这个算例引出 $f_*$ 和 $f_!$ 的区别。对 proper 结构映射，
+两种推前相合，便可同时从全局截面与紧支撑的角度看 Serre trace。本章用伴随和
+投影公式写出这项关系，再给出 Clausen–Scholze 构造所属的范畴。
 
 ## 8.1 六种运算的类型
 
@@ -46,8 +40,8 @@ f_!\dashv f^!,
 A\otimes_X-\dashv R\mathcal Hom_X(A,-).
 $$
 
-第一组伴随由逆像和普通推前组织，第二组由支撑与对偶组织。对称幺半结构还应给出
-projection formula
+第一组伴随由拉回和普通推前组成，第二组由支撑推前和例外拉回组成。后面计算
+内部 Hom 时还会用到另一个假设，即紧支撑推前的投影公式
 
 $$
 f_!(F\otimes_X f^*G)
@@ -55,19 +49,19 @@ f_!(F\otimes_X f^*G)
 f_!F\otimes_YG.
 $$
 
-第二卷构造了特定仿射有限型范围内的 $f_!$ 输入；第五章证明了接受上述伴随和投影公式
-后得到的内部 Hom 等价。一般复解析映射上这些函子的存在与相容不作为书内定理宣称。
+第二卷登记了特定仿射有限型范围内的 $f_!$ 输入。第五章证明接受上述伴随和投影公式
+后得到的内部 Hom 等价，本章 §8.4 给出复解析情形中使用的外部定理。
 
 ## 8.2 Worked example：开嵌入处的两个推前
 
-令
+在经典复向量空间值的层范畴中，令
 
 $$
 j:\mathbb C^\times\hookrightarrow\mathbb C
 $$
 
-为开嵌入，$\underline{\mathbb C}_U$ 为 $U=\mathbb C^\times$ 上的常值 sheaf。
-计算原点 stalk。
+为开嵌入，$\underline{\mathbb C}_U$ 为 $U=\mathbb C^\times$ 上由局部常值函数
+组成的经典层。计算原点的茎。
 
 对 extension by zero，
 
@@ -75,7 +69,9 @@ $$
 (j_!\underline{\mathbb C}_U)_0=0,
 $$
 
-因为 $j_!$ 在补集 $\{0\}$ 上的 stalk 按定义为零。对普通推前，
+因为零延拓要求截面在边界点的某个邻域上为零。取以原点为中心的小圆盘，
+非零常值函数在其穿孔部分处处非零，所以不能代表零延拓在原点处的截面。
+对普通推前，
 
 $$
 (j_*\underline{\mathbb C}_U)_0
@@ -99,19 +95,19 @@ j_!\underline{\mathbb C}_U
 j_*\underline{\mathbb C}_U
 $$
 
-不是同构。输入是开嵌入与常值 sheaf，步骤是分别计算边界 stalk，输出是 $0$ 与
-$\mathbb C$。差异恰好位于缺失的边界点；若 $f$ proper，就没有这种由逃向无穷远产生
-的差异。
+在原点的茎上就是 $0\to\mathbb C$。在开集 $U$ 内，两种推前都保留原截面。
+这里计算的是经典层的通常推前，即导出推前的零次上同调。
 
 在经典 sheaf 六函子中，开嵌入还满足 $j^!\simeq j^*$。若
 $i:\{0\}\hookrightarrow\mathbb C$，recollement 三角
 
 $$
-j_!j^*F\longrightarrow F\longrightarrow i_*i^*F\longrightarrow
+j_!j^*F\longrightarrow F\longrightarrow i_*i^*F\longrightarrow j_!j^*F[1]
 $$
 
-把开部分与闭边界重新拼成 $F$。把这条三角提升到 analytic/liquid 模时，必须验证
-extension by zero 保持相应局部对象；这不是普通 sheaf 公式自动保证的。
+可在茎上检查。在 $U$ 内，第一箭头为恒等而第三项为零。在 $0$ 处，第一项为零，
+第二箭头为恒等。若在解析模范畴中使用这样的三角，还需建立相应
+开、闭拉回及推前的粘合定理。下文输入 8.3 给出该范畴的开嵌入支撑推前。
 
 ## 8.3 Proper 映射与对偶
 
@@ -121,8 +117,8 @@ $$
 f_!\longrightarrow f_*.
 $$
 
-对 proper $f$，预期或在相应理论中证明它为同构。把这个同构代入第五章命题 5.7
-的伴随与 projection-formula 计算，便得到 Grothendieck duality 的 Hom 形式。
+对 proper $f$，Clausen--Scholze 的复解析范畴中的比较是同构，见下文输入定理 8.3。
+把这个同构代入第五章命题 5.7 的伴随与投影公式计算，便得到对偶的内部 Hom 形式。
 
 **命题 8.1.** 假设 $f$ proper、$f_!\simeq f_*$，并且 projection formula 成立。则
 
@@ -142,10 +138,10 @@ $$
 
 用 proper 比较同构 $f_!F\simeq f_*F$ 代入即得。证毕。
 
-当 $Y=*$、$X$ 为紧复流形且
-$f^!\mathbb C\simeq\omega_X[n]$ 时，取 $G=\mathbb C$ 就得到第五章的 derived
-Serre duality。$f^!\mathbb C$ 与 dualizing complex 的识别仍是深层几何输入；命题
-8.1 只承担函子形式的推导。
+当 $Y=*$、$X$ 为紧 $n$ 维复流形，光滑对偶输入把 $f^!\mathbf 1$ 识别为
+$\omega_X[n]$，代入命题得到解析范畴中的 Serre 公式。转到第五章的经典公式时，
+再使用相干实现与对偶对象的比较。
+[第五章的相干对偶接口](05_serre_duality.md#54-trace-是伴随的-counit)
 
 ## 8.4 复合、base change 与 mates
 
@@ -190,72 +186,100 @@ $$
 g^*f_!\longrightarrow f'_!g'^*.
 $$
 
-它何时为同构取决于所用六函子理论。对普通构造层的 $f_!$，适当的局部紧性与支撑
-条件往往已包含在形式体系中；对 coherent/analytic 派生拉回，还可能需要有限 Tor
-维数、Tor 独立性或相应的解析横截性。若 $f$ proper 且 $f_!\simeq f_*$，该公式化为
-proper base change。不能把某一系数理论的充分条件无条件搬到另一系数理论。对
-Riemann--Roch 而言，还要让 Chern character 把 $f_!$ 或 $Rf_*$ 的推前送到
-cohomological pushforward，并由 Todd class 修正；第七章的 GRR 输入正表达这种相容。
+**外部输入定理 8.3（Clausen--Scholze 的紧支撑推前）。** 在 Clausen--Scholze 的
+Hausdorff 复解析空间范畴中，每个映射 $f:X\to Y$ 都有保余极限的
+$f_!:C_X\to C_Y$，其中 $C_X$ 是导出 liquid 拟相干层范畴。$f_!$ 由其在紧支撑对象
+上与 $f_*$ 一致的性质刻画。它满足投影公式、复合和上述 Cartesian 方块的 base change。
+若 $\operatorname{Supp}(F)\to Y$ proper，则比较 $f_!F\to f_*F$ 是等价。开嵌入
+的 $f_!$ 也是 $f^*$ 的左伴随。在固定适当基数上界的可展示范畴中，由伴随函子定理
+取得 $f^!$。上述方块在来源的复解析范畴中取拉回。
+[CS26 定理 12.15、讲次 XIII](https://arxiv.org/pdf/2605.11731v1#page=116)
 
-base-change 变换与其对偶版本不是两条无关公式。给定伴随后，对一个自然变换取 mate
-可在 $f_!$ 公式和 $f^!$ 公式之间转换；同构的 mate 仍为同构。这个纯形式事实说明，为何
-证明一侧的 base change 往往同时得到对偶侧公式，但它不判断原始交换变换在何种几何
-假设下可逆。
+若 $f$ proper，拉回 $f'$ 也 proper，将两边的紧支撑推前换成普通推前便得到 proper
+base change。在经典相干子范畴中使用该等价，还须核对函子是否保持选定的子范畴，
+以及来源方块是否实现所需的导出拉回。
+
+取逆向等价 $b:f'_!g'^*\xrightarrow{\sim}g^*f_!$ 后，对两组竖直伴随取
+伴随变换（mate），得到
+
+$$
+g'^*f^!
+\longrightarrow f'^!f'_!g'^*f^!
+\xrightarrow{\,f'^!b f^!\,} f'^!g^*f_!f^!
+\longrightarrow f'^!g^*.
+$$
+
+两端分别由单位与余单位给出。
+
+**例 8.4（base-change mate 的可逆性）。** 令 $\mathcal A=D(\mathbb C)$、
+$\mathcal B=\mathcal A\times\mathcal A$。对角函子 $L:\mathcal A\to\mathcal B$
+的右伴随 $R:\mathcal B\to\mathcal A$ 取有限直和。取
+$f_!=g'^*=L$、$f'_!=g^*=\operatorname{id}_{\mathcal B}$，则 $b$ 可取
+$L$ 的恒等变换，上一式却是余单位 $LR\to\operatorname{id}_{\mathcal B}$。
+在 $(V,0)$ 上它是 $(V,V)\to(V,0)$，当 $V\ne0$ 时第二分量 $V\to0$
+不可逆。因此 $f^!$ 的 base-change mate 可逆需要独立的条件。在 smooth 情形，
+Clausen--Scholze 另行证明了这种换基的相容性。见
+[CS26 命题 13.1](https://arxiv.org/pdf/2605.11731v1#page=121)。
 
 ## 8.5 三个前章定理在六函子中的位置
 
-相干有限性断言 proper 结构映射把相干对象送到点上的 perfect 对象。Serre 对偶把
+相干有限性与有界性一起，使到点推前有 perfect 模型。Serre 对偶把
 
 $$
 R\mathcal Hom_Y(f_!F,G)
 $$
 
-由命题 8.1 识别为 $X$ 上的 dualizing Hom。GAGA 断言代数与解析实现不仅等价，而且
-与 proper $f_*$、$R\Gamma$ 和 trace 相容。GRR 则比较 $f_*$ 在 $K$-理论与
-cohomology 中的两个实现。
+由命题 8.1 识别为 $X$ 上的 dualizing Hom 再推前到 $Y$ 的结果。GAGA 通过
+相干解析化识别两侧的 $R\Gamma$。若要比较相对 trace，须核对推前和右伴随的单位、
+余单位。GRR 则比较 $f_*$ 在 $K$-理论与 cohomology 中的两个实现。
 
-这些结论共享六函子语法，却不由语法彼此推出：有限性需要椭圆或 Grauert 输入，GAGA
-需要代数化，Serre perfectness 需要 dualizing theory，GRR 需要特征类与推前几何。
-六函子形式的作用是让输入的类型和它们之间必须交换的图清楚可检验。
+## 8.6 推前保持性与奇异对偶
 
-## 8.6 开放问题的数学形状
+输入定理 8.3 的 $f_!$ 定义在整个 $C_X$ 上。若希望在伪相干子范畴
+$D_{\mathrm{pc}}(X)$ 中使用它，可以先检查支撑 $Z$ 是否 proper 地映到 $Y$，
+再检查该推前是否保持伪相干性。无边界 proper 映射上，这两步分别由 CS26 定理
+12.15 和 12.18 提供。对非 proper 映射，研究目标可以具体化为寻找满足保持性的
+系数子范畴，并核验其换基条件。
 
-以下每一问都指定了待构造的函子或待检验的自然变换。
-
-1. **非 proper 解析推前。** 对哪些复解析映射 $f$，analytic/liquid 模范畴中的
-   $f_!$ 存在并保持可展示性？哪些支撑条件保证它把 coherent 或 perfect 对象送到可控
-   子范畴？
-2. **解析 base change。** 在非代数、非 quasi-compact 或带边界的解析空间上，何种
-   几何条件使
-   $g^*f_!\to f'_!g'^*$ 可逆？失败时的 cofiber 是否能由边界或 wave-front 数据描述？
-3. **奇异空间的对偶对象。** 对非约化或奇异凝聚解析空间，$f^!\mathbf1$ 与经典
-   dualizing complex 的比较需要哪些有限 Tor 维数和相干性假设？
-4. **Trace 与特征类。** categorical trace 到 topological/analytic Chern character
-   的比较能否在同一 analytic 范畴中构造，并直接证明与 composition、base change 和
-   Todd correction 相容？
-5. **谱化与 pyknotic 接口。** 把系数从凝聚阿贝尔群提升到凝聚谱后，哪些
-   constructible/coherent 子范畴仍支持六函子？$t$-structure 下的阿贝尔结果能在多大
-   范围内由谱级公式恢复？
-
-每个问题都要求先确定范畴、函子类型与可逆性假设；仅有符号相似不足以把经典 sheaf
-六函子搬到 condensed/analytic 环境。
+对 smooth 映射，$f^!\mathbf1$ 由相对典范丛的移位给出。奇异情形可以从附录 AD 的
+经典解析 dualizing complex 出发，分别问 $f^!\mathbf1$ 是否属于相干实现的像，
+以及比较是否保持 trace。第七章的 Hodge 上同调 GRR 已比较紧复流形上经 Todd 类
+修正的 Chern character 和推前。把这个比较推广到更宽的相对范围时，需要指定所用
+的上同调理论和推前，并逐项核验同样的交换式。谱值的系数问题见
+[第四卷第八章](../volume-4/08_catalogue_and_open_problems.md)。
 
 ## 8.7 由边界 stalk 到整体形式
 
-开嵌入例子在一个 stalk 上看见 $j_!$ 与 $j_*$ 的差，proper 比较则消除这项边界差异。
-两组伴随和 projection formula 随后把 trace、dualizing object 与内部 Hom 连成
-Serre 对偶；base change 和复合相容再把单个映射的公式组织成几何。至此，前三章的
-函数空间、第四章的有限性、第五章的对偶、第六章的比较和第七章的特征数都落在同一
-数学框架中，同时各自依赖的深层输入仍清楚分离。
+回到紧射影直线，取 $f:\mathbb P^1\to *$。proper 比较给出 $f_!\simeq f_*$，
+光滑对偶公式给出 $f^!\mathbf 1\simeq\omega_{\mathbb P^1}[1]$。在相干比较下，
+$f_!\mathcal O_{\mathbb P^1}\simeq\mathbf1$，因为结构层只剩常值截面贡献。
+由伴随，余单位对应 $f^!\mathbf1$ 的恒等态射，因而在
+$H^1(\omega_{\mathbb P^1})$ 上非零。按第五章用 $[z^{-1}dz]$ 取值 $1$ 来归一化
+对偶对象的识别，就得到读取该系数的 trace。
+[第五章的留数归一化](05_serre_duality.md#积分与留数的归一化)
 
 ## 练习
+
+[查看本章解答](SOLUTIONS.md#第八章)
+
+<div data-mb-exercise="v3-8-1">
 
 **练习 8.1.** 对 $j:\mathbb C^\times\hookrightarrow\mathbb C$，计算
 $(j_!\underline{\mathbb C})_x$ 与 $(j_*\underline{\mathbb C})_x$ 在 $x\ne0$ 时的
 stalk，并写出自然变换在所有 stalk 上的形状。
 
+</div>
+
+<div data-mb-exercise="v3-8-2">
+
 **练习 8.2.** 只用伴随同构证明命题 8.2，并检查所得同构关于 $A,B$ 自然。
+
+</div>
+
+<div data-mb-exercise="v3-8-3">
 
 **练习 8.3.** 在 Cartesian 方块中假设 $f$ proper。把
 $g^*f_!\simeq f'_!g'^*$ 逐步改写为普通 proper base change 公式，并指出使用
 $f_!\simeq f_*$ 的两个位置。
+
+</div>
